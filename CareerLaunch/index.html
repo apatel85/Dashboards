@@ -58,10 +58,10 @@ a{color:var(--info)}
 </head>
 <body>
 <div class="shell">
-<p><span class="pill amber">v1.0.0 · local-only</span> <span class="pill">No server · No Supabase in v1</span></p>
+<p><span class="pill amber">v1.1.0 · local-only</span> <span class="pill">No server · No Supabase in v1</span></p>
 <h1>CareerLaunch</h1>
 <p class="sub">Job search + freelance pipeline, toward <strong>$10,000 a month</strong> remotely. Your profile never leaves your device in v1 — everything is stored in this browser only.</p>
-<div class="notice"><strong>Privacy:</strong> sample data below is clearly marked SAMPLE. Replace it with your own profile in Setup, then use Export to back it up. Never paste a real CV, address, or phone number into a public repo — this app has none, and it sends nothing anywhere.</div>
+<div class="notice"><strong>Privacy:</strong> your real profile and resume are now in this app (v1.1.0) — your phone number is deliberately left out, because this app is public; the full resume file is not in the repo. The 10 roles below were researched Nov 30, 2026. Nothing is sent anywhere; drafts only, never auto-send.</div>
 
 <div class="tabs" role="tablist" aria-label="CareerLaunch sections">
 <button role="tab" aria-selected="true" data-tab="dash">Dashboard</button>
@@ -69,6 +69,7 @@ a{color:var(--info)}
 <button role="tab" aria-selected="false" data-tab="free">Freelance track</button>
 <button role="tab" aria-selected="false" data-tab="setup">Setup &amp; profile</button>
 <button role="tab" aria-selected="false" data-tab="interview">Interview</button>
+<button role="tab" aria-selected="false" data-tab="resume">Resume</button>
 </div>
 
 <section class="tabpage active" id="tab-dash">
@@ -89,9 +90,74 @@ a{color:var(--info)}
 <section class="tabpage" id="tab-job">
 <div class="card"><h2>Find — add a role (manual entry, no scraping)</h2>
 <p class="muted small">Postings are added by hand. Do not scrape a site in a way that breaks its terms. Links out: <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs</a> · <a href="https://www.indeed.com/" target="_blank" rel="noopener">Indeed</a> · <a href="https://www.braintrust.com/" target="_blank" rel="noopener">Braintrust</a> · Upwork — check from your own browser (blocked from this VM). Workflow adapted from <a href="https://github.com/ai-job-search-dev/ai-job-search" target="_blank" rel="noopener">AI Job Search</a> (MIT).</p>
+<p class="muted small"><strong>10 roles researched Nov 30, 2026</strong> are already in the pipeline below and detailed in the Researched roles card — change a role&rsquo;s status as you apply.</p>
 <div class="grid c2"><div><label>Company</label><input id="jCompany" placeholder="SAMPLE — Acme Analytics"></div><div><label>Role</label><input id="jRole" placeholder="Senior Analytics Consultant (Remote)"></div></div>
 <div class="grid c2"><div><label>Source link</label><input id="jLink" placeholder="https://…"></div><div><label>Fit notes / keywords</label><input id="jNotes" placeholder="e.g. analytics, compliance, AI tooling"></div></div>
 <div class="row"><button class="primary" id="jAdd">Add to pipeline</button><span class="muted small">Fit score is computed from remote-only + keyword match — a guide, not a verdict.</span></div>
+</div>
+<div class="card"><h2>Researched roles — Nov 30, 2026</h2>
+<p class="muted small">10 currently listed roles, ranked by fit. Each is also in the pipeline table below as Saved. Requirements and fit come from the posting and his resume; gaps are stated plainly. Benchmarks: Director of Analytics in NYC averages $160,673 (Indeed, Nov 7, 2026), $159,120 base (PayScale), $174,367 (Built In NYC). No Head of AI/Automation title in this set is a clean fit without a deep-ML or software-engineering bar — the closest AI titles are strategy/transformation roles.</p>
+<details><summary><strong>1. MediSpend — Director, AI &amp; Innovation</strong> &middot; Fully remote &middot; $200–250k + bonus &middot; Posted Apr 3, 2026</summary>
+<p><a href="https://www.builtinnyc.com/job/director-ai-and-innovation/8227785" target="_blank" rel="noopener">Posting</a> &middot; <strong>Re-check before applying</strong> — published Apr 3, 2026, still listed Nov 30.</p>
+<p><strong>Requirements:</strong> 8+ years product/engineering/tech leadership with enterprise roadmap ownership; strong AI/ML + GenAI foundation and AI governance (security, bias, hallucination risk, privacy, compliance); C-level customer work as executive AI spokesperson; AI cost models, pricing strategy, ROI; data privacy and responsible AI. Preferred: SaaS, life sciences, regulated industries.</p>
+<p><strong>How he fits:</strong> 13 years PwC/EY pharma forensic analytics — Open Payments, speaker programs, False Claims Act / Anti-Kickback — and MediSpend&rsquo;s business is life-sciences compliance software, so he speaks the customer&rsquo;s domain. Built EY&rsquo;s NJ Life Sciences Forensics team of 20+. Owner-operator who grew revenue $850K to a $1.4M peak. Since 2026 building AI-assisted tools (P&amp;L dashboard, TradeDesk, inventory system).</p>
+<p><strong>Gap:</strong> no enterprise product roadmap or SaaS AI-transformation leadership; not a deep ML expert.</p>
+</details>
+<details><summary><strong>2. Lumicera / Navitus — Director, Analytics and Data</strong> &middot; Remote, NJ/NY eligible &middot; $152,177–190,096 + up to 17.5% bonus &middot; Posted Oct 30, 2026</summary>
+<p><a href="https://builtin.com/job/director-analytics-and-data/11996939" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 10+ years data/analytics/BI in a complex enterprise; 5+ years leading technical teams; data &amp; analytics strategy, roadmaps, operating models; enterprise data platforms, pipelines, models, dashboards, governed self-service; data governance, quality, metadata, lineage, stewardship, privacy; healthcare data, regulated environments, HIPAA, specialty pharmacy; cloud data platforms, AI foundations.</p>
+<p><strong>How he fits:</strong> 19 years total, 13 at PwC/EY, Senior Manager, built a 20+ person team — clears the 10-year / 5-year bars. Led forensic analytics on a 200TB opioid investigation; built a compliance-monitoring platform scoring risk across speaker programs, samples and medical-information requests. Python, SQL, Alteryx, Tableau, Spotfire, Qlik. Healthcare compliance certification (Seton Hall); FCA/AKS/FCPA/340B/Open Payments work.</p>
+<p><strong>Gap:</strong> no cloud Data Lakehouse or semantic-model ownership; no specialty-pharmacy or HIPAA experience; his governance experience is forensic/compliance monitoring, not enterprise data governance.</p>
+</details>
+<details><summary><strong>3. Zelis — Sr. Director, Ideation Intelligence &amp; Analytics</strong> &middot; Remote, NJ &middot; $197,600–271,700 &middot; Posted Nov 26, 2026</summary>
+<p><a href="https://careers.zelis.com/us/en/job/ZOBZDHUSJR111910EXTERNALENUS/Sr-Director-Ideation-Intelligence-Analytics" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 12+ years healthcare, Payment Integrity, claims analytics, data science or advanced analytics; healthcare claims data and anomaly detection / pattern recognition; reimbursement, billing, coding, provider behaviour, payer economics; prototype ML, GenAI, NLP; human validation, explainability and quality controls; build and lead a Payment Integrity analytics team.</p>
+<p><strong>How he fits:</strong> cluster analysis in speaker-program investigations; reconstructed a clinical database and proved falsified data in M&amp;A due diligence; led a 200TB opioid investigation — finding patterns nobody was already looking for, under adversarial scrutiny. Built EY&rsquo;s NJ Life Sciences Forensics team of 20+. Compliance-monitoring risk-scoring platform. BS Finance (Rutgers).</p>
+<p><strong>Gap:</strong> no healthcare claims, Payment Integrity, reimbursement, billing or coding experience — his healthcare data work was pharma compliance/forensic data, not payer claims. No predictive modelling / ML prototyping at enterprise scale. Posting prefers candidates within ~50 miles of a US office — confirm the NJ expectation.</p>
+</details>
+<details><summary><strong>4. Ogilvy Health — Director, Market Access Analytics</strong> &middot; Remote / Parsippany, NJ &middot; $100–230k &middot; Posted Oct 27, 2026</summary>
+<p><a href="https://dashboard.applyre.com/jobs/director-market-access-analytics-remote-ogi-roc7ig" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 8+ years analytics in pharma, life sciences, market access or managed markets; pharma reimbursement (payer channels, formulary coverage, utilisation management, payer/PBM relationships, patient access); pharma data — formulary/coverage, prescription/medical claims, HCP, payer/plan; 5+ years hands-on MySQL; advanced Excel; AI to streamline data processes; revision control (Git, SVN, Perforce).</p>
+<p><strong>How he fits:</strong> 13 years at PwC/EY in pharma analytics — clears the 8-year bar, in the right industry. 200TB opioid investigation; Python, SQL, Alteryx, Tableau/Spotfire/Qlik; GitHub in his 2026 consulting. M&amp;A diligence database reconstruction; compliance-monitoring platform. Built and led a 20+ person team.</p>
+<p><strong>Gap:</strong> no market-access / reimbursement specialism; no 5-year MySQL track record (SQL generally, Supabase/Postgres); no IQVIA/MMIT/Symphony or Veeva experience. The $100k bottom of the range is below his level.</p>
+</details>
+<details><summary><strong>5. Cosette Pharmaceuticals — Director, Commercial Insights and Analytics</strong> &middot; Bridgewater, NJ, hybrid 3 days/wk &middot; $186–233k + bonus &middot; Posted Nov 25, 2026</summary>
+<p><a href="https://www.hirebase.org/company/cosette-pharmaceuticals-inc/jobs/director-commercial-insights-and-analytics-8623ba67" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 10+ years commercial insights, analytics, forecasting, demand planning, market access analytics or BI in pharma/biotech; build or significantly improve a commercial analytics capability; demand/market analytics, forecasting, payer analytics, BI/reporting, executive decision support; syndicated prescription and claims data, CRM platforms, commercial data models; dashboards in Power BI, Tableau or Qlik; people leadership.</p>
+<p><strong>How he fits:</strong> built EY&rsquo;s NJ Life Sciences Forensics team of 20+ from the ground up — the closest analogue to setting up and leading an analytics capability. BS Finance (Rutgers); 19 years; Tableau and QlikView/QlikSense; Python/SQL/Alteryx. M&amp;A diligence that proved falsified data; owner-operator P&amp;L ownership ($850K to $1.4M peak) and B2B growth (3 to 10 accounts).</p>
+<p><strong>Gap:</strong> the 10-year requirement is specifically <em>commercial</em> pharma analytics — his 10+ pharma years were <em>forensic/compliance</em>. No syndicated Rx/claims data, CRM-platform or demand-planning experience. Role coordinates India-based resources — no offshore-team experience evidenced. Hybrid 3 days/wk in Bridgewater is commutable from East Windsor but not remote-first.</p>
+</details>
+<details><summary><strong>6. Smith Hanley (recruiter; unnamed mid-size pharma) — Director, Commercial Analytics &amp; Insights</strong> &middot; Central NJ (Princeton area), hybrid &middot; $225–240k + bonus + LTI &middot; Posted Nov 6, 2026</summary>
+<p><a href="https://www.talent.com/view?id=644899310075055430" target="_blank" rel="noopener">Posting</a> &middot; Employer not named — apply via the recruiter with eyes open.</p>
+<p><strong>Requirements:</strong> 10+ years Pharma Commercial Analytics; deep pharma data, APLD and real-world data (claims, EMR, patient-level data); SQL, Python, R, SAS; translate complex analytics into commercial recommendations; end-to-end analytics lifecycle; predictive analytics, AI and ML.</p>
+<p><strong>How he fits:</strong> SQL and Python listed; his EY work is translating complex, messy data into defensible recommendations for senior stakeholders, including proving falsified clinical data in diligence. Owner-operator of two stores; since Feb 2026 building AI-assisted tools. 13 years pharma analytics at PwC/EY.</p>
+<p><strong>Gap:</strong> the hard requirement is 10+ years of <em>Pharma Commercial</em> Analytics with APLD / real-world data — his pharma data was forensic/compliance, not APLD/RWD/EMR, and not commercial. No R or SAS evidenced; no predictive-analytics/ML modelling track record at enterprise scale.</p>
+</details>
+<details><summary><strong>7. Novartis — Director, Field TA Insights</strong> &middot; East Hanover, NJ, on-site, no remote option &middot; $185,500–344,500 + incentive/equity &middot; Posted Nov 22, 2026</summary>
+<p><a href="https://www.novartis.com/ca-en/careers/career-search/job/details/req-10092629-director-field-ta-insights" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 8+ years pharma/healthcare strategic insights, decision science and/or analytics; therapeutic areas, business development, launch planning, early asset strategy; 3+ years secondary data analytics, data science, primary market research, field analytics, market access or patient service analytics; 3+ years people management; hands-on work with senior executives (SVP+) in a matrixed organisation. MBA or advanced degree strongly preferred.</p>
+<p><strong>How he fits:</strong> 13 years pharma analytics at PwC/EY; led high-stakes work for global pharma and senior stakeholders; built a 20+ person team. Synthesised disparate data (200TB opioid data; clinical-database reconstruction) into integrated narratives. Matrixed collaboration across legal, compliance, medical and commercial functions. BS Finance (Rutgers).</p>
+<p><strong>Gap:</strong> no therapeutic-area / launch-planning / early-asset strategy experience, and no <em>commercial field</em> analytics experience. No MBA or advanced degree. Most importantly for his preferences: <strong>no remote option</strong> — East Hanover on-site, so this conflicts with remote-first.</p>
+</details>
+<details><summary><strong>8. NielsenIQ — Director, AI Strategy &amp; Transformation</strong> &middot; Remote (US) &middot; $132–160k + bonus &middot; Posted Nov 3, 2026</summary>
+<p><a href="https://builtin.com/job/director-ai-strategy-transformation/12039825" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> manage a portfolio of complex initiatives and align stakeholders; lead across matrixed organisations and influence senior stakeholders without direct authority; translate strategy into roadmaps, investment decisions and coordinated execution; executive-level communication and facilitation; comfort with ambiguity. Preferred: AI, digital, data or technology-enabled transformation; product management / product leadership.</p>
+<p><strong>How he fits:</strong> at EY he led forensic analytics across functions for global pharma clients; as Edible Arrangements owner and 53-location co-op President he aligned independent owners and corporate stakeholders without direct authority. Built a team and a compliance-monitoring platform; since Feb 2026 he runs a portfolio of AI-assisted builds with measurable outcomes. No hard technical gate — a strategy/portfolio role, which suits an AI enthusiast/builder positioning.</p>
+<p><strong>Gap:</strong> no enterprise AI/digital transformation portfolio leadership; no product-management experience; no data-and-insights industry background. The salary ($132–160k) is a material step down from the pharma roles and from his seniority.</p>
+</details>
+<details><summary><strong>9. Hearst Magazines — Director, Analytics &amp; BI</strong> &middot; New York, NY, hybrid 4 days/wk &middot; $168–204k &middot; Posted Nov 19, 2026</summary>
+<p><a href="https://builtin.com/job/director-analytics-business-intelligence-enterprise-reporting-performance/12330443" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 10+ years BI, data analytics or related field, focused on reporting and insights delivery; <strong>Domo required</strong>, validating against Looker semantic models; executive dashboards and scalable reporting frameworks; KPIs, metrics and reporting standards; deep-dive analyses with measurable business impact; digital advertising and/or affiliate monetisation (RPM, EPC, CTR, CPM); SQL, Excel.</p>
+<p><strong>How he fits:</strong> 19 years in analytics; at EY built a compliance-monitoring platform scoring risk and reporting; as an owner-operator he ran P&amp;L, marketing ROI (4.5x holiday campaigns) and B2B reporting; his 2026 P&amp;L dashboard is executive-ready reporting. SQL, Tableau, Spotfire, QlikView/QlikSense, Alteryx, Python. Deep-dive root-cause work (cluster analysis; clinical-database reconstruction; 200TB opioid investigation). Built/led a 20+ person team.</p>
+<p><strong>Gap:</strong> <strong>Domo is required and he has no Domo experience</strong> (Tableau/Spotfire/Qlik instead); no Looker. No digital-advertising / affiliate-monetisation experience. No media/publishing background. Plus 4 days/wk in NYC is a long commute from East Windsor.</p>
+</details>
+<details><summary><strong>10. Traba — Director of Analytics &amp; Data</strong> &middot; New York, NY (work mode unstated — confirm) &middot; $200–230k + equity &middot; Posted Nov 12, 2026</summary>
+<p><a href="https://builtin.com/job/director-analytics-data/12207011" target="_blank" rel="noopener">Posting</a></p>
+<p><strong>Requirements:</strong> 8+ years analytics or data science, including 5+ years leading a team of five or more; production experience with machine learning or LLM-based systems, including how you measured their quality; strong SQL and Python; dbt, Hex or Looker; influence executives with data and turn ambiguous questions into decisions; own the data-science roadmap and the AI platform, including forecasting and optimisation models.</p>
+<p><strong>How he fits:</strong> 13 years at PwC/EY, Senior Manager, built/led a 20+ person team — clears the 8-year / 5-year bars. Python/SQL listed; his EY diligence/investigation work is precisely turning ambiguous, high-stakes questions into decisions for senior stakeholders. Owner-operator operations, inventory, P&amp;L and B2B fulfilment; 2026 inventory-tracking system and TradeDesk app show hands-on building.</p>
+<p><strong>Gap:</strong> <strong>production ML/LLM systems experience is required and he does not have it</strong> — his AI work is AI-assisted development/prompt engineering on small tools since Feb 2026, not production ML/LLM systems with quality measurement. No dbt/Hex/Looker evidenced; no marketplace/logistics background at scale; no forecasting/optimisation modelling track record.</p>
+</details>
+<p class="muted small"><strong>Stretch alternates:</strong> A+E Global Media — Director, Applied AI &amp; Strategy, NYC/Stamford, $188–220k + 17.5% incentive, posted Nov 16 (needs 2+ yrs production LLM agents, RAG, fine-tuning) &middot; S&amp;P Global — Head of AI Product Transformation, NYC, $176–336k, posted Nov 21 (needs 12+ yrs product leadership in financial services) &middot; Experian — Director, Agentic AI/Automation, remote (salary not shown in the posting; needs software-engineering, RPA, CrewAI/LangGraph). Excluded: PAGNY Director of AI (advanced degree + 10-yr ML), Insmed (doctorate required), Zayo Head of AI (LLM research), Publicis Razorfish (deadline Nov 1 passed).</p>
 </div>
 <div class="card"><h2>Rank — pipeline</h2><div id="jobTable"></div></div>
 <div class="card"><h2>Apply — tailored draft + reviewer checklist</h2>
@@ -126,11 +192,11 @@ a{color:var(--info)}
 <section class="tabpage" id="tab-setup">
 <div class="card"><h2>Setup — your profile</h2>
 <p class="muted small">Stored in this browser only. Fill in what you want the Rank fit score and the Apply drafts to use. Leave anything blank rather than inventing it.</p>
-<label>Headline (honest line)</label><input id="pHeadline" value="Senior consultant — analytics &amp; compliance. AI enthusiast and builder, not an AI expert.">
-<label>Background</label><textarea id="pBg">13 years as a consultant; senior director, analytics and compliance, at a Big Four firm. Strength: problem-solving and building tools that solve problems.</textarea>
-<label>Proof — apps / work to point to</label><textarea id="pProof">TradeDesk — stock research hub; WagWise — dog-care PWA; Quixera — youth sports academy tools. All live on GitHub Pages.</textarea>
-<label>Target roles (comma-separated)</label><input id="pTargets" value="remote analytics consultant, AI-assisted full-stack developer, freelance AI builder">
-<label>Remote only?</label><select id="pRemote"><option value="yes">Yes — remote only</option><option value="no">Open to hybrid</option></select>
+<label>Headline (honest line)</label><input id="pHeadline" value="Turns complex problems into working solutions — Fortune 500s to owning the business.">
+<label>Background</label><textarea id="pBg">19 years across Big Four consulting, multi-unit retail ownership, and building with AI. Targeting Director of Analytics and Head of AI/Automation. 13 years at PwC and EY leading forensic data analytics on high-stakes litigation, investigations, and compliance monitoring for global pharma. 8 years owning two Edible Arrangements stores, growing combined revenue from $850K to a $1.4M peak. Since Feb 2026, independent AI and operations consultant building AI-assisted tools. Remote-first; open to hybrid in the NY metro area.</textarea>
+<label>Proof — apps / work to point to</label><textarea id="pProof">P&L Dashboard — profit-and-loss tracking for small businesses on their own Google Sheet. TradeDesk — stock research on live Schwab data, about 518 tickers, with backtesting. CricMaxConnect — UAT and QA dashboard. Selected work: https://apatel85.github.io/Dashboards/SelectedWork/</textarea>
+<label>Target roles (comma-separated)</label><input id="pTargets" value="Director of Analytics, Head of AI/Automation, Director of Data Analytics, Director of Business Intelligence, Director of AI Strategy">
+<label>Remote only?</label><select id="pRemote"><option value="yes">Yes — remote only</option><option value="no" selected>Open to hybrid</option></select>
 <label>Roles to flag, not pursue automatically</label><input id="pFlag" value="All-day AI evaluation (e.g. DeepMind code-quality judging) — near my expertise line; my call, paused.">
 <div class="row"><button class="primary" id="pSave">Save profile</button><span class="muted small" id="pSaved"></span></div>
 </div>
@@ -158,15 +224,71 @@ a{color:var(--info)}
 </ul></div>
 </section>
 
+<section class="tabpage" id="tab-resume">
+<div class="card"><h2>Ankit Patel — Resume</h2>
+<p class="muted small">Job resume, final version Nov 30, 2026 (Ankit-Patel-Resume-Job.docx). Phone number left out — this app is public. The full file, with phone, is not in this repo.</p>
+<p><strong>East Windsor, NJ</strong> &middot; apatel85@gmail.com &middot; <a href="https://linkedin.com/in/AnkitPatelAnalyticsExecutive" target="_blank" rel="noopener">linkedin.com/in/AnkitPatelAnalyticsExecutive</a></p>
+<p><strong>Turns complex problems into working solutions — Fortune 500s to owning the business.</strong></p>
+<h3>Summary</h3>
+<p>Analytics and operations executive with 19 years across Big Four consulting, multi-unit retail ownership, and building with AI. I am targeting Director of Analytics and Head of AI/Automation roles. Thirteen years at PwC and EY leading forensic data analytics on high-stakes litigation, investigations, and compliance monitoring for global pharmaceutical companies. Eight years owning two Edible Arrangements stores — the first three alongside the EY role — growing combined revenue from $850K to a $1.4M peak. Since selling the stores in January 2026, I build solutions with AI that fix the bottleneck a business is actually facing — P&amp;L, inventory, academy operations — and check whether they worked. Remote-first; open to hybrid.</p>
+<h3>Core strengths</h3>
+<p>Process improvement &middot; Forensic data analytics and damage modeling &middot; Compliance monitoring (False Claims Act, Anti-Kickback Statute, FCPA, 340B, CMS Open Payments) &middot; AI-assisted development and prompt engineering &middot; P&amp;L and inventory systems &middot; Multi-unit retail operations and B2B sales</p>
+<h3>Experience</h3>
+<p><strong>Independent AI and Operations Consultant</strong> — Self-employed, East Windsor, NJ (Remote) — Feb 2026–Present</p>
+<ul>
+<li>Consulted CricMax (Mar–Jun 2026): built an inventory tracking system, audited its website and marketing, and delivered a plan to fix and optimize them.</li>
+<li>Built a P&amp;L dashboard now used by 3 small-business owners, so they can see profit by product and period without enterprise accounting software; each business keeps its own data in its own Google Sheet.</li>
+<li>Built TradeDesk, a stock-research app on live Schwab data covering about 518 S&amp;P 500 and Nasdaq-100 tickers, with a backtest harness that tests scoring ideas on 2019–2026 history.</li>
+<li>Advising Quixera and Knight Riders Cricket Academy on process, application design, and usability: running UAT, guiding design and go-to-market, and setting up social-media marketing with ROI tracking.</li>
+</ul>
+<p><strong>Owner — Edible Arrangements, Milltown &amp; Somerset, NJ</strong> — Sep 2017–Jan 2026</p>
+<ul>
+<li>2017–2020: oversight role alongside a full-time EY job — managing store managers and teams remotely. After leaving EY in Oct 2020, more involved — in store a few days a week, still running both stores through their managers. Owned marketing, admin, hiring, staffing, and payroll throughout.</li>
+<li>Grew combined revenue from $850K at purchase to a $1.4M peak during Covid; $1M combined when both stores sold in Jan 2026.</li>
+<li>Grew B2B accounts from 3 to 10 with a corporate-gifting and repeat-order approach built around local employers.</li>
+<li>Kept a stable team of 3–4 people per store: 3 employees stayed 7+ years, from purchase to sale, and one who left after 2 years came back.</li>
+<li>President, New Jersey Edible Arrangements Co-op, 2019–2021: led marketing for a 53-location co-op, the second-largest in the US; holiday campaigns returned 4.5x marketing spend.</li>
+<li>Corporate Marketing Committee, 2022–2024: selected from ~800 stores, one of ~9 members led by the CMO; identified gaps in the brand&rsquo;s marketing and recommended changes to drive web traffic and sales.</li>
+</ul>
+<p><strong>Senior Manager, Forensics Technology — Ernst &amp; Young (EY)</strong> — Nov 2012–Oct 2020</p>
+<ul>
+<li>Built EY&rsquo;s New Jersey Life Sciences Forensics team of 20+ people, recruiting experienced hires and graduates and coaching them on client engagements.</li>
+<li>Led analytics on a high-profile opioid investigation involving an estimated 200TB of data and over $1 trillion of commerce over 12+ years; built the automated process that ran damage-model permutations for settlement discussions with the government.</li>
+<li>Led analytics on a 7-year speaker-program investigation, using cluster analysis to find healthcare professionals repeatedly attending the same events and model the effect of payments and speaker programs on prescribing.</li>
+<li>Led the analytics team on M&amp;A due diligence that reconstructed a clinical database, identified falsified data, and proved a material adverse change — the first time a company had successfully walked away from a deal on that basis.</li>
+<li>Built a compliance-monitoring platform that scored risk across meals and entertainment, fee-for-service, speaker programs, samples, and medical-information requests, and led a 50+ person Covid-era community-support program.</li>
+</ul>
+<p><strong>Senior Associate — PricewaterhouseCoopers (PwC)</strong> — Jun 2007–Nov 2012</p>
+<ul>
+<li>Found discrepancies in a pharmacy benefit manager rebate submission that recovered more than $4M for the manufacturer, and fixed an inventory-pricing error at a 340B entity that recouped more than $1M.</li>
+<li>Built a solution that identified 340B entities claiming both Medicaid rebates and chargebacks (double-dip discount and product diversion); it became a new service offering for clients.</li>
+</ul>
+<h3>Selected builds</h3>
+<p>Built with AI-assisted development. Selected work: <a href="https://apatel85.github.io/Dashboards/SelectedWork/" target="_blank" rel="noopener">Selected Work — Ankit Patel</a>. P&amp;L Dashboard — profit-and-loss tracking for small businesses on their own Google Sheet. TradeDesk — stock research for my own investing — live Schwab data, about 518 tickers, with backtesting. CricMaxConnect — a dashboard to track UAT testing by AI agents; a QA Capture browser app that flags an issue with a screenshot or video and a description, saved straight to the dashboard; a marketing storyboard with automation.</p>
+<h3>Skills</h3>
+<p>Python, SQL, JavaScript, HTML &middot; Alteryx, Tableau, Spotfire, QlikView, QlikSense &middot; Supabase / Postgres, GitHub, GitHub Pages, Google Sheets &middot; AI-assisted development, prompt engineering, workflow automation &middot; Languages: English, Hindi, Gujarati</p>
+<h3>Education</h3>
+<p>Bachelor of Science in Finance — Rutgers, The State University of New Jersey &middot; Healthcare Compliance Certification Program — Seton Hall University</p>
+</div>
+</section>
+
 <div class="card"><h2>How this was built</h2>
-<p class="muted small">Workflow adapted from AI Job Search (MIT, ai-job-search-dev/ai-job-search) — Setup, Find, Rank, Apply, Interview, Outcome — as web steps, not Claude commands. Author's own account: 69 applications, 20 interviews, 1 contract; not independently verified, and not a promise. Design: Mock B baseline (Newsreader / Libre Franklin / IBM Plex Mono, pills, collapsed cards). v1.0.0, Nov 24, 2026. Ankit's phone check is the final gate.</p></div>
+<p class="muted small">Workflow adapted from AI Job Search (MIT, ai-job-search-dev/ai-job-search) — Setup, Find, Rank, Apply, Interview, Outcome — as web steps, not Claude commands. Author's own account: 69 applications, 20 interviews, 1 contract; not independently verified, and not a promise. Design: Mock B baseline (Newsreader / Libre Franklin / IBM Plex Mono, pills, collapsed cards). v1.0.0, Nov 24, 2026. v1.1.0, Nov 30, 2026: real profile, resume tab, and 10 roles researched Nov 30 (Built In, company career pages, aggregators). Nothing applied — research only. Ankit's phone check is the final gate.</p></div>
 </div>
 <div class="stickybar"><span><strong>$10k/mo</strong> <span id="sbFree" class="mono">$0</span></span><a href="#" onclick="document.querySelector('[data-tab=free]').click();return false">Freelance →</a></div>
 <script>
-const KEY='careerlaunch-v1';
-const SAMPLE={profile:{headline:'Senior consultant — analytics & compliance. AI enthusiast and builder, not an AI expert.',bg:'13 years as a consultant; senior director, analytics and compliance, at a Big Four firm. Strength: problem-solving and building tools that solve problems.',proof:'TradeDesk — stock research hub; WagWise — dog-care PWA; Quixera — youth sports academy tools. All live on GitHub Pages.',targets:'remote analytics consultant, AI-assisted full-stack developer, freelance AI builder',remote:'yes',flag:'All-day AI evaluation (e.g. DeepMind code-quality judging) — near my expertise line; my call, paused.'},
-jobs:[{id:1,company:'SAMPLE — Acme Analytics',role:'Senior Analytics Consultant (Remote)',link:'',notes:'analytics, compliance, AI tooling',status:'Saved',applied:'',followups:0},
-{ id:2,company:'SAMPLE — Braintrust client',role:'Freelance AI-assisted dashboard build',link:'https://www.braintrust.com/',notes:'dashboard, AI tooling',status:'Applied',applied:'2026-11-14',followups:0}],
+const KEY='careerlaunch-v2';
+const SAMPLE={profile:{headline:'Turns complex problems into working solutions — Fortune 500s to owning the business.',bg:'19 years across Big Four consulting, multi-unit retail ownership, and building with AI. Targeting Director of Analytics and Head of AI/Automation. 13 years at PwC and EY leading forensic data analytics on high-stakes litigation, investigations, and compliance monitoring for global pharma. 8 years owning two Edible Arrangements stores, growing combined revenue from $850K to a $1.4M peak. Since Feb 2026, independent AI and operations consultant building AI-assisted tools. Remote-first; open to hybrid in the NY metro area.',proof:'P&L Dashboard — profit-and-loss tracking for small businesses on their own Google Sheet. TradeDesk — stock research on live Schwab data, about 518 tickers, with backtesting. CricMaxConnect — UAT and QA dashboard. Selected work: https://apatel85.github.io/Dashboards/SelectedWork/',targets:'Director of Analytics, Head of AI/Automation, Director of Data Analytics, Director of Business Intelligence, Director of AI Strategy',remote:'no',flag:'All-day AI evaluation (e.g. DeepMind code-quality judging) — near my expertise line; my call, paused.'},
+jobs:[{id:1,company:'MediSpend',role:'Director, AI & Innovation',link:'https://www.builtinnyc.com/job/director-ai-and-innovation/8227785',notes:'Fully remote · $200-250k + bonus · Posted Apr 3, 2026 — re-check before applying · Best fit: life-sciences compliance AI; gap: no enterprise product roadmap',status:'Saved',applied:'',followups:0},
+{ id:2,company:'Lumicera / Navitus',role:'Director, Analytics and Data',link:'https://builtin.com/job/director-analytics-and-data/11996939',notes:'Remote, NJ/NY eligible · $152,177-190,096 + up to 17.5% bonus · Posted Oct 30, 2026 · Closest pure Director of Analytics match; gap: no Data Lakehouse or specialty-pharmacy experience',status:'Saved',applied:'',followups:0},
+{ id:3,company:'Zelis',role:'Sr. Director, Ideation Intelligence & Analytics',link:'https://careers.zelis.com/us/en/job/ZOBZDHUSJR111910EXTERNALENUS/Sr-Director-Ideation-Intelligence-Analytics',notes:'Remote, NJ · $197,600-271,700 · Posted Nov 26, 2026 · Anomaly-detection method matches forensic work; gap: no healthcare claims experience; confirm office expectation',status:'Saved',applied:'',followups:0},
+{ id:4,company:'Ogilvy Health',role:'Director, Market Access Analytics',link:'https://dashboard.applyre.com/jobs/director-market-access-analytics-remote-ogi-roc7ig',notes:'Remote / Parsippany, NJ · $100-230k · Posted Oct 27, 2026 · Gap: no market-access or reimbursement specialism; no 5-year MySQL track',status:'Saved',applied:'',followups:0},
+{ id:5,company:'Cosette Pharmaceuticals',role:'Director, Commercial Insights and Analytics',link:'https://www.hirebase.org/company/cosette-pharmaceuticals-inc/jobs/director-commercial-insights-and-analytics-8623ba67',notes:'Bridgewater, NJ, hybrid 3 days/wk · $186-233k + bonus · Posted Nov 25, 2026 · Gap: 10-year bar is commercial pharma analytics, his were forensic; no syndicated Rx data',status:'Saved',applied:'',followups:0},
+{ id:6,company:'Smith Hanley (recruiter, unnamed pharma)',role:'Director, Commercial Analytics & Insights',link:'https://www.talent.com/view?id=644899310075055430',notes:'Central NJ, hybrid · $225-240k + bonus + LTI · Posted Nov 6, 2026 · Gap: requires 10-year commercial analytics + APLD/RWD; employer unnamed',status:'Saved',applied:'',followups:0},
+{ id:7,company:'Novartis',role:'Director, Field TA Insights',link:'https://www.novartis.com/ca-en/careers/career-search/job/details/req-10092629-director-field-ta-insights',notes:'East Hanover, NJ, on-site, no remote option · $185,500-344,500 + incentive/equity · Posted Nov 22, 2026 · Gap: no therapeutic-area or field analytics; no MBA; conflicts with remote-first',status:'Saved',applied:'',followups:0},
+{ id:8,company:'NielsenIQ',role:'Director, AI Strategy & Transformation',link:'https://builtin.com/job/director-ai-strategy-transformation/12039825',notes:'Remote (US) · $132-160k + bonus · Posted Nov 3, 2026 · Strategy role, no hard ML gate; gap: no enterprise AI-transformation portfolio; salary below peers',status:'Saved',applied:'',followups:0},
+{ id:9,company:'Hearst Magazines',role:'Director, Analytics & BI',link:'https://builtin.com/job/director-analytics-business-intelligence-enterprise-reporting-performance/12330443',notes:'New York, NY, hybrid 4 days/wk · $168-204k · Posted Nov 19, 2026 · Gap: Domo required, he has Tableau/Qlik; 4 days/wk in NYC',status:'Saved',applied:'',followups:0},
+{ id:10,company:'Traba',role:'Director of Analytics & Data',link:'https://builtin.com/job/director-analytics-data/12207011',notes:'New York, NY, work mode unstated · $200-230k + equity · Posted Nov 12, 2026 · Gap: production ML/LLM systems required; no dbt/Hex/Looker',status:'Saved',applied:'',followups:0}],
 leads:[{id:1,client:'SAMPLE — Local retailer',service:'AI-assisted dashboard build',value:4000,hours:40,stage:'Proposal'},
 { id:2,client:'SAMPLE — Cricket academy',service:'QA tooling + reporting',value:2500,hours:30,stage:'Lead'}],
 cv:'',cover:'',stars:['','','']};

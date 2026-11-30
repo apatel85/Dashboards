@@ -1,5 +1,12 @@
 # CareerLaunch — AGENTLOG
 
+## 2026-11-30 — v1.1.0 — RESUME + RESEARCHED ROLES
+- **Ankit's request:** "Take my latest resume and add that to Job search app. Based on my resume and qualification, find me available opportunities in NY Metro area or outside with remote work option. Provide what the job requirement is and how I fulfill that role based on my experience. What is the salary range if provided."
+- **What changed:** Real profile seeded in Setup (headline, target roles Director of Analytics / Head of AI/Automation, remote → open to hybrid); new Resume tab with the full Nov 30 job resume; 10 roles researched Nov 30, 2026 seeded into the pipeline as Saved + a Researched roles card with requirements, fit, gaps, salary and links per role (top 3: MediSpend Director AI & Innovation $200–250k remote; Lumicera/Navitus Director Analytics and Data $152–190k remote; Zelis Sr. Director Ideation Intelligence & Analytics $197–272k). Storage key bumped careerlaunch-v1 → v2 so the real defaults load (v1 held SAMPLE data only). Freelance SAMPLE leads untouched. Nothing applied — research only.
+- **Privacy decision:** phone number deliberately left out of the public page — the repo is public; the full resume file is not in the repo. Email + LinkedIn included (already public).
+- **Base-file catch:** the local copy lacked the `<script src="/Dashboards/gate.js">` line the repo copy has — the edit was applied to the repo version, not the local one, or this push would have stripped the PIN gate. Local copy now matches the repo.
+- **Verification status:** Awaiting on-phone confirmation. Local checks: JS parses, gate.js intact, 10 role details, no phone in file. Live Pages URL to be checked after push.
+
 ## 2026-11-24 — v1.0.0 — NEW APP
 - **Ankit's request:** "Let's start with Phase 1. For AI Job search — create something for me for Job search as well as freelance program. Review workflow, path and make the github hosted app."
 - **What changed:** New single-file static app `CareerLaunch/index.html` (v1.0.0) + this log. Two tracks in one dashboard: Job (full-time remote) and Freelance ($75–$100/hr toward $10,000/month, with rate/hours calculator). Workflow adapted from AI Job Search (MIT) as web steps — Setup → Find → Rank → Apply → Interview → Outcome; freelance Lead → Qualify → Proposal → Contract → Deliver → Invoice. Data is localStorage only, export/import JSON, no server, no Supabase in v1. Seed data is clearly marked SAMPLE; no real CV or PII in the repo. Design follows the Mock B baseline.
