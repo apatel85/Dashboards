@@ -1,5 +1,10 @@
 # CareerLaunch — AGENTLOG
 
+## 2026-11-30 — v1.2.0 — SENIOR MANAGER + VP ROLES
+- **Ankit's request:** "Don't limit the jobs to Director Level, If senior Manager or Executive that can meet the criteria, consider those as well."
+- **What changed:** Second Researched roles card with 10 Senior Manager / VP roles at 10 new companies (same research date, Nov 30, 2026), each with requirements, fit, gap and "Can the gap be closed?" — plus pipeline entries 11–20 as Saved. Best fits: Dun & Bradstreet Sr Mgr Compliance Monitoring & Analytics (Florham Park NJ hybrid, $113.9–191.4k — salary from mirrors, verify on Lever), Eisai Sr Mgr Commercial Data Investigation (Nutley NJ hybrid, $141.3–185.4k), Jerry.ai Sr Mgr BizOps & Analytics (remote, $200–230k + equity), BNY VP AI Strategy Lead (NYC; salary not in posting, Glassdoor VP total $153–234k; posted Sep 10 — verify still open). VP roles are flagged as title stretches; weakest fits (Justworks: 4 yrs managing engineers required; Arch: 7 yrs P&C insurance + Unqork + Snowflake must-haves) are stated plainly. Nothing applied — research only. Storage key stays v2.
+- **Verification status:** Awaiting on-phone confirmation. Local checks: JS parses, gate.js intact, 20 role details, 20 closability assessments, no phone in file. Live Pages URL to be checked after push.
+
 ## 2026-11-30 — v1.1.1 — GAP-CLOSURE ASSESSMENT
 - **Ankit's request:** "For every job post, check if I am meeting all the requirements. If not, list which one I am not and if that is something that I can satisfy what they are looking for."
 - **What changed:** A "Can the gap be closed?" assessment added to each of the 10 researched roles, under the existing Gap line. Verdicts: closable tools (MySQL, Domo/Looker basics, dbt, R) vs. framable-but-not-claimable domain gaps (commercial pharma, APLD/RWD, claims) vs. hard blockers (Novartis: no MBA + on-site only; Traba: production ML/LLM required). No data-model change; storage key stays v2.
