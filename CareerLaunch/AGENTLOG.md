@@ -1,5 +1,10 @@
 # CareerLaunch — AGENTLOG
 
+## 2026-11-30 — v1.1.1 — GAP-CLOSURE ASSESSMENT
+- **Ankit's request:** "For every job post, check if I am meeting all the requirements. If not, list which one I am not and if that is something that I can satisfy what they are looking for."
+- **What changed:** A "Can the gap be closed?" assessment added to each of the 10 researched roles, under the existing Gap line. Verdicts: closable tools (MySQL, Domo/Looker basics, dbt, R) vs. framable-but-not-claimable domain gaps (commercial pharma, APLD/RWD, claims) vs. hard blockers (Novartis: no MBA + on-site only; Traba: production ML/LLM required). No data-model change; storage key stays v2.
+- **Verification status:** Awaiting on-phone confirmation. Local checks: JS parses, gate.js intact, 10 assessments, no phone in file. Live Pages URL to be checked after push.
+
 ## 2026-11-30 — v1.1.0 — RESUME + RESEARCHED ROLES
 - **Ankit's request:** "Take my latest resume and add that to Job search app. Based on my resume and qualification, find me available opportunities in NY Metro area or outside with remote work option. Provide what the job requirement is and how I fulfill that role based on my experience. What is the salary range if provided."
 - **What changed:** Real profile seeded in Setup (headline, target roles Director of Analytics / Head of AI/Automation, remote → open to hybrid); new Resume tab with the full Nov 30 job resume; 10 roles researched Nov 30, 2026 seeded into the pipeline as Saved + a Researched roles card with requirements, fit, gaps, salary and links per role (top 3: MediSpend Director AI & Innovation $200–250k remote; Lumicera/Navitus Director Analytics and Data $152–190k remote; Zelis Sr. Director Ideation Intelligence & Analytics $197–272k). Storage key bumped careerlaunch-v1 → v2 so the real defaults load (v1 held SAMPLE data only). Freelance SAMPLE leads untouched. Nothing applied — research only.
