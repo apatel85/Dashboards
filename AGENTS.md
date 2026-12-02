@@ -22,3 +22,4 @@ It is **PUBLIC** — never put secrets, API keys, or personal data in any file h
 | KineticMusic/ | KINETIC // Studio music app |
 | VoiceInsight/ | meeting summarizer |
 | PointsPlanner/ | award-points planner (balances in browser only) |
+| PointsPlannerV2/ | Points Planner redesign, Departure board style (balances in browser only) |

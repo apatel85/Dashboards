@@ -1,5 +1,16 @@
 # AGENTLOG — UX Design Skill
 
+## 2026-12-02 — v1.3.0: style specs added
+
+- **Request:** Ankit picked the Departure board style for the Points Planner redesign and asked to save the Soft rounded and Swiss grid designs "into main skill library as well for future use. Make sure to have details so agent can use it."
+- **What:**
+  - New `references/styles/` folder with `soft-rounded.md`, `swiss-grid.md` and `departure-board.md`. Each has: when to use it, a direction line and the three settings, light and dark tokens with computed contrast, type roles and scale, spacing, radii and motion, components, layout per breakpoint, states, the theme switch, and do and don't.
+  - `SKILL.md` lists the styles folder and adds departure board to the style starting points.
+  - `product-profiles.md` gains a Points Planner profile.
+- **Decisions:** Swiss grid overrides Mock B's rounded radii and pills with square edges, with the reason stated in the spec. Soft rounded's light control border was darkened to `#6b7e94` because the first pick failed 3:1.
+- **Version:** v1.3.0, 2026-12-02.
+- **Verification:** Contrast figures computed for every listed text, control and status pair (script, WCAG formula). Departure board tokens match `PointsPlannerV2/index.html`. **Not verified:** Soft rounded and Swiss grid exist only as phone mockups in a private style study; no full product has been built from either spec yet, and nothing was rendered in a browser from this session.
+
 ## 2026-11-13 — v1.2.0: split into core plus references; contradictions resolved; gaps filled
 
 - **Request:** Update the skill with the gaps and improvements from the 2026-11-13 review (Ankit, Claude Code session, model switched to Haiku 5.5 for this change).

@@ -12,6 +12,7 @@ Load the reference files when the work needs them:
 - `references/navigation.md` — the N1–N12 navigation decision. Standing decision: apply as written, do not re-debate per product.
 - `references/mock-b.md` — the Mock B baseline: portable structure, plus the TradeDesk instance values.
 - `references/product-profiles.md` — personas, brand tokens, and content rules per product.
+- `references/styles/` — build-ready style specs (tokens for light and dark with contrast figures, type, spacing, components, layout per breakpoint, states, do and don't). Load the one the user picks: `departure-board.md`, `soft-rounded.md`, `swiss-grid.md`.
 
 Precedence: the user's explicit instructions, then the product's existing system and conventions, then the defaults in this file.
 
@@ -27,7 +28,7 @@ Precedence: the user's explicit instructions, then the product's existing system
 - Extract the subject, audience, mood, and constraints from the brief before designing.
 - Write the inferred direction as one line. State three settings up front: how varied the sections are, how much motion there is, and how dense the page is.
 - Commit to one design system that fits the direction (editorial, Swiss grid, brutalist, soft rounded, dark technical, magazine collage) and execute it well. Do not mix systems.
-- **Suggest styles before committing.** Name two or three popular styles that fit this app type, one line each on why it fits and one trade-off each. Recommend one and let the user pick, or accept "you pick". Starting points: a daily briefing or finance app leans editorial ledger; a pet-care or household app leans soft rounded with large touch targets; a coaching app leans bold, high-contrast, phone-first; a content or marketing site leans magazine collage or Swiss grid. Never present one style as the only option when the brief leaves style open.
+- **Suggest styles before committing.** Name two or three popular styles that fit this app type, one line each on why it fits and one trade-off each. Recommend one and let the user pick, or accept "you pick". Starting points: a daily briefing or finance app leans editorial ledger; a pet-care or household app leans soft rounded with large touch targets; a coaching app leans bold, high-contrast, phone-first; a content or marketing site leans magazine collage or Swiss grid; a travel, transit or tracker tool leans departure board. Where a spec exists in `references/styles/`, build from it rather than improvising tokens. Never present one style as the only option when the brief leaves style open.
 - A choice the brief pins down is never replaced by a generic default.
 
 ## 3. Plan before building

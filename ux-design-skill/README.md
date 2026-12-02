@@ -8,10 +8,13 @@ The global design standard for all products built with Muse — UX reviews, rede
 - `references/navigation.md` — the N1–N12 navigation decision (standing; apply as written).
 - `references/mock-b.md` — the Mock B baseline: portable structure, plus the TradeDesk instance values.
 - `references/product-profiles.md` — personas, brand tokens, and content rules per product.
+- `references/styles/` — build-ready style specs: Departure board, Soft rounded, Swiss grid.
 - `skill.yaml` — skill metadata (`include_in_prompt: true`, so the skill is listed in every conversation).
 - `AGENTLOG.md` — the change log.
 
 ## Version
+
+**v1.3.0** — added `references/styles/` with three build-ready style specs (Departure board, Soft rounded, Swiss grid) and a Points Planner product profile. 2026-12-02.
 
 **v1.2.0** — split into core plus references; contradictions resolved (one breakpoint set, one feedback rule, one checklist); gaps filled (full Nielsen set, forms, destructive actions, stale data, review format, control-border contrast, dark status tints); portable with no connector dependency. 2026-11-13.
 
