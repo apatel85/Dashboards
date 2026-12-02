@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CloudScanner — Ripster Cloud Scanner Replica</title>
+<meta name="description" content="Replica of the Ripster Cloud Scanner Stream (Dec 2, 2026) built from Ripster's published EMA Cloud system. Login-gated, fed by the TradeDesk Schwab connection with a Yahoo fallback. Education only — not financial advice." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://iknfvddnevudpjtyxkbh.supabase.co https://query1.finance.yahoo.com https://query2.finance.yahoo.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<link rel="stylesheet" href="./style.css" />
+<script src="./vendor/supabase-2.117.3.js"></script>
+</head>
+<body>
+<div id="app"><p style="padding:24px;color:#8fa096">Loading CloudScanner…</p></div>
+<noscript><p style="padding:24px">CloudScanner needs JavaScript enabled.</p></noscript>
+<!--
+  PRE_RUN note: the Dec 2 backtest result embedded in app.js (PRE_RUN_BACKTEST)
+  was measured on the build VM on 2026-12-02 from Yahoo Finance history
+  (server-side fetch, not the browser). It is a dated record, not a live claim.
+  The in-app "Run Dec 2 backtest" button re-runs it against the live feed.
+-->
+<script src="./config.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
