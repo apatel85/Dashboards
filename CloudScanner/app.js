@@ -4,6 +4,10 @@
 // NEVER sent from this page; the browser sends only the user's Supabase JWT.
 // Supabase SDK is vendored (vendor/supabase-2.117.3.js, exact version from
 // TradeDesk's package-lock, tarball sha512 verified) — no CDN at runtime.
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  document.getElementById("app").innerHTML = '<p style="padding:24px">CloudScanner failed to load: the Supabase library did not load. Check your connection and hard-refresh the page.</p>';
+  throw new Error("Supabase library failed to load");
+}
 const { createClient } = window.supabase;
 import {
   etClock, etTimeOnly, r2,
@@ -89,6 +93,40 @@ let validationLog = loadLog();
 // ---------------------------------------------------------------------------
 const root = document.getElementById("app");
 
+// App state. (Fix 2026-12-02: this object was missing entirely — `state` was
+// referenced throughout app.js but never declared, so boot threw a
+// ReferenceError inside refreshSession() and render() never ran.)
+const state = {
+  session: null,
+  invite: null,
+  inviteState: "checking",
+  scanning: false,
+  scan: null,
+  scanError: null,
+  feed: "none",
+  feedLabel: "No live feed",
+  feedError: null,
+  activeList: "cloudHighs",
+  themeFilter: "ALL",
+  tickerFilter: "",
+  comfortable: false,
+  expanded: null,
+  snapshot: null,
+  snapshotRunning: false,
+  snapshotError: null,
+  lastCompare: null,
+  bootError: null,
+};
+
+// Race a promise against a timeout so a hung auth call can never freeze the page.
+function withTimeout(promise, ms, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms / 1000}s`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 async function checkInvite(session) {
   const email = session?.user?.email?.trim().toLowerCase() ?? "";
   if (!session || !email) return { state: "checking", invite: null };
@@ -101,12 +139,19 @@ async function checkInvite(session) {
 }
 
 async function refreshSession() {
-  const { data } = await supabase.auth.getSession();
-  state.session = data.session ?? null;
-  if (!state.session) { state.inviteState = "checking"; state.invite = null; return; }
-  const r = await checkInvite(state.session);
-  state.inviteState = r.state;
-  state.invite = r.invite;
+  try {
+    const { data } = await withTimeout(supabase.auth.getSession(), 10000, "Sign-in check");
+    state.session = data.session ?? null;
+    if (!state.session) { state.inviteState = "checking"; state.invite = null; return; }
+    const r = await withTimeout(Promise.resolve(checkInvite(state.session)), 10000, "Invite check");
+    state.inviteState = r.state;
+    state.invite = r.invite;
+  } catch (e) {
+    state.session = state.session ?? null;
+    state.inviteState = "error";
+    state.invite = null;
+    state.bootError = `Sign-in check failed: ${e.message}. Check your connection and tap Try again.`;
+  }
 }
 
 function esc(s) {
@@ -283,7 +328,7 @@ function render() {
       <form id="magicForm" class="magic-form">
         <input type="email" inputMode="email" autocomplete="email" placeholder="you@example.com" id="magicEmail" aria-label="Email address" />
         <button class="btn btn-secondary" type="submit">Email me a sign-in link</button>
-      </form>`, gateStatus);
+      </form>`, gateStatus || state.bootError || "");
     return;
   }
   if (state.inviteState === "checking") {
@@ -657,7 +702,13 @@ setInterval(() => {
 // Boot
 // ---------------------------------------------------------------------------
 (async function boot() {
-  await refreshSession();
+  render();
+  try {
+    await refreshSession();
+  } catch (e) {
+    state.bootError = `CloudScanner failed to start: ${e.message}`;
+    state.inviteState = "error";
+  }
   render();
   if (state.session && state.inviteState === "allowed") runScan();
   supabase.auth.onAuthStateChange(async (_event, session) => {
