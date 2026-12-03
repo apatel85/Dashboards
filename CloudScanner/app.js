@@ -116,6 +116,7 @@ const state = {
   snapshotError: null,
   lastCompare: null,
   bootError: null,
+  legendOpen: false,
 };
 
 // Race a promise against a timeout so a hung auth call can never freeze the page.
@@ -238,6 +239,7 @@ function rowDetail(row) {
   const cell = (label, value) => `<div class="cell"><div class="cell-label">${label}</div><div class="cell-value">${value}</div></div>`;
   return `
   <div class="detail">
+    <p><a class="chart-btn" href="${tvUrl(row.ticker)}" target="_blank" rel="noopener" aria-label="Open ${esc(row.ticker)} chart on TradingView">Chart ${esc(row.ticker)} on TradingView ↗</a></p>
     <div><p class="detail-h">EMA CLOUDS — last closed 10m bar ${esc(row.lastBarET ?? "")}</p>
       <div class="cells">
         ${cell("10M 5 EMA", fmt(row.ema5))}${cell("10M 12 EMA", fmt(row.ema12))}
@@ -353,14 +355,129 @@ function render() {
   renderApp();
 }
 
+// TradingView chart links. Exchanges verified Dec 2, 2026 from Yahoo Finance
+// chart metadata (exchangeName): NYQ -> NYSE, NMS/NGM -> NASDAQ,
+// PCX (NYSEArca) -> AMEX. Tickers not in the map fall back to the bare
+// ticker, which TradingView resolves itself. No embed or widget — outbound
+// link only.
+const TV_EXCHANGE = {
+  BE: "NYSE", VRT: "NYSE", GEV: "NYSE", OKLO: "NYSE", DELL: "NYSE",
+  NOW: "NYSE", CRM: "NYSE", SNOW: "NYSE", TSM: "NYSE", PG: "NYSE",
+  DOCU: "NASDAQ", NVDA: "NASDAQ", PLTR: "NASDAQ", CRMD: "NASDAQ",
+  VRTX: "NASDAQ", MRNA: "NASDAQ", REGN: "NASDAQ", ZS: "NASDAQ",
+  CRWD: "NASDAQ", PANW: "NASDAQ", FTNT: "NASDAQ", MU: "NASDAQ",
+  AMD: "NASDAQ", AVGO: "NASDAQ", TSLA: "NASDAQ", HOOD: "NASDAQ",
+  COIN: "NASDAQ", AAPL: "NASDAQ", MSFT: "NASDAQ", META: "NASDAQ",
+  AMZN: "NASDAQ", QQQ: "NASDAQ",
+  SPY: "AMEX", IWM: "AMEX",
+};
+function tvUrl(ticker) {
+  const ex = TV_EXCHANGE[ticker];
+  return `https://www.tradingview.com/chart/?symbol=${ex ? ex + ":" : ""}${ticker}`;
+}
+
+// Legend: every abbreviation and term the scanner shows, in plain English.
+// Definitions come from Ripster's published education (EMA Clouds / MTF
+// Clouds guides) and the labels already used in this app. Anything not
+// published is marked [ASSUMED] / [NOT PUBLISHED] / [TRUNCATED], exactly
+// as the app already does for grades and the Cloud Highs rule.
+const LEGEND_GROUPS = [
+  { heading: "The card", items: [
+    ["RVOL", "Relative volume pace: today's cumulative volume divided by the average cumulative volume at the same time of day over the prior 4 sessions. Above 1.0x means heavier than usual. [DEVIATION — the scanner on the stream uses a longer average; a 20-day same-time average needs paid intraday history.]"],
+    ["10M STATE", "What the 10-minute chart says right now: the LONG GO proxy grade plus the state, for example BULL CORD or INSIDE DAY – CHOP."],
+    ["NEXT MAGNET", "The next level above the price that can pull it higher. When price crosses one MTF cloud, the next cloud above becomes the target (Ripster Education, MTF Magnet). Labels: PMH = pre-market high; PDH = prior day high; D20/21 and D50/55 = the daily MTF cloud tops; H1 34/50 = the 1-hour cloud top; 100% Daily ATR = one full day's average range above the price. POH was seen on the stream's magnet column; its exact meaning is [NOT PUBLISHED]. Magnet distance is shown in R."],
+    ["FLOW", "Options flow for the ticker: premium in $ millions, the call/put ratio, and volume vs open interest (vOI). The replica shows [FLOW NOT AVAILABLE] — no free live options-flow feed exists, so numbers are never invented."],
+  ]},
+  { heading: "Grades & state", items: [
+    ["LONG GO grades A+ / B+ / B / C", "How strong the long setup looks, best (A+) to weakest (C). [NOT PUBLISHED — Ripster's exact grading formula is not published. The grade shown is a transparent proxy: tap a card to see the factors behind it.]"],
+    ["BULL CORD n/3", "How many of the three MTF clouds price sits above: 1-hour 34/50, daily 20/21, daily 50/55. 3/3 means above all three. [ASSUMED — read as a count of MTF clouds above price.]"],
+    ["INSIDE DAY", "Today's range sits inside yesterday's range — consolidation, not a trend day. In chop, price keeps crossing the EMAs instead of riding them."],
+    ["CHOP / TREND", "The banner's read on the session. Trend day: a new high or low beyond the 9:30–10:00 opening range by 10:00–10:30 ET. Chop: an inside day with no follow-through. (Ripster Education, 10 AM Trend Time.)"],
+  ]},
+  { heading: "Levels & risk", items: [
+    ["RTH high", "Regular trading hours high: the highest price between 9:30 AM and 4:00 PM ET today. \u201cPressing the RTH high\u201d = within 1% of it, or at/above it [ASSUMED]."],
+    ["PMH", "Pre-market high: the highest price before the 9:30 AM ET open."],
+    ["ATR(14)", "Average True Range over the last 14 days: the average size of a day's move. Used here to measure magnet distance and scale-out targets."],
+    ["1R / 2R / 3R", "Multiples of one unit of risk. 1R = one daily ATR(14) [ASSUMED — Ripster's R is set by the trade's own stop distance]. Scale-out targets sit at +1R, +2R and +3R above the price."],
+    ["Gap", "The difference between today's open and the prior close, as a percentage. Shown on the card under the price."],
+  ]},
+  { heading: "The clouds", items: [
+    ["5/12 cloud", "The trigger cloud: 5 EMA and 12 EMA on the 10-minute chart. A long is confirmed when the 5 crosses over the 12 and price rides it. Exit a day-trade long when a 10-minute candle closes under it."],
+    ["8/9 cloud", "An optional pullback ribbon (8 and 9 EMAs) that sits between the trigger cloud and the bias cloud."],
+    ["34/50 cloud", "The bias and risk cloud: 34 and 50 EMAs on the 10-minute chart. Above it is bullish, below it bearish. Golden rule: never short over it, never long under it — it is also the risk level."],
+    ["72/89 cloud", "An optional slower context cloud (72 and 89 EMAs) for the bigger picture."],
+    ["MTF clouds", "Multi-timeframe clouds drawn on the intraday chart: daily 20/21, daily 50/55, and 1-hour 34/50. Above a cloud is bullish, below is bearish; price can bounce off, reject, break, or break out through them."],
+  ]},
+  { heading: "The seven lists", items: [
+    ["Cloud Highs", "Price above every cloud and pressing the RTH high. Sorted by pace RVOL 1.5x and a\u2026 [TRUNCATED — the rule as shown on the stream ends mid-sentence; the replica implements the legible part only and does not filter at 1.5x RVOL.]"],
+    ["Gap Down & Fade", "Gap down vs prior close with price under the 10-minute 5/12 — opening pops meeting supply. Gap threshold [ASSUMED: \u2264 \u22121%]."],
+    ["5/12 Curls", "The 5 EMA flattens and curls back up through the 12 after a selloff, with candles holding over the cloud."],
+    ["5/12 Holds", "Price riding the 5/12 cloud: the last 3 closed 10-minute bars all closed above it. Hold the long while it rides; exit on a close under it."],
+    ["34/50 Reclaim", "Price closed back above the 10-minute 34/50 cloud after being below it, and every later close held above the cloud's underside. [ASSUMED — Ripster's published reclaim is on the 5/12 cloud; this list applies the same concept to the 34/50.]"],
+    ["MTF Setups", "Price above the 1-hour 34/50 and daily 20/21 + 50/55 MTF clouds, or a fresh MTF breakout / bounce in the last 6 bars. [ASSUMED: the 6-bar window and 0.2% bounce tolerance are not published.]"],
+    ["10 AM Setups", "After 10:00 ET, a 10-minute close beyond the 9:30–10:00 opening-range high (long) or low (short), with price still beyond it."],
+  ]},
+];
+function legendHtml() {
+  return `
+  <section class="panel" id="legend" aria-label="Legend">
+    <h2>Legend — every term in plain English</h2>
+    <p class="dim small">Definitions come from Ripster's published education (EMA Clouds and MTF Clouds guides) and the labels already used in this app. Anything Ripster has not published is marked [ASSUMED] or [NOT PUBLISHED] — never stated as fact.</p>
+    ${LEGEND_GROUPS.map((g) => `<div class="sub"><h3 class="legend-group">${esc(g.heading)}</h3>${g.items.map(([term, def]) => `<div class="legend-item"><p class="legend-term">${esc(term)}</p><p class="legend-def">${esc(def)}</p></div>`).join("")}</div>`).join("")}
+    <button class="btn-outline" id="legendClose" type="button">Close legend</button>
+  </section>`;
+}
+
+// Option A card for one visible row (Focus Cards layout).
+function cardHtml(row) {
+  const open = state.expanded === row.ticker;
+  return `<div class="card${open ? " open" : ""}" data-ticker="${esc(row.ticker)}" role="button" tabindex="0" aria-expanded="${open}">
+    <div class="card-top"><div><span class="card-tk">${esc(row.ticker)}</span><div class="card-theme">${esc(row.theme)}</div></div>
+    ${gradeBadge(row.grade)}
+    <div class="card-price"><div class="p">$${fmt(row.price)}</div><div class="g ${row.changePct >= 0 ? "up" : "down"}">${fmtPct(row.changePct)}</div></div></div>
+    <div class="card-state">${esc(row.stateText)}</div>
+    <div class="card-chips">
+      <span class="stat"><span class="l">RVOL</span><b>${row.rvolPace != null ? `${row.rvolPace}x` : "—"}</b></span>
+      <span class="stat"><span class="l">MAGNET</span><b>${row.magnetLabel && row.magnetPrice != null ? `${esc(row.magnetLabel)} $${fmt(row.magnetPrice)}${row.magnetR != null ? ` · ${row.magnetR}R` : ""}` : "—"}</b></span>
+      <span class="stat"><span class="l">SETUP</span><b>${esc(row.triggers[state.activeList] ?? "—")}</b></span>
+      <a class="chart-btn" href="${tvUrl(row.ticker)}" target="_blank" rel="noopener" aria-label="Open ${esc(row.ticker)} chart on TradingView">Chart ↗</a>
+      <span class="chev" aria-hidden="true">${open ? "▾" : "▸"}</span>
+    </div>
+    ${open ? rowDetail(row) : ""}
+  </div>`;
+}
+function cardsGridHtml() {
+  const vis = visibleRows();
+  const meta = LISTS.find((l) => l.key === state.activeList) ?? LISTS[0];
+  if (state.scan && vis.length === 0) {
+    return `<div class="panel center dim pad">No watchlist tickers currently meet the ${esc(meta.name)} rule. That is a real result of the published logic on delayed data — not an error.</div>`;
+  }
+  return vis.map(cardHtml).join("");
+}
+function bindCards() {
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      // Links and buttons inside the card (e.g. the Chart link) act alone.
+      if (e.target.closest("a, button, input, select, textarea")) return;
+      state.expanded = state.expanded === card.dataset.ticker ? null : card.dataset.ticker;
+      render();
+    });
+    card.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target === card) {
+        e.preventDefault();
+        state.expanded = state.expanded === card.dataset.ticker ? null : card.dataset.ticker;
+        render();
+      }
+    });
+  });
+}
+
 function renderApp() {
   const scan = state.scan;
   const rows = scan?.rows ?? [];
   const themes = ["ALL", ...[...new Set(rows.map((r) => r.theme))].sort()];
-  const vis = visibleRows();
   const meta = LISTS.find((l) => l.key === state.activeList) ?? LISTS[0];
   const counts = scan?.counts;
-  const pad = state.comfortable ? "py-3" : "py-1.5";
   const overall = validationLog.length
     ? (validationLog.reduce((a, e) => a + e.matched, 0) / Math.max(1, validationLog.reduce((a, e) => a + e.total, 0)) * 100).toFixed(1)
     : null;
@@ -371,16 +488,17 @@ function renderApp() {
       <div class="top-row">
         <div><p class="title">CloudScanner</p>
           <p class="subtitle">Based on Ripster's published EMA Cloud system — not TENET, not affiliated</p></div>
-        <div class="indexes">
-          ${(scan?.indexes ?? []).map((ix) => `<span class="index-chip"><b>${esc(ix.ticker)}</b> ${fmt(ix.price)} <span class="${ix.changePct >= 0 ? "up" : "down"}">${fmtPct(ix.changePct)}</span></span>`).join("")}
-        </div>
         <div class="top-actions">
           <span class="clock dim" id="clockEl"></span>
           <span class="chip">NEXT SCAN <b class="accent" id="countdownEl">--:--</b></span>
+          <button class="btn-sm" id="legendBtn">Legend</button>
           <button class="btn-sm" id="refreshBtn">Refresh</button>
           <button class="btn-sm" id="densityBtn">${state.comfortable ? "Comfortable" : "Compact"}</button>
           <button class="btn-sm" id="signOutBtn2">Sign out</button>
         </div>
+      </div>
+      <div class="indexes">
+        ${(scan?.indexes ?? []).map((ix) => `<span class="index-chip"><b>${esc(ix.ticker)}</b> ${fmt(ix.price)} <span class="${ix.changePct >= 0 ? "up" : "down"}">${fmtPct(ix.changePct)}</span></span>`).join("")}
       </div>
       <p class="feedline">Feed: <b>${esc(state.feedLabel)}</b> · Last updated: ${scan ? esc(scan.updatedAtET) : "—"}${state.scanning ? " · scanning…" : ""} · Signed in as ${esc(state.invite?.email ?? "")}</p>
       ${state.feedError ? `<p class="feed-warn">${esc(state.feedError)} ${state.feed === "yahoo" ? "" : `To restore Schwab: <a href="${esc(CFG.SCHWAB_AUTH_START_URL)}" target="_blank" rel="noreferrer">sign in to Schwab again</a> in a browser (same re-auth as TradeDesk — the refresh token dies on a hard 7-day clock), then Refresh.`}</p>` : ""}
@@ -391,16 +509,19 @@ function renderApp() {
       ${state.scanning && !scan ? `<p class="center dim">Running the first scan — fetching bars for the whole watchlist…</p>` : ""}
       ${state.scanError ? `<div class="error-box"><p><b>No live scan.</b></p><p>${esc(state.scanError)}</p><button class="btn-sm" id="retryScanBtn">Retry scan</button></div>` : ""}
       ${scan && scan.failures.length ? `<p class="warn small">Failed tickers (excluded, not faked): ${esc(scan.failures.join(" · "))}</p>` : ""}
+      ${state.legendOpen ? legendHtml() : ""}
 
-      <div class="layout">
-        <nav aria-label="Scanner lists" class="rail">
-          ${LISTS.map((l) => `<button type="button" data-list="${l.key}" aria-pressed="${state.activeList === l.key}" class="rail-btn ${state.activeList === l.key ? "active" : ""}">
-            <span class="rail-name">${l.name}</span>
-            <span class="rail-count">replica ${counts ? counts[l.key] : "—"} · stream Dec 2: ${l.streamCount}</span>
-          </button>`).join("")}
-        </nav>
+      <div class="a-shell">
+        <aside class="a-side">
+          <div class="a-side-h">SCANNER LISTS</div>
+          <nav aria-label="Scanner lists" class="a-lists">
+            ${LISTS.map((l) => `<button type="button" data-list="${l.key}" aria-pressed="${state.activeList === l.key}" class="a-list-btn ${state.activeList === l.key ? "active" : ""}">
+              ${l.name}<span class="cnt">replica ${counts ? counts[l.key] : "—"} · stream ${l.streamCount}</span>
+            </button>`).join("")}
+          </nav>
+        </aside>
 
-        <section class="main-col">
+        <section class="main-col a-main">
           <div class="panel">
             <p class="panel-title">${meta.name} <span class="tag">${esc(meta.ruleTag)}</span></p>
             <p class="dim small">${esc(meta.rule)}</p>
@@ -412,26 +533,10 @@ function renderApp() {
             </div>
           </div>
 
-          <div class="panel table-wrap">
-            <table><thead><tr>
-              <th>TICKER</th><th>PRICE / GAP</th><th>10M STATE</th>
-              <th class="hide-sm">FROM SETUP</th><th class="hide-sm">FLOW</th><th>RVOL</th><th>NEXT MAGNET</th>
-            </tr></thead><tbody>
-            ${vis.map((row) => `
-              <tr class="row" data-ticker="${esc(row.ticker)}">
-                <td class="${pad}"><span class="ticker">${esc(row.ticker)}</span><span class="theme">${esc(row.theme)}</span></td>
-                <td class="${pad} mono">$${fmt(row.price)}<span class="block ${row.changePct >= 0 ? "up" : "down"}">${fmtPct(row.changePct)}</span></td>
-                <td class="${pad}">${gradeBadge(row.grade)} <span class="dim small">${esc(row.stateText)}</span></td>
-                <td class="hide-sm ${pad} dim">${esc(row.triggers[state.activeList] ?? "—")}</td>
-                <td class="hide-sm ${pad} mono amber small">[FLOW NOT AVAILABLE]</td>
-                <td class="${pad} mono">${row.rvolPace != null ? `${row.rvolPace}x` : "—"}</td>
-                <td class="${pad} mono">${row.magnetLabel && row.magnetPrice != null ? `${esc(row.magnetLabel)} $${fmt(row.magnetPrice)}<span class="block dim small">${row.magnetR != null ? `${row.magnetR}R` : ""}</span>` : "—"}</td>
-              </tr>
-              ${state.expanded === row.ticker ? `<tr class="detail-row"><td colspan="7">${rowDetail(row)}</td></tr>` : ""}`).join("")}
-            ${scan && vis.length === 0 ? `<tr><td colspan="7" class="center dim pad">No watchlist tickers currently meet the ${esc(meta.name)} rule. That is a real result of the published logic on delayed data — not an error.</td></tr>` : ""}
-            </tbody></table>
+          <div class="a-grid${state.comfortable ? " comfortable" : ""}" id="cardGrid">
+            ${cardsGridHtml()}
           </div>
-          <p class="dim small">Tap any row for its EMA cloud values, step, magnet and scale-out. Grades are a transparent proxy — Ripster's exact grading formula is [NOT PUBLISHED]. FLOW shows [FLOW NOT AVAILABLE — no free live options-flow feed] instead of invented numbers.</p>
+          <p class="dim small">Tap any card for its EMA cloud values, step, magnet and scale-out. Grades are a transparent proxy — Ripster's exact grading formula is [NOT PUBLISHED]. FLOW shows [FLOW NOT AVAILABLE — no free live options-flow feed] instead of invented numbers.</p>
 
           ${validationPanelHtml(overall)}
           ${watchlistHtml()}
@@ -441,6 +546,7 @@ function renderApp() {
       <section class="panel gaps">
         <h2>Open gaps — what this replica cannot claim</h2>
         <ul>${GAPS.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+        <p><button class="btn-outline" id="legendBtn2" type="button">Open the legend — every term in plain English</button></p>
         <p class="dim small">Sources: Ripster Education — <a href="https://ripstereducation.com/ripster-clouds/ema-clouds/" target="_blank" rel="noreferrer">EMA Clouds guide</a>, <a href="https://ripstereducation.com/ripster-clouds/mtf-clouds/" target="_blank" rel="noreferrer">MTF Clouds guide</a>; stream observation: @ripster47 "Ripster Cloud Scanner Stream", Dec 2, 2026 (X broadcast). Education only — not financial advice.</p>
       </section>
     </main>
@@ -522,15 +628,24 @@ function bindApp() {
     b.onclick = () => { state.activeList = b.dataset.list; state.expanded = null; render(); };
   });
   const tf = q("#tickerFilter");
-  if (tf) tf.oninput = (e) => { state.tickerFilter = e.target.value; renderTableOnly(); };
+  if (tf) tf.oninput = (e) => { state.tickerFilter = e.target.value; renderCardsOnly(); };
   const th = q("#themeFilter");
   if (th) th.onchange = (e) => { state.themeFilter = e.target.value; render(); };
-  document.querySelectorAll("tr.row").forEach((tr) => {
-    tr.onclick = () => {
-      state.expanded = state.expanded === tr.dataset.ticker ? null : tr.dataset.ticker;
-      render();
-    };
-  });
+  const legendBtn = q("#legendBtn");
+  if (legendBtn) legendBtn.onclick = () => {
+    state.legendOpen = !state.legendOpen;
+    render();
+    if (state.legendOpen) document.getElementById("legend")?.scrollIntoView({ block: "start" });
+  };
+  const legendClose = q("#legendClose");
+  if (legendClose) legendClose.onclick = () => { state.legendOpen = false; render(); };
+  const legendBtn2 = q("#legendBtn2");
+  if (legendBtn2) legendBtn2.onclick = () => {
+    state.legendOpen = true;
+    render();
+    document.getElementById("legend")?.scrollIntoView({ block: "start" });
+  };
+  bindCards();
   document.querySelectorAll("[data-remove]").forEach((b) => {
     b.onclick = (e) => {
       e.stopPropagation();
@@ -559,32 +674,12 @@ function bindApp() {
   if (compareBtn) compareBtn.onclick = () => runCompare();
 }
 
-// Re-render only the table section on ticker-filter typing (keeps focus).
-function renderTableOnly() {
-  // Simplest correct approach on a static page: full re-render would lose
-  // input focus, so update the visible rows in place instead.
-  const vis = visibleRows();
-  const meta = LISTS.find((l) => l.key === state.activeList) ?? LISTS[0];
-  const tbody = document.querySelector("tbody");
-  if (!tbody) return;
-  const pad = state.comfortable ? "py-3" : "py-1.5";
-  tbody.innerHTML = vis.map((row) => `
-    <tr class="row" data-ticker="${esc(row.ticker)}">
-      <td class="${pad}"><span class="ticker">${esc(row.ticker)}</span><span class="theme">${esc(row.theme)}</span></td>
-      <td class="${pad} mono">$${fmt(row.price)}<span class="block ${row.changePct >= 0 ? "up" : "down"}">${fmtPct(row.changePct)}</span></td>
-      <td class="${pad}">${gradeBadge(row.grade)} <span class="dim small">${esc(row.stateText)}</span></td>
-      <td class="hide-sm ${pad} dim">${esc(row.triggers[state.activeList] ?? "—")}</td>
-      <td class="hide-sm ${pad} mono amber small">[FLOW NOT AVAILABLE]</td>
-      <td class="${pad} mono">${row.rvolPace != null ? `${row.rvolPace}x` : "—"}</td>
-      <td class="${pad} mono">${row.magnetLabel && row.magnetPrice != null ? `${esc(row.magnetLabel)} $${fmt(row.magnetPrice)}<span class="block dim small">${row.magnetR != null ? `${row.magnetR}R` : ""}</span>` : "—"}</td>
-    </tr>`).join("") +
-    (state.scan && vis.length === 0 ? `<tr><td colspan="7" class="center dim pad">No watchlist tickers currently meet the ${esc(meta.name)} rule. That is a real result of the published logic on delayed data — not an error.</td></tr>` : "");
-  tbody.querySelectorAll("tr.row").forEach((tr) => {
-    tr.onclick = () => {
-      state.expanded = state.expanded === tr.dataset.ticker ? null : tr.dataset.ticker;
-      render();
-    };
-  });
+// Re-render only the card grid on ticker-filter typing (keeps focus).
+function renderCardsOnly() {
+  const grid = document.querySelector("#cardGrid");
+  if (!grid) return;
+  grid.innerHTML = cardsGridHtml();
+  bindCards();
 }
 
 async function feedForBacktest() {
