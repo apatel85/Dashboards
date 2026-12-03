@@ -9,7 +9,7 @@
   - `product-profiles.md` gains a Points Planner profile.
 - **Decisions:** Swiss grid overrides Mock B's rounded radii and pills with square edges, with the reason stated in the spec. Soft rounded's light control border was darkened to `#6b7e94` because the first pick failed 3:1.
 - **Version:** v1.3.0, 2026-12-02.
-- **Verification:** Contrast figures computed for every listed text, control and status pair (script, WCAG formula). Departure board tokens match `PointsPlannerV2/index.html`. **Not verified:** Soft rounded and Swiss grid exist only as phone mockups in a private style study; no full product has been built from either spec yet, and nothing was rendered in a browser from this session.
+- **Verification:** Contrast figures computed for every listed text, control and status pair (script, WCAG formula). Departure board tokens match `PointsPlanner/index.html`. **Not verified:** Soft rounded and Swiss grid exist only as phone mockups in a private style study; no full product has been built from either spec yet, and nothing was rendered in a browser from this session.
 
 ## 2026-11-13 — v1.2.0: split into core plus references; contradictions resolved; gaps filled
 

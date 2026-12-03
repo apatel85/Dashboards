@@ -1,10 +1,16 @@
 # AGENTLOG — PointsPlanner
 
 ## Decisions
+- Design: Departure board style with an Auto, Light and Dark theme switch (from v2.0.0).
 - Free first: no paid award-search API. Searching is by hand on free sites; this page does the maths.
 - Balances are typed in by the user and kept only in the browser (localStorage key `pointsPlanner.v1`). Never commit balances, member numbers or any personal data: the repo is public.
 - Transfer data lives in `data.js` with a source and check date per currency. Re-check before relying on it.
 - No scraping of point.me, airline or award-search sites.
+
+## 2026-12-03 — v2.0.0 — Departure board redesign replaces the old page
+- **Request:** Ankit said the planner's UI and UX was horrible, picked style 1 (Departure board) from four mockups, asked for a dark, light and auto theme switch, then asked to update the planner with the new design (Dec 2, 8:54 PM).
+- **Change:** `index.html` replaced with the Departure board design (spec: `ux-design-skill/references/styles/departure-board.md`); `data.js` and `calc.js` unchanged; same storage key `pointsPlanner.v1`, so saved balances carry over. Bottom tab bar on phone (Plan a trip, Balances, Trips, Partners; Settings in the header), labeled rail at 768px and 1024px, two-column Plan and Balances at 1024px. Dark board with flap tiles for the route; verdict pill (WAITING, NO BALANCES, NO ROUTE, COVERED, SHORT) with the total in an aria-live region; results collapsed to one line each, BEST row marked; balances as cards with formatted numbers and remove-with-undo; trip cards that open Plan; filterable partner matrix that becomes rows on phone; Settings with the Auto/Light/Dark theme switch (stored in `pointsPlanner.theme`, applied before paint), Sapphire tier, cents-per-point values, backup save and load, and Clear everything behind an inline confirm. The old v1 page is in git history.
+- **Verification:** jsdom run against this file with Ankit's balance figures: totals, United 80k x 2 COVERED from Chase using the United miles already held, Marriott amount, cents-per-point, Emirates SHORT, 34 partner rows and filter, theme persistence and Auto, v1 storage loads, no duplicate ids, no unlabelled controls, no script errors. Contrast computed for every text, control and status pair in both themes. **Not rendered:** no browser in the build session, so layout, fonts and dark mode were not seen at 320, 390, 768, 1024 or 1280px. **Verified: no** until Ankit checks it live on his phone and laptop.
 
 ## 2026-12-02 — v1.0.0 — Initial publish
 - **Request:** Ankit asked for a personal point.me-style planner as a web page in this repo, where he types in his points balances and the page does the calculations.

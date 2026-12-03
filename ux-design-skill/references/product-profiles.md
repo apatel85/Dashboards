@@ -35,7 +35,7 @@ Read the profile for the product you are designing before you apply the core rul
 
 ## Points Planner
 
-- Personal award-travel planner in the Dashboards repo (`PointsPlannerV2/`), for one person deciding whether their points cover a seat.
+- Personal award-travel planner in the Dashboards repo (`PointsPlanner/`), for one person deciding whether their points cover a seat.
 - Persona: the owner, on a phone between other things, then on a laptop when booking.
 - Primary call to action: price a seat and get a COVERED or SHORT verdict with the transfer steps.
 - Style: Departure board (`styles/departure-board.md`), picked 2026-12-02. Theme: Auto, Light, Dark.

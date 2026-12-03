@@ -1,6 +1,6 @@
 # Style: Departure board
 
-A build-ready spec for the Departure board style. Saved 2026-12-02 when Ankit picked it for the Points Planner redesign (`PointsPlannerV2/` in the Dashboards repo is the reference build; its `<style>` block holds these exact tokens). Use it only after the user has picked this style under SKILL.md section 2; it never replaces a product's own brand tokens (see `product-profiles.md`).
+A build-ready spec for the Departure board style. Saved 2026-12-02 when Ankit picked it for the Points Planner redesign (`PointsPlanner/` in the Dashboards repo is the reference build; its `<style>` block holds these exact tokens). Use it only after the user has picked this style under SKILL.md section 2; it never replaces a product's own brand tokens (see `product-profiles.md`).
 
 ## When to use it
 
@@ -116,4 +116,4 @@ The tab bar and rail use `--bar`: `#ffffff` light, `#0b1016` dark. Panels get `0
 
 ## Reference build
 
-`PointsPlannerV2/index.html` in the Dashboards repo. Verified by DOM tests only (jsdom) at the time of writing; see that folder's AGENTLOG for what was and was not rendered.
+`PointsPlanner/index.html` in the Dashboards repo. Verified by DOM tests only (jsdom) at the time of writing; see that folder's AGENTLOG for what was and was not rendered.
