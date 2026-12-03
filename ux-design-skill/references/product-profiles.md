@@ -33,6 +33,14 @@ Read the profile for the product you are designing before you apply the core rul
 - Trends come from entered data only. Never show a trend the user did not enter.
 - Brand tokens: not yet defined. Ask the user for a brand direction, or propose 2–3 styles per the style rule in `SKILL.md`. Do not invent a brand color.
 
+## Points Planner
+
+- Personal award-travel planner in the Dashboards repo (`PointsPlanner/`), for one person deciding whether their points cover a seat.
+- Persona: the owner, on a phone between other things, then on a laptop when booking.
+- Primary call to action: price a seat and get a COVERED or SHORT verdict with the transfer steps.
+- Style: Departure board (`styles/departure-board.md`), picked 2026-12-02. Theme: Auto, Light, Dark.
+- Content rules: balances live in the browser only (public repo, no personal data in files); transfer ratios and bonuses carry a checked date; no member numbers anywhere.
+
 ## Adding a profile
 
 Each new profile needs: personas in frequency order, brand tokens (or a stated lack of them), type choices, the primary call to action, and any content rules such as photo policy or claim limits.

@@ -21,5 +21,5 @@ It is **PUBLIC** — never put secrets, API keys, or personal data in any file h
 | PLDashboard/ | P&L Dashboard v9 |
 | KineticMusic/ | KINETIC // Studio music app |
 | VoiceInsight/ | meeting summarizer |
-| PointsPlanner/ | award-points planner (balances in browser only) |
+| PointsPlanner/ | award-points planner, Departure board style (balances in browser only) |
 | RipCloudScanner/ | live Ripster cloud scanner replica (Schwab via TradeDesk sign-in; rules from private repo apatel85/RipCloudScanner) |
