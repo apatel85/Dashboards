@@ -222,5 +222,14 @@ self.onmessage = (ev) => {
   const m = ev.data || {};
   if (m.type === "jwt") JWT = m.jwt;
   else if (m.type === "scan") scan(m);
+  else if (m.type === "selftest") {
+    // Diagnostics (selftest.html): load the engine and run it on no data. No sign-in, no Schwab calls.
+    const t0 = Date.now();
+    boot().then(() => {
+      const out = JSON.parse(we.run("2026-12-02T15:18:00-05:00"));
+      post({ type: "selftest", ok: true, seconds: (Date.now() - t0) / 1000, tabs: out.order.length, regime: out.regime.name,
+        python: py.runPython("import sys; sys.version.split()[0]"), pandas: py.runPython("import pandas; pandas.__version__") });
+    }).catch((e) => post({ type: "selftest", ok: false, message: e.message || String(e) }));
+  }
   else if (m.type === "warm") boot().catch((e) => post({ type: "error", code: "ENGINE", message: "The scanner engine failed to load: " + e.message }));
 };
