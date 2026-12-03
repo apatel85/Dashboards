@@ -237,3 +237,7 @@ Not enough history yet.
 ## 2026-12-03
 Judged: 0 ideas (≥30d hold) · Pending: 21
 Not enough history yet.
+
+## 2026-12-03
+Judged: 0 ideas (≥30d hold) · Pending: 21
+Not enough history yet.
