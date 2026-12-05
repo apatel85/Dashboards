@@ -17,3 +17,9 @@
 - **Found:** During the PinAdmin enumeration (Dec 5), both pages were found with no gate.js tag — lost in rebuilds (WeeklyStatDashboard Dec 2, SavedReels Dec 5), so both were ungated on live.
 - **Change:** Re-inserted `<script src="/Dashboards/gate.js"></script>` as the first line in `<head>` of SavedReels/index.html and WeeklyStatDashboard/index.html (same placement as every other gated page). No other content touched.
 - **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
+
+## 2026-12-05 — PIN gate temporarily disabled (~1 hour)
+- **Request:** Ankit asked to disable the PIN for ~1 hour (Dec 5 ~12:01 ET), then reactivate.
+- **Change:** `gate.js` replaced with a no-op stub (no prompt, pages load normally). No other file touched; the PIN itself is unchanged and the previous gate.js will be restored by a scheduled job at ~13:02 ET.
+- **Notes:** GitHub Pages may serve the cached real gate.js for up to ~10 minutes after this push.
+- **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
