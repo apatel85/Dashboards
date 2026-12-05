@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PinAdmin — Dashboards PIN control</title>
+<!--
+  PinAdmin: Google sign-in (Supabase Auth) is the gate for this portal.
+  This page deliberately does NOT load gate.js.
+  Only apatel85@gmail.com can use it; anyone else sees "not authorized".
+  PINs are hashed in the browser (SHA-256) — only hashes reach Supabase.
+-->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; color: #111827; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 4px 0 4px; }
+  .sub { color: #4b5563; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 6px; }
+  .card p { font-size: 13px; color: #4b5563; line-height: 1.5; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type="password"], input[type="text"] { flex: 1 1 140px; min-width: 0; font-size: 18px; letter-spacing: 4px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
+  input[type="text"] { letter-spacing: normal; font-size: 16px; }
+  input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.25); }
+  button { padding: 11px 16px; font-size: 15px; font-weight: 600; color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer; }
+  button:active { background: #1d4ed8; }
+  button.secondary { background: #fff; color: #111827; border: 1px solid #d1d5db; }
+  button.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
+  button:disabled { opacity: .5; cursor: default; }
+  .app { border-top: 1px solid #e5e7eb; padding: 12px 0; }
+  .app:first-of-type { border-top: 0; }
+  .app .name { font-weight: 600; font-size: 15px; }
+  .app .meta { font-size: 12px; color: #6b7280; margin: 2px 0 8px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+  .badge.custom { background: #dbeafe; color: #1d4ed8; }
+  .badge.global { background: #e5e7eb; color: #374151; }
+  .badge.warn { background: #fef3c7; color: #92400e; }
+  .badge.archived { background: #1f2937; color: #f9fafb; }
+  .count { font-size: 13px; font-weight: 600; color: #6b7280; }
+  .msg { font-size: 13px; margin: 8px 0 0; min-height: 18px; }
+  .msg.ok { color: #047857; }
+  .msg.err { color: #dc2626; }
+  .banner { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+  .banner.err { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .topbar .who { font-size: 13px; color: #4b5563; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hidden { display: none !important; }
+  .hint { font-size: 12px; color: #6b7280; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PinAdmin</h1>
+  <p class="sub">Set the PIN for every PIN-gated app on apatel85.github.io — one global PIN, or a separate PIN per app. Signed in with Google; only the admin account can change anything.</p>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <!-- Signed out -->
+  <div id="view-login" class="card hidden">
+    <h2>Sign in</h2>
+    <p>Sign in with Google to manage PINs. Only the admin account (apatel85@gmail.com) gets access.</p>
+    <button id="btn-google">Sign in with Google</button>
+    <p id="login-msg" class="msg"></p>
+  </div>
+
+  <!-- Signed in, wrong account -->
+  <div id="view-denied" class="card hidden">
+    <h2>Not authorized</h2>
+    <p id="denied-text">This Google account is not the admin account for PinAdmin.</p>
+    <button id="btn-signout-denied" class="secondary">Sign out</button>
+  </div>
+
+  <!-- Signed in, admin -->
+  <div id="view-admin" class="hidden">
+    <div class="topbar">
+      <span class="who" id="who"></span>
+      <button id="btn-signout" class="secondary">Sign out</button>
+    </div>
+
+    <div class="card">
+      <h2>Global PIN</h2>
+      <p>Applies to every app below that has no custom PIN. <span id="global-status">Loading…</span></p>
+      <div class="row">
+        <input id="global-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="New 6-digit PIN" aria-label="New global PIN" />
+        <button id="btn-global">Set global PIN</button>
+      </div>
+      <p id="global-msg" class="msg"></p>
+      <p class="hint">Changing the global PIN re-locks any open tab that unlocked with the old one. The global row cannot be cleared from here — if it is ever deleted, apps fall back to the PIN baked into gate.js.</p>
+    </div>
+
+    <div class="card">
+      <h2>Disable all PINs</h2>
+      <p>Turns the PIN off for every app at once. Timed disables switch the PIN back on automatically when the time is up. <span id="disable-status">Loading…</span></p>
+      <div class="row" id="disable-buttons">
+        <button data-disable-mins="15" class="secondary">15 min</button>
+        <button data-disable-mins="30" class="secondary">30 min</button>
+        <button data-disable-mins="60" class="secondary">1 hour</button>
+        <button data-disable-mins="240" class="secondary">4 hours</button>
+        <button data-disable-mins="1440" class="secondary">1 day</button>
+        <button data-disable-forever="1" class="secondary">Forever</button>
+        <button id="btn-reenable">Re-enable now</button>
+      </div>
+      <p id="disable-msg" class="msg"></p>
+      <p class="hint">Takes effect on the next page load of each app — no repo push needed. The PINs themselves are unchanged; re-enabling (or the timer running out) brings the prompt straight back.</p>
+    </div>
+
+    <div class="card">
+      <h2>Main apps <span class="count" id="main-count"></span></h2>
+      <p>Set a custom PIN for one app, or clear it to go back to the global PIN. Apps are identified by their folder name (the first part of the URL after /Dashboards/).</p>
+      <div id="app-list"><p class="hint">Loading apps…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Archived apps <span class="count" id="archive-count"></span></h2>
+      <p>Removed from the repo on Dec 5, 2026 — their pages no longer load. A PIN row for one of these does nothing; delete the row to clean up the database. Archived apps cannot get a new PIN.</p>
+      <div id="archive-list"><p class="hint">Loading archived apps…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Add a future app</h2>
+      <p>Register a slug for an app that is not live yet, with its own PIN. Apps with no custom PIN need no registration — they just use the global PIN.</p>
+      <div class="row">
+        <input id="add-slug" type="text" autocomplete="off" placeholder="app-slug (e.g. MyNewApp)" aria-label="New app slug" />
+        <input id="add-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6-digit PIN" aria-label="PIN for the new app" />
+        <button id="btn-add">Add app</button>
+      </div>
+      <p id="add-msg" class="msg"></p>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

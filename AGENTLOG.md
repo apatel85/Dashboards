@@ -27,3 +27,33 @@
 ## 2026-12-05 — PIN gate re-enabled after 1-hour disable
 
 The temporary gate.js stub (commit ea4f6ca, ~12:01 ET) was replaced with the previous gate.js (commit e5e9867). The PIN itself never changed.
+
+## 2026-12-05 — v2.0.0 — PinAdmin portal + Supabase-backed PIN config (gate.js v2)
+
+- **Request:** Ankit asked for (1) the shared PIN changed for now, and (2) an admin portal to control the PIN for all PIN-gated apps — one global PIN for all apps at once, or a separate PIN per app — with Google login for himself only.
+- **Change:**
+  - New Supabase table `pin_config` (public schema; SQL in `PinAdmin` staging — run by Ankit in the SQL editor): one row per app slug plus a `global` row; PIN stored only as a SHA-256 hash. SELECT is open to anon/authenticated so the gate can read it; INSERT/UPDATE/DELETE only for the authenticated user apatel85@gmail.com (RLS).
+  - `gate.js` v2 (repo root, replaces v1): on load it fetches `pin_config` from Supabase, derives the app slug from the URL path (first segment after /Dashboards/; root page = `home`), and uses the app's own row if present, else the `global` row. On ANY fetch failure (table missing, network, non-200, 3s timeout) it falls back to the baked-in hash (the current PIN), so apps never lock out. Session unlock now stores the entered PIN's SHA-256 hash; one entry per tab still unlocks every app sharing that PIN. Overlay UX, 6-digit validation and crypto.subtle SHA-256 unchanged. v1's literal `unlocked` flag is honoured only while the effective PIN is still the fallback hash.
+  - New `PinAdmin/` app: Google sign-in (Supabase Auth, same project) + admin-only check for apatel85@gmail.com; anyone else sees "not authorized". Lists the gated app slugs — Main (24) and Archived (9) — with Global vs Custom status, a Global PIN section, per-app set/clear PIN, and an add-app field for future slugs. All PINs are hashed in the browser; only hashes are written. PinAdmin itself does NOT load gate.js — Google login is its gate.
+  - Disable-all switch: new `pin_control` table (one row, id = 1) with `disabled_until` + `disabled_forever`; gate.js v2 reads it on every page load and skips the prompt while disabled. Timed disables re-enable automatically; "forever" needs Re-enable in the portal. PinAdmin has a "Disable all PINs" card: 15 min, 30 min, 1 hour, 4 hours, 1 day, Forever, plus Re-enable now. If the control row cannot be read, the gate stays ON.
+  - Scope is the PIN-gated apps only: 24 Main slugs / 26 pages, plus 9 Archived slugs (33 slugs total). Excluded as before: SelectedWork (open portfolio); TradeDesk, PLDashboard, CricMaxConnect, WagWise (Supabase Auth).
+- **Manual steps (Ankit):**
+  1. Run `sql/pin_config.sql` in the Supabase SQL editor (seeds `global` with the current PIN hash; also creates the `pin_control` disable-all table — if you already ran the earlier copy of this file, running the new one just adds that table).
+  2. In Supabase Dashboard → Authentication → URL Configuration → Redirect URLs, add `https://apatel85.github.io/Dashboards/PinAdmin/` (exact URL; the wildcard `https://apatel85.github.io/Dashboards/PinAdmin/**` also works).
+- **Findings while building (fixed separately, not part of this push):**
+  - `SavedReels/index.html` and `WeeklyStatDashboard/index.html` had lost their `<script src="/Dashboards/gate.js">` tag in later rebuilds (Dec 5 and Dec 2) and were ungated on live. The tags were restored in commit e5e98672 (Dec 5) and verified on live — both pages are gated again.
+  - `PointsPlanner/index.html` gained a gate tag after the Nov 24 rollout and is now included (26 pages load gate.js across 24 Main slugs; 33 slugs total including Archived).
+  - BFCMTracker, CloudScanner and RipCloudScanner never had the PIN gate and are not in scope; register them later via PinAdmin's add-app field if wanted.
+- **Notes:** The PIN is still a curtain, not a lock — a 6-digit hash is brute-forceable and the gate is client-side only. The anon key in gate.js v2 and PinAdmin is public by design (same key already baked into WagWise/DealFinder); RLS is the boundary. No plaintext PIN anywhere in the repo.
+- **Verification:** Independent verifier re-derived the counts from the repo tree + rollout commit 0b6639ab (24 Main slugs / 26 pages + 9 Archived slugs), checked the SQL seed hash equals the live gate.js hash, syntax-checked gate.js v2 + PinAdmin app.js, ran slug-derivation and disable-switch cases in Node (12/12 for the disable logic), and confirmed the anon key authenticates against Supabase REST. Ankit ran the SQL Dec 5 (pin_config `global` row + pin_control row verified live). Live checks after push: PinAdmin Google sign-in as apatel85@gmail.com, disable/enable end-to-end on a live page.
+
+## 2026-12-05 — v2.1.0 — PinAdmin Main / Archive split
+
+- **Request:** Ankit archived 12 apps off main (branch `archive/2026-12-05`) and asked the portal to list Main and Archive separately, with the DB listed accordingly.
+- **Change:**
+  - `PinAdmin/app.js`: `KNOWN_APPS` (33) split into `MAIN_APPS` (24 slugs / 26 gated pages) and `ARCHIVED_APPS` (9 slugs: CapitolPulse, CongressTradeTracker, DownturnWatchlist, KineticMusic, PawPulse, QuixeraUAT, TradeDeskV2, TrainAPuppyV2, VoiceInsight). `render()` builds two lists: Main renders as before (Set/Clear PIN); Archive renders an "Archived Dec 5, 2026" badge with no PIN input and no Set button — only "Delete row" (new `deleteRow()`) when a `pin_config` row exists, for DB cleanup. DB rows for slugs in neither list still appear under Main as "Registered in Supabase", as before. Counts shown live next to each heading.
+  - `PinAdmin/index.html`: "Per-app PINs" card renamed "Main apps" (with count span); new "Archived apps" card with `#archive-list`; `.badge.archived` style added.
+  - `README.md`: counts updated (24/26 + 9), Dec 5 update note, verifier checklist item 1 reworded.
+  - No change to `sql/pin_config.sql` (it seeds only the `global` row) or `gate.js` v2 (slug derived from URL, no list).
+- **Out of scope (never gated, never listed):** PL_CSO, Sales&COGS, BFCMTracker.
+- **Verification:** `node --check` on app.js; MAIN/ARCHIVED lists checked programmatically against the live repo tree (every Main slug's folder on main; every Archived slug's folder gone from main, present on `archive/2026-12-05`). Independent verifier to re-derive before push (portal still staged, not pushed).
