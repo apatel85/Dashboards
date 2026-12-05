@@ -6,13 +6,22 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-One concept so far is analyzed from the actual video, not just its
-caption: `new-series-part-5-at-home` (Dec 5 grooming Part 5 — browser
-watch: 18 seconds, music only, no narration, on-screen text + visuals;
-no video file URL could be extracted from Facebook, so there is no
-transcript — the analysis is the on-screen text and what the video
-shows). Its record carries the new fields below; all other concepts
-are still caption-level until backfilled.
+Six concepts so far are analyzed from the actual video, not just its
+caption (v1.2.1 pilot + v1.2.2 backfill batch 1, Dec 5, 2026):
+`new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
+(Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
+`stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
+`a-stunning-and-modern-dashboard-animation` (React Listings dashboard),
+`daily-planner-and-habit-tracker` (Crestly, $91),
+`comment-trade-to-get-the-link` (11-skill Claude trading-research pack,
+link DM-only). Method: one browser watch per batch (on-screen text +
+visuals + narration; durations estimated — the signed-out player shows
+no duration), `post read` + `post comments read` per reel, web-verified
+references. No video file URL could be extracted from Facebook, so there
+is no transcript — the analysis is the on-screen text and what the video
+shows. The remaining 146 concepts are still caption-level until
+backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
+plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
 New fields per concept (only on video-level records):
 - `analysis_level`: `"video"` | `"caption"`
