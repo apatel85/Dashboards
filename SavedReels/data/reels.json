@@ -515,104 +515,456 @@
   "concept_key": "the-4-things-that-really-move",
   "title": "The 4 things that really move the market",
   "category": "Finance",
-  "summary": "The 4 things that really move the market, from a full YouTube episode with Chart Fanatics and Scott Pulcini. The caption doesn't say what the four things are — they're in the episode.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
+  "summary": "Scott Pulcini (Chart Fanatics) names the four things that drive the markets — iceberg orders and stop runs, options flow (gamma levels), algos, and program buying/selling by large funds — on screen and in narration, not just as a tease. His estimates: algos are 70–80% of all trading, algos plus options flow (dealer hedging) close to 90–95%, program buying/selling the other ~5%. The full episode is on YouTube (link in bio); the Reel itself shows no link. Same four drivers as the Chart Fanatics strategy page.",
+  "creator": "Chart Fanatics",
+  "published_date": "2026-11-09",
+  "published_known": true,
   "links": [],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2181225399095774/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Chart Fanatics"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-03",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 42,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (narration + Facebook auto-captions + on-screen list); duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Opening: 'What drives the markets 95% of the time?' — Pulcini, speaking to camera in a podcast setting, with a title/list graphic.",
+   "On-screen list: '#1 Icebergs / Stops', '#2 Options Flow - Gamma Levels', '#3 Algos - Price Change Algo', '#4 Program Buying / Selling - Large Funds'.",
+   "#1 Iceberg orders and stops: orders big institutions use to hide their size from the algorithms.",
+   "#2 Options flow: the zero-date-expiration (0DTE) flow is 'a very, very close second' — gamma / the dealer's hedging.",
+   "#3 Algos: 'probably comprise at least 70 to 80 percent of all trade.'",
+   "Algos plus options flow together: 'close to 90 percent in my estimation, probably 95 percent.'",
+   "#4 Program buying/selling: the other ~5% — big institutions buying or selling large baskets of stocks.",
+   "No link in the video itself; the caption points to the full YouTube episode (link in bio)."
+  ],
+  "ai_brief": {
+   "task": "Name the four forces that drive the markets, in Pulcini's order, and how much of trading each accounts for by his estimate.",
+   "inputs": [
+    "Scott Pulcini's framework (Chart Fanatics episode)",
+    "Institutional order flow: iceberg orders, stop runs, options flow, algos, program buying/selling"
+   ],
+   "steps": [
+    "Watch for iceberg orders and stop runs — hidden institutional size and forced exits.",
+    "Watch options flow and gamma levels — 0DTE flow and dealer hedging.",
+    "Watch the algos — the dominant flow, 70–80% of all trading by his estimate.",
+    "Watch program buying/selling — large funds trading baskets, ~5% by his estimate."
+   ],
+   "key_values": {
+    "algos_share": "70-80% of all trade (his estimate)",
+    "algos_plus_options_flow": "close to 90%, probably 95% (his estimate)",
+    "program_share": "~5% (his estimate)",
+    "duration_sec": 42
+   },
+   "claims": [
+    "'What drives the markets 95% of the time' — Pulcini's framing, not a measured statistic.",
+    "The 70–80% / 90–95% / 5% splits are his estimates from experience, not data shown in the video."
+   ],
+   "entities": [
+    "Scott Pulcini",
+    "Chart Fanatics",
+    "0DTE options flow",
+    "gamma / dealer hedging"
+   ],
+   "caveats": [
+    "The percentages are one trader's estimates; no data or source is shown to back them.",
+    "The full episode is on YouTube; the Reel is a ~42-second clip of it.",
+    "Ankit already has Pulcini's failed-balance-breakout setup as Finance strategy #17 — same trader, different idea."
+   ]
+  },
+  "references": [
+   {
+    "label": "Chart Fanatics — Scott Pulcini's Institutional Order Flow Strategy",
+    "url": "https://www.chartfanatics.com/strategies/institutional-order-flow-iceberg-trading-strategy",
+    "confirms": "The same four market drivers, in the same order: iceberg orders and stop runs, options flow, algorithms, institutional program buying and selling."
+   },
+   {
+    "label": "YouTube — The Institutional Trading Edge Most Retail Traders Are Completely Missing! (Chart Fanatics x Pulcini)",
+    "url": "https://www.youtube.com/shorts/Y6F21eJV5xM",
+    "confirms": "The episode as found by search: Pulcini on generating $15M+ through scalping and the 4 key forces moving the markets. (A Short; the caption's 'full episode' is a longer video.)"
+   }
+  ]
  },
  {
   "concept_key": "i-gave-claude-a-chart-screenshot",
   "title": "Claude Trading Skills: 74 free skills that read charts",
   "category": "AI",
-  "summary": "Claude Trading Skills: 74 free, open-source skills for Claude, built by a trader for his own trading. Give Claude a chart screenshot and it reads the trend, support and resistance, and scenarios with odds; it sizes positions from what you're willing to lose, and includes stock screeners, an earnings and economic calendar, and a backtester. The discipline layer: it checks market risk before looking for trades, journals every closed trade, and reviews mistakes weekly. The skills are described, not linked, in the caption. Not financial advice, per the creator.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
-  "links": [],
+  "summary": "Claude Trading Skills: 74 free, open-source Claude skills, built by a trader for his own trading — identified as tradermonty/claude-trading-skills (MIT, ~9,000 stars). Give Claude a chart screenshot and it reads the trend, support/resistance and scenarios with odds; it sizes positions from what you're willing to lose, and includes screeners, an earnings and economic calendar, and a backtester. Built around discipline: it checks market risk before looking for trades, journals every closed trade, and reviews mistakes weekly. The video shows NO live Claude session — a still chart screenshot, the presenter, and cards for the repo and a position-sizer example ($10,000 account, 1% risk, entry 162.85, stop 148.80). The link is gated behind commenting TRADE. Honesty flag from the repo's own index: no skill has passed empirical validation (0 passed, 55 not verified, 9 not applicable); financial logic review 1 passed, security review 23 passed, unit tests 13 passed, end-to-end replay 4 passed — most skills are not verified on most fields.",
+  "creator": "Sanskar Prajapati",
+  "published_date": "2026-11-14",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Claude Trading Skills — github.com/tradermonty/claude-trading-skills (shown on screen)",
+    "url": "https://github.com/tradermonty/claude-trading-skills",
+    "source": "on-screen GitHub card",
+    "status": "live"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1449516847386644/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Sanskar Prajapati"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
   "last_seen": "2026-12-03",
-  "audit_note": "Repo not verified (Dec 5): the 74 skills are described, not linked, in the caption."
+  "audit_note": "Repo verified Dec 5: tradermonty/claude-trading-skills (MIT, ~9,000 stars). Index verification: empirical validation 0 passed of 64; security review 23 passed; unit tests 13 passed — framework, not validated alpha.",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 53,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (narration + Facebook auto-captions + on-screen cards); duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Presenter to camera with a candlestick chart above him at the start (a red dashed line and a partly legible '… NECKLINE – BROKEN' label), then full-screen cards.",
+   "Narration: 'I gave Claude a chart screenshot and it analyzed it like a pro trader… There's one that reads any chart screenshot and gives you the technical picture.'",
+   "What the pack holds: a chart-screenshot reader (trend, support/resistance, scenarios with odds), a position sizer (from how much you're willing to lose), stock screeners, an earnings calendar, an economic calendar, a backtester.",
+   "Discipline built in: it checks the market's risk level before looking for trades, journals every trade you close, and reviews your mistakes every week.",
+   "On-screen GitHub card: 'github.com/tradermonty / claude-trading-skills', 'Public', 'MIT License', 'FREE & OPEN SOURCE' — the card shows 'Star 0' / 'Fork 893', a stale screenshot (the repo has ~9,000 stars as of Nov 29, 2026).",
+   "Position-sizer card example: ACCOUNT $10,000, RISK PER TRADE 1%, MAX YOU LOSE $98, ENTRY 162.85, STOP 148.80, RISK/SHARE 14.05.",
+   "'74 SKILLS' list on screen includes backtest-expert, breakout-trade-planner, candle-screener, earnings-calendar.",
+   "No Claude-written trend, levels or scenarios are legible on screen — the analysis is claimed in narration only; no live Claude session is shown.",
+   "Setup (narration): download a skill and upload it to the Claude app, or drop it into Claude Code. Comment 'trade' for the link."
+  ],
+  "ai_brief": {
+   "task": "Install the 74-skill Claude Trading Skills pack and use it as a disciplined trading workflow: chart reading, position sizing, screening, journaling, weekly review.",
+   "inputs": [
+    "Claude (Claude app or Claude Code)",
+    "tradermonty/claude-trading-skills (MIT, free)",
+    "A chart screenshot (for the chart-reader skill)"
+   ],
+   "steps": [
+    "Install a skill: upload it to the Claude app, or drop the skill folder into Claude Code.",
+    "Give Claude a chart screenshot for the technical picture: trend, support/resistance, scenarios with odds.",
+    "Size the position from how much you're willing to lose (position-sizer skill).",
+    "Let the pack check market risk before looking for trades; use the screeners, earnings and economic calendars, and the backtester before risking money.",
+    "Journal every closed trade; review your mistakes every week."
+   ],
+   "key_values": {
+    "skills": 74,
+    "production": 62,
+    "beta": 12,
+    "stars": "~9,000 (Nov 29, 2026)",
+    "forks": "~1,600",
+    "position_sizer_example": "ACCOUNT $10,000, 1% risk, ENTRY 162.85, STOP 148.80, RISK/SHARE 14.05",
+    "duration_sec": 53
+   },
+   "claims": [
+    "'It analyzed it like a pro trader' — the creator's claim; no analysis output is legible in the video.",
+    "74 free, open-source skills, built by a trader for his own trading — confirmed by the repo."
+   ],
+   "entities": [
+    "Sanskar Prajapati (creator)",
+    "tradermonty (repo author)",
+    "Claude Trading Skills",
+    "FMP (Financial Modeling Prep — needed by most screeners)"
+   ],
+   "caveats": [
+    "The video shows no live Claude session — the chart analysis is narration only.",
+    "The repo's own index is honest about gaps: no skill has passed empirical validation (0 passed, 55 not verified, 9 not applicable); financial logic review 1 passed; security review 23 passed; unit tests 13 passed; end-to-end replay 4 passed; most skills are not verified on most fields — treat it as a disciplined framework, not validated alpha.",
+    "Five starter skills work with no key (public CSVs, screenshots, local files); most screeners need an FMP key (free tier 250 requests/day).",
+    "The repo is explicit: not financial advice, not a signal service, no skill places orders.",
+    "The on-screen repo card's 'Star 0' / 'Fork 893' is a stale screenshot, not the current counts.",
+    "Ankit's standing rule: Reel strategies are hypotheses, not live signals — nothing here is backtested by us."
+   ]
+  },
+  "references": [
+   {
+    "label": "MoneyFlock — Tradermonty Claude Trading Skills: An Honest Review",
+    "url": "https://www.moneyflock.com/contents/articles/tradermonty-claude-trading-skills-review",
+    "confirms": "Repo read Nov 29, 2026: ~9,000 stars, 1,600 forks, 1,388 commits; 74 skills (62 production, 12 beta); MIT; created Oct 19, 2025; not a signal service or broker execution platform; the index admits what has not been verified."
+   }
+  ]
  },
  {
   "concept_key": "free-open-source-bridge-between-claude",
   "title": "A free bridge between Claude Code and TradingView Desktop",
   "category": "AI",
-  "summary": "A free, open-source bridge between Claude Code and TradingView Desktop: change symbols and timeframes, add indicators, draw levels, set alerts, practise in replay, and write, compile and debug Pine Script. It never places trades, needs TradingView Desktop, and real-time data needs a paid TradingView plan. Not affiliated with TradingView.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
-  "links": [],
+  "summary": "TradingView MCP Bridge (tradesdontlie/tradingview-mcp): a free, open-source bridge that lets Claude Code drive your TradingView Desktop via Chrome DevTools Protocol — change symbols and timeframes, add indicators, draw levels, set alerts, practise in replay, and write, compile and debug Pine Script. The video is a real screen-recorded demo: Claude takes a plain-language prompt and the chart switches symbol/timeframe, adds indicators and draws levels; in the Pine Script section Claude writes, compiles and fixes its own errors until it runs. It never places trades. Needs TradingView Desktop (real-time data needs a paid plan); not made by TradingView. Verified on GitHub Dec 5: 7,373 stars, 2,940 forks, 78 MCP tools, license NOASSERTION (not MIT/Apache). README caution: programmatic use of TradingView data may conflict with TradingView's Terms of Use, and the tool uses undocumented internal TradingView APIs that can break on any update.",
+  "creator": "Bhupesh Thukral",
+  "published_date": "2026-11-24",
+  "published_known": true,
+  "links": [
+   {
+    "label": "TradingView MCP Bridge — github.com/tradesdontlie/tradingview-mcp (shown on screen)",
+    "url": "https://github.com/tradesdontlie/tradingview-mcp",
+    "source": "on-screen text + caption",
+    "status": "live"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2257577041857475/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Bhupesh Thukral"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
   "last_seen": "2026-12-03",
-  "audit_note": "Repo named in the caption: tradesdontlie/tradingview-mcp — not verified Dec 5."
+  "audit_note": "Repo verified Dec 5: tradesdontlie/tradingview-mcp (7,373 stars, 2,940 forks, license NOASSERTION, 78 MCP tools). Uses undocumented TradingView APIs; Terms-of-Use caution in the README.",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 50,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (narration + Facebook auto-captions + screen recordings); duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Screen recordings only, no presenter: a Claude Code terminal/chat window and the TradingView Desktop chart.",
+   "Demo: type a plain-language prompt ('showcase') in Claude Code and the chart switches symbol and timeframe, adds indicators and draws levels on the chart.",
+   "On-screen: '// 01 — your chart', 'CHART LIVE', 'TradingView MCP by tradesdontlie · demo: @Tradesdontlie on X', 'Claude is driving'.",
+   "Breakout-stats table on screen: '413 hours analyzed, 88.1% continuation rate'; '100 bars of OHLCV — range of 100.6 pts, avg volume 896/bar'.",
+   "Pine Script section: Claude writes the script, compiles it and keeps fixing its own errors until it runs; narration says it 'even sets your price alerts.'",
+   "Narration: 'It's called TradingView MCP. It's free and over 7,000 people [have] started [using it]… it needs the TradingView desktop app and it's not made by TradingView. But it never places a trade. That stays with you.'",
+   "On-screen link: 'github.com/tradesdontlie/tradingview-mcp' in the '// 03 — the tool' frame. No replay-mode action was shown in the loops watched.",
+   "Comment 'chart' for the link (caption); the repo is named in the caption and shown on screen."
+  ],
+  "ai_brief": {
+   "task": "Let Claude Code drive your TradingView Desktop: switch symbols/timeframes, add indicators, draw levels, set alerts, and write/compile/debug Pine Script — without placing trades.",
+   "inputs": [
+    "TradingView Desktop app (paid subscription for real-time data)",
+    "Node.js 18+",
+    "Claude Code with MCP support",
+    "tradesdontlie/tradingview-mcp"
+   ],
+   "steps": [
+    "Clone the repo and run npm install.",
+    "Launch TradingView Desktop with the debug port (remote-debugging-port=9222) — the repo ships launch scripts per OS.",
+    "Add the MCP server to Claude Code's MCP config (~/.claude/.mcp.json).",
+    "Verify with tv_health_check, then ask Claude in plain language: switch symbol/timeframe, add indicators, draw levels, write Pine Script, set alerts."
+   ],
+   "key_values": {
+    "stars": "7,373 (Dec 2, 2026)",
+    "forks": "2,940",
+    "mcp_tools": 78,
+    "debug_port": 9222,
+    "duration_sec": 50
+   },
+   "claims": [
+    "'Over 7,000 people [have] started [using it]' — consistent with the ~7,373 stars on GitHub.",
+    "'88.1% continuation rate' over '413 hours analyzed' — a figure shown in the demo's own breakout-stats table, not an independent result."
+   ],
+   "entities": [
+    "Bhupesh Thukral (creator)",
+    "tradesdontlie (repo author)",
+    "TradingView MCP Bridge",
+    "TradingView (not affiliated)"
+   ],
+   "caveats": [
+    "License is NOASSERTION — not a standard open-source licence; check the repo's LICENSE before reusing code.",
+    "It uses undocumented internal TradingView APIs via the Electron debug interface — these can change or break without notice in any TradingView update; pin your TradingView Desktop version if stability matters.",
+    "README caution: programmatic consumption of TradingView data may conflict with TradingView's Terms of Use.",
+    "Real-time data needs a paid TradingView plan; the tool does not bypass any paywall.",
+    "No replay-mode action was shown in the video, though the caption lists replay practice."
+   ]
+  },
+  "references": [
+   {
+    "label": "GitHub — tradesdontlie/tradingview-mcp (README)",
+    "url": "https://github.com/tradesdontlie/tradingview-mcp",
+    "confirms": "7,373 stars, 2,940 forks, 97 commits, created Mar 29, 2026, license NOASSERTION; 78 MCP tools; requires TV Desktop + paid plan for real-time data; CDP on port 9222; never places trades; data stays local; undocumented-API and Terms-of-Use cautions."
+   }
+  ]
  },
  {
   "concept_key": "turn-a-simple-idea-into-a",
   "title": "Turn an idea into a backtested strategy (Vela)",
   "category": "Finance",
-  "summary": "Turn a simple idea into a backtested strategy, on Vela, the creator's next-gen charting platform. The caption is an ad for Vela — comment VELA for the link — and gives no detail about the strategy or the backtest.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
-  "links": [],
+  "summary": "Vela (LuxAlgo's charting platform) + Quant (its coding agent): turn a simple idea into a backtested strategy. The video is a ~3-minute demo of a real build: a 3-minute EMA-9 vs VWAP crossover (EMA 9 on close; session-anchored VWAP on OHLC4; EMA9 below VWAP → buy puts, above → buy calls; exit when a candle breaches EMA9). On screen: 'My biggest month ever, making $255,000 using my favorite strategy' with an October P&L screenshot of +$255,183.81 (Oct 1–30, 2026). In Vela, Quant builds the indicator from screenshots, converts it to a strategy, and adds a daily loss limit and chop filter. Backtest (narration only — the sign-in dialog covered the picture): first run 40% win rate, $2,800 drawdown; after optimisation 46% win rate, 62 trades, strongest candidate 1.5R stop / 3R target, 'only had 35 trades' since July. LuxAlgo's own YouTube demo of the same strategy says the optimised version was NOT profitable over a longer stretch — the October P&L is not the out-of-sample result. The link is gated behind commenting VELA.",
+  "creator": "LuxAlgo",
+  "published_date": "2026-11-14",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Vela — comment VELA on the Reel; creator sends the link",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1669230208327164/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
-   }
-  ],
-  "reel_count": 1,
-  "first_seen": "2026-12-03",
-  "last_seen": "2026-12-03"
- },
- {
-  "concept_key": "you-can-now-run-a-180b",
-  "title": "Magnitude: run a 180B model on a Mac mini",
-  "category": "AI",
-  "summary": "Magnitude runs big models on a Mac mini by keeping only the busy 'expert' sub-models in memory and pulling the rest from SSD when needed. Its own benchmarks: a 180B model at 56 tokens a second on a 48GB Mac mini, a 552B model at 14. No subscription, API key or internet once downloaded, and one-click connections to Claude Code, Codex and OpenCode. The speed figures are the project's own benchmarks, not independently checked.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
-  "links": [],
-  "reels": [
-   {
-    "permalink": "https://facebook.com/reel/2262472404329272/",
-    "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "LuxAlgo"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
   "last_seen": "2026-12-03",
-  "audit_note": "Repo not verified (Dec 5): no repo link in the caption."
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 170,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (narration + Facebook auto-captions + screen recording); duration estimated — signed-out player shows no duration; backtest figures are narration-only (sign-in dialog covered the picture)"
+  },
+  "bullets": [
+   "Opening clips: two men to camera (one in a cap), a TradingView-style chart, P&L screenshots, then a screen recording of Vela with 'Quant' and 'Trade' buttons.",
+   "The idea, stated in narration: 2 indicators, EMA and VWAP. EMA length 9, source close. VWAP anchor period session, source OHLC4.",
+   "Rules: EMA9 crosses below VWAP → buy puts; EMA9 crosses above VWAP → buy calls. Exit: if a candle breaches the EMA9 on the 3-minute timeframe, exit.",
+   "Examples shown: EMA9 about to cross under VWAP — buy puts, 'capture this entire downtrend'; EMA9 crossing above VWAP — buy calls, 'played out beautifully.'",
+   "On screen: 'My biggest month ever, making $255,000 using my favorite strategy', 'Account P&L +$255,183.81', 'Selected Range: 10/01/2026 - 10/30/2026', 'ONE SIMPLE STRATEGY 3 MINUTE TF'.",
+   "Quant build in Vela: click '+', add the screenshots, ask Quant to build an indicator that is 'literally just the 9 EMA and VWAP combined' — long when 9 EMA closes over VWAP, short when it closes back under — regular trading hours only (RTH); then convert it to a strategy and add a system around it, including a daily loss limit / chop filter for choppy days.",
+   "Backtest (narration only — the sign-in dialog covered the picture during this part): first run '40% win rate, $2,800 drawdown'; after optimisation '46% win rate now, 62 trades'; strongest balance candidate '1.5R stop, 3R target' (transcript garbled the stop as '1.5x8R'); 'Since July, it's only had 35 trades.'",
+   "Closing narration: '$255,000 in the month of October using one simple strategy on the three-minute time frame.'",
+   "No URL in the video itself; the caption says 'Comment VELA and we'll send you the link.'"
+  ],
+  "ai_brief": {
+   "task": "Turn a simple idea into a backtested strategy in Vela: describe it to Quant, get Pine Script, backtest it, and add risk controls — then validate on data you did not optimise on.",
+   "inputs": [
+    "Vela (LuxAlgo charting platform; Quant built in)",
+    "A simple idea with explicit rules (here: 3-min EMA-9 vs session VWAP crossover)",
+    "Screenshots of the idea (optional — Quant can build from them)"
+   ],
+   "steps": [
+    "State the idea and its rules: EMA 9 on close; session-anchored VWAP on OHLC4; EMA9 below VWAP → puts, above → calls; exit when a candle breaches EMA9 on the 3-minute timeframe.",
+    "In Vela, ask Quant to build the indicator from the rules (or from screenshots), RTH only.",
+    "Ask Quant to convert it to a strategy and add a system: daily loss limit, chop filter.",
+    "Backtest it; optimise (here: 40% → 46% win rate, 62 trades, 1.5R stop / 3R target).",
+    "Validate on unseen data before trusting it — the optimised version had only 35 trades since July and was not profitable over a longer stretch in LuxAlgo's own demo."
+   ],
+   "key_values": {
+    "timeframe": "3 minute",
+    "ema": "9, source close",
+    "vwap": "session-anchored, source OHLC4",
+    "oct_pnl": "+$255,183.81 (Oct 1-30, 2026, on screen)",
+    "backtest_first": "40% win rate, $2,800 drawdown",
+    "backtest_optimised": "46% win rate, 62 trades, 1.5R stop / 3R target",
+    "trades_since_july": 35,
+    "duration_sec": 170
+   },
+   "claims": [
+    "'$255,000 in the month of October' — the creator's P&L screenshot for Oct 1–30, 2026; not independently verified.",
+    "'Turn a simple idea into a backtested strategy' — demonstrated in the video; the backtest figures are narration only (the picture was covered)."
+   ],
+   "entities": [
+    "LuxAlgo (creator)",
+    "Vela (charting platform)",
+    "Quant (coding agent)",
+    "EMA-9 / VWAP crossover"
+   ],
+   "caveats": [
+    "The October P&L is one month, not the out-of-sample result: LuxAlgo's own YouTube demo of this exact strategy says the optimised version was NOT profitable over a longer stretch — in-sample vs out-of-sample is the step most backtests skip.",
+    "Two commenters make the same point: 'try a bunch of settings and pick the best ones is literally the trap' and 'run it on data you didn't fit it on.'",
+    "Backtest Loop (the auto-optimise loop) runs only on Ultimate ($119.99/mo) or Ultra ($229.99/mo); Free/Essential/Premium can plan but not execute. Free plan: 500 monthly Quant credits.",
+    "The 1.5R stop is as heard — the transcript garbled it as '1.5x8R'.",
+    "Ankit's standing rule: Reel strategies are hypotheses, not live signals — nothing here is backtested by us."
+   ]
+  },
+  "references": [
+   {
+    "label": "LuxAlgo — Quant 2.0: Backtest Loop Runs for Hours While You're Away",
+    "url": "https://www.luxalgo.com/blog/quant-2-backtest-loop/",
+    "confirms": "Vela is LuxAlgo's next-gen charting platform; Quant writes Pine Script, backtests, rewrites until targets are met, and validates on held-out data (part of the data is held out; the agent sees only pass/fail on it). Loop starts from the Quant chat at vela.luxalgo.com/chart."
+   },
+   {
+    "label": "YouTube (LuxAlgo) — An EMA Strategy That Makes $250K A Month? Let's Backtest It.",
+    "url": "https://www.youtube.com/watch?v=dPfo7ihwbvo",
+    "confirms": "Same 9 EMA + VWAP strategy on ES: optimised version (ADX 36, 60-min window, 1.5x ATR stop, 3R target) profitable on only 35 trades; over a longer stretch it was NOT profitable — the in-sample vs out-of-sample lesson. Income claims in the opening clip belong to the original creator and are not verified."
+   }
+  ]
+ },
+ {
+  "concept_key": "you-can-now-run-a-180b",
+  "title": "Magnitude: run a 180B model on a Mac mini",
+  "category": "AI",
+  "summary": "Magnitude: a free, open-source inference engine that runs big models on the hardware you already own by streaming mixture-of-experts weights from the SSD — identified as magnitudedev/magnitude (Apache 2.0, ~9,800 stars as of Dec 5, 2026). The video is a presenter-to-camera explanation with stock images — it does NOT show the Magnitude app, a terminal, a chat window, a live token counter or any model output. No model is named on screen or in narration, only 'a 180 billion parameter model' and 'a 552 billion one' on 'a Mac Mini with 48 gigs of memory', at 56 tokens a second (narration only). The models are identified by search: Qwen 3.8 Flash Next (180B total, 6B active per token, 66 GB) at 56 tok/s and DeepSeek V4.1 Flash (552B, 249 GB) at 14 tok/s, both on a Mac mini M5 Pro 48 GB — the makers' own benchmarks (decode speed, 64k context, speculative decoding on, 2-bit quant), with no independent confirmation. No subscription, API key, or internet once downloaded; one-click connect to Claude Code, Codex and OpenCode. The link is gated behind commenting LOCAL.",
+  "creator": "Sanskar Prajapati",
+  "published_date": "2026-11-29",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Magnitude — comment LOCAL on the Reel; creator sends the link",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/2262472404329272/",
+    "saved_date": "2026-12-03",
+    "creator": "Sanskar Prajapati"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-03",
+  "last_seen": "2026-12-03",
+  "audit_note": "Repo identified Dec 5: magnitudedev/magnitude (Apache 2.0). Speeds are the makers' own benchmarks, not independently confirmed.",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 53,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (narration + Facebook auto-captions + stock images); duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Presenter to camera in a bedroom/home setting, with stock images above him — a Mac mini photo, server-rack/data-centre cabling, a large '180B PARAMETERS' graphic. No app window is shown.",
+   "Narration: 'You can now run a 180B AI model on a Mac mini. It's called Magnitude, and it's free and open source. [It used to need] hardware that costs more than a car…'",
+   "The trick, as narrated: giant models are made of hundreds of small experts, but only a few work on each word — Magnitude keeps the busy ones in memory and pulls the rest from the SSD right when they're needed.",
+   "Speed is narration only, not shown on screen: 'it runs a 180 billion parameter model at 56 tokens a second. That's faster than you can read. It even runs a 552 billion one, slower, but it runs.'",
+   "No specific model name appears on screen or in narration — only 'a 180 billion parameter model' and 'a 552 billion one'; machine in narration: 'a Mac Mini with 48 gigs of memory.'",
+   "On-screen text: '180B PARAMETERS', 'AI model'. No URL in the video; narration says to comment 'local' for the link."
+  ],
+  "ai_brief": {
+   "task": "Run a 180B-class open model locally on an everyday Mac or PC with Magnitude, by streaming mixture-of-experts weights from the SSD.",
+   "inputs": [
+    "Magnitude (free, Apache 2.0; desktop app, CLI or Docker)",
+    "A Mac mini (48 GB) or a PC with an SSD",
+    "An open MoE model (e.g. Qwen 3.8 Flash Next 180B, 66 GB on disk)"
+   ],
+   "steps": [
+    "Download Magnitude and the model weights.",
+    "Magnitude profiles your hardware and tunes kernels for your chip on first launch.",
+    "Run the model: the busy experts stay in memory, the rest stream from the SSD as needed.",
+    "Connect it to Claude Code, Codex or OpenCode in one click (OpenAI-compatible API)."
+   ],
+   "key_values": {
+    "model_180b": "Qwen 3.8 Flash Next — 180B total, 6B active/token, 512 experts, 10/token, 66 GB (identified by search; not named in the video)",
+    "model_552b": "DeepSeek V4.1 Flash — 552B total, 249 GB (identified by search; not named in the video)",
+    "speed_180b": "56 tok/s on Mac mini M5 Pro 48 GB (makers' benchmark)",
+    "speed_552b": "14 tok/s on the same machine (makers' benchmark)",
+    "duration_sec": 53
+   },
+   "claims": [
+    "56 tokens a second for the 180B model and 14 for the 552B — the makers' own benchmarks; no independent confirmation.",
+    "'Faster than you can read' — the creator's phrasing."
+   ],
+   "entities": [
+    "Sanskar Prajapati (creator)",
+    "Magnitude (magnitudedev/magnitude)",
+    "Qwen 3.8 Flash Next",
+    "DeepSeek V4.1 Flash"
+   ],
+   "caveats": [
+    "The video shows NO Magnitude app running — no interface, terminal, token counter or model output; it is an explainer, not a demo.",
+    "No model is named in the video; the model names come from web search matching the figures.",
+    "The benchmark figures are decode speed at 2-bit quantisation, 64k context, speculative decoding on — real-world throughput will vary, and the wait before the first token is not included.",
+    "A dense 180B model cannot be accelerated this way — it needs all its weights at once; the trick only works for sparse MoE models where ~97% of the weights sit idle per token."
+   ]
+  },
+  "references": [
+   {
+    "label": "GitHub — magnitudedev/magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "confirms": "Open-source inference engine (Apache 2.0) that spreads models across GPU, RAM and SSD; free, no token costs, nothing leaves the machine; macOS, Linux, Windows (desktop app, CLI, Docker)."
+   },
+   {
+    "label": "AI News Way — Magnitude Runs 66GB AI Models From an SSD",
+    "url": "https://ainewsway.com/news/magnitude-runs-66gb-ai-models-from-an-ssd",
+    "confirms": "Qwen 3.8 Flash Next (180B, 10 of 512 experts per token, ~6B active) at 56 tok/s on a Mac mini M5 Pro 48 GB and DeepSeek V4.1 Flash (249 GB) at 14 tok/s — Magnitude's own benchmarks; ~7,600 GitHub stars (Nov 28)."
+   }
+  ]
  },
  {
   "concept_key": "claude-now-has-its-own-browser",
