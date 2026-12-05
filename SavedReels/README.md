@@ -4,26 +4,26 @@ A static dashboard of Ankit's Facebook saved Reels — watched, categorized, and
 rewritten in plain English. Live at
 https://apatel85.github.io/Dashboards/SavedReels/
 
-## Counts (refresh Nov 24, 2026)
+## Counts (refresh Dec 5, 2026 — v1.2.0)
 
-- **99 distinct Reels** saved Sep 28 – Nov 23, 2026, of 426 total saves on the account
-- **85 consolidated concepts** after merging repeats — 82 in the main tabs, 5 repos in Potential fake
-- **14 repeat saves merged** into shared concepts
-- **17 new concepts in the main tabs** (saved Nov 17–23, 2026); 2 more new concepts flagged in Potential fake
+- **170 distinct Reels** saved Sep 28 – Dec 5, 2026
+- **152 consolidated concepts** after merging repeats — 149 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
+- **18 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh)
+- **68 new concepts in the main tabs** (saved Nov 24 – Dec 5, 2026)
 
 Categories (re-derived from the caption/transcript text, not the rough
 keyword labels in the export):
 
-| Category | Reels |
-|---|---|
-| AI | 50 |
-| Finance | 21 |
-| Pets & Simba | 7 |
-| Education & Math | 6 |
-| Wellness | 2 |
-| Lifestyle | 2 |
-| Design & Web | 4 |
-| Other | 7 |
+| Category | Reels | Concepts |
+|---|---|---:|
+| AI | 79 | 71 |
+| Finance | 48 | 39 |
+| Pets & Simba | 10 | 10 |
+| Education & Math | 7 | 7 |
+| Wellness | 2 | 2 |
+| Lifestyle | 2 | 2 |
+| Design & Web | 11 | 11 |
+| Other | 11 | 10 |
 
 ## The concept_key rule (dedupe / consolidation)
 
@@ -38,7 +38,7 @@ keyword labels in the export):
 - Distinct Reels stay distinct. In the main list, same-concept duplicates
   never appear as separate rows.
 - The dedupe registry is `data/seen.json`: permalink →
-  `{first_seen_date, concept_key}`. Every one of the 99 permalinks is
+  `{first_seen_date, concept_key}`. Every one of the 170 permalinks is
   listed there and inside its concept's `reels` array in `data/reels.json`.
 
 Merges in this refresh (14 saves folded into 8 concepts):
@@ -52,6 +52,11 @@ Merges in this refresh (14 saves folded into 8 concepts):
 - `tradingagents` — 5 saves → 1 entry: 2026-10-10 (David Delaney), 2026-10-10 (David Delaney), 2026-10-11 (David Delaney), 2026-10-13 (Coding Simplified Space), 2026-10-21 (David Delaney)
 - `dont-forecast` — 2 saves → 1 entry: 2026-10-10 (Market Moves), 2026-10-12 (Market Moves)
 
+Merges in the Dec 5, 2026 refresh (v1.2.0):
+
+- `micron-pattern` — 4 saves → 1 entry (Nov 29 run's raw records, converted): 2026-11-27 ×4 (Unknown — see reel)
+- `harvey` — 3rd save added: 2026-12-01 sellBird Reel (same tool, renamed Harvey → sellBird Nov 2026); title updated to "Harvey / sellBird", summary notes the rename + AGPL-3.0. The Dec 5 batch's Level Radar Reel and 5-Claude-skills roundup were deliberately NOT merged into `vwap` / `hallmark` (different videos that happen to mention those names) — they are separate concepts `level-radar-key-levels` and `design-skills-roundup-5`, and `refresh.py` gained matching rules so future re-saves map to them.
+
 Note: the v1 dashboard kept the four "Trading Research Team in Claude Code"
 saves as separate rows because they were saved separately. v1.0.0 consolidates
 them (plus the TradingAgents repo Reel) under `tradingagents`, per the rule
@@ -61,10 +66,11 @@ is not a Reel and is not counted in the 99.
 
 ## What's New
 
-Definition (v1): items saved in the 7 days before the refresh date
-(Nov 24, 2026), i.e. `saved_date >= 2026-11-17`. They are marked NEW in the
+Definition (v1.2.0): items saved since the previous refresh date
+(Nov 24, 2026), i.e. `saved_date >= 2026-11-24`. They are marked NEW in the
 app, with first-seen date, category, and a 1–2 line summary each. The
 definition and the refresh date are stated in the What's New tab itself.
+(Definition v1.0.0/v1.1.0 was the 7 days before the refresh date.)
 
 ## Tabs
 
@@ -106,6 +112,10 @@ Reel names no repo to check — their cards carry a "repo not verified" note).
 - Main-tab counts after the audit: All 82, AI 40, Finance 15, What's New 17,
   Consolidated 7; Potential fake 5. The tab counts are also computed live
   from the data by the page script.
+- Main-tab counts after the Dec 5, 2026 refresh (v1.2.0): All 149, AI 68,
+  Finance 39, What's New 68, Consolidated 8; Potential fake 5. Finance
+  strategies grew 13 → 19 (Triple RSI, 80% value-area rule, 60/260 trend
+  rule, failed balance breakout, three-loss day rule, size-for-zero).
 
 ## Data sources
 

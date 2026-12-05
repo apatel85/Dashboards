@@ -1,5 +1,19 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-05 — v1.2.0 — Fix the Nov 29 format defect, add 71 new saves, rebuild the page
+
+- **User request:** "Fix it — convert the 18 and rebuild the dashboard" + "also analyze the newest saved vid and update it" (approved Dec 5, 2026, after the Nov 29 run's defect report).
+- **What changed:**
+  - `data/reels.json` — the 18 raw Nov 29 records converted into **15 concept records** (Micron 4→1, hand-written summaries from captions) and the **53 Dec 1–5 saves** fetched Dec 5 added as **52 new concepts** + 1 merge (sellBird Reel → existing `harvey` concept, now 3 saves, title/summary updated for the rename). Totals: **170 Reels / 152 concepts**; 0 raw records left. Newest save: Dec 5 08:00, at-home grooming Part 5 (Lexi.Luna), with a Simba note — your Oneisall LM6's longest guard is 18mm, so her 22mm leg guard isn't in your kit; the 13mm body pass is.
+  - `data/seen.json` — 170 permalinks; mapper audit over all 71 Dec 5 additions: 0 mismatches between the mapper key and the stored `concept_key`.
+  - `data/refresh-log.json` — Dec 5 entry appended (fetched 60, new 71, consolidated 4).
+  - `index.html` — rebuilt from the data by `~/workspace/savedreels/rebuild.py`: embedded JSON identical to `data/reels.json`; What's New cutoff moved to 2026-11-24 (68 concepts); tab counts All 149, AI 68, Finance 39, What's New 68, Consolidated 8, Potential fake 5; category cards re-derived (AI 79/71, Finance 48/39, Pets & Simba 10/10, Design & Web 11/11, Other 11/10, Education & Math 7/7); Finance strategies 13→19 (Triple RSI, 80% value-area rule, 60/260 trend rule, failed balance breakout, three-loss day rule, size-for-zero); Harvey line updated to three saves.
+  - `refresh.py` (in `~/workspace/facebook-saved/`, not in the repo) — **root-cause fix**: new items are now grouped by `concept_key` and written as concept records via `apply_new_items()` (excerpt summaries, max 300 chars), merging into existing concepts when the key exists; `reel_record()` removed; bootstrap uses the same merge; new rules `micron-pattern`, `level-radar-key-levels`, `design-skills-roundup-5`, and `harvey` gains `sellbird`. Verified: live `--dry-run` `fetched=100 new=0`; simulated-new test in `/tmp` (Micron repeat + brand-new caption) `new=2 consolidated=1`, Micron 4→5, 0 raw records, re-run `new=0`. Spec updated in `WEEKLY-REFRESH.md` (§3–§4, §7, §9).
+  - `README.md` — counts, category table, What's New definition, merges list, v1.2.0 tab counts.
+  - `rebuild.py` (local, not in the repo) — new script that re-embeds `reels.json` and refreshes version/date/cutoff/tab counts/category cards; takes `--version/--date/--prev-refresh/--cutoff` for future runs.
+- **Verification status:** builder's own checks (embedded JSON == file, `node --check` on page JS, tab counts re-derived); an independent verifier re-derived counts from the primary sources before push (see commit message / parent report). Phone check by Ankit is the final gate — layout at 390px still not verified on a real device (6 tabs now wrap).
+- **Still open:** the Sunday/Tuesday cron bodies still say "data-only push" — the rebuild + push of `index.html` after a run with `new > 0` is a manual step until Ankit approves adding it to the crons (proposed Dec 5, 2026).
+
 ## 2026-11-24 — v1.1.0 — SavedReels: repo audit applied — Potential fake tab, limitations stated
 
 - **User request:** apply the Nov 24 repo audit (45 items) to the live
