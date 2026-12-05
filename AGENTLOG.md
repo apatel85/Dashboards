@@ -12,3 +12,8 @@
 - **Change:** `gate.js` PIN_HASH updated to the SHA-256 of the new PIN (no plaintext PIN anywhere in the repo). All 36 gated pages now unlock with the new PIN; session behavior unchanged (one entry per tab unlocks all gated apps).
 - **Notes:** Temporary, deliberately weak PIN — Ankit will change it via the admin portal (in build). The PIN remains a curtain, not a lock.
 - **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
+
+## 2026-12-05 — Restored PIN gate tags on SavedReels + WeeklyStatDashboard
+- **Found:** During the PinAdmin enumeration (Dec 5), both pages were found with no gate.js tag — lost in rebuilds (WeeklyStatDashboard Dec 2, SavedReels Dec 5), so both were ungated on live.
+- **Change:** Re-inserted `<script src="/Dashboards/gate.js"></script>` as the first line in `<head>` of SavedReels/index.html and WeeklyStatDashboard/index.html (same placement as every other gated page). No other content touched.
+- **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
