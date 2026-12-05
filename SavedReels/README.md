@@ -4,6 +4,34 @@ A static dashboard of Ankit's Facebook saved Reels — watched, categorized, and
 rewritten in plain English. Live at
 https://apatel85.github.io/Dashboards/SavedReels/
 
+## Video-level analysis (from v1.2.1, Dec 5, 2026)
+
+One concept so far is analyzed from the actual video, not just its
+caption: `new-series-part-5-at-home` (Dec 5 grooming Part 5 — browser
+watch: 18 seconds, music only, no narration, on-screen text + visuals;
+no video file URL could be extracted from Facebook, so there is no
+transcript — the analysis is the on-screen text and what the video
+shows). Its record carries the new fields below; all other concepts
+are still caption-level until backfilled.
+
+New fields per concept (only on video-level records):
+- `analysis_level`: `"video"` | `"caption"`
+- `video`: `{duration_sec, analyzed_at, method}`
+- `bullets`: ordered list — what the video actually shows and says
+  ("In the video" on the card)
+- `ai_brief`: `{task, inputs, steps, key_values, claims, entities,
+  caveats}` — rendered in a collapsed "For an AI agent" block, so
+  another agent can follow the video without re-watching it
+- `links`: `{label, url, source, status}` — links from the video or
+  notes; `status: dm-only` where the creator gates the link behind a
+  comment keyword (the card says so instead of guessing a URL)
+- `references`: `{label, url, confirms}` — things the video mentions,
+  identified by web search, each saying what it confirms
+
+Search covers bullets + AI-brief task/steps/entities, not just titles
+and summaries. Full pipeline spec:
+`~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
+
 ## Counts (refresh Dec 5, 2026 — v1.2.0)
 
 - **170 distinct Reels** saved Sep 28 – Dec 5, 2026
