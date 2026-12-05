@@ -6,3 +6,9 @@
 - **Excluded:** SelectedWork (portfolio, stays open per Ankit's pick); TradeDesk, PLDashboard, CricMaxConnect, WagWise (already gated by Supabase Auth).
 - **Notes:** The PIN is a curtain, not a lock — a 6-digit hash is brute-forceable and the gate is client-side only. It keeps casual visitors out; it does not protect sensitive data.
 - **Verification:** Live curl checks run after push — see main-chat report Nov 24, 2026.
+
+## 2026-12-05 — Shared PIN changed (temporary)
+- **Request:** Ankit asked to change the shared PIN for now (Dec 5).
+- **Change:** `gate.js` PIN_HASH updated to the SHA-256 of the new PIN (no plaintext PIN anywhere in the repo). All 36 gated pages now unlock with the new PIN; session behavior unchanged (one entry per tab unlocks all gated apps).
+- **Notes:** Temporary, deliberately weak PIN — Ankit will change it via the admin portal (in build). The PIN remains a curtain, not a lock.
+- **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
