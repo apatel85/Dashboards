@@ -23,3 +23,7 @@
 - **Change:** `gate.js` replaced with a no-op stub (no prompt, pages load normally). No other file touched; the PIN itself is unchanged and the previous gate.js will be restored by a scheduled job at ~13:02 ET.
 - **Notes:** GitHub Pages may serve the cached real gate.js for up to ~10 minutes after this push.
 - **Verification:** Live checks run after push — see main-chat report Dec 5, 2026.
+
+## 2026-12-05 — PIN gate re-enabled after 1-hour disable
+
+The temporary gate.js stub (commit ea4f6ca, ~12:01 ET) was replaced with the previous gate.js (commit e5e9867). The PIN itself never changed.
