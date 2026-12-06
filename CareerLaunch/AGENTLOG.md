@@ -1,5 +1,10 @@
 # CareerLaunch — AGENTLOG
 
+## 2026-12-06 — v1.2.1 — SELECTED WORK LINK ON CLOUDFLARE
+- **Ankit's request:** "Yes, update them" (point links at the new Cloudflare addresses, keep GitHub working).
+- **What changed:** The three Selected Work links (Proof textarea, resume line, SAMPLE profile) now point to the public Cloudflare page https://apatel-public.pages.dev/Dashboards/SelectedWork/, which stays open to anyone and keeps working if the repo goes private. No other change; storage key stays v2.
+- **Verification status:** Local checks: 3 links changed, gate.js intact. Live check after publish.
+
 ## 2026-11-30 — v1.2.0 — SENIOR MANAGER + VP ROLES
 - **Ankit's request:** "Don't limit the jobs to Director Level, If senior Manager or Executive that can meet the criteria, consider those as well."
 - **What changed:** Second Researched roles card with 10 Senior Manager / VP roles at 10 new companies (same research date, Nov 30, 2026), each with requirements, fit, gap and "Can the gap be closed?" — plus pipeline entries 11–20 as Saved. Best fits: Dun & Bradstreet Sr Mgr Compliance Monitoring & Analytics (Florham Park NJ hybrid, $113.9–191.4k — salary from mirrors, verify on Lever), Eisai Sr Mgr Commercial Data Investigation (Nutley NJ hybrid, $141.3–185.4k), Jerry.ai Sr Mgr BizOps & Analytics (remote, $200–230k + equity), BNY VP AI Strategy Lead (NYC; salary not in posting, Glassdoor VP total $153–234k; posted Sep 10 — verify still open). VP roles are flagged as title stretches; weakest fits (Justworks: 4 yrs managing engineers required; Arch: 7 yrs P&C insurance + Unqork + Snowflake must-haves) are stated plainly. Nothing applied — research only. Storage key stays v2.
