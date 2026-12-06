@@ -368,6 +368,28 @@ void main() {
       expect(accepted, 1);
     });
 
+    testWidgets('legal: agree and Continue stay on screen on a small phone', (
+      t,
+    ) async {
+      size(t, const Size(320, 480));
+      t.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await t.pumpWidget(
+        host(LegalAcceptPage(onAccept: () async {}, load: (d) async => '')),
+      );
+      await t.pumpAndSettle();
+      // No scrolling: both controls are hit-testable as soon as the page opens.
+      expect(
+        find.byKey(const Key('legal-agree')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('legal-continue')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('the app asks for agreement once, then opens normally', (
       t,
     ) async {

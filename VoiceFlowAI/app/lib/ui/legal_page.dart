@@ -148,72 +148,87 @@ class _LegalAcceptPageState extends State<LegalAcceptPage> {
       onPressed: () => openLegal(context, d, load: widget.load),
       child: Text(legalTitle(t, d)),
     );
+    final agree = CheckboxListTile(
+      key: const Key('legal-agree'),
+      contentPadding: EdgeInsets.zero,
+      controlAffinity: ListTileControlAffinity.leading,
+      value: _agree,
+      onChanged: (v) => setState(() => _agree = v ?? false),
+      title: Text(t.legalAgree),
+    );
+    final go = SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        key: const Key('legal-continue'),
+        onPressed: !_agree || _saving
+            ? null
+            : () async {
+                setState(() => _saving = true);
+                await widget.onAccept();
+                if (mounted) setState(() => _saving = false);
+              },
+        child: Text(t.legalContinue),
+      ),
+    );
+    // The agreement and Continue stay pinned at the bottom so they are always on screen,
+    // even on a small phone or at large text sizes; only the summary scrolls.
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(t.legalAcceptTitle, style: text.headlineSmall),
-                      const SizedBox(height: 12),
-                      for (final p in [
-                        t.legalPoint1,
-                        t.legalPoint2,
-                        t.legalPoint3,
-                        t.legalPoint4,
-                      ])
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text('•  '),
-                              Expanded(child: Text(p)),
-                            ],
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(t.legalAcceptTitle, style: text.headlineSmall),
+                        const SizedBox(height: 12),
+                        for (final p in [
+                          t.legalPoint1,
+                          t.legalPoint2,
+                          t.legalPoint3,
+                          t.legalPoint4,
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text('•  '),
+                                Expanded(child: Text(p)),
+                              ],
+                            ),
                           ),
+                        Wrap(
+                          spacing: 4,
+                          children: [
+                            link(LegalDoc.terms),
+                            link(LegalDoc.privacy),
+                            link(LegalDoc.disclaimers),
+                          ],
                         ),
-                      Wrap(
-                        spacing: 4,
-                        children: [
-                          link(LegalDoc.terms),
-                          link(LegalDoc.privacy),
-                          link(LegalDoc.disclaimers),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      CheckboxListTile(
-                        key: const Key('legal-agree'),
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        value: _agree,
-                        onChanged: (v) => setState(() => _agree = v ?? false),
-                        title: Text(t.legalAgree),
-                      ),
-                      const SizedBox(height: 8),
-                      FilledButton(
-                        key: const Key('legal-continue'),
-                        onPressed: !_agree || _saving
-                            ? null
-                            : () async {
-                                setState(() => _saving = true);
-                                await widget.onAccept();
-                                if (mounted) setState(() => _saving = false);
-                              },
-                        child: Text(t.legalContinue),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [agree, const SizedBox(height: 8), go],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
