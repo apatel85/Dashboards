@@ -248,7 +248,7 @@ input.inline{min-height:36px;padding:6px 8px}
 <section class="screen" id="scr-10"></section>
 <section class="screen" id="scr-11"></section>
 <footer>
-  <p>Skill Library Builder — a working rebuild of the Skill Library redesign (Nov 11, 2026, 62-row Excel review). Starts completely blank; everything you see is either typed by you or from a template or import you chose. Guided tour with sample data: <a href="https://apatel85.github.io/Dashboards/SkillLibrary/">Skill Library — Redesign Demo</a>. Demo builder: not the live app. Never touches the live Quixera app.</p>
+  <p>Skill Library Builder — a working rebuild of the Skill Library redesign (Nov 11, 2026, 62-row Excel review). Starts completely blank; everything you see is either typed by you or from a template or import you chose. Guided tour with sample data: <a href="/Dashboards/SkillLibrary/">Skill Library — Redesign Demo</a>. Demo builder: not the live app. Never touches the live Quixera app.</p>
 </footer>
 </main>
 <div id="keysModal" class="modal">
@@ -548,7 +548,7 @@ function renderStart(){
   '<li><b>Build a program</b> — pick a library, pick the stage, and choose the sub-skills for the programme. Classes come next; they are not in this version.</li>'+
   '<li><b>Set up pathways</b> — one pathway per sport in Academy settings: levels, age groups, cut-off date, and moving-up rules.</li>'+
   '<li><b>Coach view</b> — switch to Coach at the top to see the library the way a coach sees it on their phone, and suggest changes.</li></ul>'+
-  '<p><a href="https://apatel85.github.io/Dashboards/SkillLibrary/" target="_blank" rel="noopener">See the guided tour with sample data ›</a> <span class="small muted">(the canned mockup — it shows the finished shape with example data; this builder starts blank)</span></p></div>'+
+  '<p><a href="/Dashboards/SkillLibrary/" target="_blank" rel="noopener">See the guided tour with sample data ›</a> <span class="small muted">(the canned mockup — it shows the finished shape with example data; this builder starts blank)</span></p></div>'+
   (hasLibs?'<div class="card"><h3>Your libraries</h3>'+state.libraries.map(function(l){return '<p><button class="ghost" onclick="openLibrary(\''+l.id+'\')">'+esc(l.name)+'</button> <span class="small muted">'+esc(l.sport)+' · '+countSubs(l)+' sub-skills · '+(l.published?"Published v"+l.version:"Draft")+'</span></p>'}).join("")+'</div>':"");
 }
 function startTemplate(sport){

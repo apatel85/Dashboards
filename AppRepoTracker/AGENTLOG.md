@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-06 — v1.0.14 — App links made host-free
+- Request: Ankit — "Yes, commit it" (fix the app links so they work on both GitHub Pages and Cloudflare, ahead of the Cloudflare move).
+- Change: all 40 app links changed from https://apatel85.github.io/Dashboards/<App>/ to root-relative /Dashboards/<App>/ (title link and Open button for 20 entries). Nothing else changed. SimbaTelemetry/ link points to a folder that is not in this repo (already broken before this change).
+- Verification: file compared to the previous version with only the href prefix swapped (identical); every target folder except SimbaTelemetry/ exists. Live check after deploy pending.
+
 ## 2026-11-12 — v1.0.13 — UX Design Skill entry updated to v1.1.0
 - Request: push the updated ux-design skill (Navigation N1–N12) to GitHub as v1.1.0 and update the tracker (Ankit, App Sprints chat, 2026-11-12).
 - Change: "UX Design Skill" entry updated from v1.0.0 to v1.1.0 (Updated 2026-11-12); description now notes the Navigation section is the N1–N12 decision from the Nov 12 navigation debate; source line updated to v1.1.0.
