@@ -160,13 +160,28 @@ class OnboardingController extends ChangeNotifier {
       model = ModelUiState.paused;
     } on ModelIntegrityException {
       model = ModelUiState.integrity;
-    } catch (_) {
+    } catch (e) {
+      // Shown to the person as "did not finish"; the cause goes to the device log for support.
+      debugPrint('VoiceFlow: model download failed: $e');
       model = ModelUiState.failed;
     }
     notifyListeners();
   }
 
   void pause() => _cancel?.cancelled = true;
+
+  /// The model may have been installed outside this screen (an earlier run, or another part of
+  /// the app): show it as done instead of offering the download again.
+  void recheckModel() {
+    final busy =
+        model == ModelUiState.downloading ||
+        model == ModelUiState.verifying ||
+        model == ModelUiState.extracting;
+    if (!busy && model != ModelUiState.installed && installer.installed) {
+      model = ModelUiState.installed;
+      notifyListeners();
+    }
+  }
 
   void finish() {
     _stopMeter();

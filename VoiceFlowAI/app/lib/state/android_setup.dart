@@ -86,6 +86,7 @@ class AndroidSetupController extends ChangeNotifier {
     overlayOk = await platform.overlayGranted();
     accessOk = await platform.accessibilityEnabled();
     bubbleOn = await platform.bubbleRunning();
+    _model.recheckModel();
     notifyListeners();
   }
 

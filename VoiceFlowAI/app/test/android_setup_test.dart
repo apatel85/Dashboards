@@ -72,6 +72,29 @@ void main() {
     c.dispose();
   });
 
+  test(
+    'a model installed outside the screen shows as done on resume',
+    () async {
+      final inst = FakeInstaller();
+      final c = AndroidSetupController(
+        platform: FakePlatform()
+          ..mic = true
+          ..overlay = true
+          ..access = true,
+        mic: FakeMic(),
+        installer: inst,
+      );
+      await c.refresh();
+      expect(c.current, SetupStep.model);
+      inst.installed = true; // e.g. an earlier run finished the download
+      await c.refresh(); // the app resumed
+      expect(c.modelOk, true);
+      expect(c.current, SetupStep.bubble);
+      expect(inst.calls, 0);
+      c.dispose();
+    },
+  );
+
   test('allowMic asks the OS then re-reads the grant', () async {
     final p = FakePlatform();
     final mic = FakeMic()..allow = false;

@@ -75,7 +75,7 @@ for i in $(seq 1 100); do
   if has 'did not finish|failed its safety check'; then break; fi
   sleep 4
 done
-if [ $DL -eq 1 ]; then ok "real in-app model download works (network + SHA-256 + unpack)"; else bad "real model download"; shownodes; adb logcat -d '*:E' | grep -iE "socket|permission|UnknownHost|dev.voiceflow" | tail -8; fi
+if [ $DL -eq 1 ]; then ok "real in-app model download works (network + SHA-256 + unpack)"; else bad "real model download"; shownodes; adb logcat -d flutter:I '*:S' | grep -i "model download failed" | tail -3; adb logcat -d '*:E' | grep -iE "socket|UnknownHost|dev.voiceflow" | tail -8; fi
 
 # --- model: pushed by CI, installed by the e2e seam (only used if the real download failed)
 MD=/sdcard/Download/vf-model
@@ -99,7 +99,10 @@ ID=$(grep -o '"id": *"[^"]*"' "$ROOT/VoiceFlowAI/app/assets/models.json" | head 
 if [ $DL -eq 1 ]; then ok "model present from the real download"; else adb logcat -d E2E:I '*:S' | grep -q MODEL_INSTALLED && ok "model installed (test seam fallback)" || bad "model install"; fi
 
 echo "== setup page: OS-backed ticks, then the Show button starts the floating service"
+# Leave and come back so the page re-reads its state (a plain am start reuses the open screen).
+adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
+[ $DL -eq 1 ] || { has 'done.{1,8}Download the speech model' && ok "setup page sees the installed model after resume" || { bad "setup page did not see the installed model"; shownodes; }; }
 has 'done.{1,8}Allow the microphone' && ok "mic step detected as done" || { bad "mic step"; shownodes; }
 has 'done.{1,8}Allow the floating button' && ok "overlay permission detected as done" || { bad "overlay step"; shownodes; }
 has 'done.{1,8}Turn on the typing service' && ok "accessibility service detected as enabled" || { bad "accessibility step"; shownodes; }
