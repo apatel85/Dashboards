@@ -3,11 +3,14 @@ import 'dart:convert';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voiceflow_core/voiceflow_core.dart' show ModelSpec;
 
 import '../l10n/app_localizations.dart';
 import '../state/polish_config.dart';
 import '../state/polish_holder.dart';
 import '../state/settings_controller.dart';
+import '../state/voice_models_controller.dart';
+import 'legal_page.dart';
 
 /// Reads one settings file chosen by the user: (file name, text), or null if cancelled.
 typedef SettingsFilePicker = Future<(String, String)?> Function();
@@ -27,9 +30,23 @@ class SettingsPage extends StatefulWidget {
     this.polish,
     this.pick = pickSettingsFile,
     this.copyToClipboard = _copy,
+    this.models,
+    this.onVoiceSetup,
+    this.onDeleteVoiceRecordings,
+    this.onDictionary,
   });
   final SettingsController controller;
   final PolishHolder? polish;
+
+  /// Speech models (Voice and accuracy card). Null hides the model rows.
+  final VoiceModelsController? models;
+
+  /// Opens the quick voice setup. Null hides the button.
+  final VoidCallback? onVoiceSetup;
+  final Future<void> Function()? onDeleteVoiceRecordings;
+
+  /// Opens the Dictionary page (phones, where it is not in the bottom bar).
+  final VoidCallback? onDictionary;
   final SettingsFilePicker pick;
   final Future<void> Function(String) copyToClipboard;
 
@@ -166,6 +183,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 onChanged: c.setSounds,
               ),
             ]),
+            _voiceCard(context, t),
             _card(context, t.setCloudTitle, [
               Text(t.setCloudBody),
               const SizedBox(height: 8),
@@ -310,7 +328,14 @@ class _SettingsPageState extends State<SettingsPage> {
                 onChanged: (v) => v == null ? null : c.setAiLength(v),
               ),
             ]),
-            _card(context, t.setPrivacyTitle, [Text(t.setPrivacyBody)]),
+            _card(context, t.setPrivacyTitle, [
+              Text(t.setPrivacyBody),
+              TextButton(
+                key: const Key('set-privacy-notice'),
+                onPressed: () => openLegal(context, LegalDoc.privacy),
+                child: Text(t.legalPrivacy),
+              ),
+            ]),
             _card(context, t.setBackupTitle, [
               Text(t.setBackupBody),
               const SizedBox(height: 8),
@@ -336,6 +361,17 @@ class _SettingsPageState extends State<SettingsPage> {
             ]),
             _card(context, t.setAboutTitle, [
               Text(t.setVersion(kAppVersion), key: const Key('set-version')),
+              Wrap(
+                spacing: 4,
+                children: [
+                  for (final d in LegalDoc.values)
+                    TextButton(
+                      key: Key('set-legal-${d.name}'),
+                      onPressed: () => openLegal(context, d),
+                      child: Text(legalTitle(t, d)),
+                    ),
+                ],
+              ),
               TextButton(
                 onPressed: () => showLicensePage(
                   context: context,
@@ -349,6 +385,176 @@ class _SettingsPageState extends State<SettingsPage> {
         );
       },
     );
+  }
+
+  Widget _voiceCard(BuildContext context, AppLocalizations t) {
+    final s = widget.controller.settings;
+    final m = widget.models;
+    final acc = s.voiceSetupAccuracy;
+    return ListenableBuilder(
+      listenable: m ?? widget.controller,
+      builder: (context, _) => _card(context, t.setVoiceTitle, [
+        Text(t.setVoiceBody),
+        const SizedBox(height: 8),
+        Text(
+          s.voiceSetupDone && acc != null
+              ? t.setVoiceScore((acc * 100).round())
+              : t.setVoiceNotDone,
+          key: const Key('set-voice-score'),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (widget.onVoiceSetup != null)
+              FilledButton.tonal(
+                key: const Key('set-voice-setup'),
+                onPressed: widget.onVoiceSetup,
+                child: Text(s.voiceSetupDone ? t.setVoiceRedo : t.vsOpen),
+              ),
+            if (widget.onDictionary != null)
+              OutlinedButton(
+                key: const Key('set-dictionary'),
+                onPressed: widget.onDictionary,
+                child: Text(t.navDictionary),
+              ),
+            if (widget.onDeleteVoiceRecordings != null && s.voiceSetupDone)
+              TextButton(
+                key: const Key('set-voice-delete'),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  await widget.onDeleteVoiceRecordings!();
+                  messenger.showSnackBar(
+                    SnackBar(content: Text(t.vsRecordingsDeleted)),
+                  );
+                },
+                child: Text(t.vsDeleteRecordings),
+              ),
+          ],
+        ),
+        if (m != null) ...[
+          const SizedBox(height: 16),
+          Text(t.setModelTitle, style: Theme.of(context).textTheme.labelLarge),
+          for (final spec in m.specs) _modelRow(context, t, m, spec),
+        ],
+      ]),
+    );
+  }
+
+  Widget _modelRow(
+    BuildContext context,
+    AppLocalizations t,
+    VoiceModelsController m,
+    ModelSpec spec,
+  ) {
+    final active = m.activeId == spec.id;
+    final installed = m.installed(spec);
+    final busy = m.downloadingId == spec.id;
+    final small = Theme.of(context).textTheme.bodySmall;
+    return Padding(
+      key: Key('set-model-${spec.id}'),
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                active ? Icons.radio_button_checked : Icons.radio_button_off,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  spec.label.isEmpty ? spec.id : spec.label,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              if (active) Text(t.setModelInUse, style: small),
+            ],
+          ),
+          if (spec.note.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(left: 28),
+              child: Text(spec.note, style: small),
+            ),
+          Padding(
+            padding: const EdgeInsets.only(left: 20),
+            child: Wrap(
+              spacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (busy) ...[
+                  SizedBox(
+                    width: 160,
+                    child: LinearProgressIndicator(
+                      value: m.percent > 0 ? m.percent / 100 : null,
+                    ),
+                  ),
+                  Text(' ${m.percent}%  '),
+                  TextButton(onPressed: m.cancel, child: Text(t.onbPause)),
+                ] else if (!installed)
+                  TextButton(
+                    key: Key('set-model-download-${spec.id}'),
+                    onPressed: m.downloadingId == null
+                        ? () => m.download(spec, useWhenDone: true)
+                        : null,
+                    child: Text(t.setModelDownload(spec.sizeMb)),
+                  )
+                else if (!active)
+                  TextButton(
+                    key: Key('set-model-use-${spec.id}'),
+                    onPressed: () => m.use(spec),
+                    child: Text(t.setModelUse),
+                  ),
+                if (installed && !m.isStandard(spec) && !busy)
+                  TextButton(
+                    key: Key('set-model-remove-${spec.id}'),
+                    onPressed: () => _confirmRemove(context, t, m, spec),
+                    child: Text(t.setModelRemove),
+                  ),
+              ],
+            ),
+          ),
+          if (m.errorFor == spec.id)
+            Padding(
+              padding: const EdgeInsets.only(left: 28),
+              child: Text(
+                m.error == 'integrity' ? t.onbModelIntegrity : t.onbModelFailed,
+                style: small,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmRemove(
+    BuildContext context,
+    AppLocalizations t,
+    VoiceModelsController m,
+    ModelSpec spec,
+  ) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t.setModelRemoveTitle),
+        content: Text(t.setModelRemoveBody(spec.sizeMb)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(t.setCancel),
+          ),
+          FilledButton(
+            key: const Key('set-model-remove-confirm'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(t.setModelRemove),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await m.remove(spec);
   }
 
   Widget _card(BuildContext context, String title, List<Widget> children) =>

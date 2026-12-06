@@ -925,7 +925,7 @@ abstract class AppLocalizations {
   /// No description provided for @setConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'When this is on, the text you dictate (never your voice) is sent to a function run for this app, which passes it to an AI service (Google Gemini\'s free tier, with backups) and returns a tidier version. The service sees your words. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.'**
+  /// **'When this is on, the text you dictate (never your voice) is sent to a function run for this app (hosted by Supabase), which passes it to an AI service (Google Gemini\'s free tier, with Groq or OpenRouter as backups) and returns a tidier version. These services see your words, and Gemini\'s free tier may use them to improve Google\'s products. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.'**
   String get setConsentBody;
 
   /// No description provided for @setConsentAgree.
@@ -991,7 +991,7 @@ abstract class AppLocalizations {
   /// No description provided for @setPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Audio stays on this device and is never saved. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.'**
+  /// **'Audio from dictation stays on this device and is not saved. If you do the voice setup, its recordings are kept on this device until you delete them. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.'**
   String get setPrivacyBody;
 
   /// No description provided for @setGeneralTitle.
@@ -1257,6 +1257,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use \"{id}\" as the app id'**
   String stylePickUse(String id);
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get legalTerms;
+
+  /// No description provided for @legalPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Notice'**
+  String get legalPrivacy;
+
+  /// No description provided for @legalDisclaimers.
+  ///
+  /// In en, this message translates to:
+  /// **'Disclaimers'**
+  String get legalDisclaimers;
+
+  /// No description provided for @legalLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This document could not be opened. Reinstall the app if this keeps happening.'**
+  String get legalLoadFailed;
+
+  /// No description provided for @legalAcceptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get legalAcceptTitle;
+
+  /// No description provided for @legalPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation runs on this device. Your voice is never sent anywhere.'**
+  String get legalPoint1;
+
+  /// No description provided for @legalPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud polish is off until you turn it on. When on, your text (not audio) goes to an AI service to be tidied.'**
+  String get legalPoint2;
+
+  /// No description provided for @legalPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can mishear words, names and numbers. Read the text before you send it.'**
+  String get legalPoint3;
+
+  /// No description provided for @legalPoint4.
+  ///
+  /// In en, this message translates to:
+  /// **'VoiceFlow is provided as is, without warranties. The documents below explain the details.'**
+  String get legalPoint4;
+
+  /// No description provided for @legalAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m 18 or older and I agree to the Terms of Use and the Privacy Notice'**
+  String get legalAgree;
+
+  /// No description provided for @legalContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get legalContinue;
+
+  /// No description provided for @vsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice setup'**
+  String get vsTitle;
+
+  /// No description provided for @vsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tune to my voice'**
+  String get vsOpen;
+
+  /// No description provided for @vsIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help VoiceFlow hear you better'**
+  String get vsIntroTitle;
+
+  /// No description provided for @vsIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Read up to 20 short sentences aloud, about 2 to 3 minutes. VoiceFlow checks how well it heard you, suggests spellings for words it gets wrong, and tells you if the more accurate speech model would help. You can stop after 5 sentences.'**
+  String get vsIntroBody;
+
+  /// No description provided for @vsIntroPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings stay on this device. They are used only to score the setup and suggest fixes, are never uploaded, and you can delete them at any time in Settings.'**
+  String get vsIntroPrivacy;
+
+  /// No description provided for @vsConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to VoiceFlow recording my voice on this device for this setup'**
+  String get vsConsent;
+
+  /// No description provided for @vsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get vsStart;
+
+  /// No description provided for @vsNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get vsNotNow;
+
+  /// No description provided for @vsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence {n} of {total}'**
+  String vsProgress(int n, int total);
+
+  /// No description provided for @vsReadThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Record, read this in your normal voice, then tap Stop'**
+  String get vsReadThis;
+
+  /// No description provided for @vsRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get vsRecord;
+
+  /// No description provided for @vsStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get vsStop;
+
+  /// No description provided for @vsListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… it stops by itself after 15 seconds.'**
+  String get vsListening;
+
+  /// No description provided for @vsChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what VoiceFlow heard…'**
+  String get vsChecking;
+
+  /// No description provided for @vsErrorMic.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone could not start. Check that VoiceFlow may use it, then try again.'**
+  String get vsErrorMic;
+
+  /// No description provided for @vsErrorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'That was too short to check. Tap Record and read the whole sentence.'**
+  String get vsErrorShort;
+
+  /// No description provided for @vsErrorModel.
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model could not check that recording. Try again, or finish with the sentences you have.'**
+  String get vsErrorModel;
+
+  /// No description provided for @vsLastHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sentence, VoiceFlow heard: “{text}”'**
+  String vsLastHeard(String text);
+
+  /// No description provided for @vsSkipSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this sentence'**
+  String get vsSkipSentence;
+
+  /// No description provided for @vsFinishNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with {count} read'**
+  String vsFinishNow(int count);
+
+  /// No description provided for @vsComparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your recordings with the more accurate model. This can take a minute.'**
+  String get vsComparing;
+
+  /// No description provided for @vsResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'VoiceFlow heard {pct}% of your words right'**
+  String vsResultTitle(int pct);
+
+  /// No description provided for @vsResultGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s very good. The fixes below sort out the few words it missed.'**
+  String get vsResultGreat;
+
+  /// No description provided for @vsResultGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good. Keep the fixes below and it will get your usual words right.'**
+  String get vsResultGood;
+
+  /// No description provided for @vsResultLow.
+  ///
+  /// In en, this message translates to:
+  /// **'About one word in ten or more was wrong. The more accurate model and the fixes below should help.'**
+  String get vsResultLow;
+
+  /// No description provided for @vsCompareSwitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard model: {standard}%. More accurate model: {bigger}%. VoiceFlow now uses the more accurate model.'**
+  String vsCompareSwitched(int standard, int bigger);
+
+  /// No description provided for @vsCompareKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard model: {standard}%. More accurate model: {bigger}%. The standard model stays, as it did as well or better.'**
+  String vsCompareKept(int standard, int bigger);
+
+  /// No description provided for @vsFixesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word fixes'**
+  String get vsFixesTitle;
+
+  /// No description provided for @vsFixesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked fixes are applied every time you dictate. Change them later on the Dictionary page.'**
+  String get vsFixesBody;
+
+  /// No description provided for @vsFixLine.
+  ///
+  /// In en, this message translates to:
+  /// **'“{heard}” → {expected}'**
+  String vsFixLine(String heard, String expected);
+
+  /// No description provided for @vsFixCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Unticked: these are everyday words, so this fix could change other sentences.'**
+  String get vsFixCheck;
+
+  /// No description provided for @vsTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your dictionary'**
+  String get vsTermsTitle;
+
+  /// No description provided for @vsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and finish'**
+  String get vsSave;
+
+  /// No description provided for @vsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice setup saved'**
+  String get vsSaved;
+
+  /// No description provided for @vsDeleteRecordings.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my recordings'**
+  String get vsDeleteRecordings;
+
+  /// No description provided for @vsRecordingsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice setup recordings deleted'**
+  String get vsRecordingsDeleted;
+
+  /// No description provided for @vsBiggerSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'The more accurate model should help'**
+  String get vsBiggerSuggested;
+
+  /// No description provided for @vsBiggerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the more accurate model'**
+  String get vsBiggerOptional;
+
+  /// No description provided for @vsBiggerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-time download of {size} MB. VoiceFlow re-checks your recordings with it and only switches if it hears you better. Each dictation takes a little longer to finish.'**
+  String vsBiggerBody(int size);
+
+  /// No description provided for @vsDownloadBigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Download it'**
+  String get vsDownloadBigger;
+
+  /// No description provided for @vsCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my recordings with it'**
+  String get vsCompare;
+
+  /// No description provided for @dictIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach VoiceFlow your names, terms and the words it keeps getting wrong.'**
+  String get dictIntro;
+
+  /// No description provided for @dictEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. The quick voice setup can fill this in for you in about 2 minutes.'**
+  String get dictEmpty;
+
+  /// No description provided for @dictWordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your words'**
+  String get dictWordsTitle;
+
+  /// No description provided for @dictWordsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Names and terms spelled your way, like Supabase or ChatGPT.'**
+  String get dictWordsBody;
+
+  /// No description provided for @dictWordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Word or name'**
+  String get dictWordLabel;
+
+  /// No description provided for @dictAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get dictAdd;
+
+  /// No description provided for @dictNoWords.
+  ///
+  /// In en, this message translates to:
+  /// **'No words yet.'**
+  String get dictNoWords;
+
+  /// No description provided for @dictRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get dictRemove;
+
+  /// No description provided for @dictRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed “{item}”'**
+  String dictRemoved(String item);
+
+  /// No description provided for @dictFixesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word fixes'**
+  String get dictFixesTitle;
+
+  /// No description provided for @dictFixesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When VoiceFlow hears the first, it writes the second.'**
+  String get dictFixesBody;
+
+  /// No description provided for @dictHeardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'When it hears'**
+  String get dictHeardLabel;
+
+  /// No description provided for @dictWriteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get dictWriteLabel;
+
+  /// No description provided for @dictNoFixes.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixes yet.'**
+  String get dictNoFixes;
+
+  /// No description provided for @setVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice and accuracy'**
+  String get setVoiceTitle;
+
+  /// No description provided for @setVoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How well VoiceFlow hears you, and which speech model it uses.'**
+  String get setVoiceBody;
+
+  /// No description provided for @setVoiceScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Last voice setup: {pct}% of words heard right'**
+  String setVoiceScore(int pct);
+
+  /// No description provided for @setVoiceNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t done the voice setup yet. It takes 2 to 3 minutes and is optional.'**
+  String get setVoiceNotDone;
+
+  /// No description provided for @setVoiceRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo voice setup'**
+  String get setVoiceRedo;
+
+  /// No description provided for @setModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech model'**
+  String get setModelTitle;
+
+  /// No description provided for @setModelInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get setModelInUse;
+
+  /// No description provided for @setModelUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this one'**
+  String get setModelUse;
+
+  /// No description provided for @setModelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ({size} MB)'**
+  String setModelDownload(int size);
+
+  /// No description provided for @setModelRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get setModelRemove;
+
+  /// No description provided for @setModelRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the more accurate model?'**
+  String get setModelRemoveTitle;
+
+  /// No description provided for @setModelRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This frees up space. VoiceFlow goes back to the standard model. You can download it again later ({size} MB).'**
+  String setModelRemoveBody(int size);
+
+  /// No description provided for @homeVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make VoiceFlow hear you better'**
+  String get homeVoiceTitle;
+
+  /// No description provided for @homeVoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a few sentences, about 2 to 3 minutes, and VoiceFlow learns the words it gets wrong for you. Optional.'**
+  String get homeVoiceBody;
+
+  /// No description provided for @homeVoiceDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get homeVoiceDismiss;
+
+  /// No description provided for @onbTuneVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tune to my voice (2 to 3 min)'**
+  String get onbTuneVoice;
+
+  /// No description provided for @packsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String packsRemoveTitle(String name);
+
+  /// No description provided for @packsRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The imported pack file is deleted from this device. To use it again, import the file again.'**
+  String get packsRemoveBody;
 }
 
 class _AppLocalizationsDelegate

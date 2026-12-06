@@ -42,6 +42,20 @@ class Settings {
   String promptFormat = 'auto';
   String aiLength = 'concise_first';
 
+  /// Speech model id from assets/models.json; empty = the standard model. Used only when that
+  /// model is downloaded.
+  String speechModelId = '';
+
+  /// Voice setup (optional): done or skipped, and the last accuracy measured (0..1, null = never).
+  bool voiceSetupDone = false;
+  double? voiceSetupAccuracy;
+
+  /// The person said "Not now" to the voice setup suggestion on Home (it stays in Settings).
+  bool voiceSetupDismissed = false;
+
+  /// Version of the Terms and Privacy Notice the person agreed to (0 = not yet).
+  int legalAcceptedVersion = 0;
+
   /// True only if the user opted in AND consented.
   bool get cloudActive => cloudPolish && cloudConsent;
 
@@ -70,6 +84,11 @@ class Settings {
         'corrections': corrections,
         'promptFormat': promptFormat,
         'aiLength': aiLength,
+        'speechModelId': speechModelId,
+        'voiceSetupDone': voiceSetupDone,
+        'voiceSetupAccuracy': voiceSetupAccuracy,
+        'voiceSetupDismissed': voiceSetupDismissed,
+        'legalAcceptedVersion': legalAcceptedVersion,
       };
 
   /// Export without secrets. There are none in Settings by design; history is
@@ -125,6 +144,11 @@ class Settings {
         Map<String, String>.from(j['corrections'] as Map? ?? const {});
     s.promptFormat = j['promptFormat'] as String? ?? s.promptFormat;
     s.aiLength = j['aiLength'] as String? ?? s.aiLength;
+    s.speechModelId = j['speechModelId'] as String? ?? '';
+    s.voiceSetupDone = j['voiceSetupDone'] as bool? ?? false;
+    s.voiceSetupAccuracy = (j['voiceSetupAccuracy'] as num?)?.toDouble();
+    s.voiceSetupDismissed = j['voiceSetupDismissed'] as bool? ?? false;
+    s.legalAcceptedVersion = j['legalAcceptedVersion'] as int? ?? 0;
     return s;
   }
 }

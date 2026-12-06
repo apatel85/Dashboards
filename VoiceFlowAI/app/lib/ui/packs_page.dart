@@ -168,7 +168,28 @@ class PacksPage extends StatelessWidget {
                 if (!store.isBundled(p.id))
                   TextButton(
                     key: Key('pack-remove-${p.id}'),
-                    onPressed: () => store.removeUserPack(p.id),
+                    onPressed: () async {
+                      // Removing deletes the imported file: ask first (it can't be undone here).
+                      final ok = await showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: Text(t.packsRemoveTitle(p.name)),
+                          content: Text(t.packsRemoveBody),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: Text(t.setCancel),
+                            ),
+                            FilledButton(
+                              key: const Key('pack-remove-confirm'),
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: Text(t.packsRemove),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (ok == true) await store.removeUserPack(p.id);
+                    },
                     child: Text(t.packsRemove),
                   ),
               ],

@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../state/app_controller.dart';
 import '../state/dictation_service.dart';
 import '../state/pack_store.dart';
+import '../state/settings_controller.dart';
 import 'pack_suggestion_bar.dart';
 import 'record_button.dart';
 import 'status_pill.dart';
@@ -17,10 +18,16 @@ class HomePage extends StatefulWidget {
     required this.controller,
     this.service,
     this.packStore,
+    this.settings,
+    this.onVoiceSetup,
   });
   final AppController controller;
   final DictationService? service;
   final PackStore? packStore;
+
+  /// For the one-time "tune to my voice" suggestion. Both null hides it.
+  final SettingsController? settings;
+  final VoidCallback? onVoiceSetup;
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -63,6 +70,50 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 16),
               if (widget.packStore != null)
                 PackSuggestionBar(store: widget.packStore!, controller: c),
+              if (widget.settings != null && widget.onVoiceSetup != null)
+                ListenableBuilder(
+                  listenable: widget.settings!,
+                  builder: (context, _) {
+                    final s = widget.settings!.settings;
+                    if (s.voiceSetupDone || s.voiceSetupDismissed) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Card(
+                        key: const Key('home-voice-card'),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(t.homeVoiceTitle, style: text.titleMedium),
+                              const SizedBox(height: 4),
+                              Text(t.homeVoiceBody),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                children: [
+                                  FilledButton.tonal(
+                                    key: const Key('home-voice-start'),
+                                    onPressed: widget.onVoiceSetup,
+                                    child: Text(t.vsOpen),
+                                  ),
+                                  TextButton(
+                                    key: const Key('home-voice-dismiss'),
+                                    onPressed:
+                                        widget.settings!.dismissVoiceSetup,
+                                    child: Text(t.homeVoiceDismiss),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               _Section(
                 title: t.homeStatusTitle,
                 child: Column(

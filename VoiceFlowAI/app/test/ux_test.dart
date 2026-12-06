@@ -205,7 +205,7 @@ void main() {
     expect(c.profile.id, isNot('business'));
   });
 
-  testWidgets('unbuilt pages say so honestly', (t) async {
+  testWidgets('a page whose parts are missing says so honestly', (t) async {
     size(t);
     final c = await makeController(t);
     await t.pumpWidget(host(AppShell(controller: c)));

@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:voiceflow_core/voiceflow_core.dart';
@@ -30,6 +28,10 @@ import 'state/polish_holder.dart';
 import 'state/settings_controller.dart';
 import 'state/history_file.dart';
 import 'state/settings_store.dart';
+import 'state/speech_models.dart';
+import 'state/voice_models_controller.dart';
+import 'state/voice_setup_controller.dart';
+import 'state/voice_tools.dart';
 
 // Keeps the keyboard's headless entrypoint (imeMain) in the compiled program;
 // without this import, release builds omit the library and the IME engine
@@ -49,12 +51,8 @@ Future<void> main(List<String> args) async {
     () => store.save(settings),
     userDir: Directory('${support.path}/packs'),
   );
-  final spec = ModelSpec.fromJson(
-    (jsonDecode(
-      await rootBundle.loadString('assets/models.json'),
-    ) as List).first,
-  );
-  final models = ModelManager(spec, Directory('${support.path}/models'));
+  final speechModels = await SpeechModels.load(support);
+  final models = speechModels.standard;
   if (Platform.isWindows &&
       SingleInstance.acquire(r'Local\VoiceFlowAI-SingleInstance') == null) {
     exit(0); // another VoiceFlow is already running in this session
@@ -85,19 +83,15 @@ Future<void> main(List<String> args) async {
 
   final engine = SherpaSttEngine();
   final mic = MicAudioSource(deviceId: settings.micDeviceId);
-  final cfg = SttModelConfig(
-    spec.id,
-    models.dir.path,
-    files: const {
-      'encoder': 'base.en-encoder.int8.onnx',
-      'decoder': 'base.en-decoder.int8.onnx',
-      'tokens': 'base.en-tokens.txt',
-    },
+  // Shared by every dictation path, so both must be safe to call at any time. Uses the model
+  // chosen in Settings (reloading if it changed), else the standard one.
+  Future<void> loadEngine() => ensureModelLoaded(
+    speechModels,
+    settings.speechModelId,
+    () => engine.loaded,
+    () => engine.loadedId,
+    engine.load,
   );
-  // Shared by every dictation path, so both must be safe to call at any time.
-  Future<void> loadEngine() async {
-    if (!engine.loaded) await engine.load(cfg);
-  }
 
   Future<void> unloadEngine() async {
     final s = controller.state;
@@ -108,6 +102,45 @@ Future<void> main(List<String> args) async {
     }
     await engine.unload();
   }
+
+  // Settings > Voice and accuracy, and the optional voice setup.
+  final voiceModels = VoiceModelsController(speechModels, settingsController);
+  final voiceSetupDir = Directory('${support.path}/voice_setup');
+  VoiceSetupController newVoiceSetup() {
+    final bigger = speechModels.catalog.specs.skip(1).firstOrNull;
+    return VoiceSetupController(
+      settings: settingsController,
+      biggerModelId: bigger?.id,
+      biggerInstalled: bigger == null
+          ? null
+          : () => speechModels.installed(bigger),
+      port: DeviceVoiceSetupPort(
+        dir: voiceSetupDir,
+        mic: MicAudioSource(deviceId: settings.micDeviceId),
+        transcribeWith: (pcm, modelId) async {
+          await ensureModelLoaded(
+            speechModels,
+            modelId ?? settings.speechModelId,
+            () => engine.loaded,
+            () => engine.loadedId,
+            engine.load,
+          );
+          return (await engine.transcribe(pcm)).text;
+        },
+      ),
+    );
+  }
+
+  final voice = VoiceTools(
+    models: voiceModels,
+    newSetup: newVoiceSetup,
+    deleteRecordings: () async {
+      if (voiceSetupDir.existsSync()) {
+        await voiceSetupDir.delete(recursive: true);
+      }
+    },
+  );
+  final tuneVoiceAfterSetup = ValueNotifier<bool>(false);
 
   DictationService makeService(TextSink sink) => DictationService(
     controller: controller,
@@ -138,7 +171,7 @@ Future<void> main(List<String> args) async {
         appId: controller.foregroundApp?.call(),
       ),
     ),
-    modelReady: () => models.installed,
+    modelReady: () => speechModels.readyFor(settings.speechModelId),
     loadEngine: loadEngine,
     unloadEngine: unloadEngine,
   );
@@ -210,6 +243,8 @@ Future<void> main(List<String> args) async {
       androidSetup: androidSetup,
       packStore: packStore,
       settingsController: settingsController,
+      voice: voice,
+      tuneVoiceAfterSetup: tuneVoiceAfterSetup,
       polish: polish,
       history: history,
       onboardingFinished: finished,

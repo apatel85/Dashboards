@@ -7,6 +7,8 @@ const kRadius = 12.0;
 const kFontFamily = 'Segoe UI Variable';
 const kFontFallback = ['Segoe UI', 'Roboto', 'Arial'];
 
+const _minTarget = Size(64, 44);
+
 ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme.fromSeed(seedColor: kAccent, brightness: b);
   final shape = RoundedRectangleBorder(
@@ -26,11 +28,15 @@ ThemeData buildTheme(Brightness b) {
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(kRadius)),
     ),
+    // Every button is at least 44 px tall (touch target rule), on desktop too.
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(shape: shape),
+      style: FilledButton.styleFrom(shape: shape, minimumSize: _minTarget),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(shape: shape),
+      style: OutlinedButton.styleFrom(shape: shape, minimumSize: _minTarget),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(minimumSize: _minTarget),
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: scheme.surfaceContainerLow,

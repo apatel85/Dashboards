@@ -234,7 +234,7 @@ void main() {
   );
 
   testWidgets(
-    'last step: Skip exists only here, finishing fires onFinished once',
+    'last step: one finish button (no duplicate Skip), finishing fires onFinished once',
     (t) async {
       final (c, _, _, done) = await mount(
         t,
@@ -249,7 +249,10 @@ void main() {
       c.next();
       await t.pump();
       expect(c.step, 3);
-      expect(find.text('Skip'), findsOneWidget);
+      // "Skip" did the same as "You're set", so the last step has one way to finish.
+      expect(find.text('Skip'), findsNothing);
+      // The voice setup offer appears only when the app wires it in.
+      expect(find.byKey(const Key('onb-tune-voice')), findsNothing);
       expect(find.text('Step 4 of 4'), findsOneWidget);
       await t.tap(find.text("You're set"));
       await t.pump();

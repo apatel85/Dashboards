@@ -481,7 +481,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setConsentBody =>
-      'When this is on, the text you dictate (never your voice) is sent to a function run for this app, which passes it to an AI service (Google Gemini\'s free tier, with backups) and returns a tidier version. The service sees your words. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.';
+      'When this is on, the text you dictate (never your voice) is sent to a function run for this app (hosted by Supabase), which passes it to an AI service (Google Gemini\'s free tier, with Groq or OpenRouter as backups) and returns a tidier version. These services see your words, and Gemini\'s free tier may use them to improve Google\'s products. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.';
 
   @override
   String get setConsentAgree => 'I agree, turn on';
@@ -517,7 +517,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setPrivacyBody =>
-      'Audio stays on this device and is never saved. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.';
+      'Audio from dictation stays on this device and is not saved. If you do the voice setup, its recordings are kept on this device until you delete them. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.';
 
   @override
   String get setGeneralTitle => 'General';
@@ -664,4 +664,309 @@ class AppLocalizationsEn extends AppLocalizations {
   String stylePickUse(String id) {
     return 'Use \"$id\" as the app id';
   }
+
+  @override
+  String get legalTerms => 'Terms of Use';
+
+  @override
+  String get legalPrivacy => 'Privacy Notice';
+
+  @override
+  String get legalDisclaimers => 'Disclaimers';
+
+  @override
+  String get legalLoadFailed =>
+      'This document could not be opened. Reinstall the app if this keeps happening.';
+
+  @override
+  String get legalAcceptTitle => 'Before you start';
+
+  @override
+  String get legalPoint1 =>
+      'Dictation runs on this device. Your voice is never sent anywhere.';
+
+  @override
+  String get legalPoint2 =>
+      'Cloud polish is off until you turn it on. When on, your text (not audio) goes to an AI service to be tidied.';
+
+  @override
+  String get legalPoint3 =>
+      'The app can mishear words, names and numbers. Read the text before you send it.';
+
+  @override
+  String get legalPoint4 =>
+      'VoiceFlow is provided as is, without warranties. The documents below explain the details.';
+
+  @override
+  String get legalAgree =>
+      'I\'m 18 or older and I agree to the Terms of Use and the Privacy Notice';
+
+  @override
+  String get legalContinue => 'Continue';
+
+  @override
+  String get vsTitle => 'Voice setup';
+
+  @override
+  String get vsOpen => 'Tune to my voice';
+
+  @override
+  String get vsIntroTitle => 'Help VoiceFlow hear you better';
+
+  @override
+  String get vsIntroBody =>
+      'Read up to 20 short sentences aloud, about 2 to 3 minutes. VoiceFlow checks how well it heard you, suggests spellings for words it gets wrong, and tells you if the more accurate speech model would help. You can stop after 5 sentences.';
+
+  @override
+  String get vsIntroPrivacy =>
+      'Your recordings stay on this device. They are used only to score the setup and suggest fixes, are never uploaded, and you can delete them at any time in Settings.';
+
+  @override
+  String get vsConsent =>
+      'I agree to VoiceFlow recording my voice on this device for this setup';
+
+  @override
+  String get vsStart => 'Start';
+
+  @override
+  String get vsNotNow => 'Not now';
+
+  @override
+  String vsProgress(int n, int total) {
+    return 'Sentence $n of $total';
+  }
+
+  @override
+  String get vsReadThis =>
+      'Tap Record, read this in your normal voice, then tap Stop';
+
+  @override
+  String get vsRecord => 'Record';
+
+  @override
+  String get vsStop => 'Stop';
+
+  @override
+  String get vsListening => 'Listening… it stops by itself after 15 seconds.';
+
+  @override
+  String get vsChecking => 'Checking what VoiceFlow heard…';
+
+  @override
+  String get vsErrorMic =>
+      'The microphone could not start. Check that VoiceFlow may use it, then try again.';
+
+  @override
+  String get vsErrorShort =>
+      'That was too short to check. Tap Record and read the whole sentence.';
+
+  @override
+  String get vsErrorModel =>
+      'The speech model could not check that recording. Try again, or finish with the sentences you have.';
+
+  @override
+  String vsLastHeard(String text) {
+    return 'Last sentence, VoiceFlow heard: “$text”';
+  }
+
+  @override
+  String get vsSkipSentence => 'Skip this sentence';
+
+  @override
+  String vsFinishNow(int count) {
+    return 'Finish with $count read';
+  }
+
+  @override
+  String get vsComparing =>
+      'Checking your recordings with the more accurate model. This can take a minute.';
+
+  @override
+  String vsResultTitle(int pct) {
+    return 'VoiceFlow heard $pct% of your words right';
+  }
+
+  @override
+  String get vsResultGreat =>
+      'That\'s very good. The fixes below sort out the few words it missed.';
+
+  @override
+  String get vsResultGood =>
+      'Good. Keep the fixes below and it will get your usual words right.';
+
+  @override
+  String get vsResultLow =>
+      'About one word in ten or more was wrong. The more accurate model and the fixes below should help.';
+
+  @override
+  String vsCompareSwitched(int standard, int bigger) {
+    return 'Standard model: $standard%. More accurate model: $bigger%. VoiceFlow now uses the more accurate model.';
+  }
+
+  @override
+  String vsCompareKept(int standard, int bigger) {
+    return 'Standard model: $standard%. More accurate model: $bigger%. The standard model stays, as it did as well or better.';
+  }
+
+  @override
+  String get vsFixesTitle => 'Word fixes';
+
+  @override
+  String get vsFixesBody =>
+      'Ticked fixes are applied every time you dictate. Change them later on the Dictionary page.';
+
+  @override
+  String vsFixLine(String heard, String expected) {
+    return '“$heard” → $expected';
+  }
+
+  @override
+  String get vsFixCheck =>
+      'Unticked: these are everyday words, so this fix could change other sentences.';
+
+  @override
+  String get vsTermsTitle => 'Add to your dictionary';
+
+  @override
+  String get vsSave => 'Save and finish';
+
+  @override
+  String get vsSaved => 'Voice setup saved';
+
+  @override
+  String get vsDeleteRecordings => 'Delete my recordings';
+
+  @override
+  String get vsRecordingsDeleted => 'Voice setup recordings deleted';
+
+  @override
+  String get vsBiggerSuggested => 'The more accurate model should help';
+
+  @override
+  String get vsBiggerOptional => 'Try the more accurate model';
+
+  @override
+  String vsBiggerBody(int size) {
+    return 'A one-time download of $size MB. VoiceFlow re-checks your recordings with it and only switches if it hears you better. Each dictation takes a little longer to finish.';
+  }
+
+  @override
+  String get vsDownloadBigger => 'Download it';
+
+  @override
+  String get vsCompare => 'Check my recordings with it';
+
+  @override
+  String get dictIntro =>
+      'Teach VoiceFlow your names, terms and the words it keeps getting wrong.';
+
+  @override
+  String get dictEmpty =>
+      'Nothing here yet. The quick voice setup can fill this in for you in about 2 minutes.';
+
+  @override
+  String get dictWordsTitle => 'Your words';
+
+  @override
+  String get dictWordsBody =>
+      'Names and terms spelled your way, like Supabase or ChatGPT.';
+
+  @override
+  String get dictWordLabel => 'Word or name';
+
+  @override
+  String get dictAdd => 'Add';
+
+  @override
+  String get dictNoWords => 'No words yet.';
+
+  @override
+  String get dictRemove => 'Remove';
+
+  @override
+  String dictRemoved(String item) {
+    return 'Removed “$item”';
+  }
+
+  @override
+  String get dictFixesTitle => 'Word fixes';
+
+  @override
+  String get dictFixesBody =>
+      'When VoiceFlow hears the first, it writes the second.';
+
+  @override
+  String get dictHeardLabel => 'When it hears';
+
+  @override
+  String get dictWriteLabel => 'Write';
+
+  @override
+  String get dictNoFixes => 'No fixes yet.';
+
+  @override
+  String get setVoiceTitle => 'Voice and accuracy';
+
+  @override
+  String get setVoiceBody =>
+      'How well VoiceFlow hears you, and which speech model it uses.';
+
+  @override
+  String setVoiceScore(int pct) {
+    return 'Last voice setup: $pct% of words heard right';
+  }
+
+  @override
+  String get setVoiceNotDone =>
+      'You haven\'t done the voice setup yet. It takes 2 to 3 minutes and is optional.';
+
+  @override
+  String get setVoiceRedo => 'Redo voice setup';
+
+  @override
+  String get setModelTitle => 'Speech model';
+
+  @override
+  String get setModelInUse => 'In use';
+
+  @override
+  String get setModelUse => 'Use this one';
+
+  @override
+  String setModelDownload(int size) {
+    return 'Download ($size MB)';
+  }
+
+  @override
+  String get setModelRemove => 'Remove';
+
+  @override
+  String get setModelRemoveTitle => 'Remove the more accurate model?';
+
+  @override
+  String setModelRemoveBody(int size) {
+    return 'This frees up space. VoiceFlow goes back to the standard model. You can download it again later ($size MB).';
+  }
+
+  @override
+  String get homeVoiceTitle => 'Make VoiceFlow hear you better';
+
+  @override
+  String get homeVoiceBody =>
+      'Read a few sentences, about 2 to 3 minutes, and VoiceFlow learns the words it gets wrong for you. Optional.';
+
+  @override
+  String get homeVoiceDismiss => 'Not now';
+
+  @override
+  String get onbTuneVoice => 'Tune to my voice (2 to 3 min)';
+
+  @override
+  String packsRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get packsRemoveBody =>
+      'The imported pack file is deleted from this device. To use it again, import the file again.';
 }

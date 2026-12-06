@@ -214,7 +214,13 @@
   "historyRefresh": "Refresh",
   "historyPolished": "polished",
   "historyFellBack": "fell back: {why}",
-  "@historyFellBack": { "placeholders": { "why": { "type": "String" } } },
+  "@historyFellBack": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "styleSpokenForms": "Write \"gonna\" as \"going to\" in Casual",
   "styleSpokenFormsNote": "Turn this off to keep \"gonna\", \"wanna\" and \"gotta\" exactly as you say them.",
   "styleToneLevel": "Tone level",
@@ -226,7 +232,7 @@
   "setMaskSwitch": "Hide names and numbers from the cloud",
   "setMaskNote": "Names, numbers, amounts, dates, e-mail addresses and phone numbers are swapped for placeholders before sending, and put back on this device after the reply.",
   "setConsentTitle": "Send text for polishing?",
-  "setConsentBody": "When this is on, the text you dictate (never your voice) is sent to a function run for this app, which passes it to an AI service (Google Gemini's free tier, with backups) and returns a tidier version. The service sees your words. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.",
+  "setConsentBody": "When this is on, the text you dictate (never your voice) is sent to a function run for this app (hosted by Supabase), which passes it to an AI service (Google Gemini's free tier, with Groq or OpenRouter as backups) and returns a tidier version. These services see your words, and Gemini's free tier may use them to improve Google's products. It is not used while a pack that keeps data on this device is on. You can turn it off at any time.",
   "setConsentAgree": "I agree, turn on",
   "setCancel": "Cancel",
   "setPresetProxy": "VoiceFlow service (hosted)",
@@ -244,7 +250,7 @@
     }
   },
   "setPrivacyTitle": "Privacy",
-  "setPrivacyBody": "Audio stays on this device and is never saved. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.",
+  "setPrivacyBody": "Audio from dictation stays on this device and is not saved. If you do the voice setup, its recordings are kept on this device until you delete them. No accounts, analytics or crash reports. Dictated text is kept in the History page on this device (raw and converted, 7 days) unless you turn that off there. Settings and imported packs are stored in your user data folder.",
   "setGeneralTitle": "General",
   "setSounds": "Sounds",
   "setBackupTitle": "Back up and restore",
@@ -302,5 +308,192 @@
         "type": "String"
       }
     }
-  }
+  },
+  "legalTerms": "Terms of Use",
+  "legalPrivacy": "Privacy Notice",
+  "legalDisclaimers": "Disclaimers",
+  "legalLoadFailed": "This document could not be opened. Reinstall the app if this keeps happening.",
+  "legalAcceptTitle": "Before you start",
+  "legalPoint1": "Dictation runs on this device. Your voice is never sent anywhere.",
+  "legalPoint2": "Cloud polish is off until you turn it on. When on, your text (not audio) goes to an AI service to be tidied.",
+  "legalPoint3": "The app can mishear words, names and numbers. Read the text before you send it.",
+  "legalPoint4": "VoiceFlow is provided as is, without warranties. The documents below explain the details.",
+  "legalAgree": "I'm 18 or older and I agree to the Terms of Use and the Privacy Notice",
+  "legalContinue": "Continue",
+  "vsTitle": "Voice setup",
+  "vsOpen": "Tune to my voice",
+  "vsIntroTitle": "Help VoiceFlow hear you better",
+  "vsIntroBody": "Read up to 20 short sentences aloud, about 2 to 3 minutes. VoiceFlow checks how well it heard you, suggests spellings for words it gets wrong, and tells you if the more accurate speech model would help. You can stop after 5 sentences.",
+  "vsIntroPrivacy": "Your recordings stay on this device. They are used only to score the setup and suggest fixes, are never uploaded, and you can delete them at any time in Settings.",
+  "vsConsent": "I agree to VoiceFlow recording my voice on this device for this setup",
+  "vsStart": "Start",
+  "vsNotNow": "Not now",
+  "vsProgress": "Sentence {n} of {total}",
+  "@vsProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vsReadThis": "Tap Record, read this in your normal voice, then tap Stop",
+  "vsRecord": "Record",
+  "vsStop": "Stop",
+  "vsListening": "Listening… it stops by itself after 15 seconds.",
+  "vsChecking": "Checking what VoiceFlow heard…",
+  "vsErrorMic": "The microphone could not start. Check that VoiceFlow may use it, then try again.",
+  "vsErrorShort": "That was too short to check. Tap Record and read the whole sentence.",
+  "vsErrorModel": "The speech model could not check that recording. Try again, or finish with the sentences you have.",
+  "vsLastHeard": "Last sentence, VoiceFlow heard: “{text}”",
+  "@vsLastHeard": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "vsSkipSentence": "Skip this sentence",
+  "vsFinishNow": "Finish with {count} read",
+  "@vsFinishNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vsComparing": "Checking your recordings with the more accurate model. This can take a minute.",
+  "vsResultTitle": "VoiceFlow heard {pct}% of your words right",
+  "@vsResultTitle": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "vsResultGreat": "That's very good. The fixes below sort out the few words it missed.",
+  "vsResultGood": "Good. Keep the fixes below and it will get your usual words right.",
+  "vsResultLow": "About one word in ten or more was wrong. The more accurate model and the fixes below should help.",
+  "vsCompareSwitched": "Standard model: {standard}%. More accurate model: {bigger}%. VoiceFlow now uses the more accurate model.",
+  "@vsCompareSwitched": {
+    "placeholders": {
+      "standard": {
+        "type": "int"
+      },
+      "bigger": {
+        "type": "int"
+      }
+    }
+  },
+  "vsCompareKept": "Standard model: {standard}%. More accurate model: {bigger}%. The standard model stays, as it did as well or better.",
+  "@vsCompareKept": {
+    "placeholders": {
+      "standard": {
+        "type": "int"
+      },
+      "bigger": {
+        "type": "int"
+      }
+    }
+  },
+  "vsFixesTitle": "Word fixes",
+  "vsFixesBody": "Ticked fixes are applied every time you dictate. Change them later on the Dictionary page.",
+  "vsFixLine": "“{heard}” → {expected}",
+  "@vsFixLine": {
+    "placeholders": {
+      "heard": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "vsFixCheck": "Unticked: these are everyday words, so this fix could change other sentences.",
+  "vsTermsTitle": "Add to your dictionary",
+  "vsSave": "Save and finish",
+  "vsSaved": "Voice setup saved",
+  "vsDeleteRecordings": "Delete my recordings",
+  "vsRecordingsDeleted": "Voice setup recordings deleted",
+  "vsBiggerSuggested": "The more accurate model should help",
+  "vsBiggerOptional": "Try the more accurate model",
+  "vsBiggerBody": "A one-time download of {size} MB. VoiceFlow re-checks your recordings with it and only switches if it hears you better. Each dictation takes a little longer to finish.",
+  "@vsBiggerBody": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "vsDownloadBigger": "Download it",
+  "vsCompare": "Check my recordings with it",
+  "dictIntro": "Teach VoiceFlow your names, terms and the words it keeps getting wrong.",
+  "dictEmpty": "Nothing here yet. The quick voice setup can fill this in for you in about 2 minutes.",
+  "dictWordsTitle": "Your words",
+  "dictWordsBody": "Names and terms spelled your way, like Supabase or ChatGPT.",
+  "dictWordLabel": "Word or name",
+  "dictAdd": "Add",
+  "dictNoWords": "No words yet.",
+  "dictRemove": "Remove",
+  "dictRemoved": "Removed “{item}”",
+  "@dictRemoved": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "dictFixesTitle": "Word fixes",
+  "dictFixesBody": "When VoiceFlow hears the first, it writes the second.",
+  "dictHeardLabel": "When it hears",
+  "dictWriteLabel": "Write",
+  "dictNoFixes": "No fixes yet.",
+  "setVoiceTitle": "Voice and accuracy",
+  "setVoiceBody": "How well VoiceFlow hears you, and which speech model it uses.",
+  "setVoiceScore": "Last voice setup: {pct}% of words heard right",
+  "@setVoiceScore": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "setVoiceNotDone": "You haven't done the voice setup yet. It takes 2 to 3 minutes and is optional.",
+  "setVoiceRedo": "Redo voice setup",
+  "setModelTitle": "Speech model",
+  "setModelInUse": "In use",
+  "setModelUse": "Use this one",
+  "setModelDownload": "Download ({size} MB)",
+  "@setModelDownload": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "setModelRemove": "Remove",
+  "setModelRemoveTitle": "Remove the more accurate model?",
+  "setModelRemoveBody": "This frees up space. VoiceFlow goes back to the standard model. You can download it again later ({size} MB).",
+  "@setModelRemoveBody": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "homeVoiceTitle": "Make VoiceFlow hear you better",
+  "homeVoiceBody": "Read a few sentences, about 2 to 3 minutes, and VoiceFlow learns the words it gets wrong for you. Optional.",
+  "homeVoiceDismiss": "Not now",
+  "onbTuneVoice": "Tune to my voice (2 to 3 min)",
+  "packsRemoveTitle": "Remove {name}?",
+  "@packsRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "packsRemoveBody": "The imported pack file is deleted from this device. To use it again, import the file again."
 }

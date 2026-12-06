@@ -7,7 +7,10 @@ import '../state/dictation_service.dart';
 import '../state/pack_store.dart';
 import '../state/polish_holder.dart';
 import '../state/settings_controller.dart';
+import '../state/voice_tools.dart';
+import 'dictionary_page.dart';
 import 'settings_page.dart';
+import 'voice_setup_page.dart';
 import 'history_page.dart';
 import 'home_page.dart';
 import 'packs_page.dart';
@@ -25,6 +28,8 @@ class AppShell extends StatefulWidget {
     this.polish,
     this.pickSettingsFile,
     this.history,
+    this.voice,
+    this.openVoiceSetupOnStart = false,
   });
   final AppController controller;
   final DictationService? service;
@@ -34,12 +39,52 @@ class AppShell extends StatefulWidget {
   final PolishHolder? polish;
   final SettingsFilePicker? pickSettingsFile;
   final HistoryStore? history;
+  final VoiceTools? voice;
+
+  /// Set when the person chose "Tune to my voice" at the end of first-run setup.
+  final bool openVoiceSetupOnStart;
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openVoiceSetupOnStart && widget.voice != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _voiceSetup();
+      });
+    }
+  }
+
+  VoidCallback? get _voiceSetupOrNull =>
+      widget.voice == null ? null : _voiceSetup;
+  void _voiceSetup() => openVoiceSetup(context, widget.voice!);
+
+  bool get _narrow => MediaQuery.sizeOf(context).width < 600;
+
+  /// Desktop: the Dictionary destination. Phone: its own screen (not in the bottom bar).
+  void _openDictionary() {
+    if (!_narrow) {
+      setState(() => _index = 2);
+      return;
+    }
+    final t = AppLocalizations.of(context);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(t.navDictionary)),
+          body: DictionaryPage(
+            settings: widget.settingsController!,
+            onVoiceSetup: _voiceSetupOrNull,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +102,8 @@ class _AppShellState extends State<AppShell> {
         controller: widget.controller,
         service: widget.service,
         packStore: widget.packStore,
+        settings: widget.settingsController,
+        onVoiceSetup: _voiceSetupOrNull,
       ),
       StylePage(
         controller: widget.controller,
@@ -68,12 +115,21 @@ class _AppShellState extends State<AppShell> {
             controller: widget.settingsController!,
             polish: widget.polish,
             pick: widget.pickSettingsFile ?? pickSettingsFile,
+            models: widget.voice?.models,
+            onVoiceSetup: _voiceSetupOrNull,
+            onDeleteVoiceRecordings: widget.voice?.deleteRecordings,
+            onDictionary: _openDictionary,
           )
         else if (i == 4 && widget.history != null)
           HistoryPage(
             store: widget.history!,
             controller: widget.controller,
             settings: widget.settingsController,
+          )
+        else if (i == 2 && widget.settingsController != null)
+          DictionaryPage(
+            settings: widget.settingsController!,
+            onVoiceSetup: _voiceSetupOrNull,
           )
         else if (i == 3 && widget.packStore != null)
           PacksPage(
@@ -83,13 +139,12 @@ class _AppShellState extends State<AppShell> {
         else
           _Later(title: items[i].$2),
     ];
-    final narrow = MediaQuery.sizeOf(context).width < 600;
-    if (narrow) {
-      // Phones: bottom bar with five pages. Dictionary is still a placeholder, so Packs takes
-      // its place until the Dictionary page exists.
+    if (_narrow) {
+      // Phones: five pages fit the bottom bar (the navigation rule allows 3 to 5). Dictionary
+      // opens from Settings > Voice and accuracy, two taps away.
       const shown = [0, 1, 3, 4, 5];
       return Scaffold(
-        body: SafeArea(child: pages[_index]),
+        body: SafeArea(child: pages[shown.contains(_index) ? _index : 0]),
         bottomNavigationBar: NavigationBar(
           selectedIndex: shown.contains(_index) ? shown.indexOf(_index) : 0,
           onDestinationSelected: (i) => setState(() => _index = shown[i]),

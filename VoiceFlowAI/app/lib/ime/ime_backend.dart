@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -12,6 +11,7 @@ import '../state/polish_holder.dart';
 import '../state/history_file.dart';
 import '../state/per_app_profiles.dart';
 import '../state/settings_store.dart';
+import '../state/speech_models.dart';
 
 class _CaptureSink implements TextSink {
   String? text;
@@ -59,30 +59,22 @@ class ImeBackend {
 
   static Future<ImeBackend> create() async {
     final support = await getApplicationSupportDirectory();
-    final spec = ModelSpec.fromJson(
-      (jsonDecode(
-        await rootBundle.loadString('assets/models.json'),
-      ) as List).first,
-    );
-    final models = ModelManager(spec, Directory('${support.path}/models'));
+    final speechModels = await SpeechModels.load(support);
     final engine = SherpaSttEngine();
-    final cfg = SttModelConfig(
-      spec.id,
-      models.dir.path,
-      files: const {
-        'encoder': 'base.en-encoder.int8.onnx',
-        'decoder': 'base.en-decoder.int8.onnx',
-        'tokens': 'base.en-tokens.txt',
-      },
-    );
+    final store = SettingsStore(support);
     return ImeBackend(
       assets: await AppAssets.load(),
-      store: SettingsStore(support),
-      models: models,
+      store: store,
+      models: speechModels.standard,
       stt: engine,
-      ensureLoaded: () async {
-        if (!engine.loaded) await engine.load(cfg);
-      },
+      // The model chosen in the app's Settings (re-read: the app may have changed it).
+      ensureLoaded: () async => ensureModelLoaded(
+        speechModels,
+        (await store.load()).speechModelId,
+        () => engine.loaded,
+        () => engine.loadedId,
+        engine.load,
+      ),
       unloadEngine: engine.unload,
       packsDir: Directory('${support.path}/packs'),
       history: HistoryStore(

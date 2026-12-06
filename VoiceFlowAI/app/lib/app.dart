@@ -12,8 +12,10 @@ import 'state/pack_store.dart';
 import 'state/polish_holder.dart';
 import 'state/settings_controller.dart';
 import 'state/onboarding_controller.dart';
+import 'state/voice_tools.dart';
 import 'theme.dart';
 import 'ui/android_setup_page.dart';
+import 'ui/legal_page.dart';
 import 'ui/onboarding_page.dart';
 import 'ui/shell.dart';
 
@@ -29,6 +31,8 @@ class VoiceFlowApp extends StatelessWidget {
     this.polish,
     this.history,
     this.onboardingFinished,
+    this.voice,
+    this.tuneVoiceAfterSetup,
   });
   final AppController controller;
   final DictationService? service;
@@ -43,6 +47,10 @@ class VoiceFlowApp extends StatelessWidget {
   final PolishHolder? polish;
   final HistoryStore? history;
   final ValueListenable<bool>? onboardingFinished;
+  final VoiceTools? voice;
+
+  /// Set by "Tune to my voice" on the last setup step: the main window opens the voice setup.
+  final ValueNotifier<bool>? tuneVoiceAfterSetup;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -57,27 +65,49 @@ class VoiceFlowApp extends StatelessWidget {
       GlobalWidgetsLocalizations.delegate,
     ],
     supportedLocales: AppLocalizations.supportedLocales,
-    home: ValueListenableBuilder<bool>(
-      valueListenable: onboardingFinished ?? ValueNotifier(true),
-      builder: (context, finished, _) {
-        if (finished || (onboarding == null && androidSetup == null)) {
-          return AppShell(
-            controller: controller,
-            service: service,
-            packStore: packStore,
-            settingsController: settingsController,
-            polish: polish,
-            history: history,
-          );
-        }
-        return androidSetup != null
-            ? AndroidSetupPage(controller: androidSetup!)
-            : OnboardingPage(
-                controller: onboarding!,
-                app: controller,
-                service: service,
-              );
-      },
+    home: _legalGate(
+      ValueListenableBuilder<bool>(
+        valueListenable: onboardingFinished ?? ValueNotifier(true),
+        builder: (context, finished, _) {
+          if (finished || (onboarding == null && androidSetup == null)) {
+            return AppShell(
+              controller: controller,
+              service: service,
+              packStore: packStore,
+              settingsController: settingsController,
+              polish: polish,
+              history: history,
+              voice: voice,
+              openVoiceSetupOnStart: tuneVoiceAfterSetup?.value ?? false,
+            );
+          }
+          return androidSetup != null
+              ? AndroidSetupPage(controller: androidSetup!)
+              : OnboardingPage(
+                  controller: onboarding!,
+                  app: controller,
+                  service: service,
+                  onTuneVoice: voice == null || tuneVoiceAfterSetup == null
+                      ? null
+                      : () {
+                          tuneVoiceAfterSetup!.value = true;
+                          onboarding!.finish();
+                        },
+                );
+        },
+      ),
     ),
   );
+
+  /// The terms and privacy notice come first, once (and again when they change).
+  Widget _legalGate(Widget child) {
+    final s = settingsController;
+    if (s == null) return child;
+    return ListenableBuilder(
+      listenable: s,
+      builder: (context, _) => s.settings.legalAcceptedVersion >= kLegalVersion
+          ? child
+          : LegalAcceptPage(onAccept: () => s.acceptLegal(kLegalVersion)),
+    );
+  }
 }

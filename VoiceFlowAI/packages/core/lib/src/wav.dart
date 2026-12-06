@@ -82,3 +82,26 @@ Pcm16 parseWav(Uint8List wav, {int targetRate = 16000}) {
   }
   return Pcm16(bytes, targetRate);
 }
+
+/// 16-bit mono PCM -> a minimal RIFF/WAVE file (the voice setup keeps its recordings this way).
+Uint8List encodeWav(Uint8List pcm16, {int sampleRate = 16000}) {
+  final b = BytesBuilder();
+  void u32(int v) =>
+      b.add(Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little));
+  void u16(int v) =>
+      b.add(Uint8List(2)..buffer.asByteData().setUint16(0, v, Endian.little));
+  b.add('RIFF'.codeUnits);
+  u32(36 + pcm16.length);
+  b.add('WAVEfmt '.codeUnits);
+  u32(16);
+  u16(1); // PCM
+  u16(1); // mono
+  u32(sampleRate);
+  u32(sampleRate * 2);
+  u16(2);
+  u16(16);
+  b.add('data'.codeUnits);
+  u32(pcm16.length);
+  b.add(pcm16);
+  return b.toBytes();
+}

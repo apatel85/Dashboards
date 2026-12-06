@@ -97,6 +97,79 @@ class SettingsController extends ChangeNotifier {
     await _commit();
   }
 
+  /// The speech model to dictate with (an id from assets/models.json; empty = standard).
+  Future<void> setSpeechModel(String id) async {
+    settings.speechModelId = id;
+    await _commit();
+  }
+
+  /// Words and names the app should spell this way (the Dictionary page and the voice setup).
+  Future<void> addWord(String word) async {
+    final w = word.trim();
+    if (w.isEmpty || w.length > 80) return;
+    if (settings.dictionary.any((x) => x.toLowerCase() == w.toLowerCase())) {
+      return;
+    }
+    settings.dictionary = [...settings.dictionary, w];
+    await _commit();
+  }
+
+  Future<void> removeWord(String word) async {
+    settings.dictionary = [
+      for (final x in settings.dictionary)
+        if (x != word) x,
+    ];
+    await _commit();
+  }
+
+  /// When the speech model writes [heard], use [expected] instead.
+  Future<void> setCorrection(String heard, String expected) async {
+    final h = heard.trim().toLowerCase(), e = expected.trim();
+    if (h.isEmpty || e.isEmpty || h == e.toLowerCase()) return;
+    if (h.length > 80 || e.length > 80) return;
+    settings.corrections = {...settings.corrections, h: e};
+    await _commit();
+  }
+
+  Future<void> removeCorrection(String heard) async {
+    settings.corrections = Map.of(settings.corrections)..remove(heard);
+    await _commit();
+  }
+
+  /// The voice setup finished: keep its score and the fixes and words the person ticked.
+  Future<void> finishVoiceSetup({
+    required double accuracy,
+    Map<String, String> corrections = const {},
+    List<String> words = const [],
+  }) async {
+    final m = Map.of(settings.corrections);
+    for (final e in corrections.entries) {
+      final h = e.key.trim().toLowerCase();
+      if (h.isNotEmpty && h != e.value.toLowerCase()) m[h] = e.value.trim();
+    }
+    final dict = [...settings.dictionary];
+    for (final w in words) {
+      if (!dict.any((x) => x.toLowerCase() == w.toLowerCase())) dict.add(w);
+    }
+    settings
+      ..corrections = m
+      ..dictionary = dict
+      ..voiceSetupDone = true
+      ..voiceSetupAccuracy = accuracy;
+    await _commit();
+  }
+
+  Future<void> dismissVoiceSetup() async {
+    settings.voiceSetupDismissed = true;
+    await _commit();
+  }
+
+  /// The person agreed to the terms and privacy notice of this [version].
+  Future<void> acceptLegal(int version) async {
+    settings.legalAcceptedVersion = version;
+    await _commit();
+  }
+
   /// JSON the person can keep. No keys and no history (there are none to leak).
   String exportJson() => settings.export();
 

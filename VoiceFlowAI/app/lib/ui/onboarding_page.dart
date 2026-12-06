@@ -14,10 +14,14 @@ class OnboardingPage extends StatelessWidget {
     required this.controller,
     this.app,
     this.service,
+    this.onTuneVoice,
   });
   final OnboardingController controller;
   final AppController? app;
   final DictationService? service;
+
+  /// Finishes setup and opens the optional voice setup. Null hides the button.
+  final VoidCallback? onTuneVoice;
 
   @override
   Widget build(BuildContext context) {
@@ -70,13 +74,17 @@ class OnboardingPage extends StatelessWidget {
                               ),
                             if (controller.step == 3) ...[
                               FilledButton(
+                                key: const Key('onb-done'),
                                 onPressed: controller.finish,
                                 child: Text(t.onbDone),
                               ),
-                              if (controller.canSkip)
-                                TextButton(
-                                  onPressed: controller.finish,
-                                  child: Text(t.onbSkip),
+                              // "Skip" did the same as "You're set": one finish button, and
+                              // the optional voice setup as the second choice.
+                              if (onTuneVoice != null)
+                                OutlinedButton(
+                                  key: const Key('onb-tune-voice'),
+                                  onPressed: onTuneVoice,
+                                  child: Text(t.onbTuneVoice),
                                 ),
                             ],
                           ],

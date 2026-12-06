@@ -256,7 +256,7 @@ void main() {
 
     testWidgets('privacy statement and version are shown', (t) async {
       await mount(t);
-      expect(find.textContaining('never saved'), findsOneWidget);
+      expect(find.textContaining('is not saved'), findsOneWidget);
       expect(find.byKey(const Key('set-version')), findsOneWidget);
     });
   });

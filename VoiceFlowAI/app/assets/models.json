@@ -1,6 +1,8 @@
 [
   {
     "id": "whisper-base.en-int8",
+    "label": "Standard",
+    "note": "Fast on any phone or PC. Installed during setup.",
     "lang": "en",
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.en.tar.bz2",
     "sha256": "475bc7052ce299c007f6d5d5407ba8601f819a2867f6eecee510ed17df581542",
@@ -10,6 +12,21 @@
       "base.en-encoder.int8.onnx",
       "base.en-decoder.int8.onnx",
       "base.en-tokens.txt"
+    ]
+  },
+  {
+    "id": "whisper-small.en-int8",
+    "label": "More accurate",
+    "note": "Hears accents and names better. Slower to finish each dictation, and uses about 375 MB of space.",
+    "lang": "en",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2",
+    "sha256": "0cdba2b8aaab69e04847f3427cc9709574112e67913a1a84b7fec3a8729faa9a",
+    "sizeMb": 636,
+    "license": "MIT (OpenAI Whisper weights); sherpa-onnx Apache-2.0",
+    "files": [
+      "small.en-encoder.int8.onnx",
+      "small.en-decoder.int8.onnx",
+      "small.en-tokens.txt"
     ]
   }
 ]

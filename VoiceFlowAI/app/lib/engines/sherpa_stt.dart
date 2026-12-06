@@ -16,6 +16,10 @@ class SherpaSttEngine implements SttEngine {
   SendPort? _send;
   bool get loaded => _send != null;
 
+  /// Which model is loaded (so a change in Settings reloads before the next dictation).
+  String? get loadedId => _loadedId;
+  String? _loadedId;
+
   @override
   Future<void> load(SttModelConfig cfg) async {
     if (loaded) await unload();
@@ -28,6 +32,7 @@ class SherpaSttEngine implements SttEngine {
     ready.close();
     if (first is SendPort) {
       _send = first;
+      _loadedId = cfg.id;
     } else {
       _isolate?.kill(priority: Isolate.immediate);
       _isolate = null;
@@ -49,8 +54,9 @@ class SherpaSttEngine implements SttEngine {
       reply.sendPort,
     ]);
     // Never wait forever: a dead or wedged decoder must not leave a dictation "processing"
-    // for good. Generous: base.en decodes far faster than real time.
-    final limit = Duration(seconds: 30 + pcm16k.length ~/ 2 ~/ 16000);
+    // for good. Generous: base.en decodes far faster than real time; the optional small.en
+    // model is several times slower on a phone, so allow twice the audio length on top.
+    final limit = Duration(seconds: 30 + 2 * (pcm16k.length ~/ 2 ~/ 16000));
     Object? r;
     try {
       r = await reply.first.timeout(limit);
@@ -75,6 +81,7 @@ class SherpaSttEngine implements SttEngine {
     final iso = _isolate;
     _send = null;
     _isolate = null;
+    _loadedId = null;
     if (send != null) {
       // Ask the decoder to free the native model and wait for it to say so. Killing the
       // isolate straight away skipped recognizer.free(), leaking the model's memory on
