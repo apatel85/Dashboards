@@ -1,5 +1,23 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-06 — v1.2.5 — Weekly refresh: 5 new reels, all video-level
+
+- **User request:** scheduled Sunday 09:00 ET weekly refresh (cron `saved-reels-weekly-refresh`).
+- **What changed:**
+  - Refresh run exit 0: fetched=100, new=5, consolidated=0. Totals 170→175 reels, 152→157 concepts; video-level 16→21.
+  - 5 new concepts, all Finance, all analyzed at video level (one browser watch of all 5 reels, Dec 6, 09:00–09:21 ET; `post read` + `post comments read` per reel; web-verified references; transcripts cross-checked against the watch):
+    - `he-made-1-75m-trading-news` (Chart Fanatics, published Nov 9, ~30s): the expected-news reversion — news at 8:30 moves futures via fair price; ~90% of outcomes land close to forecast (creator's figure), so fade the first candle when the outcome matches forecast. The $1.75M profit is the creator's claim. WhatsApp channel link from the comments recorded (unverifiable).
+    - `537m-trader-i-made-all-my` (Titans Of Tomorrow, Nov 14, ~30s): Neil Azous sells at 70% of target and leaves the last 30% for the gurus; a 3-month option hitting target in month 1 gets sold. Baruch quote widely attributed (original source unconfirmed — noted on the card).
+    - `market-wizard-the-cardinal-sin-of` (Titans Of Tomorrow, Nov 30, ~30s): Minervini — not cutting losses is the cardinal sin; "You do not manage money in hindsight." Championship record verified (1997 +155%, 2021 +334.8%).
+    - `the-co-founder-of-thinkorswim-and` (Titans Of Tomorrow, Dec 3, ~110s): Sosnoff — traders blow up because they trade too big; $2k vs $20M accounts behave the same; patterns are "lines on a graph". Category fixed Other→Finance (mapper miss). Kept separate from `tom-sosnoff-never-use-a-stop` (different lesson, same person).
+    - `1b-quant-trader-the-best-investors` (Titans Of Tomorrow, Dec 4, ~28s): Narang — the best quants are disproportionately the best investors; Renaissance Medallion ~$9B, 5% + 44% fees, ~35%/yr after fees for 35 years (his figures; published sources put net ~38–39% — noted). Kept separate from `a-quant-who-trades-over-a` (60/260 rule, different reel).
+  - Durations are estimates — the signed-out Reels player shows no duration; recorded as such in each record's `video.method`. No saved Facebook login exists for the browser watch (login agent: no saved login signs in to facebook.com); the reels still played after dismissing the sign-in dialog.
+  - Real publish dates recorded on all 5 records (`published_known: true` — Nov 9, Nov 14, Nov 30, Dec 3, Dec 4, 2026) from `post read`.
+  - Totals: 175 reels / 157 concepts; video-level 16→21; tabs All 154, AI 68, Finance 44, What's New 6, Consolidated 8, Potential fake 5. What's New 6 = the 5 new concepts plus the Dec 5 grooming pilot (saved Dec 5, still inside the cutoff window).
+  - `boot-check.js` fixed: the 172-card expectation was hardcoded from v1.2.4 and failed on the 5 new cards; it now derives the expected card count from the data (main-tab concepts + static cards counted from the HTML before the JSON block). `rebuild.py` Finance category summary updated (48→53 saves, plus a Dec 6 line).
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, every video-level record carries bullets + ai_brief, seen.json bijection (175 permalinks exactly once each), boot-check ALL PASS at 1280/768/500 (177 cards, 21 video sections, tabs re-derived, no overflow, gate tag present). Independent verifier: pending — push only on PASS.
+- **Still open:** backfill continues (136 caption-level concepts left) in batches of 5, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device.
+
 ## 2026-12-05 — v1.2.4 — Backfill batch 3: 5 more concepts analyzed from the video
 
 - **User request:** backfill, newest first in small batches, stop at 80% of the weekly Muse plan limit (Dec 5, 2026, 17:37 ET). Batch 3 = the next 5 newest caption-level concepts (Dec 2–3 saves). Usage at batch start: 72%.

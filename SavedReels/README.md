@@ -6,9 +6,9 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Sixteen concepts so far are analyzed from the actual video, not just its
+Twenty-one concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
-v1.2.4 backfill batch 3, Dec 5, 2026):
+v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -26,7 +26,12 @@ Skills, 74 skills), `free-open-source-bridge-between-claude`
 breakout), `telegram-is-playing-a-different-game` (Durov's seven AI
 features, Dec 2, 2026), `the-market-data-most-retail-traders` (CME MBO
 data), `search-feels-effortless-five-decisions-make` (UX Engine search,
-five decisions). Method: one browser watch per batch (on-screen text +
+five decisions),
+`he-made-1-75m-trading-news` (expected-news reversion, Chart Fanatics),
+`537m-trader-i-made-all-my` (Neil Azous, 70% profit rule),
+`market-wizard-the-cardinal-sin-of` (Minervini, cut losses),
+`the-co-founder-of-thinkorswim-and` (Sosnoff, trade too big),
+`1b-quant-trader-the-best-investors` (Narang, quants / Renaissance Medallion). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
@@ -54,12 +59,12 @@ Search covers bullets + AI-brief task/steps/entities, not just titles
 and summaries. Full pipeline spec:
 `~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
 
-## Counts (refresh Dec 5, 2026 — v1.2.0)
+## Counts (refresh Dec 6, 2026 — v1.2.5)
 
-- **170 distinct Reels** saved Sep 28 – Dec 5, 2026
-- **152 consolidated concepts** after merging repeats — 149 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
+- **175 distinct Reels** saved Sep 28 – Dec 6, 2026
+- **157 consolidated concepts** after merging repeats — 154 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
 - **18 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh)
-- **68 new concepts in the main tabs** (saved Nov 24 – Dec 5, 2026)
+- **6 new concepts in the main tabs** (saved Dec 5 – Dec 6, 2026)
 
 Categories (re-derived from the caption/transcript text, not the rough
 keyword labels in the export):
@@ -67,7 +72,7 @@ keyword labels in the export):
 | Category | Reels | Concepts |
 |---|---|---:|
 | AI | 79 | 71 |
-| Finance | 48 | 39 |
+| Finance | 53 | 44 |
 | Pets & Simba | 10 | 10 |
 | Education & Math | 7 | 7 |
 | Wellness | 2 | 2 |
@@ -88,7 +93,7 @@ keyword labels in the export):
 - Distinct Reels stay distinct. In the main list, same-concept duplicates
   never appear as separate rows.
 - The dedupe registry is `data/seen.json`: permalink →
-  `{first_seen_date, concept_key}`. Every one of the 170 permalinks is
+  `{first_seen_date, concept_key}`. Every one of the 175 permalinks is
   listed there and inside its concept's `reels` array in `data/reels.json`.
 
 Merges in this refresh (14 saves folded into 8 concepts):
@@ -116,8 +121,8 @@ is not a Reel and is not counted in the 99.
 
 ## What's New
 
-Definition (v1.2.0): items saved since the previous refresh date
-(Nov 24, 2026), i.e. `saved_date >= 2026-11-24`. They are marked NEW in the
+Definition (v1.2.5): items saved since the previous refresh date
+(Dec 5, 2026), i.e. `saved_date >= 2026-12-05`. They are marked NEW in the
 app, with first-seen date, category, and a 1–2 line summary each. The
 definition and the refresh date are stated in the What's New tab itself.
 (Definition v1.0.0/v1.1.0 was the 7 days before the refresh date.)
@@ -134,7 +139,7 @@ still renders offline.
 
 The Facebook export records when a Reel was **saved**, not when it was
 published. `published_date` in `data/reels.json` is the real publication date
-only where it is known (the 10 Reels with post records, plus dates stated in
+only where it is known (the 15 Reels with post records, plus dates stated in
 the v1 dashboard); everywhere else it falls back to the saved date and
 `published_known` is `false`. No dates were invented.
 
