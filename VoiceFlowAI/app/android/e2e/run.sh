@@ -60,6 +60,12 @@ for n in re.findall(r"<node [^>]*>",sys.stdin.read()):
 # --- model, the REAL way first: the app's own Download button over the network (needs INTERNET).
 echo "== real model download inside the app (network, SHA-256 check, unpack)"
 adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 8
+# First launch shows the one-time terms screen (0.9.0+): tick the agreement, then Continue.
+if has '18 or older and I agree'; then
+  tap '.{0,10}18 or older and I agree.{0,80}'
+  tap "Continue"; sleep 3
+  has '18 or older and I agree' && { bad "terms screen did not close"; shownodes; } || ok "terms accepted on first launch"
+fi
 tap "Download"
 DL=0
 # Once installed, the page marks the step done ("done&#10;Download the speech model") and stops
