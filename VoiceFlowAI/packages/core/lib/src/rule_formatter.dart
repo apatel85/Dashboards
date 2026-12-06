@@ -330,7 +330,7 @@ class RuleFormatter {
   String _onePrompt(String flat, PromptStyle style) {
     final route = _router.route(flat);
     lastRoute = route;
-    var out = _structurePrompt(_promptRules(flat), style);
+    var out = _structurePrompt(_promptRules(flat), style, route);
     if (_router.needsApproval(flat, route) &&
         (_routeInput.isEmpty || _router.needsApproval(_routeInput, 'DO')) &&
         _router.approvalLine.isNotEmpty) {
@@ -620,25 +620,58 @@ class RuleFormatter {
 
   /// Role / Goal / Context / Task / Include / Avoid / Output. Short, single-purpose prompts stay one
   /// plain line (labels cost tokens); labels appear when the dictation has several parts.
-  String _structurePrompt(String s, PromptStyle style) {
+  // Clause openings that carry their own instruction inside one spoken sentence: "..., and I don't
+  // want X", "..., just keep it simple", "... and it should pull from Y", "..., they were upset".
+  static final _clauseSplit = RegExp(
+      r",?\s+and\s+(?=(?:do not|don't|never|avoid|include|make sure|ensure|keep)\b)"
+      r"|,?\s+and\s+(?=(?:i|we)\s+(?:don't|do not|want|need|would like)\b)"
+      r"|,?\s+and\s+(?=(?:it|this)\s+(?:should|must|needs to|has to)\b)"
+      r"|,\s+(?=(?:just\s+)?(?:keep|make)\s+(?:it|this|them)\b)"
+      r"|,?\s+and\s+(?=(?:just\s+)?make\s+(?:it|this|them)\b)"
+      r"|,\s+(?=(?:they|he|she)\s+(?:were|was|are|is|had|have)\b)"
+      r"|\s+and\s+(?=(?:give|show|send|provide)\s+(?:me|us)\b)",
+      caseSensitive: false);
+
+  // "we should rewrite X" / "what I'm thinking is we should rewrite X" -> "Rewrite X" when the word
+  // after it is a request verb (prompt mode only).
+  static final _shouldLead = RegExp(
+      r"^(?:what (?:i'm|i am|we're|we are) thinking is(?: that)?\s+|my (?:idea|thought) is(?: that)?\s+)?(?:we|you) (?:should|could|need to|have to|must)\s+([A-Za-z]+)\b",
+      caseSensitive: false);
+
+  // Properties of the thing being asked for ("it should pull from the API", "keep it simple").
+  static final _requirement = RegExp(
+      r"^(?:(?:it|this|they|the (?:app|dashboard|tool|page|site|website|script|code|output|answer|email|message|report|table))\s+(?:should|must|needs? to|has to|will need to)\s+(.+)|((?:just\s+)?(?:keep|make)\s+(?:it|this|them)\s+.+))$",
+      caseSensitive: false);
+
+  static final _textObject = RegExp(
+      r'\b(?:this|the|my|our|that) (email|message|text|paragraph|post|letter|reply|note|draft|description|bio|copy|essay|document|summary|caption|announcement|script|cover letter)\b',
+      caseSensitive: false);
+
+  String _structurePrompt(String s, PromptStyle style, [String route = 'ASK']) {
     if (s.contains('\n')) return s;
-    final sents = <String>[];
-    for (final x in _sentences(s)) {
-      // "include X, and do not use Y" is two instructions
-      sents.addAll(x
-          .split(RegExp(
-              r",?\s+and\s+(?=(?:do not|don't|never|avoid|include|make sure|ensure|keep)\b)",
-              caseSensitive: false))
-          .map((y) => _cap1(y.trim()))
-          .map((y) => RegExp(r'[.?!]$').hasMatch(y) ? y : '$y.'));
-    }
-    if (sents.isEmpty) return s;
     final verbs =
         List<String>.from(lang.register['promptVerbs'] as List? ?? const [])
             .toSet();
+    String lead(String x) => x.replaceFirstMapped(_shouldLead, (m) {
+          final v = m.group(1)!;
+          return verbs.contains(v.toLowerCase()) ? _cap1(v) : m.group(0)!;
+        });
+    final sents = <String>[];
+    for (final x in _sentences(s)) {
+      sents.addAll(x
+          .split(_clauseSplit)
+          .map((y) => y.trim())
+          .where((y) => y.isNotEmpty)
+          .map((y) => _cap1(lead(y)))
+          .map((y) => RegExp(r'[.?!]$').hasMatch(y) ? y : '$y.'));
+    }
+    if (sents.isEmpty) return s;
+    // The plain one-line form keeps the speaker's sentences, with "we should rewrite" made a request.
+    final plain = _sentences(s).map(lead).map(_cap1).join(' ');
     final role = <String>[], goal = <String>[], ctx = <String>[];
     final task = <String>[],
         inc = <String>[],
+        req = <String>[],
         avoid = <String>[],
         out = <String>[];
     String bare(String x) => x.replaceAll(RegExp(r'[.]+$'), '').trim();
@@ -648,6 +681,40 @@ class RuleFormatter {
       RegExpMatch? m;
       if (low.startsWith('goal:')) {
         goal.add(bare(x.substring(5).trim()));
+        continue;
+      }
+      // "Let me know what you think" is how to answer, not background.
+      if (RegExp(r'^let (?:me|us) know\b').hasMatch(low)) {
+        out.add(x);
+        continue;
+      }
+      // An idea put as a question ("my thought is, what if we ...?") is background, not the ask.
+      if (RegExp(r'^(?:so\s+)?(?:my (?:thought|idea) is|what if)\b')
+          .hasMatch(low)) {
+        ctx.add(x);
+        continue;
+      }
+      // "I don't want any login screen for now" -> Avoid: login screen for now
+      m = RegExp(
+              r"^(?:i|we) (?:don't|do not) (?:want|need)\s+(?:any\s+|a\s+|an\s+|the\s+)?(.+)$",
+              caseSensitive: false)
+          .firstMatch(x);
+      if (m != null) {
+        avoid.add(bare(m.group(1)!));
+        continue;
+      }
+      m = _requirement.firstMatch(bare(x));
+      if (m != null && !(_outputSpec.hasMatch(x) && _wc(x) <= 12)) {
+        req.add(_cap1(bare(m.group(1) ?? m.group(2)!)
+            .replaceFirst(RegExp(r'^just\s+', caseSensitive: false), '')));
+        continue;
+      }
+      // "Give me a comparison in a table, 5 brands, with ..." describes the answer.
+      if (RegExp(r'^(?:give|show|send|provide)\s+(?:me|us)\b').hasMatch(low) &&
+          _outputSpec.hasMatch(x) &&
+          task.isNotEmpty &&
+          _wc(x) <= 25) {
+        out.add(x);
         continue;
       }
       m = RegExp(r'^act as (?:an? )?(.+)$', caseSensitive: false).firstMatch(x);
@@ -723,11 +790,15 @@ class RuleFormatter {
         hint = 'Start concise (about 200 words); offer more detail if needed.';
       }
     }
+    // Rewrite requests need the text itself: leave a clear slot when it was not dictated.
+    final textSlot =
+        route == 'REWRITE' ? _textObject.firstMatch(s)?.group(1) : null;
     final parts = (role.isNotEmpty ? 1 : 0) +
         (goal.isNotEmpty ? 1 : 0) +
         (ctx.isNotEmpty ? 1 : 0) +
         (task.isNotEmpty ? 1 : 0) +
         (inc.isNotEmpty ? 1 : 0) +
+        (req.isNotEmpty ? 1 : 0) +
         (avoid.isNotEmpty ? 1 : 0) +
         (out.isNotEmpty ? 1 : 0);
     final words = _wc(s);
@@ -741,13 +812,25 @@ class RuleFormatter {
     }
     if (task.length >= 2) score += 1;
     if (_buildWords.hasMatch(s)) score += 2;
-    final constraints = inc.length + avoid.length + out.length;
+    final constraints = inc.length + req.length + avoid.length + out.length;
     score += constraints > 2 ? 2 : constraints;
     if (role.isNotEmpty) score += 1;
+    // Route templates: a research or analysis ask that says how the answer should look, and a
+    // rewrite with background, are briefs even when short.
+    if (const {'RESEARCH', 'ANALYZE', 'PLAN', 'BUILD'}.contains(route) &&
+        out.isNotEmpty &&
+        words >= 20) {
+      score += 2;
+    }
+    if (textSlot != null &&
+        (ctx.isNotEmpty || inc.isNotEmpty || req.isNotEmpty) &&
+        words >= 20) {
+      score += 3;
+    }
     // a very short prompt stays one line however technical it sounds (labels cost tokens)
     final tooShort = words < 20 && parts < 4;
     if ((task.isEmpty && goal.isEmpty) || parts < 2 || score < 3 || tooShort) {
-      return hint == null ? s : '$s $hint';
+      return hint == null ? plain : '$plain $hint';
     }
     if (hint != null) out.add(hint);
     // Task first (instructions lead), background after it, format and limits last as a recap.
@@ -757,8 +840,12 @@ class RuleFormatter {
       if (goal.isNotEmpty) ('goal', 'Goal', '${goal.join('; ')}.'),
       if (ctx.isNotEmpty) ('context', 'Context', ctx.join(' ')),
       if (inc.isNotEmpty) ('include', 'Include', inc.join('; ')),
+      if (req.isNotEmpty)
+        ('requirements', 'Requirements', '${req.join('; ')}.'),
       if (avoid.isNotEmpty) ('avoid', 'Avoid', avoid.join('; ')),
       if (out.isNotEmpty) ('output', 'Output', out.join(' ')),
+      if (textSlot != null)
+        ('text', 'Text', '[paste the ${textSlot.toLowerCase()} here]'),
     ];
     return switch (style.format) {
       'xml' => sections.map((e) => '<${e.$1}>${e.$3}</${e.$1}>').join('\n'),

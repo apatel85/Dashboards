@@ -114,6 +114,28 @@ class Segmenter {
     return false;
   }
 
+  /// A wh-word in the last three words: what follows is an embedded clause ("what level
+  /// they're for", "which one we need"), not a new sentence.
+  bool _recentWh(List<String> out, int clauseStart) {
+    const wh = {
+      'what',
+      'which',
+      'where',
+      'who',
+      'whom',
+      'whose',
+      'how',
+      'when'
+    };
+    var seen = 0;
+    for (var k = out.length - 1; k >= clauseStart && k >= 0 && seen < 3; k--) {
+      if (!_isWord(out[k])) continue;
+      if (wh.contains(out[k].toLowerCase())) return true;
+      seen++;
+    }
+    return false;
+  }
+
   List<String> apply(List<String> t, {required String register}) {
     if (_d == null || t.isEmpty) return t;
     final business = register == 'business' || register == 'professional';
@@ -330,6 +352,7 @@ class Segmenter {
           // short lead-in after a comma, not with a sentence of its own
           !(sinceComma >= 0 && sinceComma <= 3) &&
           !_recentAdjunct(out, clauseStart) &&
+          !_recentWh(out, clauseStart) &&
           _subjectVerb(t, i)) {
         if (subordinate) {
           subordinate =
