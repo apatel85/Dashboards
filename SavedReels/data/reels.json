@@ -781,7 +781,7 @@
   "concept_key": "turn-a-simple-idea-into-a",
   "title": "Turn an idea into a backtested strategy (Vela)",
   "category": "Finance",
-  "summary": "Vela (LuxAlgo's charting platform) + Quant (its coding agent): turn a simple idea into a backtested strategy. The video is a ~3-minute demo of a real build: a 3-minute EMA-9 vs VWAP crossover (EMA 9 on close; session-anchored VWAP on OHLC4; EMA9 below VWAP → buy puts, above → buy calls; exit when a candle breaches EMA9). On screen: 'My biggest month ever, making $255,000 using my favorite strategy' with an October P&L screenshot of +$255,183.81 (Oct 1–30, 2026). In Vela, Quant builds the indicator from screenshots, converts it to a strategy, and adds a daily loss limit and chop filter. Backtest (narration only — the sign-in dialog covered the picture): first run 40% win rate, $2,800 drawdown; after optimisation 46% win rate, 62 trades, strongest candidate 1.5R stop / 3R target, 'only had 35 trades' since July. LuxAlgo's own YouTube demo of the same strategy says the optimised version was NOT profitable over a longer stretch — the October P&L is not the out-of-sample result. The link is gated behind commenting VELA.",
+  "summary": "Vela (LuxAlgo's charting platform) + Quant (its coding agent): turn a simple idea into a backtested strategy. The video is a ~3-minute demo of a real build: a 3-minute EMA-9 vs VWAP crossover (EMA 9 on close; session-anchored VWAP on OHLC4; EMA9 below VWAP → buy puts, above → buy calls; exit when a candle breaches EMA9). On screen: 'My biggest month ever, making $255,000 using my favorite strategy' with an October P&L screenshot of +$255,183.81 (Oct 1–30, 2026). In Vela, Quant builds the indicator from screenshots, converts it to a strategy, and adds a daily loss limit and chop filter. Backtest (narration only — the sign-in dialog covered the picture): first run 40% win rate, $2,800 drawdown; after optimisation 46% win rate, 62 trades, strongest candidate 1.5x ATR stop / 3R target, 'only had 35 trades' since July. LuxAlgo's own YouTube demo of the same strategy says the optimised version was NOT profitable over a longer stretch — the October P&L is not the out-of-sample result. The link is gated behind commenting VELA.",
   "creator": "LuxAlgo",
   "published_date": "2026-11-14",
   "published_known": true,
@@ -807,7 +807,7 @@
   "video": {
    "duration_sec": 170,
    "analyzed_at": "2026-12-05",
-   "method": "browser watch (narration + Facebook auto-captions + screen recording); duration estimated — signed-out player shows no duration; backtest figures are narration-only (sign-in dialog covered the picture)"
+   "method": "browser watch (narration + Facebook auto-captions + screen recording); duration estimated — signed-out player shows no duration; backtest figures are narration-only (sign-in dialog covered the picture) — since corroborated verbatim by Facebook's video_transcript, including '1.5 X ATR stop 3 R target'"
   },
   "bullets": [
    "Opening clips: two men to camera (one in a cap), a TradingView-style chart, P&L screenshots, then a screen recording of Vela with 'Quant' and 'Trade' buttons.",
@@ -816,7 +816,7 @@
    "Examples shown: EMA9 about to cross under VWAP — buy puts, 'capture this entire downtrend'; EMA9 crossing above VWAP — buy calls, 'played out beautifully.'",
    "On screen: 'My biggest month ever, making $255,000 using my favorite strategy', 'Account P&L +$255,183.81', 'Selected Range: 10/01/2026 - 10/30/2026', 'ONE SIMPLE STRATEGY 3 MINUTE TF'.",
    "Quant build in Vela: click '+', add the screenshots, ask Quant to build an indicator that is 'literally just the 9 EMA and VWAP combined' — long when 9 EMA closes over VWAP, short when it closes back under — regular trading hours only (RTH); then convert it to a strategy and add a system around it, including a daily loss limit / chop filter for choppy days.",
-   "Backtest (narration only — the sign-in dialog covered the picture during this part): first run '40% win rate, $2,800 drawdown'; after optimisation '46% win rate now, 62 trades'; strongest balance candidate '1.5R stop, 3R target' (transcript garbled the stop as '1.5x8R'); 'Since July, it's only had 35 trades.'",
+   "Backtest (narration only — the sign-in dialog covered the picture during this part): first run '40% win rate, $2,800 drawdown'; after optimisation '46% win rate now, 62 trades'; strongest balance candidate '1.5x ATR stop, 3R target' (per Facebook's transcript; the watch had heard it garbled as '1.5x8R'); 'Since July, it's only had 35 trades.'",
    "Closing narration: '$255,000 in the month of October using one simple strategy on the three-minute time frame.'",
    "No URL in the video itself; the caption says 'Comment VELA and we'll send you the link.'"
   ],
@@ -831,7 +831,7 @@
     "State the idea and its rules: EMA 9 on close; session-anchored VWAP on OHLC4; EMA9 below VWAP → puts, above → calls; exit when a candle breaches EMA9 on the 3-minute timeframe.",
     "In Vela, ask Quant to build the indicator from the rules (or from screenshots), RTH only.",
     "Ask Quant to convert it to a strategy and add a system: daily loss limit, chop filter.",
-    "Backtest it; optimise (here: 40% → 46% win rate, 62 trades, 1.5R stop / 3R target).",
+    "Backtest it; optimise (here: 40% → 46% win rate, 62 trades, 1.5x ATR stop / 3R target).",
     "Validate on unseen data before trusting it — the optimised version had only 35 trades since July and was not profitable over a longer stretch in LuxAlgo's own demo."
    ],
    "key_values": {
@@ -840,7 +840,7 @@
     "vwap": "session-anchored, source OHLC4",
     "oct_pnl": "+$255,183.81 (Oct 1-30, 2026, on screen)",
     "backtest_first": "40% win rate, $2,800 drawdown",
-    "backtest_optimised": "46% win rate, 62 trades, 1.5R stop / 3R target",
+    "backtest_optimised": "46% win rate, 62 trades, 1.5x ATR stop / 3R target",
     "trades_since_july": 35,
     "duration_sec": 170
    },
@@ -858,7 +858,7 @@
     "The October P&L is one month, not the out-of-sample result: LuxAlgo's own YouTube demo of this exact strategy says the optimised version was NOT profitable over a longer stretch — in-sample vs out-of-sample is the step most backtests skip.",
     "Two commenters make the same point: 'try a bunch of settings and pick the best ones is literally the trap' and 'run it on data you didn't fit it on.'",
     "Backtest Loop (the auto-optimise loop) runs only on Ultimate ($119.99/mo) or Ultra ($229.99/mo); Free/Essential/Premium can plan but not execute. Free plan: 500 monthly Quant credits.",
-    "The 1.5R stop is as heard — the transcript garbled it as '1.5x8R'.",
+    "The stop is 1.5x ATR, per Facebook's transcript — the watch had heard it garbled as '1.5x8R'.",
     "Ankit's standing rule: Reel strategies are hypotheses, not live signals — nothing here is backtested by us."
    ]
   },
@@ -970,102 +970,421 @@
   "concept_key": "claude-now-has-its-own-browser",
   "title": "Obscura: a free, open-source browser built for AI agents",
   "category": "AI",
-  "summary": "Obscura is a free, open-source browser built from day one for AI agents — a third-party project on GitHub, not an Anthropic product. Connect it to Claude and keep the prompts you already use.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
-  "links": [],
+  "summary": "Obscura: a free, open-source browser built from day one for AI agents — identified as h4ckf0r0day/obscura (Rust headless browser engine, Apache-2.0, ~38,929 stars, Dec 2026), a third-party project, not an Anthropic product. The video is a narrated explainer in Hinglish with screen captures, NOT a live hands-on demo: Chrome was built for one human browsing one page at a time, so it is the bottleneck for agents; Obscura is not a Chrome wrapper. It shows the Claude interface, an Obscura grid ('Obscura 18 Pages'), a Claude research task, and a reCAPTCHA on chiangraitimes.com. The setup link is gated behind commenting BROWSER.",
+  "creator": "Aftab Ahmad Khan",
+  "published_date": "2026-11-27",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Obscura — comment BROWSER on the Reel; creator sends the setup",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1620843699188701/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Aftab Ahmad Khan"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
   "last_seen": "2026-12-03",
-  "audit_note": "Repo not verified (Dec 5): no repo link in the caption."
+  "audit_note": "Repo verified Dec 5: h4ckf0r0day/obscura (Apache-2.0, ~38,929 stars). Headless engine for agents, not a sit-in browser; CDP automation flags detectable.",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 85,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (burned-in Hinglish captions + on-screen text; audio could not be transcribed by the watch) + Facebook video_transcript for the narration; duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Presenter to camera (glasses, black jacket, shelves behind him) in Hinglish, with large burned-in Hinglish captions, intercut with screen recordings.",
+   "Opens on the Claude interface — 'Happy Thursday, Aftab K…', a prompt being typed, 'Claude has now got its own browser', with 'Write', 'Learn', 'Code' buttons.",
+   "An Obscura grid, 'Obscura 18 Pages', and a Claude task: 'Research the latest AI tools, technologies, startups, and emerging trends u… reliable sources. Uncover surprising insights, real-world applications, and overlooked opportunities, with verified facts and source links.'",
+   "A browser window on chiangraitimes.com shows a reCAPTCHA: 'Verifying you are not a robot…… I'm not a robot'.",
+   "The Obscura website: 'Chrome is the bottleneck.', 'built for people browsing one page at a time, not software … thousands of sessions at once. That mismatch shows up … latency, and flaky results.', '02 Slow to start Cold starts take whole seconds…', '03 State bleeds be… Cookies, logins, and ca… carry over from one ru…'.",
+   "On-screen: 'Khud ka Browser', 'Claude ko ab', 'Chrome ek Insaan ke liye bana', 'Obscura koi Chrome Wrapper nahi hai' (with 'Chrome Wrapper' crossed out in red), 'Even today AI Agents', 'Whether it's Lead Scraping'.",
+   "In substance: Chrome was built for one human browsing one page at a time, so it is the bottleneck for AI agents; Obscura is a browser built from day one for agents, not a Chrome wrapper.",
+   "No link or URL is shown on screen; the caption says 'Comment BROWSER and I'll send you the full setup.'",
+   "Narration (transcript): browser work is 'forty times' faster — in one benchmark Obscura opened forty pages and pulled the info while Chrome opened only three in the same time. (The project's own benchmark claim, not independently measured.)"
+  ],
+  "ai_brief": {
+   "task": "Give Claude (or any AI agent) its own browser for agent work: run many sessions in parallel with an MCP server, instead of driving headless Chrome.",
+   "inputs": [
+    "Obscura (free, Apache-2.0; single static binary, no Chrome or Node needed)",
+    "An MCP client (Claude Desktop, Cursor, Claude Code) or Puppeteer/Playwright"
+   ],
+   "steps": [
+    "Download the latest binary from the releases page (Linux x86_64, macOS Apple Silicon, Arch) or run it in Docker.",
+    "Start the MCP server with `obscura mcp` (stdio, for Claude Desktop) or `obscura mcp --http` (for network clients), or drive it over CDP on port 9222.",
+    "Connect it to Claude and keep the prompts you already use; Obscura exposes browser tools such as navigate, click, fill and snapshot."
+   ],
+   "key_values": {
+    "stars": "~38,929 (Dec 2, 2026)",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "ram_per_page": "~30MB",
+    "duration_sec": 85,
+    "page_load": "51–84 ms in the project's own benchmark (vs ~500–800 ms Chrome); startup measured 0.21 s by ScrapeOps"
+   },
+   "claims": [
+    "'Chrome is the bottleneck' — the project's own framing on its website, shown in the video.",
+    "'Obscura koi Chrome Wrapper nahi hai' (not a Chrome wrapper) — the video's claim; Obscura is an independent engine implementing the Chrome DevTools Protocol.",
+    "Forty times faster / forty pages vs Chrome's three in the same time — the video's central claim, from the project's own benchmark, not independently measured."
+   ],
+   "entities": [
+    "Aftab Ahmad Khan (creator)",
+    "Obscura (h4ckf0r0day/obscura)",
+    "Claude",
+    "Chrome"
+   ],
+   "caveats": [
+    "It is HEADLESS — an engine for agents and scraping, not a browser you sit in and browse; the video shows screen captures, not a live end-to-end demo of Claude completing tasks.",
+    "ScrapeOps flags detectable CDP automation flags in every session — its stealth is not absolute.",
+    "Long-tail CSS, some Web APIs, media playback and font rasterization may differ from Chromium; it is an independently evolving engine.",
+    "The narration is Hinglish; this record is built from the burned-in captions and on-screen text — the watch could not transcribe the audio, so no full spoken wording is quoted."
+   ]
+  },
+  "references": [
+   {
+    "label": "GitHub — h4ckf0r0day/obscura",
+    "url": "https://github.com/h4ckf0r0day/obscura",
+    "confirms": "Open-source headless browser for AI agents and web scraping, Rust, Apache-2.0; ships an MCP server; CDP-compatible with Puppeteer/Playwright; inspired Cloudflare Kitesurf's first prototype."
+   },
+   {
+    "label": "ScrapeOps — Obscura Review",
+    "url": "https://scrapeops.io/web-scraping-tools/obscura/",
+    "confirms": "38,929 stars, 125 contributors (Dec 2, 2026); success-rate rank #9 among open-source browsers; MCP server; Docker on port 9222; detectable CDP automation flags in every session."
+   }
+  ]
  },
  {
   "concept_key": "elite-futures-scalper-the-best-position",
   "title": "The failed balance breakout: a futures scalper's best trade",
   "category": "Finance",
-  "summary": "Scott Pulcini, a professional futures scalper with 20+ years reading the order book — hidden iceberg orders and stop runs — calls the failed balance breakout the best position trade in trading: price breaks out of a balance area, falls back through it and through the high-volume node in the middle, and the longs who thought they had it rush out while you ride the move the other way. The setup is his, from a full YouTube episode.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-03",
-  "published_known": false,
+  "summary": "Scott Pulcini's favourite trade: the failed balance breakout — 'the best position trade in trading.' Price breaks out of a balance area, falls back through it and through the high-volume node in the middle, and the longs who thought they had it rush to get out while you ride the move the other way. The video is Pulcini to camera with a simple animated chart (no price numbers, no instrument named). The mechanics, from the Chart Fanatics strategy page: a buy iceberg appears but fails to hold price — a 'Broken Ice' event — and the bearish direction is confirmed once price moves one ATR below the event zone (5-minute Wilder's ATR), using CME MBO data through Bookmap. Full episode on YouTube (link in bio).",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-11-24",
+  "published_known": true,
   "links": [],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/29728945816710149/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Titans Of Tomorrow"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-03",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 40,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (burned-in English subtitles + animated chart; audio could not be transcribed by the watch) + Facebook video_transcript, which corroborates the narration verbatim; duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Pulcini in a light-blue shirt, speaking into a microphone in a podcast close-up, with an animated chart above/beside him; no real trading platform is shown.",
+   "On-screen title: '$15M scalper: the best position trade in trading'.",
+   "The animated chart is a simple zigzag with no price numbers or instrument name — two horizontal lines forming a balance area and a dashed middle line (the high-volume node).",
+   "Price breaks out above the top line, then falls back through it and through the middle line; the trapped longs rush to exit, and the trader rides the move the other way.",
+   "Subtitle fragments (as seen): 'charting are tops and bottoms of', 'Say you have a balance area and', 'trading, right?', 'It comes back through the high', 'we need to get out.'",
+   "Spoken narration with subtitles; no music was evident. No link is shown on screen; the caption points to the full YouTube episode ('Scott Pulcini Titans of Tomorrow').",
+   "One commenter asks 'need to know exactly how to apply this' — unanswered in the comments; the Chart Fanatics page (reference below) states the mechanics."
+  ],
+  "ai_brief": {
+   "task": "Trade Pulcini's failed balance breakout: wait for price to break out of a balance area, fail, and fall back through the high-volume node — then ride the trapped longs' exit.",
+   "inputs": [
+    "A futures market with a balance area (range) and a high-volume node in the middle",
+    "CME MBO (Market By Order) data through Bookmap, with the Stop & Iceberg Tracker",
+    "5-minute Wilder's ATR"
+   ],
+   "steps": [
+    "Find a balance area — price trading within a range; its top and bottom are where traders place bets.",
+    "Watch for a breakout above the balance that fails to continue higher.",
+    "Watch price fall back into the range and through the high-volume node in the middle; a buy iceberg appears but fails to hold price — a Broken Ice event.",
+    "Confirm the bearish direction once price moves one ATR below the event zone, then ride the move the other way as trapped longs rush out."
+   ],
+   "key_values": {
+    "confirmation": "one ATR below the event zone",
+    "atr": "5-minute Wilder's ATR",
+    "duration_sec": 40
+   },
+   "claims": [
+    "'The best position trade in trading' — Pulcini's own ranking, not a measured result.",
+    "The Broken Ice / 1-ATR confirmation mechanics come from the Chart Fanatics strategy page, not from the video itself (the video gives no numbers)."
+   ],
+   "entities": [
+    "Scott Pulcini",
+    "Titans Of Tomorrow",
+    "Bookmap",
+    "CME MBO data"
+   ],
+   "caveats": [
+    "The video shows no price levels, no instrument, and no real platform — the setup is described, not demonstrated on a live chart.",
+    "The narration is reported from subtitle fragments only; the watch could not transcribe the audio, so no full sentences are quoted.",
+    "Ankit's standing rule: Reel strategies are hypotheses, not live signals — nothing here is backtested by us. This is the same trader as Finance strategy #17 and the batch-2 four-drivers reel."
+   ]
+  },
+  "references": [
+   {
+    "label": "Chart Fanatics — Scott Pulcini's Institutional Order Flow Strategy",
+    "url": "https://www.chartfanatics.com/strategies/institutional-order-flow-iceberg-trading-strategy",
+    "confirms": "Failed Balance Breakout section: balance vs trending; bearish example — breaks above, fails, back through the range and the high-volume area; a buy iceberg appears but fails to hold (Broken Ice); confirmed once price moves one ATR below the event zone; uses CME MBO data through Bookmap and the 5-minute Wilder's ATR."
+   },
+   {
+    "label": "Bookmap — Scott Pulcini's Stop & Iceberg Setups",
+    "url": "https://blog.bookmap.com/blog/scott-pulcini-stopiceberg-setups/",
+    "confirms": "Pulcini's setups using Bookmap's Stop & Iceberg Tracker: when an iceberg or cluster of icebergs fails to hold price, that zone can become important support or resistance into the next session."
+   }
+  ]
  },
  {
   "concept_key": "telegram-is-playing-a-different-game",
   "title": "Telegram's seven new AI features",
   "category": "AI",
-  "summary": "Telegram's founder Pavel Durov showed seven AI features built to be where your AI lives: a voice agent that runs your apps, auto-translation across 100+ languages, AI that fixes your tone before you send, speech to clean text, free servers for bots, smart contracts, and a feed that warns you if you scroll too long. The features are Telegram's announcement as presented in the Reel.",
-  "creator": "Unknown — see reel",
+  "summary": "Telegram's founder Pavel Durov announced seven AI features at Blockchain Life 2026 in Dubai (Dec 2, 2026), framed as 'where your AI lives': a voice agent that runs your apps, auto-translation across 100+ languages, AI that fixes your tone before you send, speech to clean text, free servers for bots, smart contracts, and a feed that warns you if you scroll too long. All seven are described in the video's narration; five were also seen in frames (voice agent, tone fix, speech-to-text, free servers, smart contracts), while auto-translation and the smart news feed had no clear frame caught — they are narration-only, not caption-only. Several features are beta, Premium-first or upcoming — not all live for everyone. Comments are mixed: fans call Telegram ahead; skeptics say WeChat did this years ago and call it bloatware.",
+  "creator": "Vaibhav Sisinty",
   "published_date": "2026-12-03",
-  "published_known": false,
+  "published_known": true,
   "links": [],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/3232279570316700/",
     "saved_date": "2026-12-03",
-    "creator": "Unknown — see reel"
+    "creator": "Vaibhav Sisinty"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-03",
-  "last_seen": "2026-12-03"
+  "last_seen": "2026-12-03",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 105,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (English subtitles + mockups; audio could not be transcribed by the watch) + Facebook video_transcript for the narration; duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Opens with Durov on a stage with sparklers and a 'Blockchain … life 20…' backdrop, subtitled 'A billionaire in a vest'; Sisinty (white shirt, beard) presents from the lower half, with Durov on stage, stock footage and phone/web mockups above.",
+   "(1) Voice agent that runs your apps / takes orders — Durov on stage at 'CRYPTO WHALES MEETING POINT' / 'Blockchain 2026', subtitled 'that takes your orders.'",
+   "(3) AI that fixes your tone before you send — a WhatsApp-style chat mockup with an angry message ('…changed the whole launch plan.', '…re dropping your feature. Also redo all the slides by …orrow.', '…e you an idiot?'), plus stock footage of a suited man at a laptop, subtitled 'you still sound'.",
+   "(4) Speech to clean text — a dictation-app screen ('Dictate anywhere', 'Clean up with AI', 'AI model privately.') and a Hindi WhatsApp chat with a voice message transcribed as 'बेटा, खाना बन गया है, जल्दी आ जाना।', subtitled 'with punctuation' / 'hate typing,'.",
+   "(5) Free servers for bots — a 'Telegram Serverless' page: 'Telegram Serverless lets you run backend code for your bot and Mini App directly on Telegram's infrastructure — no servers to provision, no containers to keep alive, no scaling to think about. You write plain JavaScript modules, deploy them with a single command, and Telegram runs them in a fast, isolated V8 sandbox that sits right next to the Bot API and a built-in database.', labelled 'free servers'.",
+   "(6) Smart contracts — an IBM page defining smart contracts ('digital contracts stored on a blockchain that are automatically executed when predetermined terms and conditions are met…'), subtitled 'code that completes' / 'to write them', followed by a Gram Wallet mockup ('Self-custodial wallet for T…', 'Instant Trans…', 'Zero Fees', '42,069.67 GRAM', '$52,587.09'), subtitled 'market was teased.' / 'Telegram's'.",
+   "No clear frame caught for (2) auto translation across 100+ languages or (7) the smart news feed — but both are described in the video's narration (the feed: 'Channels get their own news tab where an algorithm picks posts… if you are stuck there for five hours that's a bug… It's live for premium first'), so they are narration-only, not caption-only; no visual is claimed for either.",
+   "Closing frame: the Telegram icon with 'Telegram wants to be where your [AI lives]' and the label 'AI agents'. No link is shown on screen."
+  ],
+  "ai_brief": {
+   "task": "Know what Telegram announced on Dec 2, 2026 (Blockchain Life, Dubai) and which of the seven AI features are visible in frames versus narration-only.",
+   "inputs": [
+    "Pavel Durov's announcement at Blockchain Life 2026, Dubai (Dec 2, 2026)",
+    "The Reel (Vaibhav Sisinty, Dec 3, 2026)"
+   ],
+   "steps": [
+    "Voice agent (Dictator): hold a key and speak; it drafts replies and runs apps — Mac beta.",
+    "Auto AI translation across 100+ languages: you type in your language, Telegram sends it in theirs (described in the narration; no clear frame caught).",
+    "AI message styling: it rewrites tone before you send (angry draft → professional).",
+    "Speech AI: on-device voice-to-text and text-to-speech, claimed twice as accurate as Android's default, esp. Hindi; models to be open-sourced.",
+    "Serverless AI Cloud: free hosting for bots and mini-apps on Telegram infrastructure (plain JavaScript modules, V8 sandbox, Bot API + built-in database).",
+    "AI smart contracts: blockchain deals from plain English; Gram Wallet bonus (instant transfers, zero fees; its staking and a prediction market were only teased).",
+    "AI Smart News Feed: channels get their own news tab where an algorithm picks posts; Durov: 'Stuck there five hours? That's a bug.' Live for Premium first (described in the narration; no clear frame caught)."
+   ],
+   "key_values": {
+    "announced": "Dec 2, 2026, Blockchain Life, Dubai",
+    "languages": "100+",
+    "channels_in_feed": "up to 50",
+    "duration_sec": 105
+   },
+   "claims": [
+    "'Twice as accurate as Android's default' (speech) and 'chats 5x faster, groups 8x faster' — Telegram's claims as reported, not independently measured.",
+    "'Where your AI lives' — Telegram's positioning, not a fact."
+   ],
+   "entities": [
+    "Pavel Durov",
+    "Vaibhav Sisinty (creator)",
+    "Telegram",
+    "Blockchain Life 2026"
+   ],
+   "caveats": [
+    "All seven features are described in the video's narration; only five were directly seen in frames — auto-translation and the smart news feed had no clear frame caught, so no visual is claimed for them.",
+    "Several features are beta, Premium-first or upcoming, not live for every user; the announcement is Dec 2, 2026, days old.",
+    "Commenters push back: 'We chat do all these for many years', 'It's not new features just ai?', 'Bloatware', and a Premium paywall complaint ('ask to buy premium for get an otp code').",
+    "The narration is reported from Facebook's video_transcript (features 2 and 7) and from subtitles and sampled frames; the watch could not transcribe the audio."
+   ]
+  },
+  "references": [
+   {
+    "label": "Same video on Instagram (Vaibhav Sisinty)",
+    "url": "https://www.instagram.com/reel/DgfWuLugGFF/",
+    "confirms": "The same split-screen explainer, cross-posted: Durov's seven AI features from Blockchain Life 2026, Dubai — Dictator agent, auto-translation 100+ languages, message styling, Speech AI, serverless AI cloud, smart contracts, smart news feed, plus the Gram Wallet bonus."
+   }
+  ]
  },
  {
   "concept_key": "the-market-data-most-retail-traders",
   "title": "The market data most retail traders never see",
   "category": "Finance",
-  "summary": "Title only — the caption says nothing about what market data it means. The content is only in the video.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-02",
-  "published_known": false,
+  "summary": "The market data most retail traders never see is CME MBO — Market By Order, the order-by-order feed, as opposed to the aggregated data retail traders normally see. With it, Pulcini says, you can know 'with 100% certainty' whether a move was a stop run or an iceberg order: big money doesn't look at price charts, it trades on the order book; big money doesn't use hard stops like retail, it uses algorithms; and repeated stop runs mean traders are puking out of positions, which makes a reversal more likely. The video is Pulcini talking head only — no chart, order book, data screen or platform is shown. The '100% certainty' is his claim; the mechanism (order type is visible in MBO data) is real.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-11-06",
+  "published_known": true,
   "links": [],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1505868484857800/",
     "saved_date": "2026-12-02",
-    "creator": "Unknown — see reel"
+    "creator": "Titans Of Tomorrow"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-02",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 85,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (burned-in English subtitles, talking head only; audio could not be transcribed by the watch) + Facebook video_transcript, which corroborates the narration verbatim; duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Pulcini only, talking head into a microphone, with the title overlay 'The Market Data Most Retail Traders Never See'. No chart, order book, data screen or platform is shown.",
+   "Subtitle fragments in order: retail traders look at [price/charts]; 'The big money doesn't' do that — it is 'based on the order' [book / order flow]; 'whether it's a stop run'; 'stop runs are usually' / 'more likely to reverse'; 'This is an area'; 'Well, the CME and MBO data' — data most retail traders 'aren't looking at' — lets you know 'with 100% certainty' whether a move is real or is people 'puking out of positions'; 'Now when you actually take' a trade you can tell 'if this move is caused by' [a genuine move versus a stop run / forced exits].",
+   "The data, as named in the video, is CME MBO (Market By Order) data — the order-by-order feed, as opposed to the aggregated data retail traders normally see.",
+   "One comment asks 'Is this a type of software he's talking about?' — unanswered in the comments; the answer is no, it is a data feed (disseminated by platforms such as Bookmap), not software that trades for you.",
+   "Spoken narration with subtitles; no music was evident. No link is shown on screen."
+  ],
+  "ai_brief": {
+   "task": "Understand what CME MBO data is and what it lets a trader distinguish that a candlestick chart cannot.",
+   "inputs": [
+    "CME MBO (Market By Order) data — the order-by-order feed",
+    "A platform that disseminates it (e.g. Bookmap)"
+   ],
+   "steps": [
+    "Know what retail sees: aggregated price and volume — a new high on a chart does not say why it happened.",
+    "Know what MBO shows: every order, including its type — so a move can be identified as a stop run or as an iceberg order.",
+    "Read repeated stop runs as traders puking out of positions — Pulcini says that makes a reversal more likely.",
+    "Use the distinction before taking the trade: is this move genuine, or forced exits?"
+   ],
+   "key_values": {
+    "data": "CME MBO (Market By Order)",
+    "duration_sec": 85
+   },
+   "claims": [
+    "'With 100% certainty' — Pulcini's claim about what MBO data lets you know; the mechanism (order type visible) is real, certainty about intent is his framing.",
+    "'Stop runs are usually more likely to reverse' — his read, not a measured statistic shown in the video."
+   ],
+   "entities": [
+    "Scott Pulcini",
+    "Titans Of Tomorrow",
+    "CME",
+    "Bookmap"
+   ],
+   "caveats": [
+    "The video shows no data screen, order book or platform — the feed is described, not demonstrated.",
+    "The narration is reported from subtitle fragments only; the watch could not transcribe the audio, so no full sentences are quoted.",
+    "MBO data is a paid, professional feed — the video does not say what it costs or how to get it.",
+    "Ankit's standing rule: Reel strategies are hypotheses, not live signals — nothing here is backtested by us. Same trader as Finance strategy #17 and the batch-2 four-drivers reel."
+   ]
+  },
+  "references": [
+   {
+    "label": "Chart Fanatics — Scott Pulcini's Institutional Order Flow Strategy",
+    "url": "https://www.chartfanatics.com/strategies/institutional-order-flow-iceberg-trading-strategy",
+    "confirms": "The strategy uses CME Market by Order (MBO) data through Bookmap to identify iceberg and stop-order activity; the 5-minute Wilder's ATR measures price movement around those events."
+   },
+   {
+    "label": "Bookmap — MBO Insights From Bookmap Traders",
+    "url": "https://bookmap.com/blog/mbo-insights-from-bookmap-traders",
+    "confirms": "In combination with MBO data, the Stop & Iceberg Tracker and Liquidity Tracker provide a level of market transparency previously hidden from retail traders."
+   }
+  ]
  },
  {
   "concept_key": "search-feels-effortless-five-decisions-make",
   "title": "Five decisions that make search feel effortless (UX Engine)",
   "category": "Design & Web",
-  "summary": "Search feels effortless because of five decisions — the Reel applies the same defaults to your app. The caption doesn't say what the five decisions are; they're in the video. UX Engine, link in bio.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-12-02",
-  "published_known": false,
-  "links": [],
+  "summary": "Five decisions that make search feel effortless — demonstrated on an Airbnb-style travel search ('Port Alder', '12-15 Nov', '2 guests'), as a motion-design demo with a voiceover (Facebook's transcript matches the on-screen text word for word; the watch could not hear the audio): (1) full-screen sheet — one screen, one task; (2) one step at a time — done steps fold to one line; (3) the count lives on the button — 'Show 312 places' becomes 'Show 9 places' as filters are applied, so you see what's left before you commit; (4) map pill in the thumb zone (from the closing checklist only — the segment was too short to catch in isolation); (5) recent searches shown in the empty state, before you type. UX Engine is the creator's Claude Code plugin (9 skills, 4 commands, $79 one-time) that applies these defaults; the link is in the bio, no URL on screen.",
+  "creator": "Design Motion",
+  "published_date": "2026-10-25",
+  "published_known": true,
+  "links": [
+   {
+    "label": "UX Engine — link in bio (designmotionhq)",
+    "url": "",
+    "source": "on-screen text",
+    "status": "dm-only"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2033483404036598/",
     "saved_date": "2026-12-02",
-    "creator": "Unknown — see reel"
+    "creator": "Design Motion"
    }
   ],
   "reel_count": 1,
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-02"
+  "last_seen": "2026-12-02",
+  "analysis_level": "video",
+  "video": {
+   "duration_sec": 30,
+   "analyzed_at": "2026-12-05",
+   "method": "browser watch (motion demo; audio could not be heard by the watch) + Facebook video_transcript for the narration; duration estimated — signed-out player shows no duration"
+  },
+  "bullets": [
+   "Motion-design demo with a voiceover — the watch could not hear the audio, but Facebook's transcript matches the on-screen text word for word, including decision 4: 'Map and list sit behind one floating pill near the bottom. Your thumb stays low so it never travels to the top.' Animated phone mockups of an Airbnb-style travel/stays search only; no people.",
+   "The demo: a travel search with location, dates and guests — 'Where to? Any week · Add guests', categories 'Harbour / Lofts / Cabins / Views', a 'Guest favourite' listing card, then a completed search for 'Port Alder', '12-15 Nov', '2 guests'.",
+   "(1) 'decision 1 · full-screen sheet' — 'One task, nothing else', '1 screen = 1 task': an inline form ('Where to?', 'Add date', '1 guest', 'Search', 'Save 15% on winter stays / Book by 30 Nov') is rejected (red X) in favour of a full-screen sheet (green check).",
+   "(2) 'decision 2 · one step at a time' — 'Done steps fold to one line': completed Where/When collapse to one line while 'Who's coming? Adults 2, Children 0' stays open, with 'Clear all / Search'.",
+   "(3) 'decision 3 · count on the button' — 'The count lives on the button' / 'See what's left, then commit', '9 left · before you commit': a Filters sheet (price-range histogram, 'Minimum €40', 'Maximum €290', 'Type of place Entire home / Private room', 'Bedrooms Any / 2 bedrooms / 3+', 'Amenities Wifi / Kitchen / Pool / Parking', 'Clear all') whose button changes from 'Show 312 places' to 'Show 9 places' as filters are applied.",
+   "(4) 'map pill' — 'thumb zone': 'Map and list sit behind one floating pill near the bottom. Your thumb stays low so it never travels to the top.' (from the video's transcript and the closing checklist; no clear frame of the pill in isolation was caught).",
+   "(5) 'decision 5 · empty state' — 'Show recent searches, before you type': the 'Where to?' sheet shows 'Recent searches: Port Alder 12-15 Nov · 2 guests', 'Lake Vellin Any week', 'Nearby Saltmere / Kestrel Bay / Fernholt', 'When Any week', 'Who Add guests'.",
+   "Closing frame: 'Five decisions, one search' — 'full-screen sheet / one task', 'one step at a time / folds to a line', 'count on the button / live', 'map pill / thumb zone', 'recent searches / empty state', with the phone showing 'Where Port Alder / When 12-15 Nov / Who 2 guests' and 'claude · stays-app'.",
+   "On screen: 'UX Engine · Link in bio', 'designmotionhq', 'UX Engine · Claude Code plugin', opening title 'Why it feels effortless' / 'Airbnb-style search, recreated'. No URL on screen."
+  ],
+  "ai_brief": {
+   "task": "Apply the five search decisions to a search UI so it feels effortless: one task per screen, one step at a time, the live result count on the button, a map pill in the thumb zone, and recent searches in the empty state.",
+   "inputs": [
+    "A search UI (the demo is an Airbnb-style stays search: where / when / who)",
+    "UX Engine (the creator's Claude Code plugin) or the five decisions applied by hand"
+   ],
+   "steps": [
+    "Use a full-screen sheet: one screen, one task — reject the cramped inline form.",
+    "Go one step at a time: completed steps fold to one line; keep only the current step open.",
+    "Put the count on the button: show how many results are left live ('Show 312 places' → 'Show 9 places') before the user commits.",
+    "Put the map and list behind one floating pill near the bottom, in the thumb zone, so the thumb never travels to the top.",
+    "Fill the empty state with recent searches before the user types."
+   ],
+   "key_values": {
+    "decisions": 5,
+    "count_example": "Show 312 places → Show 9 places",
+    "price_range": "€40–€290",
+    "demo_search": "Port Alder, 12-15 Nov, 2 guests",
+    "duration_sec": 30
+   },
+   "claims": [
+    "'Five decisions make search feel effortless' — the creator's framing; the demo shows one recreated example, not a measured usability result."
+   ],
+   "entities": [
+    "Design Motion (creator)",
+    "UX Engine",
+    "Airbnb-style stays search"
+   ],
+   "caveats": [
+    "Decision 4's detail comes from the video's transcript and the closing checklist — its segment was too short to catch in isolation, so no frame of the pill itself is claimed.",
+    "The watch could not hear the audio, so whether the video is silent or voiced was unresolved from the watch alone — Facebook's transcript matches the on-screen text word for word, so the narration is reported from the transcript; the music track could not be verified.",
+    "One commenter likes the scannability ('location, dates and guests clearly laid out'); three comments just ask for the link.",
+    "UX Engine is a paid plugin ($79 one-time) — the five decisions themselves are free to apply by hand."
+   ]
+  },
+  "references": [
+   {
+    "label": "UX Engine by designmotionhq: UI that doesn't look AI-made",
+    "url": "https://designmotionhq.com/",
+    "confirms": "UX Engine is a Claude Code plugin: nine skills of senior-designer reasoning, four commands that run them; /restyle diagnoses a UI axis by axis and applies DESIGN.md; the UX Auditor returns a severity-ranked fix list."
+   }
+  ]
  },
  {
   "concept_key": "4-free-tools-every-trader-should",

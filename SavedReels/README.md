@@ -6,9 +6,9 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Eleven concepts so far are analyzed from the actual video, not just its
-caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2,
-Dec 5, 2026):
+Sixteen concepts so far are analyzed from the actual video, not just its
+caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
+v1.2.4 backfill batch 3, Dec 5, 2026):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -20,12 +20,19 @@ drivers), `i-gave-claude-a-chart-screenshot` (tradermonty Claude Trading
 Skills, 74 skills), `free-open-source-bridge-between-claude`
 (tradesdontlie/tradingview-mcp, 7,373 stars),
 `turn-a-simple-idea-into-a` (LuxAlgo Vela + Quant, EMA-9 vs VWAP),
-`you-can-now-run-a-180b` (Magnitude, 180B on a Mac mini). Method: one browser watch per batch (on-screen text +
+`you-can-now-run-a-180b` (Magnitude, 180B on a Mac mini),
+`claude-now-has-its-own-browser` (Obscura, Rust headless browser),
+`elite-futures-scalper-the-best-position` (Pulcini's failed balance
+breakout), `telegram-is-playing-a-different-game` (Durov's seven AI
+features, Dec 2, 2026), `the-market-data-most-retail-traders` (CME MBO
+data), `search-feels-effortless-five-decisions-make` (UX Engine search,
+five decisions). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
-is no transcript — the analysis is the on-screen text and what the video
-shows. The remaining 141 concepts are still caption-level until
+is no locally generated transcript — where Facebook's `video_transcript`
+is returned, the narration is reported from it and cross-checked against
+the watch. The remaining 136 concepts are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
