@@ -63,13 +63,8 @@ class ModelManager {
       onProgress?.call(ModelPhase.extracting, l[0] as int, l[1] as int);
     });
     try {
-      final archivePath = _partial.path,
-          destPath = dir.path,
-          wanted = spec.files.toSet(),
-          send = port.sendPort;
-      await Isolate.run(() => TarBz2Extractor.extract(
-          File(archivePath), Directory(destPath), wanted,
-          onProgress: (r, t) => send.send([r, t])));
+      await _extractInIsolate(
+          _partial.path, dir.path, spec.files.toSet(), port.sendPort);
     } catch (_) {
       if (dir.existsSync()) await dir.delete(recursive: true);
       rethrow;
@@ -83,6 +78,16 @@ class ModelManager {
     await _partial.delete();
     onProgress?.call(ModelPhase.done, 1, 1);
   }
+
+  /// Runs the extractor on its own isolate. Kept in a static function on purpose: a closure
+  /// sent to an isolate carries every variable of the scope it was made in, and the
+  /// download's scope holds futures and stream callbacks that cannot cross (seen on the 0.9.4
+  /// emulator run). Here the scope holds only strings, a set of strings and a SendPort.
+  static Future<void> _extractInIsolate(
+          String archive, String dest, Set<String> wanted, SendPort send) =>
+      Isolate.run(() => TarBz2Extractor.extract(
+          File(archive), Directory(dest), wanted,
+          onProgress: (r, t) => send.send([r, t])));
 
   Future<void> _download(ModelProgress? onProgress, CancelToken? cancel) async {
     var have = _partial.existsSync() ? _partial.lengthSync() : 0;

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:archive/archive.dart';
@@ -275,5 +276,28 @@ void main() {
     expect(ex.last.$1, lessThan(a.length ~/ 2),
         reason: 'stopped before decoding the unused file');
     expect(seen[ModelPhase.done], isNotNull);
+  });
+
+  test(
+      '0.9.4: a progress callback that holds unsendable state does not break unpacking',
+      () async {
+    // The app's callbacks belong to objects holding futures and timers, which cannot be sent
+    // to another isolate. The 0.9.4 emulator run failed exactly so: "object is unsendable".
+    final a = archive();
+    final s = FakeServer(a);
+    await s.start();
+    addTearDown(s.stop);
+    final pending = Future<void>.delayed(const Duration(days: 1));
+    final rp = ReceivePort(); // also unsendable
+    addTearDown(rp.close);
+    final m = ModelManager(specFor(a, s.url), Directory('${tmp.path}/models'));
+    var calls = 0;
+    await m.ensureInstalled(onProgress: (p, d, t) {
+      calls++;
+      pending.hashCode;
+      rp.hashCode;
+    });
+    expect(m.installed, isTrue);
+    expect(calls, greaterThan(2));
   });
 }
