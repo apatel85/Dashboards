@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voiceflow_core/voiceflow_core.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state/app_controller.dart';
 import '../state/dictation_service.dart';
 import '../state/pack_store.dart';
 import '../state/settings_controller.dart';
+import 'fix_page.dart';
 import 'pack_suggestion_bar.dart';
 import 'record_button.dart';
 import 'status_pill.dart';
@@ -20,6 +22,7 @@ class HomePage extends StatefulWidget {
     this.packStore,
     this.settings,
     this.onVoiceSetup,
+    this.history,
   });
   final AppController controller;
   final DictationService? service;
@@ -28,6 +31,9 @@ class HomePage extends StatefulWidget {
   /// For the one-time "tune to my voice" suggestion. Both null hides it.
   final SettingsController? settings;
   final VoidCallback? onVoiceSetup;
+
+  /// Saved dictations, for "Fix last dictation" (needs [settings] too).
+  final HistoryStore? history;
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -49,6 +55,30 @@ class _HomePageState extends State<HomePage> {
     widget.controller.removeListener(_rebuild);
     _input.dispose();
     super.dispose();
+  }
+
+  /// Opens the Fix page on the newest saved dictation (the floating button and keyboard write the
+  /// same history file, so it is re-read first).
+  Future<void> _fixLast() async {
+    final store = widget.history, sc = widget.settings;
+    if (store == null || sc == null) return;
+    await store.load();
+    if (!mounted) return;
+    final t = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (store.items.isEmpty) {
+      messenger?.showSnackBar(SnackBar(content: Text(t.fixNoHistory)));
+      return;
+    }
+    final n = await openFixPage(
+      context,
+      entry: store.items.first,
+      store: store,
+      settings: sc,
+    );
+    if (n != null) {
+      messenger?.showSnackBar(SnackBar(content: Text(t.fixSaved(n))));
+    }
   }
 
   @override
@@ -210,18 +240,28 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 16),
               _Section(
                 title: t.recentTitle,
-                child: c.recent.isEmpty
-                    ? Text(t.recentEmpty(c.hotkey))
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final r in c.recent)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Text(r.text),
-                            ),
-                        ],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (c.recent.isEmpty)
+                      Text(t.recentEmpty(c.hotkey))
+                    else
+                      for (final r in c.recent)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Text(r.text),
+                        ),
+                    if (widget.history != null && widget.settings != null) ...[
+                      const SizedBox(height: 8),
+                      FilledButton.tonalIcon(
+                        key: const Key('home-fix-last'),
+                        onPressed: _fixLast,
+                        icon: const Icon(Icons.edit_outlined),
+                        label: Text(t.fixLast),
                       ),
+                    ],
+                  ],
+                ),
               ),
             ],
           ),

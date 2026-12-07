@@ -156,11 +156,11 @@ void main() {
       expect(fmt(t, 'casual'), startsWith('Alright, so'));
       expect(fmt(t, 'ai_prompting'), 'We have a plan.');
     });
-    test('"What we\'re trying to do is..." becomes a Goal in AI prompts', () {
+    test('"What we\'re trying to do is..." becomes the Task in AI prompts', () {
       final o = fmt(
           "What we're trying to do is trying to create a dictation app that will translate speech into proper text. It should work offline and be fast on a phone.",
           'ai_prompting');
-      expect(o, startsWith('Goal: create a dictation app'));
+      expect(o, startsWith('Task: Create a dictation app'));
     });
     test('ordinals stay whole', () {
       expect(fmt('the deadline is March 5th and the 1st of April', 'business'),

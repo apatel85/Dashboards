@@ -16,6 +16,7 @@ import 'app_defaults.dart';
 import 'text_context.dart';
 import 'long_dictation.dart';
 import 'voice_commands.dart';
+import 'transcript_noise.dart';
 
 class DictationOptions {
   final Profile profile;
@@ -137,6 +138,10 @@ class DictationPipeline {
       heard = raw;
       final speechSecs = r.speechSeconds;
       if (speechSecs < 2 && lang.phantoms.contains(raw.toLowerCase().trim())) {
+        return DictationResult(DictationStatus.noSpeech, rawTranscript: raw);
+      }
+      // A cut-off sound tag ("[ZO") or filler alone ("Okay so...") is not text to type.
+      if (TranscriptNoise.isNoise(raw)) {
         return DictationResult(DictationStatus.noSpeech, rawTranscript: raw);
       }
 

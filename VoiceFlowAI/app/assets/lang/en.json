@@ -690,7 +690,7 @@
     "promptRules": [
       {
         "pattern": "(^|[.?!]\\s+)what (?:i|we)(?:'m|'re| am| are) (?:trying|going|looking|hoping) to (?:do|achieve|build|make|get)(?: here)? is(?: trying| going| looking)?(?: to)?\\s+",
-        "replace": "$1Goal: "
+        "replace": "$1Task: "
       },
       {
         "pattern": "(^|[.?!]\\s+)(?:(?:ok|okay|alright|all right|anyway|so|right|now)[,.]?\\s+)+",
@@ -709,12 +709,16 @@
         "replace": "$1"
       },
       {
+        "pattern": "(^|[.?!]\\s+)(?:let us|let's|lets)\\s+(?:try|test|see|do|practice)(?:\\s+(?:to\\s+)?(?:do|try|test|practice))?(?:\\s+(?:some|a bit of|a little|a little bit of))?\\s+(?:ai\\s+|voice\\s+)?(?:prompting|prompts?|dictation|dictating)(?:\\s+(?:here|now|again))*\\s*[.?!]\\s*",
+        "replace": "$1"
+      },
+      {
         "pattern": "(^|[.?!]\\s+)(?:testing|test|one two three|can you hear me)[.?!]\\s*",
         "replace": "$1"
       },
       {
         "pattern": "(^|[.?!]\\s+)what (?:i|we) (?:want|need|would like) to (?:achieve|do|get|accomplish)(?: here)? is(?: to)?\\s+",
-        "replace": "$1Goal: "
+        "replace": "$1Task: "
       },
       {
         "pattern": "(^|[.?!]\\s+)(?:i|we) (?:am|are|'m|'re) going to\\s+",
@@ -1776,7 +1780,7 @@
       },
       {
         "route": "WRITE",
-        "pattern": "\\b(?:write|draft|compose)\\b|\\bemail to\\b|\\bpost (?:about|for)\\b"
+        "pattern": "\\b(?:write|draft|compose)\\b|\\bemail to\\b|\\bpost (?:about|for)\\b|\\b(?:create|make|put together|prepare|build)\\b.{0,30}\\b(?:guide|document|doc|checklist|template|report|outline|cheat ?sheet|playbook|handbook|manual|summary|proposal|presentation|deck|article|blog post|newsletter|letter|essay|script)\\b"
       },
       {
         "route": "RESEARCH",

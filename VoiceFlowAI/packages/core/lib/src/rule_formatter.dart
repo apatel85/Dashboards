@@ -121,6 +121,9 @@ class RuleFormatter {
     lastFallbackReason = null;
     lastRoute = null;
     _routeInput = '';
+    // A trailing-off mid-dictation ("Does it get... So for example") is a pause, not the end of a
+    // sentence: carry it through as one mark and give it back as "..." at the end.
+    input = input.replaceAll(_midEllipsis, ' … ');
     input = _grammar(
         ContextFixes.apply(input)); // "tax messages" -> "text messages"
     input = SelfCorrection.apply(input); // keeps only the corrected version
@@ -133,7 +136,8 @@ class RuleFormatter {
     var out = _format(input, p, shorthandHundreds, p.register, promptStyle);
     // "thanks" alone, or a prompt that was only pleasantries: keep the plain text, not nothing.
     if (out.trim().isEmpty && p.register != 'business') {
-      return _format(input, p, shorthandHundreds, 'minimal', promptStyle);
+      return _ellipsisBack(
+          _format(input, p, shorthandHundreds, 'minimal', promptStyle));
     }
     // Spec section 14: the rule path is checked against the cleaned input. A failure means a
     // tone or structure stage lost or invented a fact, so fall back to minimal formatting in
@@ -144,8 +148,14 @@ class RuleFormatter {
       lastFallbackReason = reason;
       out = _format(input, p, shorthandHundreds, 'minimal', promptStyle);
     }
-    return out;
+    return _ellipsisBack(out);
   }
+
+  static final _midEllipsis =
+      RegExp(r'(?<=[A-Za-z0-9])\s*(?:\.{3,}|…)\s+(?=[A-Za-z])');
+  static String _ellipsisBack(String s) => s
+      .replaceAll(RegExp(r'[ \t]*…[ \t]*[,.]?[ \t]*'), '... ')
+      .replaceAll(RegExp(r'\.\.\. $'), '...');
 
   /// The one default the rule path adds to prompts (spec: defaults are marked as assumed). Its
   /// number is not a spoken fact, so the fact checks do not count it.
@@ -632,6 +642,15 @@ class RuleFormatter {
       r"|\s+and\s+(?=(?:give|show|send|provide)\s+(?:me|us)\b)",
       caseSensitive: false);
 
+  /// Inside "it should X and give me Y" the "give me" part is still what the thing should do.
+  static final _clauseSplitInRequirement = RegExp(
+      _clauseSplit.pattern.replaceFirst(
+          r"|\s+and\s+(?=(?:give|show|send|provide)\s+(?:me|us)\b)", ''),
+      caseSensitive: false);
+  static final _requirementStart = RegExp(
+      r'^(?:it|this|they)\s+(?:should|must|needs? to|has to)\b',
+      caseSensitive: false);
+
   // "we should rewrite X" / "what I'm thinking is we should rewrite X" -> "Rewrite X" when the word
   // after it is a request verb (prompt mode only).
   static final _shouldLead = RegExp(
@@ -659,7 +678,9 @@ class RuleFormatter {
     final sents = <String>[];
     for (final x in _sentences(s)) {
       sents.addAll(x
-          .split(_clauseSplit)
+          .split(_requirementStart.hasMatch(x.trim())
+              ? _clauseSplitInRequirement
+              : _clauseSplit)
           .map((y) => y.trim())
           .where((y) => y.isNotEmpty)
           .map((y) => _cap1(lead(y)))
@@ -667,7 +688,10 @@ class RuleFormatter {
     }
     if (sents.isEmpty) return s;
     // The plain one-line form keeps the speaker's sentences, with "we should rewrite" made a request.
-    final plain = _sentences(s).map(lead).map(_cap1).join(' ');
+    String unmark(String x) => x.replaceFirstMapped(
+        RegExp(r'^Task:\s*([A-Za-z]*)'),
+        (m) => verbs.contains(m[1]!.toLowerCase()) ? m[1]! : 'Goal: ${m[1]}');
+    final plain = _sentences(s).map(unmark).map(lead).map(_cap1).join(' ');
     final role = <String>[], goal = <String>[], ctx = <String>[];
     final task = <String>[],
         inc = <String>[],
@@ -681,6 +705,19 @@ class RuleFormatter {
       RegExpMatch? m;
       if (low.startsWith('goal:')) {
         goal.add(bare(x.substring(5).trim()));
+        continue;
+      }
+      // "What I want to do is create a guide" is the request itself; "what I want to achieve is
+      // faster checkout" (no request verb) is the purpose.
+      if (low.startsWith('task:')) {
+        final body = x.substring(5).trim();
+        final v =
+            RegExp(r'^[A-Za-z]+').firstMatch(body)?.group(0)?.toLowerCase();
+        if (v != null && verbs.contains(v)) {
+          task.add(_cap1(body));
+        } else {
+          goal.add(bare(body));
+        }
         continue;
       }
       // "Let me know what you think" is how to answer, not background.
@@ -826,6 +863,12 @@ class RuleFormatter {
         (ctx.isNotEmpty || inc.isNotEmpty || req.isNotEmpty) &&
         words >= 20) {
       score += 3;
+    }
+    // Something to make (a guide, a document, a tool) with even one spoken requirement is a brief.
+    if (const {'WRITE', 'BUILD'}.contains(route) &&
+        constraints > 0 &&
+        words >= 20) {
+      score += 2;
     }
     // a very short prompt stays one line however technical it sounds (labels cost tokens)
     final tooShort = words < 20 && parts < 4;

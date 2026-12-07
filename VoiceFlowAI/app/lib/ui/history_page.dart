@@ -5,6 +5,7 @@ import 'package:voiceflow_core/voiceflow_core.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_controller.dart';
 import '../state/settings_controller.dart';
+import 'fix_page.dart';
 
 typedef CopyText = Future<void> Function(String text);
 
@@ -71,6 +72,21 @@ class _HistoryPageState extends State<HistoryPage> {
     if (!mounted) return;
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(content: Text(AppLocalizations.of(context).historyCopied)),
+    );
+  }
+
+  Future<void> _fix(HistoryEntry e) async {
+    final sc = widget.settings;
+    if (sc == null) return;
+    final n = await openFixPage(
+      context,
+      entry: e,
+      store: widget.store,
+      settings: sc,
+    );
+    if (n == null || !mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).fixSaved(n))),
     );
   }
 
@@ -245,7 +261,16 @@ class _HistoryPageState extends State<HistoryPage> {
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
+                if (widget.settings != null)
+                  FilledButton.tonalIcon(
+                    key: Key('history-fix-${e.at.microsecondsSinceEpoch}'),
+                    onPressed: () => _fix(e),
+                    icon: const Icon(Icons.edit_outlined),
+                    label: Text(t.fixButton),
+                  ),
                 TextButton(
                   onPressed: raw.isEmpty ? null : () => _copy(raw),
                   child: Text(t.historyCopyHeard),

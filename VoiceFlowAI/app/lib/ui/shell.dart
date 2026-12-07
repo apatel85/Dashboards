@@ -104,6 +104,7 @@ class _AppShellState extends State<AppShell> {
         packStore: widget.packStore,
         settings: widget.settingsController,
         onVoiceSetup: _voiceSetupOrNull,
+        history: widget.history,
       ),
       StylePage(
         controller: widget.controller,

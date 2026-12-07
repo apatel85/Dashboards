@@ -969,4 +969,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get packsRemoveBody =>
       'The imported pack file is deleted from this device. To use it again, import the file again.';
+
+  @override
+  String get fixButton => 'Fix';
+
+  @override
+  String get fixLast => 'Fix last dictation';
+
+  @override
+  String get fixTitle => 'Fix this dictation';
+
+  @override
+  String get fixIntro =>
+      'Change the words the app got wrong, then tap Next. Wrong words you fix are saved as word fixes on this device, so the next dictation gets them right. The speech model itself does not change.';
+
+  @override
+  String fixHeard(String raw) {
+    return 'Heard: $raw';
+  }
+
+  @override
+  String get fixField => 'Correct text';
+
+  @override
+  String get fixNext => 'Next';
+
+  @override
+  String get fixNone =>
+      'No word fixes found. Fixes come from a few changed words (up to three in a row) that are also in what was heard. Rewritten sentences and layout changes are not learned.';
+
+  @override
+  String get fixReview => 'Word fixes learned';
+
+  @override
+  String get fixReviewIntro =>
+      'Each fix was tested on your other saved dictations. Ticked fixes are saved; the ones that would change other dictations or common words start unticked, so check them first.';
+
+  @override
+  String fixRule(String heard, String expected) {
+    return '“$heard” → $expected';
+  }
+
+  @override
+  String get fixClean => 'Changes no other saved dictation.';
+
+  @override
+  String fixOthers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Would also change $n other saved dictations:',
+      one: 'Would also change 1 other saved dictation:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fixEveryday => 'Common word: it may change real speech elsewhere.';
+
+  @override
+  String get fixSave => 'Save fixes';
+
+  @override
+  String fixSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n word fixes saved',
+      one: '1 word fix saved',
+      zero: 'No fixes saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fixBack => 'Back';
+
+  @override
+  String get fixNoHistory =>
+      'No saved dictation to fix yet. Turn on Save history in History, then dictate.';
 }

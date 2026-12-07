@@ -1761,6 +1761,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The imported pack file is deleted from this device. To use it again, import the file again.'**
   String get packsRemoveBody;
+
+  /// No description provided for @fixButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get fixButton;
+
+  /// No description provided for @fixLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix last dictation'**
+  String get fixLast;
+
+  /// No description provided for @fixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix this dictation'**
+  String get fixTitle;
+
+  /// No description provided for @fixIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the words the app got wrong, then tap Next. Wrong words you fix are saved as word fixes on this device, so the next dictation gets them right. The speech model itself does not change.'**
+  String get fixIntro;
+
+  /// No description provided for @fixHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard: {raw}'**
+  String fixHeard(String raw);
+
+  /// No description provided for @fixField.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct text'**
+  String get fixField;
+
+  /// No description provided for @fixNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get fixNext;
+
+  /// No description provided for @fixNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No word fixes found. Fixes come from a few changed words (up to three in a row) that are also in what was heard. Rewritten sentences and layout changes are not learned.'**
+  String get fixNone;
+
+  /// No description provided for @fixReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Word fixes learned'**
+  String get fixReview;
+
+  /// No description provided for @fixReviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each fix was tested on your other saved dictations. Ticked fixes are saved; the ones that would change other dictations or common words start unticked, so check them first.'**
+  String get fixReviewIntro;
+
+  /// No description provided for @fixRule.
+  ///
+  /// In en, this message translates to:
+  /// **'“{heard}” → {expected}'**
+  String fixRule(String heard, String expected);
+
+  /// No description provided for @fixClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes no other saved dictation.'**
+  String get fixClean;
+
+  /// No description provided for @fixOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Would also change 1 other saved dictation:} other{Would also change {n} other saved dictations:}}'**
+  String fixOthers(int n);
+
+  /// No description provided for @fixEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Common word: it may change real speech elsewhere.'**
+  String get fixEveryday;
+
+  /// No description provided for @fixSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save fixes'**
+  String get fixSave;
+
+  /// No description provided for @fixSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No fixes saved} =1{1 word fix saved} other{{n} word fixes saved}}'**
+  String fixSaved(int n);
+
+  /// No description provided for @fixBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get fixBack;
+
+  /// No description provided for @fixNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved dictation to fix yet. Turn on Save history in History, then dictate.'**
+  String get fixNoHistory;
 }
 
 class _AppLocalizationsDelegate

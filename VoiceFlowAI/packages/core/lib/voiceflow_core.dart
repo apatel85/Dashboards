@@ -37,3 +37,5 @@ export 'src/clock_time.dart';
 export 'src/context_fixes.dart';
 export 'src/text_context.dart';
 export 'src/voice_setup.dart';
+export 'src/transcript_noise.dart';
+export 'src/learn_from_fix.dart';
