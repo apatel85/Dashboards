@@ -319,17 +319,19 @@ class _VoiceSetupPageState extends State<VoiceSetupPage> {
             const SizedBox(height: 8),
             if (busy) ...[
               LinearProgressIndicator(
-                value: m.phase == ModelPhase.downloading
-                    ? m.percent / 100
-                    : null,
+                value: m.percent > 0 ? m.percent / 100 : null,
               ),
               const SizedBox(height: 4),
-              Text(
-                m.phase == ModelPhase.downloading
-                    ? t.onbDownloading(m.percent)
-                    : t.onbExtracting,
-              ),
-              TextButton(onPressed: m.cancel, child: Text(t.onbPause)),
+              Text(switch (m.phase) {
+                ModelPhase.verifying => t.setModelChecking(m.percent),
+                ModelPhase.extracting ||
+                ModelPhase.done => t.setModelUnpacking(m.percent),
+                _ => t.onbDownloading(m.percent),
+              }),
+              if (m.phase == ModelPhase.extracting)
+                Text(t.setModelUnpackingNote),
+              if (m.canPause)
+                TextButton(onPressed: m.cancel, child: Text(t.onbPause)),
             ] else if (!m.installed(s))
               FilledButton.tonal(
                 key: const Key('vs-download-bigger'),

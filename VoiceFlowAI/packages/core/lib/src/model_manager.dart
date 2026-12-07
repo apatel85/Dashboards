@@ -30,30 +30,54 @@ class ModelManager {
   Future<void> ensureInstalled(
       {ModelProgress? onProgress, CancelToken? cancel}) async {
     if (installed) return;
+    var read = 0;
     await root.create(recursive: true);
     await _download(onProgress, cancel);
 
-    onProgress?.call(ModelPhase.verifying, 0, 1);
-    final digest = (await sha256.bind(_partial.openRead()).first).toString();
+    final size = _partial.lengthSync();
+    onProgress?.call(ModelPhase.verifying, 0, size);
+    final digest = (await sha256
+            .bind(_partial.openRead().map((chunk) {
+              read += chunk.length;
+              if (read * 100 ~/ size != (read - chunk.length) * 100 ~/ size) {
+                onProgress?.call(ModelPhase.verifying, read, size);
+              }
+              return chunk;
+            }))
+            .first)
+        .toString();
     if (digest != spec.sha256) {
       await _partial
           .delete(); // corrupt or tampered: refuse, start clean next time
       throw ModelIntegrityException('SHA-256 mismatch for ${spec.id}');
     }
 
-    onProgress?.call(ModelPhase.extracting, 0, 1);
+    onProgress?.call(ModelPhase.extracting, 0, size);
     if (dir.existsSync()) await dir.delete(recursive: true);
+    // bzip2 decoding is CPU-heavy (about 1 minute for the 160 MB archive and several for the
+    // 636 MB one on a phone): keep it off the UI isolate. Only plain values and a SendPort
+    // cross the isolate boundary; progress comes back as [read, total] messages.
+    final port = ReceivePort();
+    final sub = port.listen((m) {
+      final l = m as List;
+      onProgress?.call(ModelPhase.extracting, l[0] as int, l[1] as int);
+    });
     try {
-      // bzip2 decoding is CPU-heavy (~50 s for the 160 MB Whisper archive): keep it
-      // off the UI isolate. Only plain strings cross the isolate boundary.
       final archivePath = _partial.path,
           destPath = dir.path,
-          wanted = spec.files.toSet();
+          wanted = spec.files.toSet(),
+          send = port.sendPort;
       await Isolate.run(() => TarBz2Extractor.extract(
-          File(archivePath), Directory(destPath), wanted));
+          File(archivePath), Directory(destPath), wanted,
+          onProgress: (r, t) => send.send([r, t])));
     } catch (_) {
       if (dir.existsSync()) await dir.delete(recursive: true);
       rethrow;
+    } finally {
+      // let progress messages already sent arrive before closing
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
+      port.close();
     }
     await _marker.writeAsString(spec.sha256);
     await _partial.delete();

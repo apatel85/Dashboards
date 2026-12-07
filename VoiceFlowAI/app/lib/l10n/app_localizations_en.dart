@@ -223,7 +223,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbVerifying => 'Checking the file…';
 
   @override
-  String get onbExtracting => 'Unpacking… this takes about 30 seconds';
+  String get onbExtracting =>
+      'Unpacking… keep VoiceFlow open until it finishes.';
 
   @override
   String get onbInstalled => 'Speech model installed';
@@ -1048,4 +1049,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fixNoHistory =>
       'No saved dictation to fix yet. Turn on Save history in History, then dictate.';
+
+  @override
+  String setModelChecking(int percent) {
+    return 'Checking the file… $percent%';
+  }
+
+  @override
+  String setModelUnpacking(int percent) {
+    return 'Unpacking… $percent%';
+  }
+
+  @override
+  String get setModelUnpackingNote =>
+      'This takes a few minutes on a phone. Keep VoiceFlow open; Pause is not available while it unpacks.';
 }

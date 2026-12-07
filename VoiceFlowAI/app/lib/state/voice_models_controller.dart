@@ -12,7 +12,7 @@ class VoiceModelsController extends ChangeNotifier {
   final SpeechModelsPort models;
   final SettingsController settings;
 
-  /// The model being downloaded, and how far it has got (0..100). Null when idle.
+  /// The model being downloaded, and how far the current step has got (0..100). Null when idle.
   String? downloadingId;
   int percent = 0;
 
@@ -49,8 +49,9 @@ class VoiceModelsController extends ChangeNotifier {
         s,
         cancel: _cancel,
         onProgress: (p, done, total) {
+          if (p != phase) percent = 0; // each step counts from 0 again
           phase = p;
-          if (p == ModelPhase.downloading && total > 0) {
+          if (p != ModelPhase.done && total > 0) {
             percent = (done * 100 ~/ total).clamp(0, 100);
           }
           notifyListeners();
@@ -71,6 +72,9 @@ class VoiceModelsController extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  /// Pause works only while bytes are downloading; checking and unpacking run to the end.
+  bool get canPause => phase == ModelPhase.downloading;
 
   void cancel() => _cancel?.cancelled = true;
 

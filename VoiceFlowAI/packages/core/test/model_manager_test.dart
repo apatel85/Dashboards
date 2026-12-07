@@ -247,4 +247,33 @@ void main() {
     await expectLater(ModelManager(spec, root).ensureInstalled(),
         throwsA(isA<HttpException>()));
   });
+
+  test(
+      '0.9.4: checking and unpacking report progress; unpacking stops after the wanted files',
+      () async {
+    // like small.en: the wanted files come first, then a large file the app never uses
+    final a = buildArchive({
+      'pkg/model.bin': big,
+      'pkg/tokens.txt': tokens,
+      'pkg/huge-unused.onnx': noise(3000000, 3),
+    });
+    final s = FakeServer(a);
+    await s.start();
+    addTearDown(s.stop);
+    final m = ModelManager(specFor(a, s.url), Directory('${tmp.path}/models'));
+    final seen = <ModelPhase, List<(int, int)>>{};
+    await m.ensureInstalled(
+        onProgress: (p, d, t) => (seen[p] ??= []).add((d, t)));
+    expect(m.installed, isTrue);
+    expect(File(m.path('model.bin')).readAsBytesSync(), big);
+    expect(seen[ModelPhase.verifying]!.last.$1, a.length,
+        reason: 'checking counts up to the whole file');
+    final ex = seen[ModelPhase.extracting]!;
+    expect(ex.length, greaterThan(1),
+        reason: 'unpacking moves, not one fixed 0');
+    expect(ex.last.$2, a.length);
+    expect(ex.last.$1, lessThan(a.length ~/ 2),
+        reason: 'stopped before decoding the unused file');
+    expect(seen[ModelPhase.done], isNotNull);
+  });
 }

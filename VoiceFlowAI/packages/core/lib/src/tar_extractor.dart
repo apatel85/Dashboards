@@ -6,16 +6,32 @@ import 'model_spec.dart';
 /// [dest]. Memory stays small (bzip2 is decoded lazily, tar entries are copied
 /// in chunks). Entry paths are never used for output, so `../` tricks in an
 /// archive cannot write outside [dest].
+///
+/// It stops as soon as every wanted file is written: the small.en archive keeps 1.35 GB of
+/// files, and the ones the app needs end about 58% of the way in. [onProgress] gets the
+/// compressed bytes read so far and the archive size (about every 1%).
 class TarBz2Extractor {
-  static Future<void> extract(
-      File archive, Directory dest, Set<String> wanted) async {
+  static Future<void> extract(File archive, Directory dest, Set<String> wanted,
+      {void Function(int read, int total)? onProgress}) async {
     await dest.create(recursive: true);
+    final total = archive.lengthSync();
     final input = InputFileStream(archive.path);
     final tar = BZip2Decoder().decodeLazy(input);
     final found = <String>{};
     String? longName;
+    var lastReported = -1;
+    void report() {
+      if (onProgress == null || total == 0) return;
+      final pct = input.position * 100 ~/ total;
+      if (pct != lastReported) {
+        lastReported = pct;
+        onProgress(input.position, total);
+      }
+    }
+
     try {
-      while (!tar.isEOS) {
+      while (!tar.isEOS && found.length < wanted.length) {
+        report();
         final header = tar.readBytes(512).toUint8List();
         if (header.length < 512) break;
         if (header.every((b) => b == 0)) break; // end-of-archive block
@@ -49,6 +65,7 @@ class TarBz2Extractor {
               final n = left < 1 << 20 ? left : 1 << 20;
               sink.writeFromSync(tar.readBytes(n).toUint8List());
               left -= n;
+              report();
             }
           } finally {
             sink.closeSync();
@@ -57,7 +74,7 @@ class TarBz2Extractor {
           await tmp.rename('${dest.path}/$base');
           found.add(base);
         } else {
-          tar.skip(padded);
+          _skip(tar, padded, report);
         }
       }
     } finally {
@@ -67,6 +84,17 @@ class TarBz2Extractor {
     if (missing.isNotEmpty) {
       throw ModelIntegrityException(
           'archive is missing: ${missing.join(', ')}');
+    }
+  }
+
+  /// Skips [n] decoded bytes in steps, so progress keeps moving through large unwanted files.
+  static void _skip(InputStream tar, int n, void Function() report) {
+    var left = n;
+    while (left > 0 && !tar.isEOS) {
+      final step = left < 8 << 20 ? left : 8 << 20;
+      tar.skip(step);
+      left -= step;
+      report();
     }
   }
 

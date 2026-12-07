@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbExtracting.
   ///
   /// In en, this message translates to:
-  /// **'Unpacking… this takes about 30 seconds'**
+  /// **'Unpacking… keep VoiceFlow open until it finishes.'**
   String get onbExtracting;
 
   /// No description provided for @onbInstalled.
@@ -1869,6 +1869,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No saved dictation to fix yet. Turn on Save history in History, then dictate.'**
   String get fixNoHistory;
+
+  /// No description provided for @setModelChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the file… {percent}%'**
+  String setModelChecking(int percent);
+
+  /// No description provided for @setModelUnpacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpacking… {percent}%'**
+  String setModelUnpacking(int percent);
+
+  /// No description provided for @setModelUnpackingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes a few minutes on a phone. Keep VoiceFlow open; Pause is not available while it unpacks.'**
+  String get setModelUnpackingNote;
 }
 
 class _AppLocalizationsDelegate

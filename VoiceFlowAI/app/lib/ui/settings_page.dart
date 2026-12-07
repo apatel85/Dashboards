@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voiceflow_core/voiceflow_core.dart' show ModelSpec;
+import 'package:voiceflow_core/voiceflow_core.dart' show ModelPhase, ModelSpec;
 
 import '../l10n/app_localizations.dart';
 import '../state/polish_config.dart';
@@ -489,11 +489,23 @@ class _SettingsPageState extends State<SettingsPage> {
                   SizedBox(
                     width: 160,
                     child: LinearProgressIndicator(
+                      key: Key('set-model-progress-${spec.id}'),
                       value: m.percent > 0 ? m.percent / 100 : null,
                     ),
                   ),
-                  Text(' ${m.percent}%  '),
-                  TextButton(onPressed: m.cancel, child: Text(t.onbPause)),
+                  Text(switch (m.phase) {
+                    ModelPhase.verifying =>
+                      ' ${t.setModelChecking(m.percent)}  ',
+                    ModelPhase.extracting ||
+                    ModelPhase.done => ' ${t.setModelUnpacking(m.percent)}  ',
+                    _ => ' ${t.onbDownloading(m.percent)}  ',
+                  }, key: Key('set-model-phase-${spec.id}')),
+                  if (m.canPause)
+                    TextButton(
+                      key: Key('set-model-pause-${spec.id}'),
+                      onPressed: m.cancel,
+                      child: Text(t.onbPause),
+                    ),
                 ] else if (!installed)
                   TextButton(
                     key: Key('set-model-download-${spec.id}'),
@@ -517,6 +529,11 @@ class _SettingsPageState extends State<SettingsPage> {
               ],
             ),
           ),
+          if (busy && m.phase == ModelPhase.extracting)
+            Padding(
+              padding: const EdgeInsets.only(left: 28, top: 4),
+              child: Text(t.setModelUnpackingNote, style: small),
+            ),
           if (m.errorFor == spec.id)
             Padding(
               padding: const EdgeInsets.only(left: 28),
