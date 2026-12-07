@@ -6,6 +6,8 @@
 /// and is a later, separate, opt-in step).
 library;
 
+import 'word_fixes.dart';
+
 /// Sentences chosen to cover sounds that accents often change (v/w, th, r/l, z, short vowels),
 /// the owner's everyday terms (Shopify, Supabase, Claude, ChatGPT, GitHub) and common request
 /// shapes. Written for this app. Numbers are kept to plain words the scorer can normalise.
@@ -37,8 +39,13 @@ const voiceSetupMinimum = 5;
 
 /// One word fix the setup proposes: when the model writes [heard], type [expected].
 class VoiceFix {
-  const VoiceFix(this.heard, this.expected, {required this.safe});
+  const VoiceFix(this.heard, this.expected,
+      {required this.safe, this.cues = const []});
   final String heard, expected;
+
+  /// Words from the sentence the fix was learned in. A fix for common words only applies when
+  /// one of them is nearby, so "cloud" is not changed in talk about the weather.
+  final List<String> cues;
 
   /// Safe to switch on by default: the heard words are not everyday words that would be
   /// changed in other sentences ("tax" -> "text" would break real talk about tax).
@@ -124,20 +131,7 @@ List<String> voiceWords(String s) {
   return t;
 }
 
-/// Everyday words a fix must never rewrite on its own (a short list on purpose: it only decides
-/// which suggestions start ticked; the person still chooses).
-final _everyday = ('a an the and or but so to of in on at for by with from up out as is are was were be been '
-        'it this that these those i you we they he she me my our your their do did does have has '
-        'had will would can could should not no yes all any some one two three four five more '
-        'most very few just than then there here what when where which who how why if about after '
-        'before over under into tax text want went won cloud loud said sad bat bad bet bed van '
-        'fan ban man men fix six sales sails week weak weather whether wet vet west vest wine '
-        'vine rule rural road load rain lane right light write rice lice zoo sue see sea sheet '
-        'seat tree free think sink tink theme team third tired thank tank other udder top tap '
-        'shop ship sheep check chick logs locks bug big bag pay page ')
-    .trim()
-    .split(' ')
-    .toSet();
+final _everyday = everydayWords;
 
 /// Scores read sentences against what the model wrote and proposes fixes.
 VoiceSetupResult scoreVoiceSetup(List<(String reference, String heard)> pairs) {
@@ -168,8 +162,9 @@ VoiceSetupResult scoreVoiceSetup(List<(String reference, String heard)> pairs) {
       final heardText = hs.join(' '), expected = _cased(ref, rs);
       if (heardText == expected.toLowerCase()) continue;
       final everydayOnly = hs.every(_everyday.contains);
-      fixes.add(
-          VoiceFix(heardText, expected, safe: !everydayOnly && hs.length <= 3));
+      fixes.add(VoiceFix(heardText, expected,
+          safe: !everydayOnly && hs.length <= 3,
+          cues: contextCues(ref, expected, _everyday)));
       // A capitalised word in the sentence that was missed is a name or term.
       for (final w in expected.split(' ')) {
         if (w.isNotEmpty &&

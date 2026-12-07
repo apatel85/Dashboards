@@ -90,6 +90,22 @@ class _HistoryPageState extends State<HistoryPage> {
     );
   }
 
+  /// Text already typed into another app stays as it is; the change is never made again.
+  Future<void> _undo(WordChange c) async {
+    final sc = widget.settings;
+    if (sc == null) return;
+    await sc.blockChange(c.from, c.to);
+    if (!mounted) return;
+    setState(() {});
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context).historyUndoneNote(c.from, c.to),
+        ),
+      ),
+    );
+  }
+
   Future<void> _clear() async {
     final t = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
@@ -246,6 +262,39 @@ class _HistoryPageState extends State<HistoryPage> {
               e.text,
               key: Key('history-text-${e.at.microsecondsSinceEpoch}'),
             ),
+            if (e.changes.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(t.historyChanged, style: theme.textTheme.labelMedium),
+              for (final (i, c) in e.changes.indexed)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.historyChange(c.from, c.to, switch (c.source) {
+                          'cloud' => t.historyByCloud,
+                          'term' => t.historyByTerm,
+                          _ => t.historyByFix,
+                        }),
+                      ),
+                    ),
+                    if (widget.settings != null)
+                      TextButton(
+                        key: Key(
+                          'history-undo-${e.at.microsecondsSinceEpoch}-$i',
+                        ),
+                        onPressed:
+                            widget.settings!.settings.fixBlocks.contains(c.key)
+                            ? null
+                            : () => _undo(c),
+                        child: Text(
+                          widget.settings!.settings.fixBlocks.contains(c.key)
+                              ? t.historyUndone
+                              : t.historyUndo,
+                        ),
+                      ),
+                  ],
+                ),
+            ],
             if (again != null) ...[
               const SizedBox(height: 8),
               Text(

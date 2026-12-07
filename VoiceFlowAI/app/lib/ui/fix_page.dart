@@ -70,7 +70,7 @@ class _FixPageState extends State<FixPage> {
         if (_on.contains(f)) f,
     ];
     for (final f in keep) {
-      await widget.settings.setCorrection(f.heard, f.expected);
+      await widget.settings.setCorrection(f.heard, f.expected, cues: f.cues);
     }
     if (mounted) Navigator.of(context).pop(keep.length);
   }
@@ -161,7 +161,8 @@ class _FixPageState extends State<FixPage> {
             style: theme.textTheme.bodySmall,
           ),
         ),
-      if (f.everyday) Text(t.fixEveryday),
+      if (f.everyday)
+        Text(f.cues.isEmpty ? t.fixEveryday : t.fixEverydayContext),
     ];
     return CheckboxListTile(
       key: Key('fix-rule-${f.heard}'),

@@ -148,6 +148,25 @@ void main() {
       return (c, s, polish, copied);
     }
 
+    testWidgets('0.9.6: Clean flow is an opt-in under cloud polish', (t) async {
+      final (_, off, _, _) = await mount(t);
+      expect(find.byKey(const Key('set-clean-flow')), findsNothing);
+      expect(off.cleanFlow, isFalse);
+      final on = Settings()
+        ..cloudPolish = true
+        ..cloudConsent = true;
+      await mount(t, settings: on);
+      await t.scrollUntilVisible(
+        find.byKey(const Key('set-clean-flow')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Clean flow'), findsOneWidget);
+      await t.tap(find.byKey(const Key('set-clean-flow')));
+      await t.pump();
+      expect(on.cleanFlow, isTrue);
+    });
+
     testWidgets('cloud polish is off, and turning it on asks first', (t) async {
       final (_, s, _, _) = await mount(t);
       expect(s.cloudPolish, isFalse);

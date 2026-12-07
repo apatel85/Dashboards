@@ -122,17 +122,71 @@ class SettingsController extends ChangeNotifier {
     await _commit();
   }
 
-  /// When the speech model writes [heard], use [expected] instead.
-  Future<void> setCorrection(String heard, String expected) async {
+  /// When the speech model writes [heard], use [expected] instead. [cues] are words from the
+  /// sentence it was learned in: a fix for a common word only applies near one of them.
+  Future<void> setCorrection(
+    String heard,
+    String expected, {
+    List<String> cues = const [],
+  }) async {
     final h = heard.trim().toLowerCase(), e = expected.trim();
     if (h.isEmpty || e.isEmpty || h == e.toLowerCase()) return;
     if (h.length > 80 || e.length > 80) return;
     settings.corrections = {...settings.corrections, h: e};
+    _addCues(e, cues);
+    // Saving a fix again means the person wants it: it is no longer undone.
+    settings.fixBlocks = [
+      for (final b in settings.fixBlocks)
+        if (b != changeKey(h, e)) b,
+    ];
     await _commit();
   }
 
+  void _addCues(String expected, List<String> cues) {
+    if (cues.isEmpty) return;
+    final k = expected.toLowerCase();
+    final all = {...?settings.fixCues[k], ...cues.map((c) => c.toLowerCase())};
+    settings.fixCues = {...settings.fixCues, k: all.take(24).toList()};
+  }
+
   Future<void> removeCorrection(String heard) async {
+    final gone = settings.corrections[heard];
     settings.corrections = Map.of(settings.corrections)..remove(heard);
+    if (gone != null &&
+        !settings.corrections.values.any(
+          (v) => v.toLowerCase() == gone.toLowerCase(),
+        )) {
+      settings.fixCues = Map.of(settings.fixCues)..remove(gone.toLowerCase());
+    }
+    await _commit();
+  }
+
+  /// The person undid a change in History: never make it again, and drop the saved fix that
+  /// made it.
+  Future<void> blockChange(String from, String to) async {
+    final key = changeKey(from, to);
+    if (!settings.fixBlocks.contains(key)) {
+      settings.fixBlocks = [...settings.fixBlocks, key].take(200).toList();
+    }
+    final h = from.trim().toLowerCase();
+    if (settings.corrections[h]?.toLowerCase() == to.trim().toLowerCase()) {
+      settings.corrections = Map.of(settings.corrections)..remove(h);
+    }
+    await _commit();
+  }
+
+  /// Lets a change undone in History happen again.
+  Future<void> unblockChange(String key) async {
+    settings.fixBlocks = [
+      for (final b in settings.fixBlocks)
+        if (b != key) b,
+    ];
+    await _commit();
+  }
+
+  /// Cloud polish only: put rambling dictation in a clear order.
+  Future<void> setCleanFlow(bool on) async {
+    settings.cleanFlow = on;
     await _commit();
   }
 
@@ -140,12 +194,16 @@ class SettingsController extends ChangeNotifier {
   Future<void> finishVoiceSetup({
     required double accuracy,
     Map<String, String> corrections = const {},
+    Map<String, List<String>> cues = const {},
     List<String> words = const [],
   }) async {
     final m = Map.of(settings.corrections);
     for (final e in corrections.entries) {
       final h = e.key.trim().toLowerCase();
-      if (h.isNotEmpty && h != e.value.toLowerCase()) m[h] = e.value.trim();
+      if (h.isNotEmpty && h != e.value.toLowerCase()) {
+        m[h] = e.value.trim();
+        _addCues(e.value.trim(), cues[e.key] ?? const []);
+      }
     }
     final dict = [...settings.dictionary];
     for (final w in words) {

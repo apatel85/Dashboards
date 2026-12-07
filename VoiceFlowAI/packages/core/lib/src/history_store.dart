@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'word_fixes.dart';
+
 /// One dictation, kept so the conversion can be checked later: what the speech engine heard
 /// ([raw]) next to what was typed ([text]), and how it got there.
 class HistoryEntry {
@@ -22,6 +24,9 @@ class HistoryEntry {
 
   /// The app being typed into (package name or program), when known.
   final String? app;
+
+  /// Words the app changed from what was heard (saved fixes, sound-alike terms, cloud polish).
+  final List<WordChange> changes;
   const HistoryEntry(
     this.at,
     this.text,
@@ -31,6 +36,7 @@ class HistoryEntry {
     this.route,
     this.fallback,
     this.app,
+    this.changes = const [],
   });
 
   Map<String, dynamic> toJson() => {
@@ -42,6 +48,8 @@ class HistoryEntry {
         if (route != null) 'route': route,
         if (fallback != null) 'fallback': fallback,
         if (app != null) 'app': app,
+        if (changes.isNotEmpty)
+          'changes': [for (final c in changes) c.toJson()],
       };
 
   factory HistoryEntry.fromJson(Map<String, dynamic> j) => HistoryEntry(
@@ -53,6 +61,10 @@ class HistoryEntry {
         route: j['route'] as String?,
         fallback: j['fallback'] as String?,
         app: j['app'] as String?,
+        changes: [
+          for (final c in (j['changes'] as List? ?? const []))
+            if (c is Map) WordChange.fromJson(Map<String, dynamic>.from(c))
+        ],
       );
 }
 
@@ -90,9 +102,21 @@ String historyReport(Iterable<HistoryEntry> entries,
       ..writeln('\n--- #$n  $when  $tags')
       ..writeln('HEARD: ${e.raw.isEmpty ? '(not saved)' : e.raw}')
       ..writeln('TYPED: ${e.text}');
+    if (e.changes.isNotEmpty) {
+      sb.writeln('CHANGED: ${e.changes.map(_changeLine).join('; ')}');
+    }
   }
   if (n == 0) sb.writeln('\n(no dictations saved)');
   return sb.toString();
+}
+
+String _changeLine(WordChange c) {
+  final by = switch (c.source) {
+    'cloud' => 'cloud polish',
+    'term' => 'sounds like a dictionary word',
+    _ => 'saved fix',
+  };
+  return '${c.from} -> ${c.to} ($by)';
 }
 
 class HistoryStore {
@@ -135,7 +159,8 @@ class HistoryStore {
       bool polished = false,
       String? route,
       String? fallback,
-      String? app}) async {
+      String? app,
+      List<WordChange> changes = const []}) async {
     if (!enabled) return;
     await load();
     _items.add(HistoryEntry(now(), text, profileId,
@@ -143,7 +168,8 @@ class HistoryStore {
         polished: polished,
         route: route,
         fallback: fallback,
-        app: app));
+        app: app,
+        changes: changes));
     await purge();
   }
 

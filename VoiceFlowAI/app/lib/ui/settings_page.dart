@@ -242,6 +242,14 @@ class _SettingsPageState extends State<SettingsPage> {
                   value: s.maskCloud,
                   onChanged: c.setMaskCloud,
                 ),
+                SwitchListTile(
+                  key: const Key('set-clean-flow'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t.setCleanFlow),
+                  subtitle: Text(t.setCleanFlowNote),
+                  value: s.cleanFlow,
+                  onChanged: c.setCleanFlow,
+                ),
                 Wrap(
                   spacing: 12,
                   crossAxisAlignment: WrapCrossAlignment.center,

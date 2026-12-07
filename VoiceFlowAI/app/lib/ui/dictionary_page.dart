@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voiceflow_core/voiceflow_core.dart' show everydayWords;
 
 import '../l10n/app_localizations.dart';
 import '../state/settings_controller.dart';
@@ -164,22 +165,48 @@ class _DictionaryPageState extends State<DictionaryPage> {
                   key: Key('dict-fix-${e.key}'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(t.vsFixLine(e.key, e.value)),
+                  subtitle: _contextLine(t, e.key, e.value),
                   trailing: IconButton(
                     tooltip: t.dictRemove,
                     icon: const Icon(Icons.delete_outline),
                     onPressed: () async {
+                      final cues =
+                          c.settings.fixCues[e.value.toLowerCase()] ?? const [];
                       await c.removeCorrection(e.key);
                       _undoable(
                         t.dictRemoved(e.key),
-                        () => c.setCorrection(e.key, e.value),
+                        () => c.setCorrection(e.key, e.value, cues: cues),
                       );
                     },
                   ),
                 ),
+            if (c.settings.fixBlocks.isNotEmpty) ...[
+              const SizedBox(height: 32),
+              Text(t.dictUndoneTitle, style: text.titleMedium),
+              Text(t.dictUndoneBody, style: text.bodySmall),
+              for (final b in c.settings.fixBlocks)
+                ListTile(
+                  key: Key('dict-undone-$b'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(b.replaceAll('→', ' → ')),
+                  trailing: TextButton(
+                    onPressed: () => c.unblockChange(b),
+                    child: Text(t.dictAllowAgain),
+                  ),
+                ),
+            ],
           ],
         );
       },
     );
+  }
+
+  /// For a fix of common words: the words it needs nearby before it applies.
+  Widget? _contextLine(AppLocalizations t, String heard, String expected) {
+    final common = heard.split(' ').every(everydayWords.contains);
+    final cues = widget.settings.settings.fixCues[expected.toLowerCase()];
+    if (!common || cues == null || cues.isEmpty) return null;
+    return Text(t.dictFixContext(cues.take(4).join(', ')));
   }
 
   Future<void> _addWord() async {

@@ -63,14 +63,42 @@ void main() {
     expect(fix.examples.first.after, contains('PS5 sale'));
   });
 
-  test('an everyday word starts switched off even with no other matches', () {
+  test('0.9.6: an everyday word is tied to its sentence, so it can start on',
+      () {
     const raw = 'Send the tax to Priya';
     final fix =
         learnFromFix(raw: raw, typed: raw, corrected: 'Send the text to Priya')
             .single;
     expect(fix.heard, 'tax');
     expect(fix.everyday, isTrue);
+    expect(fix.cues, ['priya']);
+    expect(fix.startOn, isTrue);
+  });
+
+  test('an everyday word with no sentence words to tie it to starts off', () {
+    const raw = 'send the tax';
+    final fix =
+        learnFromFix(raw: raw, typed: raw, corrected: 'send the text').single;
+    expect(fix.everyday, isTrue);
+    expect(fix.cues, isEmpty);
     expect(fix.startOn, isFalse);
+  });
+
+  test('0.9.6: an everyday fix only counts other dictations in its context',
+      () {
+    final now = DateTime(2026, 12, 7);
+    final others = [
+      HistoryEntry(now, 'x', 'casual', raw: 'I paid my tax to the IRS'),
+      HistoryEntry(now, 'x', 'casual', raw: 'Forward the tax to Priya today'),
+    ];
+    final fix = learnFromFix(
+            raw: 'Send the tax to Priya',
+            typed: 'Send the tax to Priya',
+            corrected: 'Send the text to Priya',
+            others: others)
+        .single;
+    expect(fix.othersChanged, 1);
+    expect(fix.examples.single.after, contains('text to Priya'));
   });
 
   test("a change to the app's formatting is not a hearing mistake", () {

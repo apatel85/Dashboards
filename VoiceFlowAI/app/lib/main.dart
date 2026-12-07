@@ -161,6 +161,9 @@ Future<void> main(List<String> args) async {
       packs: packStore.active, // the packs you turned on, in priority order
       dictionary: settings.dictionary,
       corrections: settings.corrections,
+      fixCues: settings.fixCues,
+      fixBlocks: settings.fixBlocks,
+      cleanFlow: settings.cleanFlow && settings.cloudActive,
       maskCloud: settings.maskCloud,
       appId: controller.foregroundApp?.call(),
       spokenForms: settings.spokenForms,

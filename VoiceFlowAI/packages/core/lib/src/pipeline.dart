@@ -17,12 +17,22 @@ import 'text_context.dart';
 import 'long_dictation.dart';
 import 'voice_commands.dart';
 import 'transcript_noise.dart';
+import 'word_fixes.dart';
 
 class DictationOptions {
   final Profile profile;
   final List<DomainPack> packs;
   final List<String> dictionary;
   final Map<String, String> corrections;
+
+  /// Words from the sentence each fix was learned in (see [WordFixer]).
+  final Map<String, List<String>> fixCues;
+
+  /// Changes the person undid in History ("psy→ps5"): never made again.
+  final List<String> fixBlocks;
+
+  /// Cloud polish: put rambling dictation in a clear order, keeping every fact.
+  final bool cleanFlow;
 
   /// What we are typing into. Email / URL / number fields get literal text.
   final FieldKind fieldKind;
@@ -49,6 +59,9 @@ class DictationOptions {
       packs: packs,
       dictionary: dictionary,
       corrections: corrections,
+      fixCues: fixCues,
+      fixBlocks: fixBlocks,
+      cleanFlow: cleanFlow,
       fieldKind: fieldKind,
       promptStyle: promptStyle,
       surrounding: surrounding,
@@ -61,6 +74,9 @@ class DictationOptions {
       {this.packs = const [],
       this.dictionary = const [],
       this.corrections = const {},
+      this.fixCues = const {},
+      this.fixBlocks = const [],
+      this.cleanFlow = false,
       this.fieldKind = FieldKind.text,
       this.promptStyle = const PromptStyle(),
       this.surrounding = const TextContext(),
@@ -190,10 +206,12 @@ class DictationPipeline {
       if (template != null) return await _insert(heard, template, false, o);
 
       final allowCloud = o.packs.every((p) => p.cloudAllowed);
-      final glossary = [
+      final glossary = {
         ...o.dictionary,
+        ...o.corrections.values,
         for (final p in o.packs) ...p.vocabulary,
-      ];
+      }.toList();
+      final changes = <WordChange>[];
       var polishUsed = false;
       final sb = StringBuffer();
       for (final s in segs) {
@@ -202,11 +220,13 @@ class DictationPipeline {
             if (kind == CommandKind.newLine) sb.write('\n');
             if (kind == CommandKind.newParagraph) sb.write('\n\n');
           case TextSegment(:final text):
-            final (t, used) = await _text(text, o, allowCloud, glossary);
+            final (t, used) =
+                await _text(text, o, allowCloud, glossary, changes);
             polishUsed |= used;
             sb.write(t);
           case BulletSegment(:final text):
-            final (t, used) = await _text(text, o, allowCloud, glossary);
+            final (t, used) =
+                await _text(text, o, allowCloud, glossary, changes);
             polishUsed |= used;
             final items = t
                 .split(RegExp(r'(?<=[.?!])\s+'))
@@ -226,6 +246,10 @@ class DictationPipeline {
         hint = lang.needsPolishHint;
       }
       return await _insert(heard, text, polishUsed, o,
+          changes: [
+            for (final c in changes)
+              if (text.toLowerCase().contains(c.to.toLowerCase())) c
+          ],
           hint: hint,
           route: o.profile.id == 'ai_prompting' ? _fmt.lastRoute : null,
           fallback: _fmt.lastFallbackReason);
@@ -235,15 +259,22 @@ class DictationPipeline {
     }
   }
 
+  WordFixer _fixerFor(DictationOptions o) => WordFixer(
+      corrections: o.corrections,
+      cues: o.fixCues,
+      terms: o.dictionary,
+      blocked: o.fixBlocks,
+      common: _common);
+
   Future<(String, bool)> _text(String text, DictationOptions o, bool allowCloud,
-      List<String> glossary) async {
-    // Heard-as fixes (the user's corrections and dictionary) and pack patterns that need the
-    // spoken number words come first, so everything after sees the right names and values.
+      List<String> glossary, List<WordChange> changes) async {
+    // Heard-as fixes (the user's saved fixes, applied with the sentence in mind, words that
+    // sound like their terms, and the dictionary) and pack patterns that need the spoken number
+    // words come first, so everything after sees the right names and values.
+    final (fixed, made) = _fixerFor(o).apply(text);
+    changes.addAll(made);
     text = _post.beforeNumbers(
-        _post.fixHeard(text,
-            dictionary: o.dictionary,
-            corrections: o.corrections,
-            packs: o.packs),
+        _post.fixHeard(fixed, dictionary: o.dictionary, packs: o.packs),
         o.packs);
     final ruled = _fmt.format(text, o.profile,
         shorthandHundreds: o.packs.any((p) => p.shorthandHundreds),
@@ -255,7 +286,8 @@ class DictationPipeline {
         RegExp(r'\d').hasMatch(ruled);
     if (ruled.isEmpty ||
         keepNumbers ||
-        !o.profile.useLlm ||
+        // Casual is not sent to the cloud, unless the person turned Clean flow on.
+        !(o.profile.useLlm || o.cleanFlow) ||
         chain == null ||
         !chain.hasEngines ||
         ruled.split(' ').length < 3) {
@@ -278,7 +310,10 @@ class DictationPipeline {
             glossary: glossary,
             promptStyle: o.promptStyle,
             banned: List<String>.from(
-                lang.register['bannedWords'] as List? ?? const [])),
+                lang.register['bannedWords'] as List? ?? const []),
+            misheard: o.corrections,
+            blocked: o.fixBlocks,
+            cleanFlow: o.cleanFlow),
         buildPolishContent(o.profile, sentTranscript, sentDraft,
             route: o.profile.id == 'ai_prompting' ? _fmt.lastRoute : null),
         allowCloud: allowCloud);
@@ -287,17 +322,24 @@ class DictationPipeline {
     final reason = _validator.validate(sentDraft, out,
         glossary: o.maskCloud ? const [] : glossary,
         profileId: o.profile.id,
-        transcript: sentTranscript);
+        transcript: sentTranscript,
+        blocked: o.fixBlocks,
+        cleanFlow: o.cleanFlow);
     if (reason != null) return (ruled, false);
     final restored = masker.unmask(out.trim(), values);
     // A restored reply must still pass the fact checks against the real text.
-    return _validator.validate(ruled, restored,
-                glossary: glossary,
-                profileId: o.profile.id,
-                transcript: transcript) ==
-            null
-        ? (restored, true)
-        : (ruled, false);
+    if (_validator.validate(ruled, restored,
+            glossary: glossary,
+            profileId: o.profile.id,
+            transcript: transcript,
+            blocked: o.fixBlocks,
+            cleanFlow: o.cleanFlow) !=
+        null) {
+      return (ruled, false);
+    }
+    // Words the cloud fixed because they did not fit the sentence, for History.
+    changes.addAll(soundAlikeChanges(ruled, restored));
+    return (restored, true);
   }
 
   String? _template(String raw, List<DomainPack> packs) {
@@ -312,7 +354,10 @@ class DictationPipeline {
 
   Future<DictationResult> _insert(
       String raw, String text, bool polishUsed, DictationOptions o,
-      {String? hint, String? route, String? fallback}) async {
+      {String? hint,
+      String? route,
+      String? fallback,
+      List<WordChange> changes = const []}) async {
     InsertResult r;
     try {
       r = await sink.insert(text);
@@ -330,7 +375,8 @@ class DictationPipeline {
           polished: polishUsed,
           route: route,
           fallback: fallback,
-          app: o.appId);
+          app: o.appId,
+          changes: changes);
     } catch (_) {}
     if (r != InsertResult.ok) {
       recover.save(text);

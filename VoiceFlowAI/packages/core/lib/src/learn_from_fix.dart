@@ -8,6 +8,7 @@ library;
 
 import 'history_store.dart';
 import 'voice_setup.dart';
+import 'word_fixes.dart';
 
 /// One past dictation a fix would also change, shown so the person can judge it.
 class FixExample {
@@ -25,7 +26,12 @@ class LearnedFix {
     required this.everyday,
     required this.othersChanged,
     required this.examples,
+    this.cues = const [],
   });
+
+  /// Words from the corrected sentence. A fix for common words only applies when one of them is
+  /// nearby.
+  final List<String> cues;
 
   /// When the speech model writes [heard], type [expected].
   final String heard, expected;
@@ -39,9 +45,9 @@ class LearnedFix {
   /// Up to three of those, before and after.
   final List<FixExample> examples;
 
-  /// Starts switched on only when it is not an everyday word and touches no other dictation;
-  /// otherwise it waits for the person to approve it.
-  bool get startOn => !everyday && othersChanged == 0;
+  /// Starts switched on when it touches no other dictation and, for an everyday word, is tied to
+  /// the words of its own sentence; otherwise it waits for the person to approve it.
+  bool get startOn => othersChanged == 0 && (!everyday || cues.isNotEmpty);
 }
 
 /// Word fixes taught by changing [typed] (what the app typed) to [corrected], kept only where the
@@ -64,12 +70,17 @@ List<LearnedFix> learnFromFix({
     if (existing[heard]?.toLowerCase() == f.expected.toLowerCase()) continue;
     final re = fixPattern(heard);
     if (!re.hasMatch(base)) continue;
+    final cues = contextCues(corrected, f.expected, everydayWords);
+    // Replayed the way the app will apply it: with the sentence's words for an everyday word.
+    final fixer =
+        WordFixer(corrections: {heard: f.expected}, cues: {f.expected: cues});
     var count = 0;
     final examples = <FixExample>[];
     for (final e in others) {
       final text = e.raw.trim().isEmpty ? e.text : e.raw;
       final m = re.firstMatch(text);
       if (m == null) continue;
+      if (fixer.apply(text).$2.isEmpty) continue;
       count++;
       if (examples.length < 3) {
         examples.add(_example(text, m, f.expected));
@@ -81,6 +92,7 @@ List<LearnedFix> learnFromFix({
       everyday: !f.safe,
       othersChanged: count,
       examples: examples,
+      cues: cues,
     ));
   }
   return out;

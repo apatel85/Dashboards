@@ -39,3 +39,4 @@ export 'src/text_context.dart';
 export 'src/voice_setup.dart';
 export 'src/transcript_noise.dart';
 export 'src/learn_from_fix.dart';
+export 'src/word_fixes.dart';

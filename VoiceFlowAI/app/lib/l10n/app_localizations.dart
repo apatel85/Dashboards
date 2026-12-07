@@ -1846,6 +1846,12 @@ abstract class AppLocalizations {
   /// **'Common word: it may change real speech elsewhere.'**
   String get fixEveryday;
 
+  /// No description provided for @fixEverydayContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Common word: only changed in sentences like this one.'**
+  String get fixEverydayContext;
+
   /// No description provided for @fixSave.
   ///
   /// In en, this message translates to:
@@ -1887,6 +1893,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This takes a few minutes on a phone. Keep VoiceFlow open; Pause is not available while it unpacks.'**
   String get setModelUnpackingNote;
+
+  /// No description provided for @historyChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get historyChanged;
+
+  /// No description provided for @historyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to} ({by})'**
+  String historyChange(String from, String to, String by);
+
+  /// No description provided for @historyByFix.
+  ///
+  /// In en, this message translates to:
+  /// **'your fix'**
+  String get historyByFix;
+
+  /// No description provided for @historyByTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'sounds like a Dictionary word'**
+  String get historyByTerm;
+
+  /// No description provided for @historyByCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'cloud polish'**
+  String get historyByCloud;
+
+  /// No description provided for @historyUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get historyUndo;
+
+  /// No description provided for @historyUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get historyUndone;
+
+  /// No description provided for @historyUndoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'VoiceFlow won\'t change \"{from}\" to \"{to}\" again. Text already typed stays as it is.'**
+  String historyUndoneNote(String from, String to);
+
+  /// No description provided for @dictFixContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Only in sentences with: {words}'**
+  String dictFixContext(String words);
+
+  /// No description provided for @dictUndoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes you undid'**
+  String get dictUndoneTitle;
+
+  /// No description provided for @dictUndoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'VoiceFlow won\'t make these changes, on the phone or in cloud polish.'**
+  String get dictUndoneBody;
+
+  /// No description provided for @dictAllowAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow again'**
+  String get dictAllowAgain;
+
+  /// No description provided for @setCleanFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean flow'**
+  String get setCleanFlow;
+
+  /// No description provided for @setCleanFlowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Puts rambling dictation in a clear order: groups your points and drops the back and forth, keeping every fact. Casual mode uses cloud polish only when this is on. History keeps what you said.'**
+  String get setCleanFlowNote;
 }
 
 class _AppLocalizationsDelegate

@@ -38,6 +38,18 @@ class Settings {
   List<String> dictionary = [];
   Map<String, String> corrections = {};
 
+  /// Words from the sentence each fix was learned in, keyed by the fixed word in lower case. A fix
+  /// for common words only applies when one of these is nearby.
+  Map<String, List<String>> fixCues = {};
+
+  /// Changes the person undid in History ("psy→ps5"): never made again, on the device or by
+  /// cloud polish.
+  List<String> fixBlocks = [];
+
+  /// Cloud polish only: put rambling dictation in a clear order (group points, drop back and
+  /// forth), keeping every fact. Off by default.
+  bool cleanFlow = false;
+
   /// AI Prompting: layout (auto | labels | xml | markdown) and answer length (concise_first | as_said).
   String promptFormat = 'auto';
   String aiLength = 'concise_first';
@@ -82,6 +94,9 @@ class Settings {
         'activePacks': activePacks,
         'dictionary': dictionary,
         'corrections': corrections,
+        'fixCues': fixCues,
+        'fixBlocks': fixBlocks,
+        'cleanFlow': cleanFlow,
         'promptFormat': promptFormat,
         'aiLength': aiLength,
         'speechModelId': speechModelId,
@@ -142,6 +157,13 @@ class Settings {
     s.dictionary = List<String>.from(j['dictionary'] as List? ?? const []);
     s.corrections =
         Map<String, String>.from(j['corrections'] as Map? ?? const {});
+    s.fixCues = {
+      for (final e in (j['fixCues'] as Map? ?? const {}).entries)
+        if (e.value is List)
+          e.key.toString(): [for (final c in e.value as List) c.toString()]
+    };
+    s.fixBlocks = List<String>.from(j['fixBlocks'] as List? ?? const []);
+    s.cleanFlow = j['cleanFlow'] as bool? ?? false;
     s.promptFormat = j['promptFormat'] as String? ?? s.promptFormat;
     s.aiLength = j['aiLength'] as String? ?? s.aiLength;
     s.speechModelId = j['speechModelId'] as String? ?? '';

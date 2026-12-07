@@ -1029,6 +1029,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixEveryday => 'Common word: it may change real speech elsewhere.';
 
   @override
+  String get fixEverydayContext =>
+      'Common word: only changed in sentences like this one.';
+
+  @override
   String get fixSave => 'Save fixes';
 
   @override
@@ -1063,4 +1067,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setModelUnpackingNote =>
       'This takes a few minutes on a phone. Keep VoiceFlow open; Pause is not available while it unpacks.';
+
+  @override
+  String get historyChanged => 'Changed';
+
+  @override
+  String historyChange(String from, String to, String by) {
+    return '$from → $to ($by)';
+  }
+
+  @override
+  String get historyByFix => 'your fix';
+
+  @override
+  String get historyByTerm => 'sounds like a Dictionary word';
+
+  @override
+  String get historyByCloud => 'cloud polish';
+
+  @override
+  String get historyUndo => 'Undo';
+
+  @override
+  String get historyUndone => 'Undone';
+
+  @override
+  String historyUndoneNote(String from, String to) {
+    return 'VoiceFlow won\'t change \"$from\" to \"$to\" again. Text already typed stays as it is.';
+  }
+
+  @override
+  String dictFixContext(String words) {
+    return 'Only in sentences with: $words';
+  }
+
+  @override
+  String get dictUndoneTitle => 'Changes you undid';
+
+  @override
+  String get dictUndoneBody =>
+      'VoiceFlow won\'t make these changes, on the phone or in cloud polish.';
+
+  @override
+  String get dictAllowAgain => 'Allow again';
+
+  @override
+  String get setCleanFlow => 'Clean flow';
+
+  @override
+  String get setCleanFlowNote =>
+      'Puts rambling dictation in a clear order: groups your points and drops the back and forth, keeping every fact. Casual mode uses cloud polish only when this is on. History keeps what you said.';
 }

@@ -270,6 +270,7 @@ class VoiceSetupController extends ChangeNotifier {
     await settings.finishVoiceSetup(
       accuracy: r.accuracy,
       corrections: {for (final f in keepFixes) f.heard: f.expected},
+      cues: {for (final f in keepFixes) f.heard: f.cues},
       words: keepTerms.toList(),
     );
     saved = true;
