@@ -1,9 +1,10 @@
 # CareerLaunch — AGENTLOG
 
-## 2026-12-06 — v1.2.1 — SELECTED WORK LINK ON CLOUDFLARE
-- **Ankit's request:** "Yes, update them" (point links at the new Cloudflare addresses, keep GitHub working).
-- **What changed:** The three Selected Work links (Proof textarea, resume line, SAMPLE profile) now point to the public Cloudflare page https://apatel-public.pages.dev/Dashboards/SelectedWork/, which stays open to anyone and keeps working if the repo goes private. No other change; storage key stays v2.
-- **Verification status:** Local checks: 3 links changed, gate.js intact. Live check after publish.
+## 2026-12-10 — v1.3.0 — THREE DIRECTOR ROLES ADDED
+- **Ankit's request:** "Add all three" — PowerSchool, Net at Work and Lexia Learning, after J&J's posting was confirmed gone the morning of Dec 10.
+- **What changed:** Third Researched roles card with 3 Director roles (pipeline entries 21–23 as Saved): PowerSchool Senior Director, Data Analytics (Plano TX on its own page, LinkedIn says remote — confirm; salary not posted; posted Dec 3, re-checked live Dec 10, still open; exact title match; gap is 8+ yrs leading an analytics org with senior leaders reporting + Power BI/Snowflake + no MBA); Net at Work Director, AI Transformation (remote, $150–170k, posted Aug 18, closes Dec 15 — re-checked live Dec 10 on the Rippling ATS, still open; hard requirement is AI implementation personally led into production); Lexia Learning Director, Data Strategy & Analytics (US remote, salary not stated, posted Oct 13, REQ-4643 on Cambium Workday — re-checked live Dec 10, still open). Each with requirements, fit, gap and "Can the gap be closed?" Version bumped to v1.3.0; counts updated 20 → 23. J&J Director, AI Strategy & Transformation was NOT added — its posting returned "Page Not Found" on Dec 10. Nothing applied — research only. Storage key stays v2.
+- **Repo sync:** the repo copy had moved the SelectedWork link to https://apatel-public.pages.dev/Dashboards/SelectedWork/ (3 places); local was synced to the repo before editing so the push does not revert it.
+- **Verification status:** Independent verifier PASSED Dec 10 — re-derived all salaries, dates, locations and links against the live postings (PowerSchool iCIMS, Net at Work Rippling ATS, Lexia Cambium Workday); 23 roles, ids 1–23, no phone, gate.js intact, JS parses. Two polish fixes applied on its notes (PowerSchool MBA-preferred line; Lexia re-checked-live wording). Awaiting on-phone confirmation. Live Pages URL to be checked after push.
 
 ## 2026-11-30 — v1.2.0 — SENIOR MANAGER + VP ROLES
 - **Ankit's request:** "Don't limit the jobs to Director Level, If senior Manager or Executive that can meet the criteria, consider those as well."
