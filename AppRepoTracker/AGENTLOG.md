@@ -1,5 +1,11 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-12 — v1.0.15 — Catalog sweep: 9 apps added, 4 links made host-free
+- Request: Ankit — "yes." to adding the 9 Dashboards apps missing from the tracker, pointing the 4 entries added earlier today at Cloudflare, committing to main and publishing to live.
+- Change: added CareerLaunch, Selected Work (public), SavedReels, KRCA 2-Week Marketing Plan (public), Earnings Tracker, Congress & White House Trade Tracker, InvestIQ (v1), InvestIQ Live and TrainAPuppy at the top of Live Apps. CloudScanner, RipCloudScanner, PinAdmin and Points Planner links changed from https://apatel85.github.io/Dashboards/<App>/ to /Dashboards/<App>/. Selected Work and KRCA link to the public Cloudflare project (apatel-public.pages.dev). Counts 52 → 61 entries, 27 → 36 live apps. Nothing else changed.
+- Not added: apps archived Dec 5 (CapitolPulse, CongressTradeTracker, PawPulse, PL_CSO, Sales&COGS, TradeDeskV2), side-branch-only folders (QuixeraLibrarySimple, VoiceFlowAI) and apps in other repos — not checked.
+- Verification: 61 articles, tags balanced; live check on Cloudflare after publish (see below).
+
 ## 2026-12-06 — v1.0.14 — App links made host-free
 - Request: Ankit — "Yes, commit it" (fix the app links so they work on both GitHub Pages and Cloudflare, ahead of the Cloudflare move).
 - Change: all 40 app links changed from https://apatel85.github.io/Dashboards/<App>/ to root-relative /Dashboards/<App>/ (title link and Open button for 20 entries). Nothing else changed. SimbaTelemetry/ link points to a folder that is not in this repo (already broken before this change).
