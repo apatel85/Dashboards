@@ -12,7 +12,7 @@ const { createClient } = window.supabase;
 import {
   etClock, etTimeOnly, r2,
   runScanFromFeed, schwabFeed, yahooFeed, validateSnapshot,
-} from "./scanner.js";
+} from "./scanner.js?v=4";
 
 const CFG = window.CLOUDSCANNER_CONFIG;
 const supabase = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
@@ -46,7 +46,7 @@ const LISTS = [
 const GAPS = [
   "[TRUNCATED] The CLOUD HIGHS rule on screen ends mid-sentence ('Sorted by pace RVOL 1.5x and a…'). The remainder is unknown; the replica implements only the legible part and does not filter at 1.5x RVOL.",
   "[NOT PUBLISHED] Ripster's exact LONG GO grading formula (A+/B+/B/C). The grade shown is a transparent proxy — tap any row to see the factors and score that produced it.",
-  "[FLOW NOT AVAILABLE] Options-flow premium, call/put ratio and volume-vs-OI need a live options-flow feed. No free feed exists, so the FLOW column shows no numbers rather than invented ones. (Tenet Trade Group's own scanner advertises stock & option flow — that feed is paid/proprietary.)",
+  "[FLOW NOT AVAILABLE] Options-flow premium, call/put ratio and volume-vs-OI need a live options-flow feed. No free feed exists, so the FLOW column shows no numbers rather than invented ones. Dec 11 Standing Rule, transcribed from the stream: 'Flow is confluence only — prints never promote WAIT to GO or override the 10m 34/50 Golden Rule.' The verdict code enforces that even if flow data is added later.",
   "[ASSUMED] 1R = one daily ATR(14) for magnet distances and scale-out targets. Ripster's R is defined by the trade's stop distance; his exact scanner convention is not published.",
   "[ASSUMED] 'Pressing the RTH high' = within 1% of today's regular-session high, or at/above it.",
   "[ASSUMED] 'BULL CORD n/3' read as the count of MTF clouds price sits above, out of 1H 34/50, daily 20/21, daily 50/55.",
@@ -54,6 +54,13 @@ const GAPS = [
   "[UNIVERSE] Counts will differ from the stream: the stream scans Ripster's full universe (unknown, hundreds of names — his 10 AM list showed 271–373). This replica scans the editable starter watchlist below.",
   "[DELAY] Schwab is the live feed when signed in. The Yahoo fallback is ~15 minutes delayed and 10m bars are aggregated from Yahoo's 5m bars (Yahoo offers no native 10m interval). The stream is live. Expect small price/timing differences — the validation panel measures them.",
   "[FEED] Schwab access needs a fresh Schwab login every 7 days (hard token clock). If the feed reports re-auth needed, the scanner cannot scan live until the Schwab login is refreshed — the app says so instead of showing stale rows.",
+  "[ASSUMED] WAIT/GO construction: Dec 11 showed WAIT vs LONG/SHORT GO verdicts and the Standing Rule above, but not the full GO formula. Here GO requires the list trigger, the correct side of the 10m 34/50 (Golden Rule), and the air-gap gate; flow can never flip WAIT to GO.",
+  "[ASSUMED] Air-gap minimum = 0.25× daily ATR(14) between the 5/12 and 34/50 clouds. Dec 11 anchor: Ripster said a big gap on 5/12 and 34/50 is needed; no numeric minimum was published.",
+  "[ASSUMED] FROM TRIGGER labels: FRESH = 0% to +0.50% past the trigger in the trade direction, EXTENDED = more than +0.50% past it, OFFSIDE = any negative (wrong-side) reading. Dec 11 anchors: FRESH +0.19% and OFFSIDE −0.87%; the exact FRESH boundary was not published.",
+  "[ASSUMED] Regime flip rule: outside the 60m 5/12 cloud = TREND, inside it = CHOP, read separately for SPY and QQQ. Dec 11 showed per-index TREND/CHOP beside the 60m 5/12 read and SPY flipping TREND→CHOP live; the exact flip rule was not published.",
+  "[ASSUMED] Size scale steps: TREND = full size (~100% ATR), MIXED = reduced size (~80% ATR), CHOP = cautious size (~65% ATR). The 100% and 65% anchors were observed Dec 11; the 80% mixed step is an interpolation. ATR traversed here = today's RTH range ÷ daily ATR(14), averaged across SPY/QQQ.",
+  "[ASSUMED] Psych-level magnet increments: $1 under $10, $5 from $10–$50, $10 at $50+. Dec 11 anchors: PSYCH $130 with NVDA near $127.79 and the SPY $710 level discussed near $708.",
+  "[NOT AVAILABLE] The Dec 11 tape/sector line (advance/decline read, '48 Open in Top Sectors'), Flowmeter, Panels, Themes and Performance screens were seen but not opened in enough detail to replicate; no values are invented for them.",
   "[PROPRIETARY] TENET // RIPSTER 'DEIN v3' internals are not public. This replica copies only the observable layout/logic and Ripster's published education — no TENET code, branding, or data.",
 ];
 
@@ -109,6 +116,8 @@ const state = {
   activeList: "cloudHighs",
   themeFilter: "ALL",
   tickerFilter: "",
+  directionFilter: "ALL",
+  priceMin10: true,
   comfortable: false,
   expanded: null,
   snapshot: null,
@@ -235,11 +244,27 @@ function gradeBadge(grade) {
   return `<span class="grade ${cls}">${esc(grade)}</span>`;
 }
 
+function verdictBadge(row) {
+  const v = row.verdicts?.[state.activeList];
+  if (!v) return '<span class="verdict verdict-wait">WAIT</span>';
+  return `<span class="verdict ${v.verdict === "WAIT" ? "verdict-wait" : "verdict-go"}">${esc(v.verdict)}</span>`;
+}
+
 function rowDetail(row) {
   const cell = (label, value) => `<div class="cell"><div class="cell-label">${label}</div><div class="cell-value">${value}</div></div>`;
   return `
   <div class="detail">
     <p><a class="chart-btn" href="${tvUrl(row.ticker)}" target="_blank" rel="noopener" aria-label="Open ${esc(row.ticker)} chart on TradingView">Chart ${esc(row.ticker)} on TradingView ↗</a></p>
+    <div><p class="detail-h">VERDICT — WAIT / GO (Dec 11 Standing Rule)</p>
+      <div class="cells">
+        ${cell("Verdict", verdictBadge(row))}
+        ${cell("From trigger", esc(row.fromTriggers?.[state.activeList]?.text ?? "—"))}
+        ${cell("Trigger level", row.fromTriggers?.[state.activeList]?.triggerPrice != null ? `$${fmt(row.fromTriggers[state.activeList].triggerPrice)}` : "—")}
+        ${cell("Air gap", (() => { const dir = row.directions?.[state.activeList] === "SHORT" ? "short" : "long"; const g = row.airGaps?.[dir]; return g?.gap != null ? `$${fmt(g.gap)} · ${g.atr != null ? `${g.atr}× ATR` : "—"} · ${g.pass ? "PASS" : "BLOCKS GO"}` : "—"; })())}
+        ${cell("D-CLOUD", esc(row.dCloud ?? "—"))}
+      </div>
+      ${row.verdicts?.[state.activeList]?.reasons?.length ? `<ul class="factors">${row.verdicts[state.activeList].reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <p class="note-amber">Standing Rule (Dec 11, transcribed): “Flow is confluence only — prints never promote WAIT to GO or override the 10m 34/50 Golden Rule.” [ASSUMED: air-gap minimum 0.25× ATR; FRESH band 0% to +0.50%.]</p></div>
     <div><p class="detail-h">EMA CLOUDS — last closed 10m bar ${esc(row.lastBarET ?? "")}</p>
       <div class="cells">
         ${cell("10M 5 EMA", fmt(row.ema5))}${cell("10M 12 EMA", fmt(row.ema12))}
@@ -273,7 +298,9 @@ function visibleRows() {
   const inList = rows.filter((r) => r.ok && r.lists[state.activeList]);
   const filtered = inList.filter(
     (r) => (state.themeFilter === "ALL" || r.theme === state.themeFilter) &&
-      (state.tickerFilter.trim() === "" || r.ticker.includes(state.tickerFilter.trim().toUpperCase())),
+      (state.tickerFilter.trim() === "" || r.ticker.includes(state.tickerFilter.trim().toUpperCase())) &&
+      (!state.priceMin10 || (r.price != null && r.price >= 10)) &&
+      (state.directionFilter === "ALL" || r.directions?.[state.activeList] === state.directionFilter),
   );
   const byRvol = (a, b) => (b.rvolPace ?? 0) - (a.rvolPace ?? 0);
   const byGap = (a, b) => Math.abs(b.gapPct ?? 0) - Math.abs(a.gapPct ?? 0);
@@ -384,15 +411,20 @@ function tvUrl(ticker) {
 const LEGEND_GROUPS = [
   { heading: "The card", items: [
     ["RVOL", "Relative volume pace: today's cumulative volume divided by the average cumulative volume at the same time of day over the prior 4 sessions. Above 1.0x means heavier than usual. [DEVIATION — the scanner on the stream uses a longer average; a 20-day same-time average needs paid intraday history.]"],
-    ["10M STATE", "What the 10-minute chart says right now: the LONG GO proxy grade plus the state, for example BULL CORD or INSIDE DAY – CHOP."],
-    ["NEXT MAGNET", "The next level above the price that can pull it higher. When price crosses one MTF cloud, the next cloud above becomes the target (Ripster Education, MTF Magnet). Labels: PMH = pre-market high; PDH = prior day high; D20/21 and D50/55 = the daily MTF cloud tops; H1 34/50 = the 1-hour cloud top; 100% Daily ATR = one full day's average range above the price. POH was seen on the stream's magnet column; its exact meaning is [NOT PUBLISHED]. Magnet distance is shown in R."],
-    ["FLOW", "Options flow for the ticker: premium in $ millions, the call/put ratio, and volume vs open interest (vOI). The replica shows [FLOW NOT AVAILABLE] — no free live options-flow feed exists, so numbers are never invented."],
+    ["WAIT / GO", "The verdict on each card. GO (LONG GO or SHORT GO) only when the list trigger is met, price is on the correct side of the 10-minute 34/50 cloud (the Golden Rule), and the air gap passes. Otherwise WAIT. Dec 11 Standing Rule, transcribed from the stream: 'Flow is confluence only — prints never promote WAIT to GO or override the 10m 34/50 Golden Rule.' [ASSUMED: the full GO formula was not published; this construction follows the observed rule.]"],
+    ["FROM TRIGGER", "Signed distance from the setup's trigger level, in the trade direction. FRESH = just past the trigger, EXTENDED = well past it, OFFSIDE = still on the wrong side. Dec 11 readings included FRESH +0.19% and OFFSIDE −0.87%. [ASSUMED: FRESH band is 0% to +0.50%; the exact boundary was not published.]"],
+    ["D-CLOUD", "Where price sits against the daily MTF clouds: ABOVE, INSIDE or BELOW the daily 20/21 and daily 50/55 clouds. Seen as a column on the Dec 11 Feeds lists."],
+    ["10M STATE", "What the 10-minute chart says right now: position vs the 34/50 cloud plus the state, for example BULL CORD or INSIDE DAY – CHOP. The WAIT/GO verdict and the proxy grade are shown separately."],
+    ["NEXT MAGNET", "The next level above the price that can pull it higher. When price crosses one MTF cloud, the next cloud above becomes the target (Ripster Education, MTF Magnet). Labels: PMH = pre-market high; PDH = prior day high; D20/21 and D50/55 = the daily MTF cloud tops; H1 34/50 = the 1-hour cloud top; 100% Daily ATR = one full day's average range above the price; PSYCH $130 = the next round-number level above the price [ASSUMED increments: $1 under $10, $5 from $10–$50, $10 at $50+; Dec 11 anchor PSYCH $130 near NVDA $127.79]. POH was seen on the stream's magnet column; its exact meaning is [NOT PUBLISHED]. Magnet distance is shown in R."],
+    ["FLOW", "Options flow for the ticker: premium in $ millions, the call/put ratio, and volume vs open interest (vOI). The replica shows [FLOW NOT AVAILABLE] — no free live options-flow feed exists, so numbers are never invented. Standing Rule (Dec 11): flow is confluence only and never promotes WAIT to GO."],
   ]},
   { heading: "Grades & state", items: [
-    ["LONG GO grades A+ / B+ / B / C", "How strong the long setup looks, best (A+) to weakest (C). [NOT PUBLISHED — Ripster's exact grading formula is not published. The grade shown is a transparent proxy: tap a card to see the factors behind it.]"],
+    ["Proxy grades A+ / B+ / B / C", "How strong the long setup looks, best (A+) to weakest (C). [NOT PUBLISHED — Ripster's exact grading formula is not published. The grade shown is a transparent proxy: tap a card to see the factors behind it.]"],
     ["BULL CORD n/3", "How many of the three MTF clouds price sits above: 1-hour 34/50, daily 20/21, daily 50/55. 3/3 means above all three. [ASSUMED — read as a count of MTF clouds above price.]"],
     ["INSIDE DAY", "Today's range sits inside yesterday's range — consolidation, not a trend day. In chop, price keeps crossing the EMAs instead of riding them."],
-    ["CHOP / TREND", "The banner's read on the session. Trend day: a new high or low beyond the 9:30–10:00 opening range by 10:00–10:30 ET. Chop: an inside day with no follow-through. (Ripster Education, 10 AM Trend Time.)"],
+    ["CHOP / TREND", "The banner's per-index regime read for SPY and QQQ separately, from each index's position vs its 60-minute 5/12 cloud. Dec 11 showed SPY flipping TREND→CHOP live while QQQ stayed TREND. [ASSUMED flip rule: outside the 60m 5/12 cloud = TREND, inside it = CHOP.]"],
+    ["Air gap", "The clear space between the 5/12 cloud and the 34/50 cloud. Ripster, Dec 11 chat: a big gap on 5/12 and 34/50 is needed to take a 5/12 break. Shown in dollars and as a multiple of daily ATR; it gates the GO verdict. [ASSUMED minimum: 0.25× ATR — no numeric minimum was published.]"],
+    ["SIZE / ATR traversed", "Position-size guidance that scales with the regime: trend day = full size (~100% ATR), chop day = cautious size (~65% ATR), both observed Dec 11. ATR traversed = today's regular-session range divided by daily ATR(14). [ASSUMED: the mixed-day step is ~80% ATR, interpolated between the two observed anchors.]"],
   ]},
   { heading: "Levels & risk", items: [
     ["RTH high", "Regular trading hours high: the highest price between 9:30 AM and 4:00 PM ET today. \u201cPressing the RTH high\u201d = within 1% of it, or at/above it [ASSUMED]."],
@@ -433,12 +465,13 @@ function cardHtml(row) {
   const open = state.expanded === row.ticker;
   return `<div class="card${open ? " open" : ""}" data-ticker="${esc(row.ticker)}" role="button" tabindex="0" aria-expanded="${open}">
     <div class="card-top"><div><span class="card-tk">${esc(row.ticker)}</span><div class="card-theme">${esc(row.theme)}</div></div>
-    ${gradeBadge(row.grade)}
+    <span class="card-badges">${verdictBadge(row)}${gradeBadge(row.grade)}</span>
     <div class="card-price"><div class="p">$${fmt(row.price)}</div><div class="g ${row.changePct >= 0 ? "up" : "down"}">${fmtPct(row.changePct)}</div></div></div>
     <div class="card-state">${esc(row.stateText)}</div>
     <div class="card-chips">
       <span class="stat"><span class="l">RVOL</span><b>${row.rvolPace != null ? `${row.rvolPace}x` : "—"}</b></span>
       <span class="stat"><span class="l">MAGNET</span><b>${row.magnetLabel && row.magnetPrice != null ? `${esc(row.magnetLabel)} $${fmt(row.magnetPrice)}${row.magnetR != null ? ` · ${row.magnetR}R` : ""}` : "—"}</b></span>
+      <span class="stat"><span class="l">FROM TRIGGER</span><b>${esc(row.fromTriggers?.[state.activeList]?.text ?? "—")}</b></span>
       <span class="stat"><span class="l">SETUP</span><b>${esc(row.triggers[state.activeList] ?? "—")}</b></span>
       <a class="chart-btn" href="${tvUrl(row.ticker)}" target="_blank" rel="noopener" aria-label="Open ${esc(row.ticker)} chart on TradingView">Chart ↗</a>
       <span class="chev" aria-hidden="true">${open ? "▾" : "▸"}</span>
@@ -505,7 +538,12 @@ function renderApp() {
     </div></header>
 
     <main class="wrap">
-      ${scan ? `<div class="banner banner-${scan.banner.mode.toLowerCase()}"><span class="banner-mode">${scan.banner.mode}</span><span class="dim">${esc(scan.banner.reason)}</span></div>` : ""}
+      ${scan ? `<div class="banner banner-${scan.banner.mode.toLowerCase()}">
+        <span class="banner-mode">${scan.banner.mode}</span>
+        <span class="banner-regimes">${(scan.banner.indexes ?? []).map((r) => `<span class="regime-chip"><b>${esc(r.ticker)}</b> ${esc(r.mode)} <span class="dim">${r.position === "unavailable" ? "60m 5/12 unavailable" : `${esc(r.position)} 60m 5/12`}</span></span>`).join("")}</span>
+        <span class="banner-size">SIZE: ${esc(scan.banner.size?.label ?? "—")}${scan.banner.atrTraversedPct != null ? ` · ATR traversed ${scan.banner.atrTraversedPct}%` : ""}</span>
+        <span class="dim banner-reason">${esc(scan.banner.reason)}</span>
+      </div>` : ""}
       ${state.scanning && !scan ? `<p class="center dim">Running the first scan — fetching bars for the whole watchlist…</p>` : ""}
       ${state.scanError ? `<div class="error-box"><p><b>No live scan.</b></p><p>${esc(state.scanError)}</p><button class="btn-sm" id="retryScanBtn">Retry scan</button></div>` : ""}
       ${scan && scan.failures.length ? `<p class="warn small">Failed tickers (excluded, not faked): ${esc(scan.failures.join(" · "))}</p>` : ""}
@@ -530,13 +568,17 @@ function renderApp() {
               <select aria-label="Filter by theme" id="themeFilter">
                 ${themes.map((t) => `<option value="${esc(t)}" ${state.themeFilter === t ? "selected" : ""}>${t === "ALL" ? "All themes" : esc(t)}</option>`).join("")}
               </select>
+              <select aria-label="Filter by direction" id="directionFilter">
+                ${["ALL", "LONG", "SHORT"].map((d) => `<option value="${d}" ${state.directionFilter === d ? "selected" : ""}>${d === "ALL" ? "ALL directions" : d}</option>`).join("")}
+              </select>
+              <label class="filter-toggle"><input type="checkbox" id="priceMin10" ${state.priceMin10 ? "checked" : ""} /> Price ≥ $10</label>
             </div>
           </div>
 
           <div class="a-grid${state.comfortable ? " comfortable" : ""}" id="cardGrid">
             ${cardsGridHtml()}
           </div>
-          <p class="dim small">Tap any card for its EMA cloud values, step, magnet and scale-out. Grades are a transparent proxy — Ripster's exact grading formula is [NOT PUBLISHED]. FLOW shows [FLOW NOT AVAILABLE — no free live options-flow feed] instead of invented numbers.</p>
+          <p class="dim small">Tap any card for its verdict reasons, air gap, EMA cloud values, step, magnet and scale-out. Flow is confluence only — it never promotes WAIT to GO. Grades are a transparent proxy — Ripster's exact grading formula is [NOT PUBLISHED]. FLOW shows [FLOW NOT AVAILABLE — no free live options-flow feed] instead of invented numbers.</p>
 
           ${validationPanelHtml(overall)}
           ${watchlistHtml()}
@@ -631,6 +673,10 @@ function bindApp() {
   if (tf) tf.oninput = (e) => { state.tickerFilter = e.target.value; renderCardsOnly(); };
   const th = q("#themeFilter");
   if (th) th.onchange = (e) => { state.themeFilter = e.target.value; render(); };
+  const dir = q("#directionFilter");
+  if (dir) dir.onchange = (e) => { state.directionFilter = e.target.value; renderCardsOnly(); };
+  const priceToggle = q("#priceMin10");
+  if (priceToggle) priceToggle.onchange = (e) => { state.priceMin10 = e.target.checked; renderCardsOnly(); };
   const legendBtn = q("#legendBtn");
   if (legendBtn) legendBtn.onclick = () => {
     state.legendOpen = !state.legendOpen;
@@ -707,7 +753,7 @@ async function feedForBacktest() {
   // (5m from Nov 25, 60m from Oct 1, daily from Nov 1 2025 — the 60m/daily
   // windows must be long enough to seed EMA-50).
   return async (ticker) => {
-    const { yahooFeed } = await import("./scanner.js");
+    const { yahooFeed } = await import("./scanner.js?v=4");
     const feed = await yahooFeed([{ ticker, theme: "" }], {
       periods: {
         "5m": { p1: Math.floor(Date.UTC(2026, 10, 25) / 1000), p2: cutoff + 86400 },
