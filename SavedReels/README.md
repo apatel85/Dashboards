@@ -6,9 +6,10 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Twenty-one concepts so far are analyzed from the actual video, not just its
+Twenty-six concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
-v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026):
+v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
+v1.2.6 backfill batch 4, Dec 11, 2026):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -31,13 +32,18 @@ five decisions),
 `537m-trader-i-made-all-my` (Neil Azous, 70% profit rule),
 `market-wizard-the-cardinal-sin-of` (Minervini, cut losses),
 `the-co-founder-of-thinkorswim-and` (Sosnoff, trade too big),
-`1b-quant-trader-the-best-investors` (Narang, quants / Renaissance Medallion). Method: one browser watch per batch (on-screen text +
+`1b-quant-trader-the-best-investors` (Narang, quants / Renaissance Medallion),
+`4-free-tools-every-trader-should` (TradingView/FinViz/Trading Economics/
+SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
+`tdd-footprint-chart-elite-a-propietary` (delta flip + sell imbalance),
+`claude-code-builds-for-desktop-this` (UX Engine 2.3 mobile rules),
+`comment-boardui-and-i-ll-send` (BoardUI, 105 components). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 136 concepts are still caption-level until
+the watch. The remaining 131 concepts are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
