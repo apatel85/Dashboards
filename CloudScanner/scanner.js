@@ -100,13 +100,107 @@ const cloudTop = (a, b) => (a == null || b == null ? null : Math.max(a, b));
 const cloudBot = (a, b) => (a == null || b == null ? null : Math.min(a, b));
 export const r2 = (n) => Math.round(n * 100) / 100;
 
+// Dec 11, 2026 stream logic. Observed anchors: the on-screen Standing Rule
+// ("Flow is confluence only — prints never promote WAIT to GO or override
+// the 10m 34/50 Golden Rule"), FROM TRIGGER readings such as FRESH +0.19%
+// and OFFSIDE -0.87%, Ripster's chat requirement for a "big gap on 5/12
+// adn 34/50", TREND/CHOP per index, and SIZE anchors of full size
+// (~100% ATR) on a trend day vs cautious size (~65% ATR) on a chop day.
+// Numeric cutoffs below were not published and are [ASSUMED].
+export const AIR_GAP_MIN_ATR = 0.25; // [ASSUMED] minimum cloud separation
+export const FRESH_BAND_PCT = 0.5; // [ASSUMED] 0% to +0.50% past trigger
+
+export function psychLevel(price) {
+  if (price == null || !(price > 0)) return null;
+  // [ASSUMED increments] Anchored by PSYCH $130 with NVDA near $127.79 and
+  // the SPY $710 level discussed while SPY was near $708 on Dec 11.
+  const step = price < 10 ? 1 : price < 50 ? 5 : 10;
+  const level = Math.ceil(price / step) * step;
+  return r2(level > price ? level : level + step);
+}
+
+export function fromTrigger(price, triggerPrice, direction) {
+  if (price == null || triggerPrice == null || !(triggerPrice > 0)) return null;
+  const raw = direction === "SHORT"
+    ? ((triggerPrice - price) / triggerPrice) * 100
+    : ((price - triggerPrice) / triggerPrice) * 100;
+  const pct = r2(raw);
+  const label = pct < 0 ? "OFFSIDE" : pct <= FRESH_BAND_PCT ? "FRESH" : "EXTENDED";
+  return {
+    triggerPrice: r2(triggerPrice),
+    pct,
+    label,
+    text: `${label} ${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(2)}%`,
+  };
+}
+
+export function evaluateVerdict({ direction, listMet, price, top3450, bot3450, airGapAtr, flowConfluence = false }) {
+  const goldenRulePass = direction === "SHORT"
+    ? bot3450 != null && price != null && price < bot3450
+    : top3450 != null && price != null && price > top3450;
+  const airGapPass = airGapAtr != null && airGapAtr >= AIR_GAP_MIN_ATR;
+  const reasons = [];
+  reasons.push(listMet ? "List trigger conditions are met." : "List trigger conditions are not met.");
+  reasons.push(goldenRulePass
+    ? `Golden Rule passes: price is ${direction === "SHORT" ? "below" : "above"} the 10m 34/50 cloud.`
+    : `Golden Rule blocks GO: price is not ${direction === "SHORT" ? "below" : "above"} the 10m 34/50 cloud.`);
+  reasons.push(airGapPass
+    ? `Air gap passes at ${airGapAtr.toFixed(2)}× ATR ([ASSUMED] minimum ${AIR_GAP_MIN_ATR}× ATR).`
+    : `Air gap blocks GO: ${airGapAtr == null ? "not measurable" : `${airGapAtr.toFixed(2)}× ATR`} ([ASSUMED] minimum ${AIR_GAP_MIN_ATR}× ATR).`);
+  if (flowConfluence) {
+    reasons.push("Flow is confluence only — it cannot promote WAIT to GO or override the 10m 34/50 Golden Rule.");
+  }
+  const go = Boolean(listMet && goldenRulePass && airGapPass);
+  return {
+    verdict: go ? `${direction} GO` : "WAIT",
+    direction,
+    listMet: Boolean(listMet),
+    goldenRulePass,
+    airGapPass,
+    airGapAtr: airGapAtr == null ? null : r2(airGapAtr),
+    flowConfluence: Boolean(flowConfluence),
+    reasons,
+  };
+}
+
+export function indexRegime(row) {
+  if (!row?.ok || row.price == null || row.h1ema5 == null || row.h1ema12 == null) {
+    return { ticker: row?.ticker ?? null, mode: "MIXED", position: "unavailable", price: row?.price ?? null,
+      h1ema5: row?.h1ema5 ?? null, h1ema12: row?.h1ema12 ?? null,
+      atrTraversedPct: row?.atrTraversedPct ?? null };
+  }
+  const top = Math.max(row.h1ema5, row.h1ema12);
+  const bot = Math.min(row.h1ema5, row.h1ema12);
+  // [ASSUMED classification] Dec 11 showed TREND/CHOP per index beside the
+  // 60m 5/12 read; exact flip rule was not published. Outside the 60m 5/12
+  // cloud is treated as TREND and inside it as CHOP.
+  const position = row.price > top ? "above" : row.price < bot ? "below" : "inside";
+  return {
+    ticker: row.ticker,
+    mode: position === "inside" ? "CHOP" : "TREND",
+    position,
+    price: row.price,
+    h1ema5: row.h1ema5,
+    h1ema12: row.h1ema12,
+    atrTraversedPct: row.atrTraversedPct ?? null,
+  };
+}
+
+export function sizeGuidance(mode, atrTraversedPct) {
+  // [ASSUMED steps] Anchored to Dec 11: trend/full ~100% ATR and
+  // chop/cautious ~65% ATR. The mixed 80% step is an interpolation.
+  if (mode === "TREND") return { pct: 100, label: "Trend day · full size (~100% ATR)", atrTraversedPct };
+  if (mode === "CHOP") return { pct: 65, label: "Chop day · cautious size (~65% ATR)", atrTraversedPct };
+  return { pct: 80, label: "Mixed day · reduced size (~80% ATR) [ASSUMED step]", atrTraversedPct };
+}
+
 // ---------------------------------------------------------------------------
 // Per-ticker computation — identical rules to the replica.
 // bars10: clock-aligned 10m bars; bars1h: 60m bars; daily: 1d bars.
 // regularPrice: live last/mark price (null in backtest); cutoffSec: ignore
 // bars at/after this epoch (backtest only).
 // ---------------------------------------------------------------------------
-export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularPrice, cutoffSec) {
+export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularPrice, cutoffSec, flowConfluence = false) {
   const nowSec = cutoffSec ?? Math.floor(Date.now() / 1000);
   const closed = bars10In.filter((b) => b.t + 600 <= nowSec);
   const lastClosed = closed[closed.length - 1];
@@ -131,6 +225,8 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
   const ema50 = e50[li] ?? null;
 
   const h1Closes = bars1h.filter((b) => b.t < nowSec).map((b) => b.c);
+  const h1ema5 = lastOf(emaSeries(h1Closes, 5));
+  const h1ema12 = lastOf(emaSeries(h1Closes, 12));
   const h1ema34 = lastOf(emaSeries(h1Closes, 34));
   const h1ema50 = lastOf(emaSeries(h1Closes, 50));
 
@@ -281,8 +377,8 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
 
   // --- State text -----------------------------------------------------------
   const parts = [];
-  if (top3450 != null && price > top3450) parts.push("LONG GO");
-  else if (bot3450 != null && price < bot3450) parts.push("SHORT SIDE");
+  if (top3450 != null && price > top3450) parts.push("ABOVE 34/50");
+  else if (bot3450 != null && price < bot3450) parts.push("BELOW 34/50");
   else parts.push("IN CLOUD");
   if (cord === 3) parts.push("BULL CORD 3/3");
   else if (cord > 0) parts.push(`CORD ${cord}/3`);
@@ -322,14 +418,67 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
     if (pressingHigh) { score += 1; gradeFactors.push("+1 pressing the RTH high (within 1%)"); }
     const airGap = top512 != null && top3450 != null && atr != null && cloudBot(ema5, ema12) != null
       ? cloudBot(ema5, ema12) - top3450 : null;
-    if (airGap != null && atr != null && airGap > 0.25 * atr) {
+    if (airGap != null && atr != null && airGap >= AIR_GAP_MIN_ATR * atr) {
       score += 0.5;
-      gradeFactors.push("+0.5 air gap between 5/12 and 34/50 > 0.25× daily ATR");
+      gradeFactors.push("+0.5 air gap between 5/12 and 34/50 ≥ 0.25× daily ATR [ASSUMED minimum]");
     }
     if (insideDay) { score -= 1; gradeFactors.push("−1 inside day (range inside prior day)"); }
     gradeFactors.push(`Proxy score ${score}`);
     grade = score >= 4.5 ? "A+" : score >= 3.5 ? "B+" : score >= 2.5 ? "B" : "C";
   }
+
+  // --- Dec 11 verdicts, FROM TRIGGER, air gap, D-CLOUD --------------------
+  const bot512 = cloudBot(ema5, ema12);
+  const d2021Bot = cloudBot(dEma20, dEma21);
+  const d5055Bot = cloudBot(dEma50, dEma55);
+  const longAirGap = bot512 != null && top3450 != null ? bot512 - top3450 : null;
+  const shortAirGap = bot3450 != null && top512 != null ? bot3450 - top512 : null;
+  const airGapAtrFor = (gap) => gap != null && atr != null && atr > 0 ? gap / atr : null;
+  const longAirGapAtr = airGapAtrFor(longAirGap);
+  const shortAirGapAtr = airGapAtrFor(shortAirGap);
+  const directions = {
+    cloudHighs: "LONG",
+    gapDownFade: "SHORT",
+    curls: "LONG",
+    holds: "LONG",
+    reclaim: "LONG",
+    mtf: "LONG",
+    tenAm: tenAmKind?.startsWith("SHORT") ? "SHORT" : "LONG",
+  };
+  const listMet = { cloudHighs, gapDownFade, curls, holds, reclaim, mtf, tenAm };
+  const mtfTrigger = mtfKind === "Above all MTF clouds"
+    ? Math.max(...[h1Top, d2021Top, d5055Top].filter((x) => x != null))
+    : h1Top;
+  const triggerLevels = {
+    cloudHighs: Math.max(...[top512, top3450, h1Top, d2021Top, d5055Top].filter((x) => x != null)),
+    gapDownFade: ema5,
+    curls: top512,
+    holds: top512,
+    reclaim: top3450,
+    mtf: Number.isFinite(mtfTrigger) ? mtfTrigger : null,
+    tenAm: directions.tenAm === "SHORT" ? orLow : orHigh,
+  };
+  const verdicts = {};
+  const fromTriggers = {};
+  for (const key of Object.keys(listMet)) {
+    const direction = directions[key];
+    verdicts[key] = evaluateVerdict({
+      direction,
+      listMet: listMet[key],
+      price,
+      top3450,
+      bot3450,
+      airGapAtr: direction === "SHORT" ? shortAirGapAtr : longAirGapAtr,
+      flowConfluence,
+    });
+    fromTriggers[key] = fromTrigger(price, triggerLevels[key], direction);
+  }
+  const cloudPosition = (top, bot) => top == null || bot == null ? "unavailable"
+    : price > top ? "ABOVE" : price < bot ? "BELOW" : "INSIDE";
+  const dCloud = `D20/21 ${cloudPosition(d2021Top, d2021Bot)} · D50/55 ${cloudPosition(d5055Top, d5055Bot)}`;
+  const atrTraversedPct = atr != null && atr > 0 && rthHigh != null && rthLow != null
+    ? r2(((rthHigh - rthLow) / atr) * 100)
+    : null;
 
   // --- Next magnet ----------------------------------------------------------
   let magnetLabel = null;
@@ -341,6 +490,8 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
   if (d5055Top != null && d5055Top > price * 1.001) candidates.push({ label: "D50/55", price: d5055Top });
   if (h1Top != null && h1Top > price * 1.001) candidates.push({ label: "H1 34/50", price: h1Top });
   if (atr != null) candidates.push({ label: "100% Daily ATR", price: price + atr });
+  const psych = psychLevel(price);
+  if (psych != null && psych > price) candidates.push({ label: `PSYCH $${psych}`, price: psych });
   candidates.sort((a, b) => a.price - b.price);
   const magnet = candidates[0];
   if (magnet) { magnetLabel = magnet.label; magnetPrice = r2(magnet.price); }
@@ -358,6 +509,7 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
     prevClose: prevClose != null ? r2(prevClose) : null,
     gapPct, changePct,
     rthHigh: rthHigh != null ? r2(rthHigh) : null,
+    rthLow: rthLow != null ? r2(rthLow) : null,
     pmHigh: pmHigh != null ? r2(pmHigh) : null,
     orHigh: orHigh != null ? r2(orHigh) : null,
     orLow: orLow != null ? r2(orLow) : null,
@@ -367,6 +519,8 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
     ema9: ema9v != null ? r2(ema9v) : null,
     ema34: ema34 != null ? r2(ema34) : null,
     ema50: ema50 != null ? r2(ema50) : null,
+    h1ema5: h1ema5 != null ? r2(h1ema5) : null,
+    h1ema12: h1ema12 != null ? r2(h1ema12) : null,
     h1ema34: h1ema34 != null ? r2(h1ema34) : null,
     h1ema50: h1ema50 != null ? r2(h1ema50) : null,
     dEma20: dEma20 != null ? r2(dEma20) : null,
@@ -379,6 +533,21 @@ export function computeFromBars(ticker, theme, bars10In, bars1h, daily, regularP
     target1R: atr != null ? r2(price + atr) : null,
     target2R: atr != null ? r2(price + 2 * atr) : null,
     target3R: atr != null ? r2(price + 3 * atr) : null,
+    airGap: longAirGap != null ? r2(longAirGap) : null,
+    airGapAtr: longAirGapAtr != null ? r2(longAirGapAtr) : null,
+    airGapPass: longAirGapAtr != null && longAirGapAtr >= AIR_GAP_MIN_ATR,
+    airGaps: {
+      long: { gap: longAirGap != null ? r2(longAirGap) : null, atr: longAirGapAtr != null ? r2(longAirGapAtr) : null,
+        pass: longAirGapAtr != null && longAirGapAtr >= AIR_GAP_MIN_ATR },
+      short: { gap: shortAirGap != null ? r2(shortAirGap) : null, atr: shortAirGapAtr != null ? r2(shortAirGapAtr) : null,
+        pass: shortAirGapAtr != null && shortAirGapAtr >= AIR_GAP_MIN_ATR },
+    },
+    verdicts,
+    directions,
+    fromTriggers,
+    dCloud,
+    atrTraversedPct,
+    flowConfluence: Boolean(flowConfluence),
     lists: { cloudHighs, gapDownFade, curls, holds, reclaim, mtf, tenAm },
     triggers: {
       cloudHighs: cloudHighs
@@ -402,13 +571,18 @@ export function emptyState(ticker, theme, error) {
   return {
     ticker, theme, ok: false, error,
     price: null, prevClose: null, gapPct: null, changePct: null,
-    rthHigh: null, pmHigh: null, orHigh: null, orLow: null,
+    rthHigh: null, rthLow: null, pmHigh: null, orHigh: null, orLow: null,
     ema5: null, ema12: null, ema8: null, ema9: null, ema34: null, ema50: null,
+    h1ema5: null, h1ema12: null,
     h1ema34: null, h1ema50: null, dEma20: null, dEma21: null, dEma50: null, dEma55: null,
     atr: null, rvolPace: null, aboveAllClouds: false, cord: 0, insideDay: false,
     stateText: "", grade: null, gradeFactors: [],
     magnetLabel: null, magnetPrice: null, magnetR: null, stopPrice: null,
     target1R: null, target2R: null, target3R: null,
+    airGap: null, airGapAtr: null, airGapPass: false,
+    airGaps: { long: { gap: null, atr: null, pass: false }, short: { gap: null, atr: null, pass: false } },
+    verdicts: {}, directions: {}, fromTriggers: {}, dCloud: "unavailable",
+    atrTraversedPct: null, flowConfluence: false,
     lists: { cloudHighs: false, gapDownFade: false, curls: false, holds: false, reclaim: false, mtf: false, tenAm: false },
     triggers: { cloudHighs: null, gapDownFade: null, curls: null, holds: null, reclaim: null, mtf: null, tenAm: null },
     lastBarET: null,
@@ -637,27 +811,28 @@ export async function runScanFromFeed(feed, list, indexes) {
       failures.push(`${r.ticker}: ${e.message}`);
     }
   }
-  // SPY regime banner (same logic as the replica).
-  const spyRow = rows.find((s) => s.ticker === "SPY");
-  const spyStyle = spyStyles.SPY ?? null;
+  // Dec 11 regime banner: TREND/CHOP per index from the 60m 5/12 position,
+  // plus ATR traversed and the size guidance scale. The exact flip rule and
+  // intermediate size step were not published; see indexRegime/sizeGuidance.
+  const regimeIndexes = ["SPY", "QQQ"].map((ticker) => indexRegime(rows.find((s) => s.ticker === ticker)));
+  const availableRegimes = regimeIndexes.filter((r) => r.position !== "unavailable");
   let bannerMode = "MIXED";
-  let bannerReason = "SPY data unavailable for the regime read.";
-  if (spyRow?.ok && spyStyle) {
-    if (spyStyle.insideDay || spyStyle.chopCrosses >= 3) {
-      bannerMode = "CHOP";
-      bannerReason = spyStyle.insideDay
-        ? "SPY is trading inside yesterday's range (inside day) — range/consolidation regime per the 10 AM concept."
-        : "SPY has crossed its 10m 34/50 cloud 3+ times today — price moving up/down through the EMAs = chop.";
-    } else if (spyStyle.trend) {
-      bannerMode = "TREND";
-      bannerReason = "SPY is beyond its opening range and riding the 10m 5/12 cloud — trend-day behaviour per the 10 AM concept.";
-    } else {
-      bannerReason = "SPY is neither clearly riding the 5/12 beyond the opening range nor chopping through the 34/50 — mixed regime.";
-    }
-  }
+  if (availableRegimes.length && availableRegimes.every((r) => r.mode === "TREND")) bannerMode = "TREND";
+  else if (availableRegimes.length && availableRegimes.every((r) => r.mode === "CHOP")) bannerMode = "CHOP";
+  const traversedValues = availableRegimes.map((r) => r.atrTraversedPct).filter((x) => x != null);
+  const atrTraversedPct = traversedValues.length
+    ? r2(traversedValues.reduce((a, b) => a + b, 0) / traversedValues.length)
+    : null;
+  const size = sizeGuidance(bannerMode, atrTraversedPct);
+  const regimeText = regimeIndexes.map((r) => r.position === "unavailable"
+    ? `${r.ticker} unavailable`
+    : `${r.ticker} ${r.mode} (${r.position} 60m 5/12)`).join(" · ");
+  const bannerReason = availableRegimes.length
+    ? `${regimeText}. [ASSUMED flip rule: outside the 60m 5/12 cloud = TREND, inside = CHOP.]`
+    : "SPY/QQQ 60m data unavailable for the regime read.";
   const dataRows = rows.filter((s) => s.theme !== "INDEX");
   const indexRows = rows.filter((s) => s.theme === "INDEX")
-    .map((s) => ({ ticker: s.ticker, price: s.price, changePct: s.changePct }));
+    .map((s) => ({ ticker: s.ticker, price: s.price, changePct: s.changePct, regime: indexRegime(s) }));
   const okCount = dataRows.filter((r) => r.ok).length;
   return {
     ok: okCount > 0,
@@ -666,7 +841,7 @@ export async function runScanFromFeed(feed, list, indexes) {
       : null,
     updatedAtET: etClock(Math.floor(Date.now() / 1000)),
     indexes: indexRows,
-    banner: { mode: bannerMode, reason: bannerReason },
+    banner: { mode: bannerMode, reason: bannerReason, indexes: regimeIndexes, atrTraversedPct, size },
     counts: {
       cloudHighs: dataRows.filter((r) => r.lists.cloudHighs).length,
       gapDownFade: dataRows.filter((r) => r.lists.gapDownFade).length,
