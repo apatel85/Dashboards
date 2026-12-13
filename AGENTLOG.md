@@ -1,5 +1,10 @@
 # AGENTLOG — Dashboards (repo root)
 
+## 2026-12-13 — v1.0.0 — ClearanceFinder added (Home Depot clearance dashboard)
+- **Request:** Ankit asked for an interactive dashboard of the Dec 11 Home Depot clearance sweep (East Windsor 08520 + stores within 20 miles), hosted on GitHub.
+- **Change:** Added `ClearanceFinder/` (index.html, style.css, app.js, data.js) — 80 verified clearance rows (43 East Windsor + 37 steep at 8 surrounding stores), 61 unique products, card grid with image/price/discount/store/stock/aisle/link, search + store/category/discount/distance filters, sort, best-per-product toggle, detail view with per-store comparison, localStorage shortlist. Shared PIN gate tag included. Prices/stock are Dec 11, 2026 readings.
+- **Verification:** Local headless-Chromium render at 390px/1280px (80 cards, ≥60% filter = 15, best-per-product = 61, no overflow) + independent verifier re-deriving counts/math from source data before push.
+
 ## 2026-11-24 — v1.0.0 — Shared PIN gate rolled out to static apps
 - **Request:** Ankit asked for a password gate on every hosted app: PIN for the apps, portfolio stays open.
 - **Change:** Added shared `gate.js` at the repo root (served at /Dashboards/gate.js) and injected `<script src="/Dashboards/gate.js"></script>` into the `<head>` of 36 entry pages. The gate prompts for a 6-digit PIN, compares its SHA-256 hash (no plaintext PIN anywhere in the repo), and unlocks for the tab session via sessionStorage — one entry unlocks all apps on apatel85.github.io.

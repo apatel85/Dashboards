@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/Dashboards/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ClearanceFinder — Home Depot clearance near 08520</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">%</span><div>
+      <h1>ClearanceFinder</h1>
+      <p>Home Depot in-store clearance · East Windsor 08520 + stores within 20 miles</p>
+    </div></div>
+    <div class="stats" id="stats"></div>
+    <p class="notice">Prices &amp; stock checked <strong>Dec 11, 2026</strong> — clearance is in-store only, while supplies last. Call the store to confirm before driving for stock 1–2. Surrounding stores show the steep subset only (≥50% off, or ≥40% saving ≥$50, or ≥30% saving ≥$100).</p>
+  </div>
+</header>
+
+<div class="toolbar"><div class="wrap">
+  <div class="row">
+    <input id="q" type="search" placeholder="Search product, brand, model, SKU…" aria-label="Search">
+    <select id="store" aria-label="Store"><option value="">All stores</option></select>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="pct">Sort: % off</option>
+      <option value="save">Sort: $ saving</option>
+      <option value="price">Sort: price low→high</option>
+      <option value="dist">Sort: distance</option>
+      <option value="stock">Sort: stock</option>
+    </select>
+  </div>
+  <div class="row chips" id="tier">
+    <button data-tier="0" class="on">All discounts</button>
+    <button data-tier="60">★ ≥60% off</button>
+    <button data-tier="50">≥50% off</button>
+    <button data-tier="-50">&lt;50% off</button>
+  </div>
+  <div class="row chips" id="dist">
+    <button data-dist="99" class="on">≤20 mi</button>
+    <button data-dist="0">Home store</button>
+    <button data-dist="10">≤10 mi</button>
+    <button data-dist="15">≤15 mi</button>
+  </div>
+  <div class="row toggles">
+    <label><input type="checkbox" id="best"> Best per product only</label>
+    <label><input type="checkbox" id="low"> Low stock (≤2) only</label>
+    <label><input type="checkbox" id="favonly"> ★ Shortlist only</label>
+    <button id="reset" class="ghost">Reset</button>
+  </div>
+  <div class="row meta"><span id="count"></span><span id="shortlist"></span></div>
+</div></div>
+
+<main class="wrap"><section class="grid" id="grid"></section>
+<p class="empty" id="empty" hidden>No deals match those filters. <button id="reset2" class="ghost">Reset filters</button></p>
+<footer>Data: homedepot.com in-store clearance (“See low price”), verified Dec 11, 2026 · East Windsor #0982 (43) + Hamilton, West Windsor, South Brunswick, Ewing, Freehold, Marlboro, Milltown, Old Bridge II (37 steep) · Avg/Regular = regular/online “was” price.</footer>
+</main>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div id="detail"></div>
+</div></div>
+
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
