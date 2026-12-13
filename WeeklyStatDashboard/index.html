@@ -144,6 +144,11 @@
     background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);
     border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px;
   }
+  .sunbadge{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    background:transparent;color:var(--accent);border:1px solid var(--accent);
+    border-radius:999px;padding:1px 7px;margin-left:7px;vertical-align:2px;white-space:nowrap;
+  }
   .newbadge{
     display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;
     background:var(--accent);color:var(--accent-ink);
@@ -333,8 +338,8 @@
     <div class="meta-row">
       <span><b>Byes:</b> DAL, ARI — 30 teams play, 15 games from Thursday night through Monday</span>
       <span><b>Data through:</b> Week 13</span>
-      <span><b>Injuries checked:</b> Wed Dec 9 morning (Gibbs and Higgins questionable — flagged on their rows)</span>
-      <span><b>Model:</b> yardage settings held; TD regression weight 6 → 7 by the Weeks 2–13 backtest (see Method) · TD probabilities are the 50/50 model–Vegas blend where an American anytime price was found; rows with no price found are model-only and say so · the λ column is the model λ, not the blended λ</span>
+      <span><b>Sunday revision — active players only:</b> Sun Dec 13, 2026, after the 1pm inactives (11:44 AM ET). Jahmyr Gibbs is INACTIVE and removed from every board; the model was rerun over active players only and the next active players promoted in (marked “added Sun”). Wednesday originals are archived and remain the graded set</span>
+      <span><b>Model:</b> yardage settings held; TD regression weight 6 → 7 by the Weeks 2–13 backtest (see Method) · TD probabilities are the 50/50 model–Vegas blend at Sunday anytime prices where found; rows with no Sunday price found are model-only and say so · the λ column is the model λ, not the blended λ</span>
       <span><b>Weekly job:</b> every Wednesday, 9:24 AM ET — grade last week → rolling backtest (Wk 2 → latest) → next week's projections</span>
     </div>
     <div class="publish" role="note" aria-label="Publication and refresh">
@@ -402,6 +407,10 @@
     <span class="k">Week 13 reconciliation</span>
     <span class="v"><b>11 of 32 graded calls hit (34%)</b> against a <b>53% average predicted probability</b> — below price on every board. Rushing went 2 of 6 (Gibbs left with an ankle injury at 34 yards; Bijan Robinson managed 18; only Walker, exactly 60, and Irving, 85, cleared). Receiving went 5 of 7 behind Chase's 172 yards, with Smith-Njigba (32) and the inactive Higgins the misses. The 1+ TD board went 4 of 9 against a 60% average, and the 2+ list converted nobody — 0 of 10 against a 23% average. Every Week 13 call is graded player-by-player in the Results tab.</span>
     <button class="go" id="goto-results" type="button">See the reconciliation →</button>
+  </div>
+  <div class="recon" role="note" aria-label="Sunday active-only board revision">
+    <span class="k">Sunday revision</span>
+    <span class="v"><b>Active players only — Sun Dec 13, 2026 (1pm inactives 11:44 AM ET).</b> Jahmyr Gibbs (ankle) is officially <b>INACTIVE</b> and no longer appears on any board or list. Every board was rerun over active players only: Derrick Henry (rushing), Amon-Ra St. Brown (1+ TD) and Tony Pollard (2+ TD) are promoted in, marked <b>added Sun</b>. Tee Higgins, Saquon Barkley and Jayden Daniels are active; Brock Bowers (questionable, expected to play) stays flagged. The Wednesday originals are archived and remain the graded set for the Results tab.</span>
   </div>
   <main id="boards"></main>
   <div class="empty" id="empty">No players match that search and filter. Clear the search or pick a different position.</div>
@@ -474,32 +483,43 @@
   </section>
 
   <section class="info" id="injuries">
-    <h2>Injury watch</h2>
-    <p class="board-note">Checked Wednesday morning, Dec 9 — most teams had not yet held their first practice of the week, so official designations land later; re-check before kickoff. Players on IR or out for the season are excluded from every board; players whose availability is in doubt are flagged on their rows. On bye: Dallas and Arizona.</p>
+    <h2>Injury watch — Sunday update</h2>
+    <p class="board-note"><b>Sunday revision — active players only (1pm inactives 11:44 AM ET, Sun Dec 13, 2026); Wednesday originals archived for grading.</b>
+       Confirmed out/inactive players do not appear on any board or list — they are removed and the model is rerun over active players only.
+       Late-game (4 PM / Sunday-night / Monday-night) inactives had not been released at this snapshot; those players stay unless confirmed out.
+       On bye: Dallas and Arizona.</p>
     <div class="panel">
       <ul class="inj">
-        <li><b>Jahmyr Gibbs</b> — <span class="st">Questionable / day-to-day, low ankle sprain</span> (right). Hurt in the fourth quarter at Atlanta in Week 13 (34 rush yards, 1 TD, 91 receiving yards before leaving); Monday's MRI showed no structural damage, soreness and swelling only. Dan Campbell said his status won't be known until Wednesday/Thursday practice, Detroit is prepared to activate Isiah Pacheco if he can't go, and one report said it "wouldn't be surprised if he misses this week." His props are live but may move or void. He is flagged on every board he tops.</li>
-        <li><b>Tee Higgins</b> — <span class="st">Questionable, hamstring</span>. Inactive the past two games; the hamstring tightened at the end of Week 13 warmups after a full Friday practice, and Zac Taylor was non-committal Tuesday ("We'll see"). No receiving line was found for him Wednesday. He is flagged on his receiving row.</li>
-        <li><b>Brock Bowers</b> — <span class="st">expected to play</span>, returning from the ankle injury that has held him to 8 games; Las Vegas hosts the Chargers indoors Sunday.</li>
-        <li><b>Saquon Barkley</b> — <span class="st">conflicting reports</span>: one Week 14 injury report lists him Questionable (stinger); another says he enters Week 14 healthy after clearing his neck issue, off 100 yards and 2 TDs at Arizona. His rushing rate prices below the board cut either way, so he is on the near-miss line, not a board.</li>
-        <li><b>Context:</b> Michael Penix Jr. (ATL, shoulder) is <span class="st">Out</span> at Cleveland — Andy Dalton starts. Drake Maye (NE, fractured fibula) is <span class="st">Out</span> long term — Tommy DeVito starts Thursday. Penei Sewell (DET, MCL) is out ~6 weeks. Davante Adams (LAR, hamstring) is Doubtful. Drake London (shoulder, returned and finished Week 13) and Christian Watson (played Week 13 after the concussion) had no Week 14 designation found Wednesday morning.</li>
+        <li><b>Jahmyr Gibbs</b> — <span class="st">INACTIVE (ankle)</span>, official on Detroit's 1 PM inactive list (captured 11:44 AM ET). Removed from the rushing, 1+ TD and 2+ TD boards he topped Wednesday; Derrick Henry, Amon-Ra St. Brown and Tony Pollard are promoted in his place. Isiah Pacheco is active and Sione Vaki is also in line for carries.</li>
+        <li><b>Tee Higgins</b> — <span class="st">ACTIVE</span> (hamstring). Back after two missed games; his questionable flag is removed and his Sunday receiving line (62.0) is now on his row.</li>
+        <li><b>Saquon Barkley</b> and <b>Jayden Daniels</b> — <span class="st">ACTIVE</span> Sunday. Barkley still prices under the rushing cut (45%) and stays on the near-miss line.</li>
+        <li><b>Brock Bowers</b> — <span class="st">Questionable, expected to play</span> (ankle); Las Vegas hosts the Chargers indoors Sunday and late inactives were not out at the snapshot, so he stays on the receiving board with his flag.</li>
+        <li><b>Also confirmed out/inactive Sunday</b> — D'Andre Swift, Rashod Bateman and Chris Godwin are inactive; Davante Adams is out on IR. None was on a Wednesday board, and all are excluded from the Sunday rerun entirely.</li>
+        <li><b>Context:</b> Michael Penix Jr. (ATL, shoulder) is on IR — Andy Dalton starts at Cleveland, which is why Drake London's Sunday line is 57.5. Drake Maye (NE) is out long term; Thursday finished Minnesota 10, New England 9.</li>
       </ul>
     </div>
   </section>
 
   <section class="info method" id="method">
     <h2>How the numbers are built — and backtested</h2>
+    <p><b>Active-only rule (standing, from Dec 13, 2026).</b> A player confirmed out or inactive must not appear on any board or list.
+       When inactives land, confirmed-out players are removed, the model is rerun over active players only, and the next active
+       players are promoted to fill each board to its usual depth — marked <b>added Sun</b> in a Sunday revision, which is distinct
+       from the <b>NEW</b> badge (that keeps its Wednesday-vs-prior-week, board-by-board meaning). The Wednesday originals are
+       archived before the revision and remain the graded set for the Results tab, so grading never moves after the fact.
+       Late-game players stay unless confirmed out; a questionable player expected to play stays with his flag printed.
+       This week's application: Gibbs inactive Sunday → removed from rushing / 1+ TD / 2+ TD, Henry / St. Brown / Pollard promoted in.</p>
     <p><b>Expected yards — every input published.</b> League baselines through Week 13, computed from The Football
        Database's team defense table: <b>113.0 rush yards</b> and <b>218.3 pass yards</b> allowed per game.
        Position averages used in the regression: <b>RB rushing 64.0 yds/g</b>, <b>WR receiving 58.0 yds/g</b>,
        <b>TE receiving 42.0 yds/g</b>. Each player's rate is regressed toward his position's average
        (<code>blended = (season total + 2 × position avg) ÷ (games + 2)</code>), then scaled by this week's matchup
        with the multiplier shrunk halfway back to neutral (<code>mult′ = 1 + 0.5 × (opp allowed ÷ league avg − 1)</code>).
-       Worked example, Jahmyr Gibbs: total 1,337, games 12 → blended = (1,337 + 128) ÷ 14 = 104.6;
-       Tennessee allows 123.0 → mult′ = 1.044 → expected yards 109.3, published as comfortable max <b>109</b>.</p>
+       Worked example, James Cook III: total 1,230, games 12 → blended = (1,230 + 128) ÷ 14 = 97.0;
+       Green Bay allows 133.1 → mult′ = 1.089 → expected yards 105.6, published as comfortable max <b>106</b>.</p>
     <p><b>Comfortable max</b> is that expected number itself — his average outcome in <i>this</i> game against <i>this</i> defense,
        rounded to whole yards. <b>P(60+)</b> uses a normal approximation with σ = 0.65 × expected yards:
-       <code>P(60+) = Φ((μ − 60) ÷ σ)</code>; "likely" means P ≥ 55%. Gibbs: σ = 71.0, z = 0.69 → <b>P(60+) 76%</b>.</p>
+       <code>P(60+) = Φ((μ − 60) ÷ σ)</code>; "likely" means P ≥ 55%. Cook: σ = 68.7, z = 0.66 → <b>P(60+) 75%</b>.</p>
     <p><b>Touchdowns — the exact λ build, and this week's change.</b> Physical scorers only — a QB's passing TDs never count;
        a QB who runs it in does, on rushing TDs alone. Step 1, regression toward the league-average TD rate of
        <b>0.50 TDs per game</b>: <code>λ_reg = (season TDs + 7 × 0.50) ÷ (games + 7)</code> — the weight rises from 6 to
@@ -508,35 +528,35 @@
        <code>λ_model = λ_reg × [1 + 0.5 × (opp TDs allowed ÷ 2.52 − 1)]</code>. A player needs at least 3 games of data
        to make the 1+ TD board. <b>The λ column on every TD row is this model λ</b> — regressed and opponent-adjusted,
        before any market blend.</p>
-    <p><b>The Vegas blend.</b> Where an American anytime-TD price was found Wednesday morning, the published probability blends
+    <p><b>The Vegas blend.</b> Where an American anytime-TD price was found (Wednesday originally; Sunday prices in the Sunday revision), the published probability blends
        the model with the market 50/50 in λ space: <code>λ_vegas = −ln(1 − p_anytime)</code> from the anytime-TD odds
        (the raw implied probability of the posted Yes price), then <code>λ_blended = 0.5 × λ_model + 0.5 × λ_vegas</code>,
        <code>P(1+) = 1 − e^(−λ_blended)</code> and <code>P(2+) = 1 − e^(−λ_blended)(1 + λ_blended)</code>, except that a
        directly posted 2+ TD price replaces the Poisson P(2+) where the book offers one (none was found this week).
-       "Likely 1+ TD" means the blended P ≥ 50%. Worked example, Jahmyr Gibbs: λ_reg = (19 + 3.5) ÷ 19 = 1.18;
-       Tennessee allows 3.17 → factor 1.13 → λ_model <b>1.34</b>; anytime −500 priced (range −450 to −599 across sources)
-       → p 83.3% → λ_vegas 1.79; λ_blended 1.56 → <b>P(1+) 79%</b>, P(2+) 46%.
-       Where no American price was found (Henry, Taylor, Bowers, St. Brown, Bijan Robinson among the near misses),
+       "Likely 1+ TD" means the blended P ≥ 50%. Worked example, Chuba Hubbard (Sunday prices): λ_reg = (14 + 3.5) ÷ 19 = 0.92;
+       New Orleans allows 2.75 → factor 1.05 → λ_model <b>0.96</b>; Sunday anytime −178 priced (range −170 to −185)
+       → p 64.0% → λ_vegas 1.02; λ_blended 0.99 → <b>P(1+) 63%</b>, P(2+) 26%.
+       Where no Sunday American price was found (St. Brown on the board; Bijan Robinson among the near misses),
        the row publishes the model probability alone and says so — an implied-chance percentage from an aggregator is
        not dressed up as a book price. One honest limit, unchanged: historical prop lines aren't recoverable in bulk,
        so the blend could not be backtested across Weeks 2–13 — live grading since Week 11 is the evidence behind it,
        and each Wednesday adds a week.</p>
     <p><b>Yard boards take the line as a check, not an input.</b> The model's expected yards and P(60+) stay the published
        numbers, but each row carries a <b>Vegas line</b> column and a <b>Vegas cooler</b> flag when the line sits 10 or
-       more yards below the model's expected yards. Seven rows trip it this week: Walker (82.0 priced from the
-       80.5–83.5 range, 20 under the model), Bowers (59.5, 17.5 under), Watson (70.5, 15.5 under), Gibbs (95.0 from
-       94.5–95.5, 14 under — the market pricing his ankle), Cook (93.5 from 92.5–94.5, 12.5 under), Hubbard (82.0 from
-       81.5–82.5, 10 under), McMillan (64.0 from 63.5–64.5, 10 under) and St. Brown's line does not trip it (82.0,
-       6 under). Where books posted a range, the board prices the midpoint and the row note shows the range.
-       Golden, Olave, Higgins and Jefferson had no receiving line found Wednesday morning — their rows show "—"
-       rather than an invented number. Lines are entered at refresh time, in the two-pass Step 3 above,
-       from public odds aggregators.</p>
+       more yards below the model's comfortable max. In the Sunday revision the lines are Sunday's (snapshot, lines
+       captured Sun Dec 13 morning) and the flags are recomputed: rushing — Walker (81.5) and Cook (95.0) trip it;
+       receiving — London (57.5, Dalton starting), Olave (63.5), Higgins (62.0), Golden (72.0), Watson (74.0) and
+       Bowers (65.0) trip it, while Flowers' line jumped to 80.5 with Bateman inactive and no longer does.
+       Henry's rushing line (62.5) is Wednesday's — no Sunday line was found — and Jefferson still has no line (“—”);
+       neither is invented. Where books posted a range, the board prices the midpoint/consensus and the row note shows the range.</p>
     <p><b>“New this week” badge — board-level rule.</b> A small <b>NEW</b> badge beside a player's name means he is appearing
        on <i>that board</i> for the first time compared with last week's published boards, strictly board-by-board.
        This week: Jonathan Taylor and Tony Pollard on rushing; Matthew Golden, Chris Olave, Zay Flowers, Brock Bowers,
        Justin Jefferson and Tetairoa McMillan on receiving; Bucky Irving, Derrick Henry, Jonathan Taylor and Tony Pollard
        on the 1+ TD board; Irving, Henry and Taylor on the 2+ list. CeeDee Lamb and Javonte Williams leave every board
-       with Dallas on bye.</p>
+       with Dallas on bye. Separately, an <b>added Sun</b> marker means a player promoted in the Sunday active-only
+       revision who was not on that board Wednesday (Henry on rushing, St. Brown on 1+ TD, Pollard on 2+ TD) —
+       it does not reuse or change the NEW badge's meaning.</p>
     <div class="bt-stats">
       <div class="bt"><div class="n">Wk 2–13</div><div class="d">rolling backtest window, re-run every Wednesday from Week 2 through the last completed week, strict no-lookahead — each week predicted only from data available before it</div></div>
       <div class="bt"><div class="n">6 → 7</div><div class="d">TD-rate regression weight tightens from 6 to 7 — the lever named in prior runs, now pulled. The corrected live record: Week 12's 1+ board ran below price (6 of 11 against 57%) and Week 13 ran further below (4 of 9 against 60%); combined 10 of 20 (50%) against a ~58% average. The 2+ list went 3 of 10 then 0 of 10 — 3 of 20 against a ~22% average, season ledger 14 of 80 (carried base unverifiable, not asserted as verified). Two straight below-price weeks on the shared λ is a settings signal, so the regression strengthens; the 2+ list stays a watch list, priced as one</div></div>
@@ -763,7 +783,9 @@
     <p class="board-note"><b>Week 14 snapshot — Sunday Dec 13, 2026; lines 11:13 AM ET, inactives 11:44 AM ET.</b>
        Combinations of two to six legs, built from the boards' player props and Game Center game legs — every
        probability computed against the <b>current Sunday</b> line or price printed below (Wednesday's line is shown
-       alongside for movement; the player boards themselves are unchanged from Wednesday).
+       alongside for movement; the player boards were Sunday-revised to active players only — see the projections tab —
+       but the leg pool below is unchanged: the promoted board players' legs were already in the pool or have no current
+       Sunday line/price to price a new leg from, so no combo table changes).
        A yard leg's probability is P(yards &gt; line) from the board's model, Normal(μ, σ = 0.65μ) with the board's μ —
        <b>except</b> where the line sits 10+ yards from μ, when the leg is priced at the haircut mean
        μ′ = (μ + line) ÷ 2 with σ = 0.65μ′; haircut legs are flagged on their row with the μ′ used
@@ -993,7 +1015,7 @@
   </div><!-- /view-res -->
 
   <footer>
-    <p><b>Snapshot:</b> Week 14 boards as computed Wednesday, Dec 9, 2026, published as a static page on GitHub Pages
+    <p><b>Snapshot:</b> Week 14 boards computed Wednesday, Dec 9, 2026 and Sunday-revised Dec 13, 2026 to active players only (Gibbs inactive, removed from every board; Wednesday originals archived as the graded set), published as a static page on GitHub Pages
        (Dashboards repo, <i>WeeklyStatDashboard/index.html</i> → apatel85.github.io/Dashboards/WeeklyStatDashboard/). Each Wednesday at 9:24 AM ET the weekly
        job grades the week just played into the Results tab, re-runs the rolling backtest (Week 2 through the latest completed week),
        rebuilds these boards for the upcoming week, and republishes the GitHub copy.
@@ -1008,7 +1030,7 @@
        Touchdowns: Gibbs, McCaffrey, Cook, Walker and Lamb scored once each; Smith-Njigba, Javonte Williams, Allen
        (70 rush yards, stopped at the 1 late), Hubbard and St. Brown were held scoreless; nobody scored twice.
        Season totals through Week 13 are the inputs printed on each Week 14 row (Gibbs 1,337 rushing and 19 TDs;
-       Smith-Njigba 1,377 receiving). Week 14 lines (Wed Dec 9, ranges where books differed; the board prices the
+       Smith-Njigba 1,377 receiving). Week 14 Sunday lines are printed on each board row (snapshot captured Sun Dec 13, 2026; 1pm inactives 11:44 AM ET). Wednesday lines, for the archived originals (ranges where books differed; the board priced the
        midpoint): rushing — Gibbs 94.5–95.5, Cook 92.5–94.5, Walker 80.5–83.5, Hubbard 81.5–82.5, Bijan Robinson
        82.5–83.5, Irving 85.5–86.5, Taylor 71.5 (single-source “last line”), Pollard 67.5, Henry 62.5;
        receiving — Smith-Njigba 97.5–99.5, Chase 84.5, St. Brown 81.5–82.5, Watson 70.5, London 69.5–70.5,
@@ -1050,21 +1072,8 @@ var DATA = {
     "rule": "Likely = P(60+) ≥ 55%",
     "league": 113.0,
     "kind": "yards",
-    "note": "Eight deep — Dallas is on bye, and Derrick Henry prices two points under the cut against Tampa Bay's 90.2/g. Every number is computed in the renderer from the inputs on the row (Method): season total, games, position average 64.0, league baseline 113.0 and the opponent figure shown. Gibbs tops the board with his questionable flag printed — the rate is his, the availability is the market's discount, visible in his cooler flag.",
+    "note": "<b>Sunday revision — active players only (1pm inactives 11:44 AM ET, Sun Dec 13, 2026); Wednesday originals archived for grading.</b> Jahmyr Gibbs (ankle) is officially INACTIVE and is removed from this board; the model was rerun over active players only and Derrick Henry, the next active rusher, is promoted in (marked “added Sun”) to fill the usual eight-deep board, even though his 54% sits a point under the 55% likely cut. D’Andre Swift is also inactive Sunday but was not on this board. Vegas lines are the Sunday lines from the snapshot where available (Henry’s is Wednesday’s, labelled on his row); cooler flags are recomputed against them. Every number is computed in the renderer from the inputs on the row (Method): season total through Week 13, games, position average 64.0, league baseline 113.0 and the opponent figure shown.",
     "rows": [
-      {
-        "n": "Jahmyr Gibbs",
-        "pos": "RB",
-        "team": "DET",
-        "opp": "vs TEN",
-        "g": 12,
-        "total": 1337,
-        "pa": 64.0,
-        "allowed": 123.0,
-        "vl": 95.0,
-        "flag": "Questionable — ankle",
-        "note": "1,337 yards in 12 games, the league lead — 34 yards and a TD at Atlanta in Week 13 before a low ankle sprain ended his day (91 receiving yards too). Day-to-day, no structural damage; Tennessee allows 123.0 rush yds/g. Vegas posted 94.5–95.5; the row prices the 95.0 midpoint, which trips the cooler flag"
-      },
       {
         "n": "James Cook III",
         "pos": "RB",
@@ -1074,8 +1083,8 @@ var DATA = {
         "total": 1230,
         "pa": 64.0,
         "allowed": 133.1,
-        "vl": 93.5,
-        "note": "1,230 yards in 12 games — 53 yards and a TD at New England in Week 13; at Green Bay Sunday night against a soft 133.1 rush yds/g allowed. Vegas posted 92.5–94.5; the row prices the 93.5 midpoint, which trips the cooler flag"
+        "vl": 95.0,
+        "note": "1,230 yards in 12 games — 53 yards and a TD at New England in Week 13; at Green Bay Sunday night against a soft 133.1 rush yds/g allowed. Sunday line 95.0 (93.5–97.5 across books) — still trips the cooler flag"
       },
       {
         "n": "Kenneth Walker III",
@@ -1086,8 +1095,8 @@ var DATA = {
         "total": 932,
         "pa": 64.0,
         "allowed": 126.8,
-        "vl": 82.0,
-        "note": "932 yards in 9 games — 60 yards and a TD in his Week 13 return at the Rams; at Cincinnati, who allow 126.8 rush yds/g. Vegas posted 80.5–83.5; the row prices the 82.0 midpoint, 20 under the model — the week's biggest cooler gap"
+        "vl": 81.5,
+        "note": "932 yards in 9 games — 60 yards and a TD in his Week 13 return at the Rams; at Cincinnati, who allow 126.8 rush yds/g. Sunday line 81.5 (80.5–82.5) — the week’s biggest cooler gap"
       },
       {
         "n": "Chuba Hubbard",
@@ -1098,8 +1107,8 @@ var DATA = {
         "total": 1080,
         "pa": 64.0,
         "allowed": 127.5,
-        "vl": 82.0,
-        "note": "1,080 yards in 12 games — 51 yards at Minnesota in Week 13; vs New Orleans, who allow 127.5 rush yds/g. Vegas posted 81.5–82.5; the row prices the 82.0 midpoint, which trips the cooler flag"
+        "vl": 86.5,
+        "note": "1,080 yards in 12 games — 51 yards at Minnesota in Week 13; vs New Orleans, who allow 127.5 rush yds/g. Sunday line 86.5, up from 82.0 Wednesday — no longer trips the cooler flag"
       },
       {
         "n": "Bijan Robinson",
@@ -1110,8 +1119,8 @@ var DATA = {
         "total": 1120,
         "pa": 64.0,
         "allowed": 116.4,
-        "vl": 83.0,
-        "note": "1,120 yards in 12 games — held to 18 rushing yards vs Detroit in Week 13 (74 receiving); at Cleveland, who allow 116.4 rush yds/g, with Andy Dalton starting for Atlanta. Vegas posted 82.5–83.5; the row prices the 83.0 midpoint"
+        "vl": 87.5,
+        "note": "1,120 yards in 12 games — held to 18 rushing yards vs Detroit in Week 13 (74 receiving); at Cleveland, who allow 116.4 rush yds/g, with Andy Dalton starting for Atlanta. Sunday line 87.5 (86.5–89.5), up from 83.0 Wednesday"
       },
       {
         "n": "Bucky Irving",
@@ -1122,8 +1131,8 @@ var DATA = {
         "total": 1122,
         "pa": 64.0,
         "allowed": 106.8,
-        "vl": 86.0,
-        "note": "1,122 yards in 12 games — 85 yards (one source says 84) and a receiving TD vs the Chargers in Week 13; at Baltimore, who allow 106.8 rush yds/g. Vegas posted 85.5–86.5; the row prices the 86.0 midpoint"
+        "vl": 87.5,
+        "note": "1,122 yards in 12 games — 85 yards (one source says 84) and a receiving TD vs the Chargers in Week 13; at Baltimore, who allow 106.8 rush yds/g. Sunday line 87.5 (85.5–89.5 consensus range)"
       },
       {
         "n": "Jonathan Taylor",
@@ -1134,9 +1143,9 @@ var DATA = {
         "total": 893,
         "pa": 64.0,
         "allowed": 127.8,
-        "vl": 71.5,
+        "vl": 79.0,
         "isNew": true,
-        "note": "893 yards in 12 games; at Philadelphia, who allow 127.8 rush yds/g. Vegas line 71.5 is a single-source “last line,” not a multi-book consensus — flagged here rather than smoothed over"
+        "note": "893 yards in 12 games; at Philadelphia, who allow 127.8 rush yds/g. Sunday line 79.0 (78.5–79.5), up from Wednesday’s single-source 71.5"
       },
       {
         "n": "Tony Pollard",
@@ -1149,17 +1158,30 @@ var DATA = {
         "allowed": 92.4,
         "vl": 67.5,
         "isNew": true,
-        "note": "918 yards in 12 games; at Detroit, who allow a stingy 92.4 rush yds/g — the matchup tax is why he prices last on the board. Vegas line 67.5"
+        "note": "918 yards in 12 games; at Detroit, who allow a stingy 92.4 rush yds/g — the matchup tax is why he prices near the bottom of the board. Sunday line 67.5, unchanged from Wednesday"
+      },
+      {
+        "n": "Derrick Henry",
+        "pos": "RB",
+        "team": "BAL",
+        "opp": "vs TB",
+        "g": 12,
+        "total": 876,
+        "pa": 64.0,
+        "allowed": 90.2,
+        "vl": 62.5,
+        "sun": true,
+        "note": "876 yards in 12 games; vs Tampa Bay, who allow 90.2 rush yds/g — promoted Sunday after Gibbs was ruled inactive, as the next active rusher in the rerun. He prices at 54%, a point under the usual 55% likely cut, and is shown to fill the board’s usual depth rather than rounded in. No Sunday rushing line was found in the snapshot; the 62.5 shown is Wednesday’s line, labelled as such"
       }
     ],
-    "near": "<b>Just below the cut:</b> Derrick Henry (BAL vs TB) 54% · comfortable max 64 — 876 yards in 12 games; Tampa Bay's 90.2/g prices him a point under the cut. His Vegas line is 62.5. Jaylen Warren (PIT @ JAX) 54% and Saquon Barkley (PHI vs IND) 45% — 478 yards in 10 games, reports conflict on his health — also miss. Christian McCaffrey's rushing rate alone (718 yards) doesn't clear the cut; his case is the TD boards."
+    "near": "<b>Just below the cut (active players, Sunday rerun):</b> Jaylen Warren (PIT @ JAX) 54% and Saquon Barkley (PHI vs IND) 45% — Barkley is <b>ACTIVE</b> Sunday (478 yards in 10 games) but still prices well under the cut. Christian McCaffrey’s rushing rate alone (718 yards) doesn’t clear the cut; his case is the TD boards. Jahmyr Gibbs is inactive and excluded entirely — he does not appear on this board or the near-miss line."
   },
   "rec": {
     "title": "60+ receiving yards",
     "rule": "Likely = P(60+) ≥ 55%",
     "league": 218.3,
     "kind": "yards",
-    "note": "Twelve deep — Dallas is on bye, so CeeDee Lamb is off the board, and the next tier of receivers prices in. Same build as the rushing board against pass defenses (position average 58.0 for WRs, 42.0 for Bowers at TE, league baseline 218.3). Golden, Olave, Higgins and Jefferson had no receiving line found Wednesday morning — their Vegas column shows “—” rather than an invented number.",
+    "note": "<b>Sunday revision — active players only (1pm inactives 11:44 AM ET, Sun Dec 13, 2026); Wednesday originals archived for grading.</b> No Wednesday receiving-board player is confirmed out: Tee Higgins is <b>ACTIVE</b> (flag removed), and Brock Bowers (questionable, expected to play; late inactives not yet released) stays flagged. Rashod Bateman and Chris Godwin are inactive and Davante Adams is out on IR — none was on this board, and confirmed-out players are excluded from the rerun entirely. Vegas lines below are Sunday’s where the snapshot has them (Golden, Olave and Higgins now have lines; Jefferson still shows “—”); cooler flags are recomputed. Same build as the rushing board against pass defenses (position average 58.0 for WRs, 42.0 for Bowers at TE, league baseline 218.3).",
     "rows": [
       {
         "n": "Jaxon Smith-Njigba",
@@ -1170,8 +1192,8 @@ var DATA = {
         "total": 1377,
         "pa": 58.0,
         "allowed": 202.4,
-        "vl": 98.5,
-        "note": "1,377 yards in 12 games, the league lead — held to 32 yards vs Dallas on Monday night; vs the Giants, who allow 202.4 pass yds/g. Vegas posted 97.5–99.5; the row prices the 98.5 midpoint"
+        "vl": 100.5,
+        "note": "1,377 yards in 12 games, the league lead — held to 32 yards vs Dallas on Monday night; vs the Giants, who allow 202.4 pass yds/g. Sunday line 100.5 (99.5–101.5)"
       },
       {
         "n": "Amon-Ra St. Brown",
@@ -1182,8 +1204,8 @@ var DATA = {
         "total": 999,
         "pa": 58.0,
         "allowed": 266.6,
-        "vl": 82.0,
-        "note": "999 yards in 12 games — 61 yards at Atlanta in Week 13; vs Tennessee, the softest pass defense on the panel at 266.6/g. Vegas posted 81.5–82.5; the row prices the 82.0 midpoint"
+        "vl": 84.0,
+        "note": "999 yards in 12 games — 61 yards at Atlanta in Week 13; vs Tennessee, the softest pass defense on the panel at 266.6/g. Sunday line 84.0 (83.5–84.5). Gibbs inactive Sunday does not change his model inputs"
       },
       {
         "n": "Christian Watson",
@@ -1194,8 +1216,8 @@ var DATA = {
         "total": 1084,
         "pa": 58.0,
         "allowed": 221.0,
-        "vl": 70.5,
-        "note": "1,084 yards in 12 games — 103 yards (one source says 104) and a TD at New Orleans in Week 13, a week after the concussion; vs Buffalo Sunday night (221.0/g allowed). Vegas line 70.5 trips the cooler flag"
+        "vl": 74.0,
+        "note": "1,084 yards in 12 games — 103 yards (one source says 104) and a TD at New Orleans in Week 13, a week after the concussion; vs Buffalo Sunday night (221.0/g allowed). Sunday line 74.0 (73.5–74.5) trips the cooler flag"
       },
       {
         "n": "Matthew Golden",
@@ -1207,7 +1229,8 @@ var DATA = {
         "pa": 58.0,
         "allowed": 221.0,
         "isNew": true,
-        "note": "1,028 yards in 12 games (one source says 1,032); vs Buffalo Sunday night. No receiving line was found Wednesday morning — shown as “—”, not guessed"
+        "note": "1,028 yards in 12 games (one source says 1,032); vs Buffalo Sunday night. Sunday line 72.0 (71.5–72.5) — no line existed Wednesday; it trips the cooler flag",
+        "vl": 72.0
       },
       {
         "n": "Chris Olave",
@@ -1219,7 +1242,8 @@ var DATA = {
         "pa": 58.0,
         "allowed": 230.5,
         "isNew": true,
-        "note": "1,004 yards in 12 games but only 2 receiving TDs; at Carolina, who allow 230.5 pass yds/g. No receiving line was found Wednesday morning — shown as “—”, not guessed"
+        "note": "1,004 yards in 12 games but only 2 receiving TDs; at Carolina, who allow 230.5 pass yds/g. Sunday line 63.5 (62.5–64.5) — no line existed Wednesday; it trips the cooler flag",
+        "vl": 63.5
       },
       {
         "n": "Ja'Marr Chase",
@@ -1230,8 +1254,8 @@ var DATA = {
         "total": 1096,
         "pa": 58.0,
         "allowed": 187.4,
-        "vl": 84.5,
-        "note": "1,096 yards in 12 games — 172 yards at Cleveland in Week 13, the week's biggest receiving line; vs Kansas City, who allow a stingy 187.4 pass yds/g and the fewest TDs in the league. Vegas line 84.5 sits above the model"
+        "vl": 86.0,
+        "note": "1,096 yards in 12 games — 172 yards at Cleveland in Week 13, the week's biggest receiving line; vs Kansas City, who allow a stingy 187.4 pass yds/g and the fewest TDs in the league. Sunday line 86.0 (83.5–87.5) sits above the model"
       },
       {
         "n": "Zay Flowers",
@@ -1242,9 +1266,9 @@ var DATA = {
         "total": 895,
         "pa": 58.0,
         "allowed": 223.2,
-        "vl": 69.0,
+        "vl": 80.5,
         "isNew": true,
-        "note": "895 yards in 11 games; vs Tampa Bay (223.2/g allowed) after Baltimore's bye. Vegas posted 68.5–69.5; the row prices the 69.0 midpoint"
+        "note": "895 yards in 11 games; vs Tampa Bay (223.2/g allowed) after Baltimore's bye. Sunday line 80.5, up 11.5 from Wednesday with Rashod Bateman inactive — no longer a cooler gap"
       },
       {
         "n": "Drake London",
@@ -1255,8 +1279,8 @@ var DATA = {
         "total": 997,
         "pa": 58.0,
         "allowed": 204.8,
-        "vl": 70.0,
-        "note": "997 yards in 12 games — 88 yards and a TD vs Detroit in Week 13 despite a first-half shoulder injury; at Cleveland (204.8/g) with Andy Dalton starting. Vegas posted 69.5–70.5; the row prices the 70.0 midpoint"
+        "vl": 57.5,
+        "note": "997 yards in 12 games — 88 yards and a TD vs Detroit in Week 13 despite a first-half shoulder injury; at Cleveland (204.8/g) with Andy Dalton starting. Sunday line 57.5 (55.5–59.5), down from 70.0 Wednesday with Andy Dalton starting — trips the cooler flag"
       },
       {
         "n": "Brock Bowers",
@@ -1267,9 +1291,10 @@ var DATA = {
         "total": 676,
         "pa": 42.0,
         "allowed": 223.8,
-        "vl": 59.5,
+        "vl": 65.0,
         "isNew": true,
-        "note": "676 yards in 8 games — expected back from his ankle injury vs the Chargers indoors (223.8/g allowed). Vegas line 59.5 trips the cooler flag, 17.5 under the model"
+        "note": "676 yards in 8 games — expected back from his ankle injury vs the Chargers indoors (223.8/g allowed). Sunday line 65.0 (64.5–65.5), up from 59.5 Wednesday, still trips the cooler flag. Questionable (ankle), expected to play — late-game inactives had not been released at the snapshot, so he stays with his flag",
+        "flag": "Questionable — expected to play"
       },
       {
         "n": "Tee Higgins",
@@ -1280,8 +1305,8 @@ var DATA = {
         "total": 867,
         "pa": 58.0,
         "allowed": 187.4,
-        "flag": "Questionable — hamstring",
-        "note": "867 yards in 10 games — inactive the past two games (hamstring tightened in Week 13 warmups); vs Kansas City if he plays. No receiving line was found Wednesday morning — shown as “—”, not guessed"
+        "note": "867 yards in 10 games — inactive the past two games (hamstring), now active vs Kansas City. <b>ACTIVE</b> Sunday — back after two missed games, questionable flag removed. Sunday line 62.0 (60.5–63.5) — no line existed Wednesday; it trips the cooler flag",
+        "vl": 62.0
       },
       {
         "n": "Justin Jefferson",
@@ -1293,7 +1318,7 @@ var DATA = {
         "pa": 58.0,
         "allowed": 231.5,
         "isNew": true,
-        "note": "846 yards in 11 games — a single-source total (Rotobot PBP aggregation, no second source captured), flagged here; at New England Thursday night (231.5/g allowed). No receiving line was found Wednesday morning"
+        "note": "846 yards in 11 games — a single-source total (Rotobot PBP aggregation, no second source captured), flagged here; at New England Thursday night (231.5/g allowed). No receiving line was found Wednesday and none is shown Sunday — “—”, not guessed (Thursday game already final)"
       },
       {
         "n": "Tetairoa McMillan",
@@ -1304,31 +1329,19 @@ var DATA = {
         "total": 902,
         "pa": 58.0,
         "allowed": 225.3,
-        "vl": 64.0,
+        "vl": 68.0,
         "isNew": true,
-        "note": "902 yards in 12 games — 94 yards and a TD at Minnesota in Week 13, off last week's near-miss line; vs New Orleans (225.3/g allowed). Vegas posted 63.5–64.5; the row prices the 64.0 midpoint, which trips the cooler flag"
+        "note": "902 yards in 12 games — 94 yards and a TD at Minnesota in Week 13, off last week's near-miss line; vs New Orleans (225.3/g allowed). Sunday line 68.0 (67.5–68.5), up from 64.0 Wednesday — no longer trips the cooler flag"
       }
     ],
-    "near": "<b>Off the board:</b> CeeDee Lamb (DAL) is on bye — 1,341 yards in 13 games. George Pickens (DAL, 870 yards) is on bye with him. No other receiver with a verified total prices at 55% or better this week."
+    "near": "<b>Off the board:</b> CeeDee Lamb (DAL) is on bye — 1,341 yards in 13 games. George Pickens (DAL, 870 yards) is on bye with him. Confirmed out/inactive and excluded from the Sunday rerun: Rashod Bateman, Chris Godwin and Davante Adams (IR). No other active receiver with a verified total prices at 55% or better this week."
   },
   "td1": {
     "title": "Score a touchdown",
     "rule": "Likely = P(1+ TD) ≥ 50% · minimum 3 games",
     "kind": "td",
-    "note": "Physical scorers only — rushing and receiving TDs; Josh Allen qualifies on rushing TDs alone (11 in 12 games). The λ column is the model λ — regressed with the new weight 7 toward the 0.50 league TD rate and opponent-adjusted against the 2.52 league baseline (Method) — and where an American anytime price was found Wednesday morning the published probability blends it 50/50 with the Vegas λ; the line under each probability shows both λs. Henry and Taylor publish model-only probabilities because no American price was found for them. Bowers and St. Brown land just under 50% exactly and sit on the near-miss line.",
+    "note": "<b>Sunday revision — active players only (1pm inactives 11:44 AM ET, Sun Dec 13, 2026); Wednesday originals archived for grading.</b> Jahmyr Gibbs is officially INACTIVE and is removed; the model was rerun over active players only at Sunday anytime prices and Amon-Ra St. Brown, Wednesday’s first near miss, is promoted in (marked “added Sun”) to fill the usual eleven-deep board — his exact 49.5% sits just under the 50% likely cut and is not rounded in. Physical scorers only — rushing and receiving TDs; Josh Allen qualifies on rushing TDs alone (11 in 12 games). The λ column is the model λ (weight-7 regression toward the 0.50 league TD rate, opponent-adjusted against the 2.52 baseline — Method); where a Sunday American anytime price exists the published probability blends it 50/50 with the Vegas λ. St. Brown is model-only (no Sunday price found); Henry’s −120 is single-source.",
     "rows": [
-      {
-        "n": "Jahmyr Gibbs",
-        "pos": "RB",
-        "team": "DET",
-        "opp": "vs TEN",
-        "g": 12,
-        "tds": 19,
-        "oppTD": 3.17,
-        "vt": -500,
-        "flag": "Questionable — ankle",
-        "note": "19 total TDs in 12 games (17 rush + 2 rec) — one more at Atlanta before the ankle injury; Tennessee allows 3.17 TDs/g. Anytime −450 to −599 across sources (−500 priced), the shortest price on the board — and it voids if he sits"
-      },
       {
         "n": "Chuba Hubbard",
         "pos": "RB",
@@ -1337,8 +1350,8 @@ var DATA = {
         "g": 12,
         "tds": 14,
         "oppTD": 2.75,
-        "vt": -163,
-        "note": "14 total TDs in 12 games — none at Minnesota in Week 13; vs New Orleans, who allow 2.75 TDs/g. Anytime −163 priced (a −227 figure from one source could not be confirmed as anytime rather than rushing-only, so it is not used)"
+        "vt": -178,
+        "note": "14 total TDs in 12 games — none at Minnesota in Week 13; vs New Orleans, who allow 2.75 TDs/g. Sunday anytime −178 (range −170 to −185), shortened from −163 Wednesday"
       },
       {
         "n": "Kenneth Walker III",
@@ -1348,8 +1361,8 @@ var DATA = {
         "g": 9,
         "tds": 12,
         "oppTD": 2.08,
-        "vt": -175,
-        "note": "12 total TDs in 9 games — one in his Week 13 return; at Cincinnati, who allow 2.08 TDs/g. Anytime −163/−190 across books (−175 priced)"
+        "vt": -180,
+        "note": "12 total TDs in 9 games — one in his Week 13 return; at Cincinnati, who allow 2.08 TDs/g. Sunday anytime −180 (range −170 to −195)"
       },
       {
         "n": "Christian McCaffrey",
@@ -1359,8 +1372,8 @@ var DATA = {
         "g": 12,
         "tds": 16,
         "oppTD": 1.5,
-        "vt": -180,
-        "note": "16 total TDs in 12 games — one at the Giants in Week 13; vs the Rams, who allow just 1.50 TDs/g, second-stingiest in the league. Anytime −156 to −220 across sources (−180 priced)"
+        "vt": -168,
+        "note": "16 total TDs in 12 games — one at the Giants in Week 13; vs the Rams, who allow just 1.50 TDs/g, second-stingiest in the league. Sunday anytime −168 (range −161 to −175), lengthened from −180 Wednesday"
       },
       {
         "n": "Bucky Irving",
@@ -1372,7 +1385,7 @@ var DATA = {
         "oppTD": 2.75,
         "vt": -150,
         "isNew": true,
-        "note": "12 total TDs in 12 games — a receiving TD vs the Chargers in Week 13; at Baltimore, who allow 2.75 TDs/g. Anytime −150 priced (a −185 figure could not be confirmed as anytime rather than rushing-only)"
+        "note": "12 total TDs in 12 games — a receiving TD vs the Chargers in Week 13; at Baltimore, who allow 2.75 TDs/g. Sunday anytime −150 priced (range −138 to −160)"
       },
       {
         "n": "James Cook III",
@@ -1382,8 +1395,8 @@ var DATA = {
         "g": 12,
         "tds": 12,
         "oppTD": 2.58,
-        "vt": -140,
-        "note": "12 total TDs in 12 games — one at New England in Week 13; at Green Bay Sunday night, who allow 2.58 TDs/g. Anytime −127 to −155 across sources (−140 priced)"
+        "vt": -145,
+        "note": "12 total TDs in 12 games — one at New England in Week 13; at Green Bay Sunday night, who allow 2.58 TDs/g. Sunday anytime −145 priced (range −135 to −155)"
       },
       {
         "n": "Josh Allen",
@@ -1395,29 +1408,7 @@ var DATA = {
         "oppTD": 2.58,
         "vt": -140,
         "qbrush": true,
-        "note": "11 rushing TDs in 12 games — passing TDs don't count on this board; held scoreless at New England in Week 13 despite 70 rush yards and two goal-line stops. At Green Bay Sunday night (2.58 TDs/g allowed). Anytime −120 to −145 across sources (−140 priced)"
-      },
-      {
-        "n": "Jaxon Smith-Njigba",
-        "pos": "WR",
-        "team": "SEA",
-        "opp": "vs NYG",
-        "g": 12,
-        "tds": 11,
-        "oppTD": 2.67,
-        "vt": -115,
-        "note": "11 total TDs in 12 games — none vs Dallas on Monday night; vs the Giants, who allow 2.67 TDs/g. Anytime −115"
-      },
-      {
-        "n": "Derrick Henry",
-        "pos": "RB",
-        "team": "BAL",
-        "opp": "vs TB",
-        "g": 12,
-        "tds": 12,
-        "oppTD": 2.25,
-        "isNew": true,
-        "note": "12 total TDs in 12 games; vs Tampa Bay, who allow 2.25 TDs/g, after Baltimore's bye. No American anytime price was found Wednesday morning — this is the model probability alone, labelled as such"
+        "note": "11 rushing TDs in 12 games — passing TDs don't count on this board; held scoreless at New England in Week 13 despite 70 rush yards and two goal-line stops; at Green Bay Sunday night (2.58 TDs/g allowed); at Green Bay Sunday night (2.58 TDs/g allowed). Sunday anytime −140 priced (range −135 to −150)"
       },
       {
         "n": "Jonathan Taylor",
@@ -1428,7 +1419,31 @@ var DATA = {
         "tds": 10,
         "oppTD": 2.75,
         "isNew": true,
-        "note": "10 total TDs in 12 games; at Philadelphia, who allow 2.75 TDs/g. No American anytime price was found Wednesday morning — model probability alone"
+        "note": "10 total TDs in 12 games; at Philadelphia, who allow 2.75 TDs/g. Sunday anytime −128 priced (consensus −125/−130; no American price existed Wednesday) — now blended, not model-only",
+        "vt": -128
+      },
+      {
+        "n": "Derrick Henry",
+        "pos": "RB",
+        "team": "BAL",
+        "opp": "vs TB",
+        "g": 12,
+        "tds": 12,
+        "oppTD": 2.25,
+        "isNew": true,
+        "note": "12 total TDs in 12 games; vs Tampa Bay, who allow 2.25 TDs/g, after Baltimore’s bye. Sunday anytime −120 — single-source (TheLines), no second price found; blended on that price and labelled single-source",
+        "vt": -120
+      },
+      {
+        "n": "Jaxon Smith-Njigba",
+        "pos": "WR",
+        "team": "SEA",
+        "opp": "vs NYG",
+        "g": 12,
+        "tds": 11,
+        "oppTD": 2.67,
+        "vt": -115,
+        "note": "11 total TDs in 12 games — none vs Dallas on Monday night; vs the Giants, who allow 2.67 TDs/g. Sunday anytime −115 at books (exchanges ~50¢ — disagreement flagged in the snapshot)"
       },
       {
         "n": "Tony Pollard",
@@ -1438,30 +1453,30 @@ var DATA = {
         "g": 12,
         "tds": 7,
         "oppTD": 2.83,
-        "vt": -145,
+        "vt": -128,
         "isNew": true,
-        "note": "7 total TDs in 12 games; at Detroit, who allow 2.83 TDs/g. The market is hotter than the model here — anytime −145 blends him onto the board"
+        "note": "7 total TDs in 12 games; at Detroit, who allow 2.83 TDs/g. Sunday anytime −128 priced (consensus −125/−130), lengthened from −145 Wednesday. The market is still hotter than the model here"
+      },
+      {
+        "n": "Amon-Ra St. Brown",
+        "pos": "WR",
+        "team": "DET",
+        "opp": "vs TEN",
+        "g": 12,
+        "tds": 8,
+        "oppTD": 3.17,
+        "sun": true,
+        "note": "8 total TDs in 12 games; vs Tennessee, who allow 3.17 TDs/g — promoted Sunday after Gibbs was ruled inactive, as the next active scorer in the rerun (he was Wednesday’s first near miss). His exact model probability is 49.5%, just under the 50% likely cut, shown to fill the board’s usual depth rather than rounded in. No Sunday American anytime price was found for him in the snapshot — model probability alone, labelled as such"
       }
     ],
-    "near": "<b>Just below the cut:</b> Brock Bowers (LV vs LAC) and Amon-Ra St. Brown (DET vs TEN) both round to 50% but land just under it exactly (model-only — no American price found for either), so the cut keeps them here rather than rounding them in. Christian Watson (46%, anytime +110/+115), Bijan Robinson (42%, no price found), Ja'Marr Chase (42% against Kansas City's league-best 1.33 TDs/g allowed, anytime +105) and Tee Higgins (38%, questionable) also miss. CeeDee Lamb and Javonte Williams (DAL) are on bye."
+    "near": "<b>Just below the cut (active players, Sunday rerun):</b> Brock Bowers (LV vs LAC, questionable — expected to play) prices at about 46% blended at Sunday’s +135/+140 anytime price, Christian Watson 46% (Wednesday anytime +110/+115; no Sunday price in the snapshot), Bijan Robinson 42% (no price found), Ja’Marr Chase 42% against Kansas City’s league-best 1.33 TDs/g allowed (Wednesday anytime +105) and Tee Higgins — <b>ACTIVE</b> Sunday — below the cut on his Wednesday model figure (38%; Sunday anytime +165 to +178 now exists). Jahmyr Gibbs is inactive and excluded entirely. CeeDee Lamb and Javonte Williams (DAL) are on bye."
   },
   "td2": {
     "title": "Score 2+ touchdowns",
     "rule": "Top 10, ranked — nobody is a lock",
     "kind": "td2",
-    "note": "Multi-TD games are rare even in the best spots. Week 13 converted nobody — 0 of 10 against a 23% average price — after Week 12's 3 of 10, and the season ledger stands at 14 of 80 against a ~21% average (carried base unverifiable, not asserted as verified), so this stays a ranked watch list. The prices below come from the same blended λs as the 1+ board at the new regression weight 7 (the λ column is again the model λ); Henry and Taylor are model-only, as on the 1+ board.",
+    "note": "<b>Sunday revision — active players only (1pm inactives 11:44 AM ET, Sun Dec 13, 2026); Wednesday originals archived for grading.</b> Jahmyr Gibbs is officially INACTIVE and is removed from the top of this list; the model was rerun over active players only at Sunday anytime prices and Tony Pollard, Wednesday’s first name off the list, is promoted in (marked “added Sun”) to keep the list ten deep. Multi-TD games are rare even in the best spots — Week 13 converted nobody (0 of 10 against a 23% average) — so this stays a ranked watch list. Prices come from the same blended λs as the 1+ board at regression weight 7 (the λ column is the model λ); Henry’s Sunday −120 is single-source.",
     "rows": [
-      {
-        "n": "Jahmyr Gibbs",
-        "pos": "RB",
-        "team": "DET",
-        "opp": "vs TEN",
-        "g": 12,
-        "tds": 19,
-        "oppTD": 3.17,
-        "vt": -500,
-        "flag": "Questionable — ankle"
-      },
       {
         "n": "Chuba Hubbard",
         "pos": "RB",
@@ -1470,7 +1485,7 @@ var DATA = {
         "g": 12,
         "tds": 14,
         "oppTD": 2.75,
-        "vt": -163
+        "vt": -178
       },
       {
         "n": "Kenneth Walker III",
@@ -1480,7 +1495,7 @@ var DATA = {
         "g": 9,
         "tds": 12,
         "oppTD": 2.08,
-        "vt": -175
+        "vt": -180
       },
       {
         "n": "Christian McCaffrey",
@@ -1490,7 +1505,7 @@ var DATA = {
         "g": 12,
         "tds": 16,
         "oppTD": 1.5,
-        "vt": -180
+        "vt": -168
       },
       {
         "n": "Bucky Irving",
@@ -1511,7 +1526,7 @@ var DATA = {
         "g": 12,
         "tds": 12,
         "oppTD": 2.58,
-        "vt": -140
+        "vt": -145
       },
       {
         "n": "Josh Allen",
@@ -1525,6 +1540,28 @@ var DATA = {
         "qbrush": true
       },
       {
+        "n": "Jonathan Taylor",
+        "pos": "RB",
+        "team": "IND",
+        "opp": "@ PHI",
+        "g": 12,
+        "tds": 10,
+        "oppTD": 2.75,
+        "isNew": true,
+        "vt": -128
+      },
+      {
+        "n": "Derrick Henry",
+        "pos": "RB",
+        "team": "BAL",
+        "opp": "vs TB",
+        "g": 12,
+        "tds": 12,
+        "oppTD": 2.25,
+        "isNew": true,
+        "vt": -120
+      },
+      {
         "n": "Jaxon Smith-Njigba",
         "pos": "WR",
         "team": "SEA",
@@ -1535,27 +1572,18 @@ var DATA = {
         "vt": -115
       },
       {
-        "n": "Derrick Henry",
+        "n": "Tony Pollard",
         "pos": "RB",
-        "team": "BAL",
-        "opp": "vs TB",
+        "team": "TEN",
+        "opp": "@ DET",
         "g": 12,
-        "tds": 12,
-        "oppTD": 2.25,
-        "isNew": true
-      },
-      {
-        "n": "Jonathan Taylor",
-        "pos": "RB",
-        "team": "IND",
-        "opp": "@ PHI",
-        "g": 12,
-        "tds": 10,
-        "oppTD": 2.75,
-        "isNew": true
+        "tds": 7,
+        "oppTD": 2.83,
+        "vt": -128,
+        "sun": true
       }
     ],
-    "near": "The list's prices run 46% down to 17% — nobody is a lock, and after Week 13's 0-of-10 the tail is priced tighter at weight 7. Tony Pollard (17%) is the first name off the list. Gibbs tops it with his questionable flag attached: if the ankle sits him, the list's shortest price never takes a snap, which is exactly the availability risk the flags exist to print."
+    "near": "The Sunday list’s prices run 26% down to 16% — nobody is a lock, and after Week 13’s 0-of-10 the tail is priced tighter at weight 7. Amon-Ra St. Brown (about 15%, model-only — no Sunday anytime price found) is the first active name off the list. Jahmyr Gibbs, Wednesday’s top price, is inactive and excluded entirely."
   }
 };
 </script>
@@ -2041,10 +2069,11 @@ function rowHTML(board, r, i, hasLines){
   if (board.kind === "yards" && r.vl != null && (ym.max - r.vl) >= 10)
     flag += '<span class="flag">Vegas cooler</span>';
   var newBadge = r.isNew ? '<span class="newbadge" aria-label="New this week">NEW</span>' : "";
+  var sunBadge = r.sun ? '<span class="sunbadge" aria-label="Added in the Sunday revision">added Sun</span>' : "";
   var note = r.note ? ' · <span>' + r.note + "</span>" : "";
   var head =
     '<div class="rank">' + (i + 1) + "</div>" +
-    '<div class="who"><div class="name">' + r.n + newBadge +
+    '<div class="who"><div class="name">' + r.n + newBadge + sunBadge +
       (r.qbrush ? '<span class="qbtag">RUSH ONLY</span>' : "") + flag + "</div>";
   var tail = "";
   if (board.kind === "yards"){
