@@ -1,5 +1,21 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-13 — v1.2.9 — Backfill batch 6: 5 more concepts analyzed from the video
+
+- **User request:** backfill, newest first in small batches, stop at 80% of the weekly Muse plan limit (approved Dec 5, 2026, 17:37 ET; batch 6 approved Dec 13, 2026, 16:30 ET). Batch 6 = the next 5 newest caption-level concepts (3 saved Dec 2, 2 saved Dec 1). Usage at batch start: 59%.
+- **What changed:**
+  - 5 concepts upgraded from caption-level to video-level (one browser watch of all 5 reels, Dec 13, 16:31–16:41 ET, device browser signed-out, audio not heard in this watch — spoken content from burned-in captions, cross-checked against `video_transcript` where returned (reels 1, 2, 4; reels 3 and 5 returned none); `post read` + `post comments read` per reel; web-verified references):
+    - `tom-sosnoff-never-use-a-stop` (Titans Of Tomorrow, published Dec 2, 2026, ~40s): Sosnoff's never-use-a-stop-loss position; protection is allocation and trade size. Commenters mostly pushed back on small-account risk; wider-teaching nuance (mental stops, rolling, ~2x-credit research stop) recorded from a summary of 50 interviews.
+    - `you-need-to-use-these` (Dan Martell, Nov 23, ~14s): the 30 slash-command AI prompt shortcuts (/human … /motivate), recorded in full. Not built-in ChatGPT/Claude commands — mode-framing shorthand; commenters flagged exactly that. **Recategorized Other → AI** (AI tab 79→80).
+    - `save-this-grooming-tip-4-dog` (Lexi.doodle.Adventures, Nov 12, ~18s): four grooming tips as overlays; FuzzyFix promotion (comment CLIP, code LXDA25) is caption-only, no brand visible in the video. FuzzyFix is a real budget brand; specs are listing claims, reviews affiliate-flavored.
+    - `8-figure-options-trader-why-i` (Titans Of Tomorrow, Nov 7, ~55s): Brando's size-for-zero rule with the $1,000 + 30% stop vs $300 premium arithmetic. The 8-figure claim is caption-only and unverified.
+    - `a-quant-who-trades-over-a` (Titans Of Tomorrow / Rishi Narang, Oct 28, ~85s): 60-day vs 260-day moving-average trend rule with its stated limits (losing years, low Sharpe, statistically different from noise). Independent backtest since 1929 recorded: drawdown control (9.5% CAGR, −44.3% max drawdown), not return beating.
+  - Durations are estimates — the signed-out Reels player shows no duration; recorded as such in each record's `video.method`. No reel is claimed silent or music-only; audio was not heard in this watch.
+  - Real publish dates recorded on all 5 records (`published_known: true` — Dec 2, Nov 23, Nov 12, Nov 7, Oct 28, 2026) from `post read`; creators updated from "Unknown — see reel".
+  - Totals unchanged: 203 reels / 185 concepts; video-level 59→64, caption-level remaining 126→121; tabs All 182, AI 80 (recategorization above), Finance 56, What's New 28, Consolidated 8, Potential fake 5.
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, every video-level record carries bullets + ai_brief, seen.json bijection (203 permalinks exactly once each), boot-check at 1280/768/500. Independent verifier round 1: DO NOT PUSH on three defects — (1) real publish dates written at reel level where the page never reads them (cards would have shown "Published date unknown"), (2) README category table stale after the Other → AI recategorization, (3) Narang summary stated the $1B claim as fact while its own brief called it unverified. All fixed, plus the round's minor notes (unconfirmable 9.9% buy-and-hold CAGR dropped; batch notes aligned; Sep 17 repost claim sourced as search-index). Rebuilt and sent for narrow re-verification. Push only on PASS.
+- **Still open:** backfill continues (121 caption-level concepts left) in batches of 5, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device.
+
 ## 2026-12-13 — v1.2.8 — Backfill batch 5: 5 more concepts analyzed from the video
 
 - **User request:** backfill, newest first in small batches, stop at 80% of the weekly Muse plan limit (approved Dec 5, 2026, 17:37 ET; batch 5 approved Dec 13, 2026, 11:02 ET). Batch 5 = the next 5 newest caption-level concepts (all saved Dec 2). Usage at batch start: 47%.

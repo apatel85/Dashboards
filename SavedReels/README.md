@@ -6,11 +6,12 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Fifty-nine concepts so far are analyzed from the actual video, not just its
+Sixty-four concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
 v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
 v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level +
-v1.2.8 backfill batch 5, Dec 13, 2026):
+v1.2.8 backfill batch 5, Dec 13, 2026 +
+v1.2.9 backfill batch 6, Dec 13, 2026):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -43,13 +44,18 @@ SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
 `comment-markdown-for-the-link` (Microsoft MarkItDown),
 `comment-clone-and-i-ll-send` (VEED Clone avatar, sponsored),
 `i-did-not-see-this-coming` (Nod by n8n, sponsored),
-`api-anything-enables-turning-any-website` (goodnight000/api-anything). Method: one browser watch per batch (on-screen text +
+`api-anything-enables-turning-any-website` (goodnight000/api-anything), plus batch 6:
+`tom-sosnoff-never-use-a-stop` (Sosnoff, allocation over stops),
+`you-need-to-use-these` (Dan Martell 30 AI prompt shortcuts),
+`save-this-grooming-tip-4-dog` (4 grooming tips, FuzzyFix promo),
+`8-figure-options-trader-why-i` (Brando, size for zero),
+`a-quant-who-trades-over-a` (Narang 60/260 trend rule). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 126 concepts (185 total − 59 video-level) are still caption-level until
+the watch. The remaining 121 concepts (185 total − 64 video-level) are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
@@ -83,14 +89,14 @@ keyword labels in the export):
 
 | Category | Reels | Concepts |
 |---|---|---:|
-| AI | 90 | 82 |
+| AI | 91 | 83 |
 | Finance | 65 | 56 |
 | Pets & Simba | 11 | 11 |
 | Education & Math | 8 | 8 |
 | Wellness | 2 | 2 |
 | Lifestyle | 2 | 2 |
 | Design & Web | 14 | 14 |
-| Other | 11 | 10 |
+| Other | 10 | 9 |
 
 ## The concept_key rule (dedupe / consolidation)
 
