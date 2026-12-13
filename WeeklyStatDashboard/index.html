@@ -553,253 +553,282 @@
   <div id="view-gc" hidden>
   <section class="info" id="game-center">
     <h2>Game Center — Week 14</h2>
-    <p class="board-note"><b>Week 14 snapshot — Wednesday-morning lines, Dec 9.</b>
+    <p class="board-note"><b>Week 14 snapshot — Sunday Dec 13, 2026; lines 11:13 AM ET, inactives 11:44 AM ET.</b>
        One card per game, all 15 (Dallas and Arizona on bye). Current lines are the VegasInsider consensus
-       (page updated Dec 8, 2:42 PM ET, the latest capture Wednesday morning); opening lines are the
-       SI/DraftKings opening set, and every move is measured against that opener only — openers differ by book,
-       and the two big conflicts (MIN@NE, KC@CIN) are flagged on their cards. Other books' current lines differ
-       in places (e.g. KC@CIN total 48.5 at one book vs the 46.5 consensus) and are not averaged in.</p>
-    <p class="board-note"><b>Game model v1 — UNTESTED, no backtest yet.</b> Every number below is re-derivable from the
-       printed inputs: home expected points = (home PF/g + away PA/g) ÷ 2 + 1.0; away expected points =
+       (page updated Dec 13, 11:13 AM ET); opening lines are the SI/DraftKings opening set, unchanged from Wednesday,
+       and every move is measured against that opener only. Other books' current lines differ in places
+       (e.g. KC@CIN total 48.5 at most books vs the 49.5 consensus) and are not averaged in.
+       Thursday is final: <b>Minnesota 10, New England 9</b> — NE +4.5 covered, under 39.5, settled with no pick.</p>
+    <p class="board-note"><b>Inactives — official 1 PM lists, captured ~11:44 AM ET:</b>
+       <b>Jahmyr Gibbs (ankle) is INACTIVE</b> for Detroit; D'Andre Swift, Rashod Bateman and Chris Godwin are also inactive.
+       Tee Higgins, Saquon Barkley and Jayden Daniels are <b>ACTIVE</b>.
+       4 PM / Sunday-night / Monday-night inactives had <b>not been released yet</b> at this snapshot — for those games only
+       final-report designations are shown: Brock Bowers is questionable, expected to play, and Davante Adams is out on IR.</p>
+    <p class="board-note"><b>Game model v1.1 — 50% market shrinkage, adopted Dec 13, 2026; UNTESTED, no backtest yet.</b>
+       Raw expected scores are unchanged from Wednesday and every number below is re-derivable from the printed inputs:
+       home expected points = (home PF/g + away PA/g) ÷ 2 + 1.0; away expected points =
        (away PF/g + home PA/g) ÷ 2 − 1.0 (home field = 2.0 points total). Expected margin = home exp − away exp;
-       expected total = home exp + away exp. Cover probability: margin ~ Normal(expected margin, σ = 13.5),
-       P(home covers) = P(margin &gt; the home team's spread line); over probability: total ~ Normal(expected total,
-       σ = 13.5), P(over) = P(total &gt; line). Pushes are ignored. All percentages are computed against the
-       <b>current</b> line. A pick is shown only where the model's edge clears 5 points of probability (≥ 55%).
-       Weather is a qualitative flag only in v1 — it does not adjust any number: wind ≥ 15 mph sustained or gusts ≥ 30,
-       precip chance ≥ 50%, or temp ≤ 25°F flags “passing/kicking conditions” (forecasts, NWS pull Wed Dec 9, 4:37 AM ET).
+       expected total = home exp + away exp. <b>Shrinkage:</b> market-implied margin = −(home spread)
+       (e.g. CIN +2.5 ⇒ market-implied margin −2.5, the home team expected to lose by 2.5), and
+       shrunk margin = 0.5 × model margin + 0.5 × (−home spread); shrunk total = 0.5 × model total + 0.5 × posted total.
+       Card labels give the shrunk margin from the home team's perspective — e.g. “shrunk margin −1 (home CIN)”
+       means the away team is favored by 1.
+       Cover probability: margin ~ Normal(shrunk margin, σ = 13.5), P(home covers) = P(margin &gt; −home spread);
+       over probability: total ~ Normal(shrunk total, σ = 13.5), P(over) = P(total &gt; line).
+       Pushes are ignored. All percentages are computed against the <b>current</b> line, and a pick is shown only
+       where the shrunk probability clears <b>≥ 55%</b>. Weather is a qualitative flag only — it does not adjust any
+       number: wind ≥ 15 mph sustained or gusts ≥ 30, precip chance ≥ 50%, or temp ≤ 25°F flags
+       “passing/kicking conditions” (kickoff forecasts pulled Sun Dec 13, 11:19–11:41 AM ET; KC@CIN precip is
+       borderline — sources straddle 47–50% — and is flagged as such; TEN@DET and LAC@LV are domes;
+       BUF@GB at 27°F is the coldest game and does not trip the flag).
        Line movement is an input, not just a column: a spread move ≥ 1.0 pt or a total move ≥ 1.5 pts is flagged
-       <b>steam</b>; where the model's pick (the side above 50%) matches the direction the spread moved, the card says
-       “line moving with the model — edge shrinking,” and where it runs the other way, “line moving against the model — edge growing.”</p>
+       <b>steam</b>; where the spread has moved toward the model's cover pick the card says
+       “line moving with the pick — edge shrinking,” and where it has moved the other way,
+       “line moving against the pick — edge growing.”</p>
     <div class="gc-grid">
       <div class="game">
-        <h3>Minnesota Vikings @ New England Patriots</h3>
-        <div class="kick">Thu Dec 10, 8:15 PM ET · Gillette Stadium, Foxborough · outdoor · 37°F, N 2 mph, precip 2% (forecast)</div>
+        <h3>Minnesota Vikings @ New England Patriots — FINAL</h3>
+        <div class="kick">Thu Dec 10, 8:15 PM ET · Gillette Stadium, Foxborough · settled</div>
+        <div class="lrow"><span class="lk">Final</span><span class="lv">Minnesota <b>10</b> – New England <b>9</b></span></div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">MIN −5.5 → <b>MIN −4.5</b> <span class="mv">(1 toward NE)</span><span class="steam">STEAM</span></span></div>
         <div class="lrow"><span class="lk">Total</span><span class="lv">39.5 → <b>39.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">MIN <b>20.6</b> – NE <b>20.8</b> · exp. total <b>41.4</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">NE <b>63%</b> · MIN 37%<span class="pick">PICK: NE +4.5</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>56%</b> · Under 44%<span class="pick">PICK: OVER 39.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving with the model — edge shrinking</span><br>MIN 9-3 — 20.3 PF/g, 16.0 PA/g · ATS 7-5-0 · O/U 4-8-0. NE 7-5 — 23.5 PF/g, 23.0 PA/g · ATS 5-6-1 · O/U 8-4-0. Opener conflict: VegasInsider's Open column says NE −4.5 / 43.5 and a May lookahead had NE −5.5 / 42.5, against the SI/DraftKings opener used here (MIN −5.5 / 39.5) — four different “openers” for one game, so the move is vs the SI/DK opener only. Drake Maye (fractured fibula) is out long term; Tommy DeVito starts for New England. Justin Jefferson is on the receiving board.</div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">MIN <b>20.6</b> – NE <b>20.8</b> · exp. total <b>41.4</b> <span class="mv">(raw, as published Wednesday)</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv"><b>NE +4.5 covered</b> <span class="mv">(lost by 1) — settled, no pick</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv"><b>Under 39.5</b> <span class="mv">(total 19, under by 20.5) — settled, no pick</span></span></div>
+        <div class="ctx">MIN 9-3 — 20.3 PF/g, 16.0 PA/g · ATS 7-5-0 · O/U 4-8-0. NE 7-5 — 23.5 PF/g, 23.0 PA/g · ATS 5-6-1 · O/U 8-4-0. Thursday final: Minnesota 10, New England 9. Against the Wednesday line (MIN −4.5 / 39.5), NE +4.5 covered and the total went under. Settled — Thursday legs are excluded from the Parlay Lab.</div>
       </div>
       <div class="game">
         <h3>Kansas City Chiefs @ Cincinnati Bengals</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Paycor Stadium, Cincinnati · outdoor · 50°F (feels 47°), S 8 mph gusts 16, rain 75% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Paycor Stadium, Cincinnati · outdoor · 48°F, wind 3 mph gusts 13, precip 50% (forecast; NWS pull says 47% — sources straddle the 50% flag line)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">KC −1.5 → <b>KC −2.5</b> <span class="mv">(1 toward KC)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">46.5 → <b>46.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">KC <b>21.9</b> – CIN <b>22.4</b> · exp. total <b>44.2</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">CIN <b>59%</b> · KC 41%<span class="pick">PICK: CIN +2.5</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>57%</b> · Over 43%<span class="pick">PICK: UNDER 46.5</span></span></div>
-        <div class="ctx"><span class="flag">Passing/kicking conditions</span> <span class="flag">Line moving against the model — edge growing</span><br>KC 9-3 — 24.8 PF/g, 15.5 PA/g · ATS 7-4-1 · O/U 5-7-0. CIN 8-4 — 27.3 PF/g, 20.9 PA/g · ATS 6-5-1 · O/U 6-6-0. Opener conflict: VegasInsider's Open column says CIN −1.5 / 48.5 against the SI/DraftKings opener used here (KC −1.5 / 46.5); current totals also differ by book (46.5 consensus vs 48.5 at one book). Board players: Walker, Chase, and Higgins (questionable, hamstring).</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">46.5 → <b>49.5</b> <span class="mv">(+3)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">KC <b>21.9</b> – CIN <b>22.4</b> · exp. total <b>44.3</b> <span class="mv">shrunk margin −1 (home CIN), shrunk total 46.9</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">CIN <b>54.4%</b> · KC 45.6% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>57.6%</b> · Over 42.4%<span class="pick">PICK: UNDER 49.5</span></span></div>
+        <div class="ctx"><span class="flag">Passing/kicking conditions — precip borderline (47–50%)</span> <span class="flag">Line moving against the pick — edge growing</span><br>KC 9-3 — 24.8 PF/g, 15.5 PA/g · ATS 7-4-1 · O/U 5-7-0. CIN 8-4 — 27.3 PF/g, 20.9 PA/g · ATS 6-5-1 · O/U 6-6-0. Tee Higgins (hamstring) is <b>ACTIVE</b> — back after two missed games — and Joe Burrow is active; Harrison Butker is inactive for Kansas City. The total has steamed 46.5 → 49.5 since the opener (most books sat 48.5 Sunday morning; the consensus used here is the high read). Board players: Walker, Chase and Higgins.</div>
       </div>
       <div class="game">
         <h3>Atlanta Falcons @ Cleveland Browns</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Cleveland Browns Stadium · outdoor · 50°F (feels 45°), S 13 mph gusts 23, rain 61% (forecast)</div>
-        <div class="lrow"><span class="lk">Spread</span><span class="lv">CLE −3.5 → <b>CLE −3.5</b> <span class="mv">(no move)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">37.5 → <b>36.5</b> <span class="mv">(-1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">ATL <b>18.7</b> – CLE <b>23.2</b> · exp. total <b>42.0</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">CLE <b>53%</b> · ATL 47% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>66%</b> · Under 34%<span class="pick">PICK: OVER 36.5</span></span></div>
-        <div class="ctx"><span class="flag">Passing/kicking conditions</span> <br>ATL 3-9 — 18.9 PF/g, 25.5 PA/g · ATS 3-9-0 · O/U 6-6-0. CLE 7-5 — 19.0 PF/g, 20.5 PA/g · ATS 8-4-0 · O/U 6-6-0. Michael Penix Jr. (shoulder) is out — Andy Dalton starts for Atlanta. Board players: Bijan Robinson and Drake London.</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Cleveland Browns Stadium · outdoor · 50°F, wind 10 mph gusts 18, precip 62% (forecast)</div>
+        <div class="lrow"><span class="lk">Spread</span><span class="lv">CLE −3.5 → <b>CLE −3</b> <span class="mv">(0.5 toward ATL)</span></span></div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">37.5 → <b>37.5</b> <span class="mv">(0)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">ATL <b>18.7</b> – CLE <b>23.2</b> · exp. total <b>41.9</b> <span class="mv">shrunk margin +3.75 (home CLE), shrunk total 39.7</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">CLE <b>52.2%</b> · ATL 47.8% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>56.5%</b> · Under 43.5%<span class="pick">PICK: OVER 37.5</span></span></div>
+        <div class="ctx"><span class="flag">Passing/kicking conditions — precip</span> <span class="flag">Line moving against the pick — edge growing</span><br>ATL 3-9 — 18.9 PF/g, 25.5 PA/g · ATS 3-9-0 · O/U 6-6-0. CLE 7-5 — 19.0 PF/g, 20.5 PA/g · ATS 8-4-0 · O/U 6-6-0. Michael Penix Jr. (shoulder) is on IR — Andy Dalton starts for Atlanta, which is why Drake London's receiving line has dropped to 57.5. Quinshon Judkins (concussion) is inactive for Cleveland; Kyle Pitts is active. Board players: Bijan Robinson and Drake London.</div>
       </div>
       <div class="game">
         <h3>Tennessee Titans @ Detroit Lions</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Ford Field, Detroit · dome (indoors) · indoors — no weather effect</div>
-        <div class="lrow"><span class="lk">Spread</span><span class="lv">DET −9.5 → <b>DET −7.5</b> <span class="mv">(2 toward TEN)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">54.5 → <b>54.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">TEN <b>20.5</b> – DET <b>29.8</b> · exp. total <b>50.2</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">DET <b>55%</b> · TEN 45%<span class="pick">PICK: DET −7.5</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>62%</b> · Over 38%<span class="pick">PICK: UNDER 54.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving against the model — edge growing</span><br>TEN 2-10 — 20.3 PF/g, 28.9 PA/g · ATS 5-7-0 · O/U 8-4-0. DET 9-3 — 28.6 PF/g, 22.6 PA/g · ATS 6-5-1 · O/U 7-5-0. Highest total on the slate. Jahmyr Gibbs is questionable (low ankle sprain, day-to-day) and Penei Sewell is out ~6 weeks (MCL); the line's move toward Tennessee is the Gibbs news. Board players: Gibbs, St. Brown, Pollard.</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Ford Field, Detroit · dome (indoors) · no weather effect</div>
+        <div class="lrow"><span class="lk">Spread</span><span class="lv">DET −9.5 → <b>DET −9.5</b> <span class="mv">(no move)</span></span></div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">54.5 → <b>53.5</b> <span class="mv">(−1)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">TEN <b>20.5</b> – DET <b>29.8</b> · exp. total <b>50.3</b> <span class="mv">shrunk margin +9.4 (home DET), shrunk total 51.9</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">TEN <b>50.3%</b> · DET 49.7% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>54.7%</b> · Over 45.3% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="ctx">TEN 2-10 — 20.3 PF/g, 28.9 PA/g · ATS 5-7-0 · O/U 8-4-0. DET 9-3 — 28.6 PF/g, 22.6 PA/g · ATS 6-5-1 · O/U 7-5-0. Highest total on the slate. <b>Jahmyr Gibbs (ankle) is officially INACTIVE</b>; Isiah Pacheco is active and Sione Vaki is also in line for carries. The spread is back at the −9.5 opener after Wednesday's −7.5 — the market moved toward Detroit despite the Gibbs news. Board players: St. Brown and Pollard (Gibbs' legs are excluded from the Parlay Lab).</div>
       </div>
       <div class="game">
         <h3>Chicago Bears @ Miami Dolphins</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Hard Rock Stadium, Miami Gardens · outdoor · 79°F, E 17 mph gusts 29, rain 26% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Hard Rock Stadium, Miami Gardens · outdoor · 81°F, wind 16 mph gusts 27, precip 24% (forecast) — windiest game of the week</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">CHI −16.5 → <b>CHI −16.5</b> <span class="mv">(no move)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>42.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">CHI <b>25.8</b> – MIA <b>18.5</b> · exp. total <b>44.2</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">MIA <b>75%</b> · CHI 25%<span class="pick">PICK: MIA +16.5</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>55%</b> · Under 45%<span class="pick">PICK: OVER 42.5</span></span></div>
-        <div class="ctx"><span class="flag">Passing/kicking conditions</span> <br>CHI 10-2 — 27.3 PF/g, 20.1 PA/g · ATS 8-4-0 · O/U 6-6-0. MIA 1-11 — 14.9 PF/g, 26.2 PA/g · ATS 4-7-1 · O/U 6-6-0. Biggest spread on the slate. The model makes Chicago only a 7-point winner — its most contrarian cover call of the week, and the leg that drives the Parlay Lab. No board players in this game.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>39.5</b> <span class="mv">(−3)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">CHI <b>25.8</b> – MIA <b>18.5</b> · exp. total <b>44.3</b> <span class="mv">shrunk margin −11.9 (home MIA), shrunk total 41.9</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">MIA <b>63.3%</b> · CHI 36.7%<span class="pick">PICK: MIA +16.5</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>57.1%</b> · Under 42.9%<span class="pick">PICK: OVER 39.5</span></span></div>
+        <div class="ctx"><span class="flag">Passing/kicking conditions — wind</span><br>CHI 10-2 — 27.3 PF/g, 20.1 PA/g · ATS 8-4-0 · O/U 6-6-0. MIA 1-11 — 14.9 PF/g, 26.2 PA/g · ATS 4-7-1 · O/U 6-6-0. Biggest spread on the slate. D'Andre Swift (knee) and Colston Loveland are inactive for Chicago (Kyle Monangai starts); Malik Willis stays on IR for Miami, so Kyle McCord starts. The raw model makes Chicago only a 7-point winner; after 50% shrinkage toward the market the Miami cover call is 63.3%, down from 75% raw — still the leg that drives the Parlay Lab. No board players in this game.</div>
       </div>
       <div class="game">
         <h3>Denver Broncos @ New York Jets</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · MetLife Stadium, East Rutherford · outdoor · 52°F, S 7 mph gusts 13, precip 0% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · MetLife Stadium, East Rutherford · outdoor · 53°F, wind 10 mph gusts 20, precip 1% (forecast)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">DEN −3.5 → <b>DEN −3</b> <span class="mv">(0.5 toward NYJ)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>42.5</b> <span class="mv">(+1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">DEN <b>22.9</b> – NYJ <b>21.5</b> · exp. total <b>44.3</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">NYJ <b>55%</b> · DEN 45% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>55%</b> · Under 45%<span class="pick">PICK: OVER 42.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving with the model — edge shrinking</span><br>DEN 9-3 — 23.5 PF/g, 20.6 PA/g · ATS 9-3-0 · O/U 6-6-0. NYJ 4-8 — 20.3 PF/g, 24.2 PA/g · ATS 6-5-1 · O/U 5-7-0. No board players in this game.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>43.5</b> <span class="mv">(+2)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">DEN <b>22.9</b> – NYJ <b>21.5</b> · exp. total <b>44.4</b> <span class="mv">shrunk margin −2.2 (home NYJ), shrunk total 43.95</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">NYJ <b>52.4%</b> · DEN 47.6% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>51.3%</b> · Under 48.7% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="ctx"><span class="flag">Line moving with the pick — edge shrinking</span><br>DEN 9-3 — 23.5 PF/g, 20.6 PA/g · ATS 9-3-0 · O/U 6-6-0. NYJ 4-8 — 20.3 PF/g, 24.2 PA/g · ATS 6-5-1 · O/U 5-7-0. No headline inactives on either side. No board players in this game.</div>
       </div>
       <div class="game">
         <h3>Indianapolis Colts @ Philadelphia Eagles</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Lincoln Financial Field, Philadelphia · outdoor · 55°F, S 5 mph gusts 15, precip 1% (forecast)</div>
-        <div class="lrow"><span class="lk">Spread</span><span class="lv">PHI −4.5 → <b>PHI −2.5</b> <span class="mv">(2 toward IND)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>41.5</b> <span class="mv">(-1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">IND <b>22.1</b> – PHI <b>25.0</b> · exp. total <b>47.1</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">PHI <b>51%</b> · IND 49% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>66%</b> · Under 34%<span class="pick">PICK: OVER 41.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving against the model — edge growing</span><br>IND 3-9 — 20.1 PF/g, 27.6 PA/g · ATS 6-6-0 · O/U 7-5-0. PHI 4-8 — 20.3 PF/g, 26.2 PA/g · ATS 3-9-0 · O/U 6-6-0. Saquon Barkley reports conflict (Questionable/stinger vs healthy after clearing his neck issue). Board player: Jonathan Taylor.</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Lincoln Financial Field, Philadelphia · outdoor · 53°F, wind 10 mph gusts 22, precip 1% (forecast)</div>
+        <div class="lrow"><span class="lk">Spread</span><span class="lv">PHI −4.5 → <b>PHI −3</b> <span class="mv">(1.5 toward IND)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>41.5</b> <span class="mv">(−1)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">IND <b>22.1</b> – PHI <b>25.0</b> · exp. total <b>47.1</b> <span class="mv">shrunk margin +2.95 (home PHI), shrunk total 44.3</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">IND <b>50.1%</b> · PHI 49.9% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>58.2%</b> · Under 41.8%<span class="pick">PICK: OVER 41.5</span></span></div>
+        <div class="ctx"><span class="flag">Line moving with the pick — edge shrinking</span><br>IND 3-9 — 20.1 PF/g, 27.6 PA/g · ATS 6-6-0 · O/U 7-5-0. PHI 4-8 — 20.3 PF/g, 26.2 PA/g · ATS 3-9-0 · O/U 6-6-0. Saquon Barkley (neck) is <b>ACTIVE</b> with no injury designation; Dallas Goedert (shoulder) is inactive. Board player: Jonathan Taylor.</div>
       </div>
       <div class="game">
         <h3>Houston Texans @ Washington Commanders</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Northwest Stadium, Landover · outdoor · 55°F, S 9 mph gusts 16, precip 1% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Northwest Stadium, Landover · outdoor · 54°F, wind 11 mph gusts 25, precip 1% (forecast)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">HOU −3.5 → <b>HOU −3</b> <span class="mv">(0.5 toward WAS)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">43.5 → <b>44.5</b> <span class="mv">(+1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">HOU <b>23.2</b> – WAS <b>22.8</b> · exp. total <b>46.0</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">WAS <b>57%</b> · HOU 43%<span class="pick">PICK: WAS +3</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>55%</b> · Under 45% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="ctx"><span class="flag">Line moving with the model — edge shrinking</span><br>HOU 5-7 — 24.6 PF/g, 21.5 PA/g · ATS 4-8-0 · O/U 7-5-0. WAS 5-6-1 — 22.1 PF/g, 23.9 PA/g · ATS 7-5-0 · O/U 7-5-0. Jayden Daniels (ankle, MRI clean) is questionable. No board players in this game.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">43.5 → <b>45.5</b> <span class="mv">(+2)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">HOU <b>23.2</b> – WAS <b>22.8</b> · exp. total <b>46</b> <span class="mv">shrunk margin −1.7 (home WAS), shrunk total 45.75</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">WAS <b>53.8%</b> · HOU 46.2% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>50.7%</b> · Under 49.3% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="ctx"><span class="flag">Line moving with the pick — edge shrinking</span><br>HOU 5-7 — 24.6 PF/g, 21.5 PA/g · ATS 4-8-0 · O/U 7-5-0. WAS 5-6-1 — 22.1 PF/g, 23.9 PA/g · ATS 7-5-0 · O/U 7-5-0. Jayden Daniels (ankle) is <b>ACTIVE</b> after full practices; Tank Dell is active for Houston. No board players in this game.</div>
       </div>
       <div class="game">
         <h3>New Orleans Saints @ Carolina Panthers</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · Bank of America Stadium, Charlotte · outdoor · 57°F, ESE 5 mph gusts 10, rain 26% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · Bank of America Stadium, Charlotte · outdoor · 58°F, wind 4 mph gusts 9, precip 8% (forecast)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">CAR −6.5 → <b>CAR −5.5</b> <span class="mv">(1 toward NO)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">45.5 → <b>45.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">NO <b>22.5</b> – CAR <b>26.8</b> · exp. total <b>49.2</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">NO <b>53%</b> · CAR 47% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>61%</b> · Under 39%<span class="pick">PICK: OVER 45.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving with the model — edge shrinking</span><br>NO 3-9 — 20.3 PF/g, 25.8 PA/g · ATS 4-8-0 · O/U 6-6-0. CAR 6-6 — 25.8 PF/g, 26.6 PA/g · ATS 5-7-0 · O/U 7-5-0. Board players: Hubbard and McMillan. Chris Olave is on the receiving board.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">45.5 → <b>45.5</b> <span class="mv">(0)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">NO <b>22.5</b> – CAR <b>26.8</b> · exp. total <b>49.3</b> <span class="mv">shrunk margin +4.9 (home CAR), shrunk total 47.4</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">NO <b>51.8%</b> · CAR 48.2% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>55.6%</b> · Under 44.4%<span class="pick">PICK: OVER 45.5</span></span></div>
+        <div class="ctx"><span class="flag">Line moving with the pick — edge shrinking</span><br>NO 3-9 — 20.3 PF/g, 25.8 PA/g · ATS 4-8-0 · O/U 6-6-0. CAR 6-6 — 25.8 PF/g, 26.6 PA/g · ATS 5-7-0 · O/U 7-5-0. Tyler Shough (shoulder) is inactive for New Orleans; Darren Waller (knee) is inactive for Carolina. Board players: Hubbard, McMillan and Olave.</div>
       </div>
       <div class="game">
         <h3>Tampa Bay Buccaneers @ Baltimore Ravens</h3>
-        <div class="kick">Sun Dec 13, 1:00 PM ET · M&T Bank Stadium, Baltimore · outdoor · 54°F, S 9 mph gusts 15, precip 1% (forecast)</div>
+        <div class="kick">Sun Dec 13, 1:00 PM ET · M&T Bank Stadium, Baltimore · outdoor · 55°F, wind 10 mph gusts 17, precip 1% (forecast)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">BAL −1.5 → <b>BAL −2.5</b> <span class="mv">(1 toward BAL)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">44.5 → <b>43.5</b> <span class="mv">(-1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">TB <b>23.3</b> – BAL <b>22.9</b> · exp. total <b>46.1</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">TB <b>59%</b> · BAL 41%<span class="pick">PICK: TB +2.5</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>58%</b> · Under 42%<span class="pick">PICK: OVER 43.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving against the model — edge growing</span><br>TB 4-8 — 21.9 PF/g, 21.6 PA/g · ATS 5-6-1 · O/U 7-5-0. BAL 4-8 — 22.1 PF/g, 26.7 PA/g · ATS 4-7-1 · O/U 8-4-0. Board players: Irving, Henry and Flowers.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">44.5 → <b>43.5</b> <span class="mv">(−1)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">TB <b>23.3</b> – BAL <b>22.9</b> · exp. total <b>46.2</b> <span class="mv">shrunk margin +1.05 (home BAL), shrunk total 44.85</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">TB <b>54.3%</b> · BAL 45.7% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>54.0%</b> · Under 46.0% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="ctx"><span class="flag">Line moving against the pick — edge growing</span><br>TB 4-8 — 21.9 PF/g, 21.6 PA/g · ATS 5-6-1 · O/U 7-5-0. BAL 4-8 — 22.1 PF/g, 26.7 PA/g · ATS 4-7-1 · O/U 8-4-0. Rashod Bateman (illness) and Chris Godwin (shoulder) are both <b>inactive</b> — target share flows to Zay Flowers, whose receiving line has jumped to 80.5. Lamar Jackson remains on IR; Jacoby Brissett starts for Baltimore. Board players: Irving, Henry and Flowers.</div>
       </div>
       <div class="game">
         <h3>Los Angeles Chargers @ Las Vegas Raiders</h3>
-        <div class="kick">Sun Dec 13, 4:05 PM ET · Allegiant Stadium, Las Vegas · dome (indoors) · indoors — no weather effect</div>
+        <div class="kick">Sun Dec 13, 4:05 PM ET · Allegiant Stadium, Las Vegas · dome (indoors) · no weather effect</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">LV −3.5 → <b>LV −3</b> <span class="mv">(0.5 toward LAC)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>43.5</b> <span class="mv">(+1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">LAC <b>21.1</b> – LV <b>26.6</b> · exp. total <b>47.6</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">LV <b>57%</b> · LAC 43%<span class="pick">PICK: LV −3</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>62%</b> · Under 38%<span class="pick">PICK: OVER 43.5</span></span></div>
-        <div class="ctx"><span class="flag">Line moving against the model — edge growing</span><br>LAC 1-11 — 15.8 PF/g, 26.8 PA/g · ATS 1-10-1 · O/U 5-7-0. LV 5-7 — 24.3 PF/g, 28.3 PA/g · ATS 7-5-0 · O/U 8-4-0. Brock Bowers is expected back from his ankle injury. Board player: Bowers.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">42.5 → <b>43.5</b> <span class="mv">(+1)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">LAC <b>21.1</b> – LV <b>26.6</b> · exp. total <b>47.7</b> <span class="mv">shrunk margin +4.25 (home LV), shrunk total 45.6</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">LV <b>53.7%</b> · LAC 46.3% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>56.2%</b> · Under 43.8%<span class="pick">PICK: OVER 43.5</span></span></div>
+        <div class="ctx"><span class="flag">Line moving against the pick — edge growing</span><br>LAC 1-11 — 15.8 PF/g, 26.8 PA/g · ATS 1-10-1 · O/U 5-7-0. LV 5-7 — 24.3 PF/g, 28.3 PA/g · ATS 7-5-0 · O/U 8-4-0. Brock Bowers (ankle) is questionable but <b>expected to play</b>; 4pm inactives had not been released at this snapshot (~2:35 PM ET). Board player: Bowers.</div>
       </div>
       <div class="game">
         <h3>New York Giants @ Seattle Seahawks</h3>
-        <div class="kick">Sun Dec 13, 4:25 PM ET · Lumen Field, Seattle · outdoor · 49°F, SSW 5 mph, rain 42% (forecast)</div>
-        <div class="lrow"><span class="lk">Spread</span><span class="lv">SEA −7 → <b>SEA −7</b> <span class="mv">(no move)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>40.5</b> <span class="mv">(-1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">NYG <b>19.4</b> – SEA <b>24.1</b> · exp. total <b>43.4</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">NYG <b>57%</b> · SEA 43%<span class="pick">PICK: NYG +7</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>59%</b> · Under 41%<span class="pick">PICK: OVER 40.5</span></span></div>
-        <div class="ctx">NYG 7-4-1 — 23.6 PF/g, 23.1 PA/g · ATS 7-5-0 · O/U 8-4-0. SEA 7-5 — 23.0 PF/g, 17.1 PA/g · ATS 5-5-2 · O/U 4-8-0. Board player: Smith-Njigba, against the Giants' 202.4 pass yds/g allowed.</div>
+        <div class="kick">Sun Dec 13, 4:25 PM ET · Lumen Field, Seattle · outdoor · 47°F, wind 6 mph gusts 13, precip 64% (forecast)</div>
+        <div class="lrow"><span class="lk">Spread</span><span class="lv">SEA −7 → <b>SEA −8.5</b> <span class="mv">(1.5 toward SEA)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>39.5</b> <span class="mv">(−2)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">NYG <b>19.4</b> – SEA <b>24.1</b> · exp. total <b>43.5</b> <span class="mv">shrunk margin +6.6 (home SEA), shrunk total 41.5</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">NYG <b>55.6%</b> · SEA 44.4%<span class="pick">PICK: NYG +8.5</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>55.9%</b> · Under 44.1%<span class="pick">PICK: OVER 39.5</span></span></div>
+        <div class="ctx"><span class="flag">Passing/kicking conditions — precip</span> <span class="flag">Line moving against the pick — edge growing</span><br>NYG 7-4-1 — 23.6 PF/g, 23.1 PA/g · ATS 7-5-0 · O/U 8-4-0. SEA 7-5 — 23.0 PF/g, 17.1 PA/g · ATS 5-5-2 · O/U 4-8-0. Malik Nabers, Cam Skattebo and Abdul Carter carry no designation and are set to return for the Giants; inactives for this window had not been released at this snapshot. The spread steamed SEA −7 → −9.5 by Sunday morning, then eased to −8.5 by 11:13 AM. Board player: Smith-Njigba, against the Giants' 202.4 pass yds/g allowed.</div>
       </div>
       <div class="game">
         <h3>Los Angeles Rams @ San Francisco 49ers</h3>
-        <div class="kick">Sun Dec 13, 4:25 PM ET · Levi's Stadium, Santa Clara · outdoor · 59°F, NNW 5 mph, precip 0% (forecast)</div>
+        <div class="kick">Sun Dec 13, 4:25 PM ET · Levi's Stadium, Santa Clara · outdoor · 57°F, NW wind 6 mph, precip 0% (forecast)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">SF −3.5 → <b>SF −5.5</b> <span class="mv">(2 toward SF)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">47.5 → <b>46.5</b> <span class="mv">(-1.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">LAR <b>21.1</b> – SF <b>25.5</b> · exp. total <b>46.6</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">LAR <b>53%</b> · SF 47% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>50%</b> · Under 50% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="ctx"><span class="flag">Line moving against the model — edge growing</span><br>LAR 7-5 — 23.7 PF/g, 18.1 PA/g · ATS 7-5-0 · O/U 5-7-0. SF 11-1 — 30.8 PF/g, 20.5 PA/g · ATS 9-3-0 · O/U 7-5-0. Davante Adams (hamstring) is Doubtful for the Rams. Board player: McCaffrey.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">47.5 → <b>46.5</b> <span class="mv">(−1)</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">LAR <b>21.1</b> – SF <b>25.5</b> · exp. total <b>46.6</b> <span class="mv">shrunk margin +4.95 (home SF), shrunk total 46.55</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">LAR <b>51.6%</b> · SF 48.4% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>50.1%</b> · Under 49.9% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="ctx"><span class="flag">Line moving against the pick — edge growing</span><br>LAR 7-5 — 23.7 PF/g, 18.1 PA/g · ATS 7-5-0 · O/U 5-7-0. SF 11-1 — 30.8 PF/g, 20.5 PA/g · ATS 9-3-0 · O/U 7-5-0. Davante Adams (hamstring) is <b>out on IR</b> — seventh straight miss — and Puka Nacua is also out on IR; Myles Garrett (hamstring/knee) is questionable, expected to play. Mike Evans and Deebo Samuel Sr. are questionable for San Francisco, both expected to play. Inactives had not been released at this snapshot. Board player: McCaffrey.</div>
       </div>
       <div class="game">
         <h3>Buffalo Bills @ Green Bay Packers</h3>
-        <div class="kick">Sun Dec 13, 8:20 PM ET · Sunday Night Football · Lambeau Field, Green Bay · outdoor · 33°F (feels 28°), SW 5 mph gusts 13, precip 3% (forecast) — coldest game of the week</div>
+        <div class="kick">Sun Dec 13, 8:20 PM ET · Sunday Night Football · Lambeau Field, Green Bay · outdoor · 27°F, wind 5 mph gusts 13, precip 0% (forecast) — coldest game of the week</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">BUF −2.5 → <b>BUF −2.5</b> <span class="mv">(no move)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">49.5 → <b>49.5</b> <span class="mv">(+0.0)</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">BUF <b>24.8</b> – GB <b>22.5</b> · exp. total <b>47.2</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">GB <b>51%</b> · BUF 49% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>57%</b> · Over 43%<span class="pick">PICK: UNDER 49.5</span></span></div>
-        <div class="ctx">BUF 10-2 — 29.2 PF/g, 20.3 PA/g · ATS 8-3-1 · O/U 6-6-0. GB 7-5 — 22.7 PF/g, 22.3 PA/g · ATS 6-5-1 · O/U 4-8-0. 33°F does not trip the ≤ 25°F weather flag, so no conditions flag — the cold is noted, not priced. Board players: Cook, Allen, Watson and Golden.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">49.5 → <b>51.5</b> <span class="mv">(+2)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">BUF <b>24.8</b> – GB <b>22.5</b> · exp. total <b>47.3</b> <span class="mv">shrunk margin −2.4 (home GB), shrunk total 49.4</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">GB <b>50.3%</b> · BUF 49.7% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Under <b>56.2%</b> · Over 43.8%<span class="pick">PICK: UNDER 51.5</span></span></div>
+        <div class="ctx">BUF 10-2 — 29.2 PF/g, 20.3 PA/g · ATS 8-3-1 · O/U 6-6-0. GB 7-5 — 22.7 PF/g, 22.3 PA/g · ATS 6-5-1 · O/U 4-8-0. 27°F is above the ≤ 25°F weather-flag threshold, so no conditions flag — the cold is noted, not priced. Josh Jacobs (finger/ankle) is questionable but expected to play; Sunday-night inactives (~6:50 PM ET) had not been released at this snapshot. Board players: Cook, Allen, Watson and Golden.</div>
       </div>
       <div class="game">
         <h3>Pittsburgh Steelers @ Jacksonville Jaguars</h3>
-        <div class="kick">Mon Dec 14, 8:15 PM ET · Monday Night Football · EverBank Stadium, Jacksonville · outdoor · 68°F, S 9 mph gusts 16, rain 49% (forecast)</div>
+        <div class="kick">Mon Dec 14, 8:15 PM ET · Monday Night Football · EverBank Stadium, Jacksonville · outdoor · 62°F, wind 1 mph gusts 3, precip 75% (forecast; sources disagree on temp/wind, agree it is wet)</div>
         <div class="lrow"><span class="lk">Spread</span><span class="lv">JAX −6.5 → <b>JAX −6.5</b> <span class="mv">(no move)</span></span></div>
-        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>39.5</b> <span class="mv">(-2.0)</span><span class="steam">STEAM</span></span></div>
-        <div class="lrow"><span class="lk">Model</span><span class="lv">PIT <b>18.5</b> – JAX <b>23.9</b> · exp. total <b>42.4</b></span></div>
-        <div class="lrow"><span class="lk">Cover</span><span class="lv">PIT <b>53%</b> · JAX 47% <span class="mv">(no pick — edge under 5)</span></span></div>
-        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>59%</b> · Under 41%<span class="pick">PICK: OVER 39.5</span></span></div>
-        <div class="ctx">PIT 8-4 — 21.2 PF/g, 18.0 PA/g · ATS 8-4-0 · O/U 5-7-0. JAX 8-4 — 27.8 PF/g, 17.8 PA/g · ATS 7-5-0 · O/U 6-6-0. No board players in this game.</div>
+        <div class="lrow"><span class="lk">Total</span><span class="lv">41.5 → <b>37.5</b> <span class="mv">(−4)</span><span class="steam">STEAM</span></span></div>
+        <div class="lrow"><span class="lk">Model</span><span class="lv">PIT <b>18.5</b> – JAX <b>23.9</b> · exp. total <b>42.4</b> <span class="mv">shrunk margin +5.95 (home JAX), shrunk total 39.95</span></span></div>
+        <div class="lrow"><span class="lk">Cover</span><span class="lv">PIT <b>51.6%</b> · JAX 48.4% <span class="mv">(no pick — under 55%)</span></span></div>
+        <div class="lrow"><span class="lk">O/U</span><span class="lv">Over <b>57.2%</b> · Under 42.8%<span class="pick">PICK: OVER 37.5</span></span></div>
+        <div class="ctx"><span class="flag">Passing/kicking conditions — precip</span><br>PIT 8-4 — 21.2 PF/g, 18.0 PA/g · ATS 8-4-0 · O/U 5-7-0. JAX 8-4 — 27.8 PF/g, 17.8 PA/g · ATS 7-5-0 · O/U 6-6-0. Parker Washington (shoulder) is out for Jacksonville; Monday-night inactives come Monday. The total has steamed 41.5 → 37.5 since the opener. No board players in this game.</div>
       </div>
     </div>
     <p class="board-note" style="margin-top:14px"><b>Sources:</b> current lines —
        <a href="https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/" target="_blank" rel="noopener">VegasInsider Week 14 odds</a>
-       (consensus updated Dec 8, 2:42 PM ET); opening lines — SI/DraftKings Week 14 opening odds.
-       Records and PF/PA — Sportsnaut standings through Week 13 (PF/g and PA/g computed over 12 games).
+       (consensus updated Dec 13, 11:13 AM ET); opening lines — SI/DraftKings Week 14 opening odds, as published Wednesday.
+       Thursday final — team/league game reports (MIN 10, NE 9). Inactives — official 1 PM lists via team sites and
+       league injury reporting, captured ~11:44 AM ET Dec 13; late-window designations from final injury reports.
+       Records and PF/PA — Sportsnaut standings through Week 13 (PF/g and PA/g computed over 12 games), as published Wednesday.
        ATS and O/U records — Statz, against closing lines through Week 13 (other line sources differ for a few
        teams — e.g. Green Bay, Tennessee, Minnesota — so ATS/O-U is line-source dependent).
-       Weather — PrimeTime Sports Talk NWS forecasts pulled Wed Dec 9, 4:37 AM ET; forecasts, not observed weather.</p>
-    <p class="board-note"><b>Limits of this snapshot:</b> Wednesday-morning lines will move before kickoff, and official
-       injury designations for most teams did not exist yet Wednesday morning. The game model is v1 and untested —
-       no backtest has been run on it yet, and its percentages are a first-pass rating difference, not a calibrated
-       price. Its most contrarian calls this week (Miami +16.5 at 75%, the two low-total overs at Cleveland and
-       Philadelphia) drive the Parlay Lab; read them as the model's opinion, not an established edge.</p>
+       Weather — kickoff forecasts pulled Sun Dec 13, 11:19–11:41 AM ET (SharpShotPicks, cross-checked against an
+       NWS pull); forecasts, not observed weather, and precip definitions differ between sources.</p>
+    <p class="board-note"><b>Limits of this snapshot:</b> Sunday lines will still move before kickoff, and
+       4 PM / SNF / MNF inactives were not out yet at 11:44 AM ET. The game model is v1.1 with 50% market shrinkage
+       and is <b>UNTESTED</b> — no backtest has been run on the shrinkage, and its percentages are a shrunk
+       rating difference, not a calibrated price. Shrinkage pulls the week's most contrarian raw call
+       (Miami +16.5, 75% raw) to 63.3%; it still drives the Parlay Lab, so read it as the model's opinion,
+       not an established edge.</p>
   </section>
   </div><!-- /view-gc -->
 
   <div id="view-pl" hidden>
   <section class="info" id="parlay-lab">
     <h2>Parlay Lab — Week 14</h2>
-    <p class="board-note"><b>Week 14 snapshot — Wednesday-morning lines, Dec 9.</b>
+    <p class="board-note"><b>Week 14 snapshot — Sunday Dec 13, 2026; lines 11:13 AM ET, inactives 11:44 AM ET.</b>
        Combinations of two to six legs, built from the boards' player props and Game Center game legs — every
-       probability computed against the <b>current</b> Wednesday line, which is also the line the boards publish,
-       so Wednesday and current are the same number this week (ranges across books are shown where they differ;
-       the priced line is the midpoint). A yard leg's probability is P(yards &gt; line) from the board's model,
-       Normal(μ, σ = 0.65μ) with the board's μ. A TD leg's probability is the board's blended P(1+ TD) — the same
-       50/50 model–Vegas λ blend as the TD boards, at the priced anytime odds. A game leg's probability is the
-       Game Center cover % or over/under % (the model's favoured side of each market) in the Game Center tab.
+       probability computed against the <b>current Sunday</b> line or price printed below (Wednesday's line is shown
+       alongside for movement; the player boards themselves are unchanged from Wednesday).
+       A yard leg's probability is P(yards &gt; line) from the board's model, Normal(μ, σ = 0.65μ) with the board's μ —
+       <b>except</b> where the line sits 10+ yards from μ, when the leg is priced at the haircut mean
+       μ′ = (μ + line) ÷ 2 with σ = 0.65μ′; haircut legs are flagged on their row with the μ′ used
+       (Bowers, Walker rush, Watson, Cook rush, London, Golden, Higgins rec, Olave rec).
+       A TD leg's probability is the blended P(1+ TD) = 1 − e<sup>−λ</sup> — the same 50/50 model–Vegas λ blend as the
+       TD boards, <b>recomputed at the current anytime price</b> (model λ and blended λ both printed).
+       A game leg's probability is the <b>shrunk</b> Game Center cover % or over/under % (model v1.1, 50% market
+       shrinkage — see the Game Center tab) for the favoured side of each market.
        Combo win rate = the product of the leg probabilities, multiplied by <b>0.85 for each correlated same-game pair</b>
-       of legs (v1 simplification — legs in the same game move together). Fair payout = 1 ÷ win rate, shown in
-       American odds; the typical book payout is the true payout of that many legs at −110 — decimal
-       (1 + 100/110)<sup>n</sup> — +264 for a 2-leg, +596 for a 3-leg, +1228 for a 4-leg, +2436 for a 5-leg and
-       +4741 for the 6-leg jackpot, and a combo is flagged <b>+EV</b> when the book payout beats the model's fair payout.
-       Win rates are computed from unrounded leg probabilities; the leg percentages below are rounded for display.</p>
+       of legs (v1 simplification — legs in the same game move together), computed at full precision from unrounded
+       leg probabilities; the leg percentages below are rounded for display.
+       Fair payout = 1 ÷ win rate, shown in American odds; the typical book payout is the true payout of that many
+       legs at −110 — decimal (1 + 100/110)<sup>n</sup> — +264 for a 2-leg, +596 for a 3-leg, +1228 for a 4-leg,
+       +2436 for a 5-leg and +4741 for the 6-leg jackpot, and a combo is flagged <b>+EV</b> when the book payout
+       beats the model's fair payout.</p>
 
     <div class="panel" style="margin-bottom:14px">
-      <h3>Leg pool — player props (Wednesday line = current line)</h3>
+      <h3>Leg pool — player props (current Sunday line priced)</h3>
       <table class="ptable">
-        <thead><tr><th>Leg</th><th>Book range</th><th>Priced line</th><th>Model μ / λ</th><th>P (vs line)</th></tr></thead>
+        <thead><tr><th>Leg</th><th>Wednesday</th><th>Current (priced)</th><th>Model μ / λ</th><th>P (vs line)</th></tr></thead>
         <tbody>
-          <tr><td class="pl">Jahmyr Gibbs — anytime TD <span class="sub2">TEN @ DET · QUESTIONABLE, ankle</span></td><td>−500</td><td><b>−500</b></td><td>λ blended 1.56</td><td><b>79%</b></td></tr>
-<tr><td class="pl">Brock Bowers — over 59.5 rec yds <span class="sub2">LAC @ LV · expected back</span></td><td>59.5</td><td><b>59.5</b></td><td>μ 77.0</td><td><b>64%</b></td></tr>
-<tr><td class="pl">Kenneth Walker III — over 82.0 rush yds <span class="sub2">KC @ CIN</span></td><td>80.5–83.5</td><td><b>82</b></td><td>μ 102.2</td><td><b>62%</b></td></tr>
-<tr><td class="pl">Chuba Hubbard — anytime TD <span class="sub2">NO @ CAR</span></td><td>−163</td><td><b>−163</b></td><td>λ blended 0.97</td><td><b>62%</b></td></tr>
-<tr><td class="pl">Kenneth Walker III — anytime TD <span class="sub2">KC @ CIN</span></td><td>−175</td><td><b>−175</b></td><td>λ blended 0.95</td><td><b>61%</b></td></tr>
-<tr><td class="pl">Christian Watson — over 70.5 rec yds <span class="sub2">BUF @ GB, Sun night</span></td><td>70.5</td><td><b>70.5</b></td><td>μ 86.2</td><td><b>61%</b></td></tr>
-<tr><td class="pl">Christian McCaffrey — anytime TD <span class="sub2">LAR @ SF</span></td><td>−180</td><td><b>−180</b></td><td>λ blended 0.92</td><td><b>60%</b></td></tr>
-<tr><td class="pl">Bucky Irving — anytime TD <span class="sub2">TB @ BAL</span></td><td>−150</td><td><b>−150</b></td><td>λ blended 0.88</td><td><b>59%</b></td></tr>
-<tr><td class="pl">Tetairoa McMillan — over 64.0 rec yds <span class="sub2">NO @ CAR</span></td><td>63.5–64.5</td><td><b>64</b></td><td>μ 73.9</td><td><b>58%</b></td></tr>
-<tr><td class="pl">Jahmyr Gibbs — over 95.0 rush yds <span class="sub2">TEN @ DET · QUESTIONABLE, ankle</span></td><td>94.5–95.5</td><td><b>95</b></td><td>μ 109.3</td><td><b>58%</b></td></tr>
-<tr><td class="pl">Zay Flowers — over 69.0 rec yds <span class="sub2">TB @ BAL</span></td><td>68.5–69.5</td><td><b>69</b></td><td>μ 78.6</td><td><b>57%</b></td></tr>
-<tr><td class="pl">James Cook III — anytime TD <span class="sub2">BUF @ GB, Sun night</span></td><td>−140</td><td><b>−140</b></td><td>λ blended 0.85</td><td><b>57%</b></td></tr>
-<tr><td class="pl">James Cook III — over 93.5 rush yds <span class="sub2">BUF @ GB, Sun night</span></td><td>92.5–94.5</td><td><b>93.5</b></td><td>μ 105.6</td><td><b>57%</b></td></tr>
-<tr><td class="pl">Chuba Hubbard — over 82.0 rush yds <span class="sub2">NO @ CAR</span></td><td>81.5–82.5</td><td><b>82</b></td><td>μ 91.8</td><td><b>57%</b></td></tr>
-<tr><td class="pl">Josh Allen — anytime TD, rushing only <span class="sub2">BUF @ GB, Sun night</span></td><td>−140</td><td><b>−140</b></td><td>λ blended 0.82</td><td><b>56%</b></td></tr>
-<tr><td class="pl">Drake London — over 70.0 rec yds <span class="sub2">ATL @ CLE</span></td><td>69.5–70.5</td><td><b>70</b></td><td>μ 77.0</td><td><b>56%</b></td></tr>
-<tr><td class="pl">Bijan Robinson — over 83.0 rush yds <span class="sub2">ATL @ CLE</span></td><td>82.5–83.5</td><td><b>83</b></td><td>μ 90.5</td><td><b>55%</b></td></tr>
-<tr><td class="pl">Jonathan Taylor — over 71.5 rush yds <span class="sub2">IND @ PHI · “last line”, single source</span></td><td>71.5</td><td><b>71.5</b></td><td>μ 77.7</td><td><b>55%</b></td></tr>
-<tr><td class="pl">Amon-Ra St. Brown — over 82.0 rec yds <span class="sub2">TEN @ DET</span></td><td>81.5–82.5</td><td><b>82</b></td><td>μ 88.5</td><td><b>54%</b></td></tr>
-<tr><td class="pl">Jaxon Smith-Njigba — anytime TD <span class="sub2">NYG @ SEA</span></td><td>−115</td><td><b>−115</b></td><td>λ blended 0.78</td><td><b>54%</b></td></tr>
-<tr><td class="pl">Jaxon Smith-Njigba — over 98.5 rec yds <span class="sub2">NYG @ SEA</span></td><td>97.5–99.5</td><td><b>98.5</b></td><td>μ 102.8</td><td><b>53%</b></td></tr>
-<tr><td class="pl">Tony Pollard — anytime TD <span class="sub2">TEN @ DET</span></td><td>−145</td><td><b>−145</b></td><td>λ blended 0.74</td><td><b>52%</b></td></tr>
-<tr><td class="pl">Bucky Irving — over 86.0 rush yds <span class="sub2">TB @ BAL</span></td><td>85.5–86.5</td><td><b>86</b></td><td>μ 86.8</td><td><b>51%</b></td></tr>
-<tr><td class="pl">Tony Pollard — over 67.5 rush yds <span class="sub2">TEN @ DET</span></td><td>67.5</td><td><b>67.5</b></td><td>μ 67.9</td><td><b>50%</b></td></tr>
-<tr><td class="pl">Ja'Marr Chase — over 84.5 rec yds <span class="sub2">KC @ CIN</span></td><td>84.5</td><td><b>84.5</b></td><td>μ 80.4</td><td><b>47%</b></td></tr>
+          <tr><td class="pl">Chuba Hubbard — anytime TD <span class="sub2">NO @ CAR</span></td><td>−163</td><td><b>−178</b></td><td>λ 0.973 → blended 0.998</td><td><b>63.1%</b></td></tr>
+          <tr><td class="pl">Kenneth Walker III — anytime TD <span class="sub2">KC @ CIN</span></td><td>−175</td><td><b>−180</b></td><td>λ 0.888 → blended 0.959</td><td><b>61.7%</b></td></tr>
+          <tr><td class="pl">Christian McCaffrey — anytime TD <span class="sub2">LAR @ SF</span></td><td>−180</td><td><b>−168</b></td><td>λ 0.810 → blended 0.898</td><td><b>59.3%</b></td></tr>
+          <tr><td class="pl">Drake London — over 57.5 rec yds <span class="sub2">ATL @ CLE · Dalton starts</span></td><td>70</td><td><b>57.5</b></td><td>μ 77.0 <span class="flag">haircut μ′ 67.25</span></td><td><b>58.8%</b></td></tr>
+          <tr><td class="pl">Bucky Irving — anytime TD <span class="sub2">TB @ BAL</span></td><td>−150</td><td><b>−150</b></td><td>λ 0.844 → blended 0.880</td><td><b>58.5%</b></td></tr>
+          <tr><td class="pl">Chris Olave — over 63.5 rec yds <span class="sub2">NO @ CAR · NEW Sunday leg</span></td><td>—</td><td><b>63.5</b></td><td>μ 82.2 <span class="flag">haircut μ′ 72.85</span></td><td><b>57.8%</b></td></tr>
+          <tr><td class="pl">James Cook III — anytime TD <span class="sub2">BUF @ GB, Sun night</span></td><td>−140</td><td><b>−145</b></td><td>λ 0.825 → blended 0.860</td><td><b>57.7%</b></td></tr>
+          <tr><td class="pl">Kenneth Walker III — over 81.5 rush yds <span class="sub2">KC @ CIN</span></td><td>82</td><td><b>81.5</b></td><td>μ 102.2 <span class="flag">haircut μ′ 91.85</span></td><td><b>56.9%</b></td></tr>
+          <tr><td class="pl">Tee Higgins — over 62 rec yds <span class="sub2">KC @ CIN · ACTIVE · NEW Sunday leg</span></td><td>—</td><td><b>62</b></td><td>μ 76.1 <span class="flag">haircut μ′ 69.05</span></td><td><b>56.2%</b></td></tr>
+          <tr><td class="pl">Josh Allen — anytime TD, rushing only <span class="sub2">BUF @ GB, Sun night</span></td><td>−140</td><td><b>−140</b></td><td>λ 0.765 → blended 0.820</td><td><b>56.0%</b></td></tr>
+          <tr><td class="pl">Brock Bowers — over 65 rec yds <span class="sub2">LAC @ LV · questionable, expected to play</span></td><td>59.5</td><td><b>65</b></td><td>μ 77.0 <span class="flag">haircut μ′ 71</span></td><td><b>55.2%</b></td></tr>
+          <tr><td class="pl">Tetairoa McMillan — over 68 rec yds <span class="sub2">NO @ CAR</span></td><td>64</td><td><b>68</b></td><td>μ 73.9</td><td><b>54.9%</b></td></tr>
+          <tr><td class="pl">Christian Watson — over 74 rec yds <span class="sub2">BUF @ GB, Sun night</span></td><td>70.5</td><td><b>74</b></td><td>μ 86.2 <span class="flag">haircut μ′ 80.1</span></td><td><b>54.7%</b></td></tr>
+          <tr><td class="pl">Jonathan Taylor — anytime TD <span class="sub2">IND @ PHI · NEW Sunday leg</span></td><td>—</td><td><b>−128</b></td><td>λ 0.743 → blended 0.784</td><td><b>54.3%</b></td></tr>
+          <tr><td class="pl">Derrick Henry — anytime TD <span class="sub2">TB @ BAL · NEW Sunday leg</span></td><td>—</td><td><b>−120</b></td><td>λ 0.772 → blended 0.780</td><td><b>54.2%</b></td></tr>
+          <tr><td class="pl">Jaxon Smith-Njigba — anytime TD <span class="sub2">NYG @ SEA</span></td><td>−115</td><td><b>−115</b></td><td>λ 0.795 → blended 0.780</td><td><b>54.2%</b></td></tr>
+          <tr><td class="pl">Matthew Golden — over 72 rec yds <span class="sub2">BUF @ GB, Sun night · NEW Sunday leg</span></td><td>—</td><td><b>72</b></td><td>μ 82.2 <span class="flag">haircut μ′ 77.1</span></td><td><b>54.1%</b></td></tr>
+          <tr><td class="pl">Chuba Hubbard — over 86.5 rush yds <span class="sub2">NO @ CAR</span></td><td>82</td><td><b>86.5</b></td><td>μ 91.8</td><td><b>53.5%</b></td></tr>
+          <tr><td class="pl">James Cook III — over 95 rush yds <span class="sub2">BUF @ GB, Sun night</span></td><td>93.5</td><td><b>95</b></td><td>μ 105.6 <span class="flag">haircut μ′ 100.3</span></td><td><b>53.2%</b></td></tr>
+          <tr><td class="pl">Amon-Ra St. Brown — over 84 rec yds <span class="sub2">TEN @ DET</span></td><td>82</td><td><b>84</b></td><td>μ 88.5</td><td><b>53.1%</b></td></tr>
+          <tr><td class="pl">Bijan Robinson — over 87.5 rush yds <span class="sub2">ATL @ CLE</span></td><td>83</td><td><b>87.5</b></td><td>μ 90.5</td><td><b>52.0%</b></td></tr>
+          <tr><td class="pl">Jaxon Smith-Njigba — over 100.5 rec yds <span class="sub2">NYG @ SEA</span></td><td>98.5</td><td><b>100.5</b></td><td>μ 102.8</td><td><b>51.4%</b></td></tr>
+          <tr><td class="pl">Tony Pollard — anytime TD <span class="sub2">TEN @ DET</span></td><td>−145</td><td><b>−128</b></td><td>λ 0.584 → blended 0.704</td><td><b>50.5%</b></td></tr>
+          <tr><td class="pl">Tony Pollard — over 67.5 rush yds <span class="sub2">TEN @ DET</span></td><td>67.5</td><td><b>67.5</b></td><td>μ 67.9</td><td><b>50.4%</b></td></tr>
+          <tr><td class="pl">Bucky Irving — over 87.5 rush yds <span class="sub2">TB @ BAL · below pool cut</span></td><td>86</td><td><b>87.5</b></td><td>μ 86.8</td><td><b>49.5%</b></td></tr>
+          <tr><td class="pl">Jonathan Taylor — over 79 rush yds <span class="sub2">IND @ PHI · below pool cut</span></td><td>71.5</td><td><b>79</b></td><td>μ 77.7</td><td><b>49.0%</b></td></tr>
+          <tr><td class="pl">Zay Flowers — over 80.5 rec yds <span class="sub2">TB @ BAL · Bateman inactive · below pool cut</span></td><td>69</td><td><b>80.5</b></td><td>μ 78.6</td><td><b>48.5%</b></td></tr>
+          <tr><td class="pl">Ja'Marr Chase — over 86 rec yds <span class="sub2">KC @ CIN · below pool cut</span></td><td>84.5</td><td><b>86</b></td><td>μ 80.4</td><td><b>45.7%</b></td></tr>
         </tbody>
       </table>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:10px 0 0">Game legs use the Game Center percentages printed
-         in the Game Center tab (e.g. MIA +16.5 cover 75%, IND@PHI over 41.5 at 66%, ATL@CLE over 36.5 at 66%,
-         NE +4.5 cover 63%). Gibbs' legs carry his questionable tag — if he is ruled out they void, and every top
-         combo below would need rebuilding without the pool's shortest TD price.</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:10px 0 0">Game legs use the shrunk Game Center percentages printed
+         in the Game Center tab (e.g. MIA +16.5 cover 63.3%, IND@PHI over 41.5 at 58.2%, PIT@JAX over 37.5 at 57.2%,
+         CHI@MIA over 39.5 at 57.1%). New legs priced Sunday that had no Wednesday line: Golden rec, Higgins rec,
+         Olave rec, Henry TD and Taylor TD. Chase rec, Flowers rec, Taylor rush and Irving rush are priced above but
+         sit below the pool cut, so they do not appear in the top combos.</p>
     </div>
 
     <div class="panel" style="margin-bottom:14px">
       <h3>Not in the pool — excluded legs</h3>
       <ul class="inj">
-        <li><b>Tee Higgins (CIN)</b> — <span class="st">Questionable (hamstring)</span>, inactive two straight games, and no receiving line or American anytime price was found Wednesday morning. No line to price against, so no leg.</li>
-        <li><b>TD legs for Derrick Henry, Jonathan Taylor and Brock Bowers</b> — all three are on the 1+ TD board on model probability alone because no American anytime-TD price was found for them Wednesday morning (only aggregator implied-chance percentages). Without a posted price there is no blended probability, so their TD legs are not used; Taylor's and Bowers' yard legs are in the pool.</li>
-        <li><b>Yard legs for Matthew Golden, Chris Olave and Justin Jefferson</b> — on the receiving board, but no receiving line was found for any of them Wednesday morning, so there is no line to price a leg against. Jefferson's season total is also single-source (see his board row).</li>
+        <li><b>Jahmyr Gibbs — anytime TD and over rush yds (TEN @ DET)</b> — <span class="st">officially INACTIVE</span> (ankle) on the 1 PM list captured 11:44 AM ET. Both Wednesday legs are excluded; every combo below is rebuilt without the pool's shortest Wednesday TD price.</li>
+        <li><b>Thursday legs (MIN @ NE)</b> — settled: Minnesota 10, New England 9; NE +4.5 covered and the total went under 39.5. Settled legs are excluded.</li>
+        <li><b>TD legs for Tee Higgins and Brock Bowers</b> — anytime prices now exist Sunday (Higgins +165 to +178; Bowers +135 to +140), but no exact board λ is printed for either, so there is no model λ to blend and no blended probability to price. Their receiving-yard legs are in the pool (both haircut-priced).</li>
+        <li><b>Below the pool cut</b> — Chase rec (45.7%), Flowers rec (48.5%), Taylor rush (49.0%) and Irving rush (49.5%) are priced in the table above but fall below the pool cut and appear in no top combo.</li>
         <li><b>CeeDee Lamb and Javonte Williams (DAL)</b> — Dallas is on bye; no Week 14 props exist.</li>
         <li><b>Yard legs for McCaffrey and Josh Allen</b> — neither is on a yard board (their rushing rates don't clear the boards' cuts), so there is no board μ to price a yard leg from. Their TD legs are in the pool.</li>
       </ul>
@@ -808,117 +837,118 @@
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;margin:18px 0 8px">Top 5 — two-leg combos</h3>
     <div class="card">
       <div class="combo">
-        <div class="chead"><span><b>1.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%)</span><span class="cwin">60%</span></div>
-        <div class="cmeta">Win rate <b>59.58%</b> · fair payout <b>−147</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>1.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%)</span><span class="cwin">40%</span></div>
+        <div class="cmeta">Win rate <b>39.98%</b> · fair payout <b>+150</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>2.</b> Jahmyr Gibbs — anytime TD (79%) + IND@PHI over 41.5 (66%)</span><span class="cwin">52%</span></div>
-        <div class="cmeta">Win rate <b>52.26%</b> · fair payout <b>−109</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>2.</b> MIA +16.5 cover (63.3%) + Kenneth Walker III — anytime TD (61.7%)</span><span class="cwin">39%</span></div>
+        <div class="cmeta">Win rate <b>39.06%</b> · fair payout <b>+156</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>3.</b> Jahmyr Gibbs — anytime TD (79%) + ATL@CLE over 36.5 (66%)</span><span class="cwin">52%</span></div>
-        <div class="cmeta">Win rate <b>51.94%</b> · fair payout <b>−108</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>3.</b> Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%)</span><span class="cwin">39%</span></div>
+        <div class="cmeta">Win rate <b>38.93%</b> · fair payout <b>+157</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>4.</b> Jahmyr Gibbs — anytime TD (79%) + Brock Bowers — over 59.5 rec yds (64%)</span><span class="cwin">50%</span></div>
-        <div class="cmeta">Win rate <b>50.33%</b> · fair payout <b>−101</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>4.</b> MIA +16.5 cover (63.3%) + Christian McCaffrey — anytime TD (59.3%)</span><span class="cwin">38%</span></div>
+        <div class="cmeta">Win rate <b>37.54%</b> · fair payout <b>+166</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>5.</b> Jahmyr Gibbs — anytime TD (79%) + NE +4.5 cover (63%)</span><span class="cwin">50%</span></div>
-        <div class="cmeta">Win rate <b>50.08%</b> · fair payout <b>−100</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>5.</b> Chuba Hubbard — anytime TD (63.1%) + Christian McCaffrey — anytime TD (59.3%)</span><span class="cwin">37%</span></div>
+        <div class="cmeta">Win rate <b>37.41%</b> · fair payout <b>+167</b> · typical book <b>+264</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
     </div>
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;margin:18px 0 8px">Top 5 — three-leg combos</h3>
     <div class="card">
       <div class="combo">
-        <div class="chead"><span><b>1.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%)</span><span class="cwin">39%</span></div>
-        <div class="cmeta">Win rate <b>39.37%</b> · fair payout <b>+154</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>1.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%)</span><span class="cwin">25%</span></div>
+        <div class="cmeta">Win rate <b>24.66%</b> · fair payout <b>+306</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>2.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + ATL@CLE over 36.5 (66%)</span><span class="cwin">39%</span></div>
-        <div class="cmeta">Win rate <b>39.13%</b> · fair payout <b>+156</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>2.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Christian McCaffrey — anytime TD (59.3%)</span><span class="cwin">24%</span></div>
+        <div class="cmeta">Win rate <b>23.70%</b> · fair payout <b>+322</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>3.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + Brock Bowers — over 59.5 rec yds (64%)</span><span class="cwin">38%</span></div>
-        <div class="cmeta">Win rate <b>37.92%</b> · fair payout <b>+164</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>3.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Drake London — over 57.5 rec yds (58.8%)</span><span class="cwin">24%</span></div>
+        <div class="cmeta">Win rate <b>23.52%</b> · fair payout <b>+325</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>4.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + NE +4.5 cover (63%)</span><span class="cwin">38%</span></div>
-        <div class="cmeta">Win rate <b>37.73%</b> · fair payout <b>+165</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>4.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Bucky Irving — anytime TD (58.5%)</span><span class="cwin">23%</span></div>
+        <div class="cmeta">Win rate <b>23.40%</b> · fair payout <b>+327</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>5.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + Kenneth Walker III — over 82.0 rush yds (62%)</span><span class="cwin">37%</span></div>
-        <div class="cmeta">Win rate <b>36.92%</b> · fair payout <b>+171</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>5.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + IND@PHI over 41.5 (58.2%)</span><span class="cwin">23%</span></div>
+        <div class="cmeta">Win rate <b>23.28%</b> · fair payout <b>+330</b> · typical book <b>+596</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
     </div>
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;margin:18px 0 8px">Top 5 — four-leg combos</h3>
     <div class="card">
       <div class="combo">
-        <div class="chead"><span><b>1.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%)</span><span class="cwin">26%</span></div>
-        <div class="cmeta">Win rate <b>25.86%</b> · fair payout <b>+287</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>1.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Christian McCaffrey — anytime TD (59.3%)</span><span class="cwin">15%</span></div>
+        <div class="cmeta">Win rate <b>14.61%</b> · fair payout <b>+584</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>2.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + Brock Bowers — over 59.5 rec yds (64%)</span><span class="cwin">25%</span></div>
-        <div class="cmeta">Win rate <b>25.06%</b> · fair payout <b>+299</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>2.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Drake London — over 57.5 rec yds (58.8%)</span><span class="cwin">15%</span></div>
+        <div class="cmeta">Win rate <b>14.51%</b> · fair payout <b>+589</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>3.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + NE +4.5 cover (63%)</span><span class="cwin">25%</span></div>
-        <div class="cmeta">Win rate <b>24.94%</b> · fair payout <b>+301</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>3.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Bucky Irving — anytime TD (58.5%)</span><span class="cwin">14%</span></div>
+        <div class="cmeta">Win rate <b>14.43%</b> · fair payout <b>+593</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>4.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + ATL@CLE over 36.5 (66%) + Brock Bowers — over 59.5 rec yds (64%)</span><span class="cwin">25%</span></div>
-        <div class="cmeta">Win rate <b>24.90%</b> · fair payout <b>+302</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>4.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + IND@PHI over 41.5 (58.2%)</span><span class="cwin">14%</span></div>
+        <div class="cmeta">Win rate <b>14.35%</b> · fair payout <b>+597</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>5.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + ATL@CLE over 36.5 (66%) + NE +4.5 cover (63%)</span><span class="cwin">25%</span></div>
-        <div class="cmeta">Win rate <b>24.78%</b> · fair payout <b>+304</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>5.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + James Cook III — anytime TD (57.7%)</span><span class="cwin">14%</span></div>
+        <div class="cmeta">Win rate <b>14.23%</b> · fair payout <b>+603</b> · typical book <b>+1228</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
     </div>
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;margin:18px 0 8px">Top 5 — five-leg combos</h3>
     <div class="card">
       <div class="combo">
-        <div class="chead"><span><b>1.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + Brock Bowers — over 59.5 rec yds (64%)</span><span class="cwin">16%</span></div>
-        <div class="cmeta">Win rate <b>16.46%</b> · fair payout <b>+508</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>1.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Christian McCaffrey — anytime TD (59.3%) + Drake London — over 57.5 rec yds (58.8%)</span><span class="cwin">9%</span></div>
+        <div class="cmeta">Win rate <b>8.60%</b> · fair payout <b>+1063</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>2.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + NE +4.5 cover (63%)</span><span class="cwin">16%</span></div>
-        <div class="cmeta">Win rate <b>16.38%</b> · fair payout <b>+511</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>2.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Christian McCaffrey — anytime TD (59.3%) + Bucky Irving — anytime TD (58.5%)</span><span class="cwin">9%</span></div>
+        <div class="cmeta">Win rate <b>8.55%</b> · fair payout <b>+1069</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>3.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + Kenneth Walker III — over 82.0 rush yds (62%)</span><span class="cwin">16%</span></div>
-        <div class="cmeta">Win rate <b>16.02%</b> · fair payout <b>+524</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>3.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Christian McCaffrey — anytime TD (59.3%) + IND@PHI over 41.5 (58.2%)</span><span class="cwin">9%</span></div>
+        <div class="cmeta">Win rate <b>8.51%</b> · fair payout <b>+1075</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>4.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + LAC@LV over 43.5 (62%)</span><span class="cwin">16%</span></div>
-        <div class="cmeta">Win rate <b>16.01%</b> · fair payout <b>+524</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>4.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Drake London — over 57.5 rec yds (58.8%) + Bucky Irving — anytime TD (58.5%)</span><span class="cwin">8%</span></div>
+        <div class="cmeta">Win rate <b>8.49%</b> · fair payout <b>+1078</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
       <div class="combo">
-        <div class="chead"><span><b>5.</b> Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + Chuba Hubbard — anytime TD (62%)</span><span class="cwin">16%</span></div>
-        <div class="cmeta">Win rate <b>16.01%</b> · fair payout <b>+525</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><b>5.</b> MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Drake London — over 57.5 rec yds (58.8%) + IND@PHI over 41.5 (58.2%)</span><span class="cwin">8%</span></div>
+        <div class="cmeta">Win rate <b>8.44%</b> · fair payout <b>+1084</b> · typical book <b>+2436</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
     </div>
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;margin:18px 0 8px">Jackpot — six legs</h3>
     <div class="card" style="background:var(--surface-2)">
       <div class="combo">
-        <div class="chead"><span><span class="pick" style="margin-left:0;margin-right:6px">JACKPOT</span>Jahmyr Gibbs — anytime TD (79%) + MIA +16.5 cover (75%) + IND@PHI over 41.5 (66%) + ATL@CLE over 36.5 (66%) + Brock Bowers — over 59.5 rec yds (64%) + NE +4.5 cover (63%)</span><span class="cwin">10.4%</span></div>
-        <div class="cmeta">Win rate <b>10.42%</b> · fair payout <b>+859</b> · typical book <b>+4741</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
+        <div class="chead"><span><span class="pick" style="margin-left:0;margin-right:6px">JACKPOT</span>MIA +16.5 cover (63.3%) + Chuba Hubbard — anytime TD (63.1%) + Kenneth Walker III — anytime TD (61.7%) + Christian McCaffrey — anytime TD (59.3%) + Drake London — over 57.5 rec yds (58.8%) + Bucky Irving — anytime TD (58.5%)</span><span class="cwin">5.0%</span></div>
+        <div class="cmeta">Win rate <b>5.03%</b> · fair payout <b>+1888</b> · typical book <b>+4741</b> <span class="pick">+EV — book beats fair</span> · different games, no correlation discount</div>
       </div>
     </div>
     <p class="board-note" style="margin-top:10px">The jackpot is the longest ticket on the page — six legs, one past the five-leg list — and this is the highest win rate of any six-leg combination in the pool.</p>
     <p class="board-note" style="margin-top:14px"><b>Read the +EV flags with the model's health warning attached.</b>
-       Every top combo clears the +EV bar largely because the untested v1 game model rates Miami +16.5 at 75%
-       (it makes Chicago only a 7-point winner) and two low-total overs — IND@PHI and ATL@CLE — at 66% each,
-       where the market has priced in offences the model rates higher. Those are the model's most contrarian calls
-       of the week, not established edges: if the game model is wrong, it is wrong in the same direction on most
-       of this list, and Week 13's boards just graded 11 of 32. The combos are ranked and priced exactly by the
-       stated rules so Week 14 can be graded against them; the grading, not the flag, is the evidence.
+       Every top combo clears the +EV bar largely because the untested v1.1 game model — even after 50% shrinkage
+       toward the market — still rates Miami +16.5 at 63.3% (raw model: Chicago by only 7), and because the blended
+       TD probabilities for Hubbard (63.1%) and Walker (61.7%) sit above what their current prices imply.
+       Those are the model's most contrarian calls of the week, not established edges: if the model is wrong,
+       it is wrong in the same direction on most of this list, and Week 13's boards just graded 11 of 32.
+       The combos are ranked and priced exactly by the stated rules so Week 14 can be graded against them;
+       the grading, not the flag, is the evidence.
        Same-game pairs were priced with the 0.85 discount in the full enumeration; the ranked combos above draw
        their legs from different games unless a card says otherwise.</p>
-    <p class="board-note"><b>Limits:</b> Wednesday lines will move; Gibbs (questionable, ankle) and Higgins
-       (questionable, hamstring) designations were unresolved Wednesday morning. Prop lines are aggregator
-       consensus readings, not a single book — ranges are printed where books disagreed, and Taylor's 71.5 is a
-       single-source “last line.” The game model behind the game legs is v1 and untested.
-       Statistical analysis only — not betting advice.</p>
+    <p class="board-note"><b>Limits:</b> Sunday lines and prop prices will move again before kickoff, and
+       4 PM / SNF / MNF inactives were not out at this snapshot (Bowers questionable, expected to play).
+       Prop lines are aggregator consensus readings, not a single book — Henry's −120 is single-source.
+       The game model behind the game legs is v1.1 with 50% shrinkage and is UNTESTED; the yard-leg haircut is
+       likewise untested. Statistical analysis only — not betting advice.</p>
   </section>
   </div><!-- /view-pl -->
 
