@@ -1,5 +1,18 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-13 — v1.2.7 — Weekly refresh: 28 new reels, all video-level
+
+- **User request:** scheduled Sunday 09:00 ET weekly refresh (cron `saved-reels-weekly-refresh`).
+- **What changed:**
+  - Refresh run exit 0: fetched=100, new=28, consolidated=3 (mapper). Totals 175→203 reels, 157→185 concepts; video-level 26→54; caption-level remaining 131.
+  - The mapper's 3 consolidations were keyword false positives and were split back out before pushing, so the true consolidation count is 0 and all 28 are new concepts: the two order-flow reels are not GEX (Adam Grimes tape deception; Scott Pulcini iceberg hidden orders — `gex-orderflow` back to its 2 original saves), and the reel keyed `rea` is BLA, the anti-reverse-engineering trap that targets REA (`rea` back to 4 saves).
+  - All 28 analyzed at video level: one batched browser watch of all 28 reels (Dec 13, 08:58–09:45 ET, signed-out), `post read` + `post comments read` per reel (27/28 — the 3-free-AI-indicators reel's post read 404s but it played in the watch; creator/date unknown on that card), transcripts cross-checked, web-verified references. Highlights: DeepSeek Harness star record real but "free and unlimited" contradicted (API billed); ECC counts already stale (72 agents/328 skills/~322k stars vs reel's 64/261/250k); Google Gmail MCP mandate confirmed for Feb 1, 2027 with nuances; Claude for Open Source / Ultra confirmed with a 10,000-recipient cap; PyneCore counts confirmed but the caption's GitHub credit unverified (corpus appears under pine2pyne); FuzzyFix Nova unverified from any primary source.
+  - Category fixes from mapper labels: icons and cheap-vs-premium motion and A2UI → Design & Web; % trick → Education & Math; Grok Bot levels and DeepSeek Harness → AI; grooming step 6 → Pets & Simba (was "Pets / Simba", which the category card would have missed).
+  - What's New cutoff moved to Dec 6, 2026 (previous refresh; the Dec 11 eyebrow date was backfill batch 4, which added no reels) — What's New = the 28 new concepts. Tabs: All 182, AI 79, Finance 56, What's New 28, Consolidated 8, Potential fake 5.
+  - `rebuild.py` category summaries updated with Dec 13 lines and current counts (Finance 65 saves, Pets 11, Education 8, Design 14).
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, every video-level record carries bullets + ai_brief, seen.json bijection (203 permalinks exactly once each, concept_keys match owners), boot-check ALL PASS at 1280/768/500 (205 cards, 54 video sections, tabs re-derived, no overflow, gate tag present; playwright-core resolved via NODE_PATH from dealfinder-p3/verify). Independent verifier round 1: DO NOT PUSH on one defect — hero lede + stat tiles still showed the Nov 24 snapshot (99 reels / 85 concepts / 14 merged / 17 new), stale since then because rebuild.py never maintained that block. Fixed in rebuild.py (hero + tiles now derived from data every rebuild, asserted) and rebuilt: 203 / 185 / 182 main / 18 merged / 28 new. Narrow re-verification: PASS. Push only after PASS.
+- **Still open:** backfill continues (131 caption-level concepts left) in batches of 5, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate.
+
 ## 2026-12-11 — v1.2.6 — Backfill batch 4: 5 more concepts analyzed from the video
 
 - **User request:** backfill, newest first in small batches, stop at 80% of the weekly Muse plan limit (approved Dec 5, 2026, 17:37 ET; batch 4 approved Dec 11, 2026, 21:52 ET after the Dec 8 reset). Batch 4 = the next 5 newest caption-level concepts (all saved Dec 2). Usage at batch start: 32%.

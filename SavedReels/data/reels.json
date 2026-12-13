@@ -1,5 +1,1980 @@
 [
  {
+  "concept_key": "microsoft-freehand-is-an-open-source",
+  "title": "Microsoft FreeHand: a 200-word prompt and one bash tool",
+  "category": "AI",
+  "summary": "Microsoft Research's FreeHand is an open-source agent harness that removes rigid scaffolding: a ~200-word runtime prompt, a single bash tool, and self-edited context, so frontier models manage their own workflow, cost and time. The caption claims it scored highest (63.2% mean) at the lowest cost ($3.23/task) across five benchmarks, ahead of Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness — those are the authors' own reported averages, not independently replicated. The video is a scrolling GitHub README with Quick Start commands and a Desktop app beta.",
+  "creator": "Nadeem Khan",
+  "published_date": "2026-12-04",
+  "published_known": true,
+  "links": [
+   {
+    "label": "microsoft/FreeHand on GitHub",
+    "url": "https://github.com/microsoft/FreeHand",
+    "source": "caption",
+    "status": "live"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1460372178992767/",
+    "saved_date": "2026-12-13",
+    "creator": "Nadeem Khan"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-13",
+  "last_seen": "2026-12-13",
+  "references": [
+   {
+    "label": "microsoft/FreeHand",
+    "url": "https://github.com/microsoft/FreeHand",
+    "confirms": "Confirms the repo, one-bash-tool design and ~200-word prompt; 63.2% / $3.23 are author-reported averages across five benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, AutomationBench)."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Scrolling GitHub README in a floating window; Quick Start terminal commands, Desktop app beta, install via uv/GitHub.",
+   "Narration with burned-in captions: most harnesses drown frontier models in massive prompts and rigid tools; FreeHand flips that with a 200-word prompt, one bash tool, self-managed context.",
+   "Claim: across five benchmarks it beat leading CLI agents with higher scores at the lowest cost. CTA: link in caption."
+  ],
+  "ai_brief": {
+   "task": "Try a minimal-scaffold agent harness instead of a heavy framework.",
+   "inputs": [
+    "github.com/microsoft/FreeHand",
+    "A frontier model API key"
+   ],
+   "steps": [
+    "Install from the repo Quick Start (uv/GitHub).",
+    "Give the agent a task; it works through one bash tool and edits its own context."
+   ],
+   "key_values": {
+    "runtime_prompt_words": 200,
+    "tools": 1,
+    "mean_score_pct": 63.2,
+    "cost_per_task_usd": 3.23,
+    "benchmarks": 5
+   },
+   "claims": [
+    "Highest mean score at lowest cost across five benchmarks (authors' figures)."
+   ],
+   "entities": [
+    "Microsoft FreeHand",
+    "Codex",
+    "Claude Code",
+    "Gemini CLI",
+    "OpenCode"
+   ],
+   "caveats": [
+    "Benchmarks are author-run, not independently replicated."
+   ]
+  },
+  "video": {
+   "duration_sec": 116,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "multica-is-a-source-available-self",
+  "title": "Multica: a shared task board for humans and coding agents",
+  "category": "AI",
+  "summary": "Multica is a source-available, self-hostable workspace where you assign issues to Claude Code, Codex or Cursor like teammates on a shared task board; agents pick up tasks, comment progress, raise blockers and hand back diffs, with intent, runs, decisions and diffs tied to one issue. Verified live: ~60,286 stars on Dec 13, 2026. Source-available is not plain open source — the license adds hosted-service and branding conditions. One commenter could not find the caption link on Facebook; it is in the caption.",
+  "creator": "Nadeem Khan",
+  "published_date": "2026-11-30",
+  "published_known": true,
+  "links": [
+   {
+    "label": "multica-ai/multica on GitHub",
+    "url": "https://github.com/multica-ai/multica",
+    "source": "caption",
+    "status": "live"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/2395017367912119/",
+    "saved_date": "2026-12-13",
+    "creator": "Nadeem Khan"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-13",
+  "last_seen": "2026-12-13",
+  "references": [
+   {
+    "label": "multica-ai/multica",
+    "url": "https://github.com/multica-ai/multica",
+    "confirms": "Confirms source-available, self-hostable agent task board; ~60,286 stars Dec 13, 2026; license has hosted-service/branding conditions."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Scrolling Multica docs/README: 'What is Multica?', 'Hand off work', 'Squads', supported agent CLIs; burned-in captions.",
+   "Narration: stop babysitting agents across five terminal tabs; assign issues like teammates, agents report blockers and return diffs for review.",
+   "CTA: link in caption. Comments ask what 'source available' means and name alternatives (weft.zip, herdr)."
+  ],
+  "ai_brief": {
+   "task": "Coordinate several coding agents on one shared board instead of separate terminals.",
+   "inputs": [
+    "github.com/multica-ai/multica",
+    "Claude Code / Codex / Cursor"
+   ],
+   "steps": [
+    "Self-host Multica.",
+    "Create an issue and assign it to an agent like a teammate.",
+    "Review progress comments, blockers and the returned diff on the issue."
+   ],
+   "key_values": {
+    "stars_dec13": 60286
+   },
+   "claims": [
+    "No vendor lock-in; intent, runs, decisions and diffs stay tied to one issue."
+   ],
+   "entities": [
+    "Multica",
+    "Claude Code",
+    "Codex",
+    "Cursor"
+   ],
+   "caveats": [
+    "Source-available, not unrestricted open source."
+   ]
+  },
+  "video": {
+   "duration_sec": 65,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "2-period-rsi-pioneer-stops-made",
+  "title": "Larry Connors: stops made every mean-reversion test worse",
+  "category": "Finance",
+  "summary": "Larry Connors, creator of the 2-period RSI strategy, says his team tested stop losses on S&P 500 stocks back to 1985 — 1%, 2%, 5%, all the way to 50% — and every stop degraded their mean-reversion strategies. He cites Stanley Druckenmiller, 30 straight profitable years, who says he has never used a stop: in a real shock anything can blow through a stop and you are filled as a market order. Talking head only, no charts. This is about mean-reversion systems, not a universal no-stop rule — and it sits opposite this week's Minervini reel on cutting losses.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-12",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/4640867409490384/",
+    "saved_date": "2026-12-13",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-13",
+  "last_seen": "2026-12-13",
+  "references": [
+   {
+    "label": "RSI(2) strategy",
+    "url": "https://www.quantifiedstrategies.com/rsi-2-strategy/",
+    "confirms": "Confirms Connors' 2-period RSI mean-reversion rules (buy RSI(2) under ~5-10 above the 200-day SMA, exit above the 5-day SMA; original rules use no stop)."
+   },
+   {
+    "label": "Druckenmiller on stop losses",
+    "url": "https://thehustle.co/stanley-druckenmiller-q-and-a-trung-phanin",
+    "confirms": "Confirms he says he has never used a stop loss, exiting when the thesis changes instead."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Connors talking-head close-up, Titans of Tomorrow branding, burned-in captions; no charts in sampled frames.",
+   "Tests from 1985 on S&P 500 stocks: 1%/2%/5% up to 50% stops all degraded the methodology.",
+   "Druckenmiller anecdote: 30 consecutive profitable years, never used a stop in 40 years of trading — anything can blow through a stop, filled as a market order."
+  ],
+  "ai_brief": {
+   "task": "Decide whether a mean-reversion system should carry hard stops.",
+   "inputs": [
+    "A backtestable mean-reversion rule (e.g. RSI(2))",
+    "Historical S&P 500 data"
+   ],
+   "steps": [
+    "Backtest the rule with no stop.",
+    "Re-run with 1%, 2%, 5% ... 50% stops.",
+    "Compare: Connors' team found every stop degraded performance."
+   ],
+   "key_values": {
+    "test_start": 1985,
+    "stops_tested_pct": [
+     1,
+     2,
+     5,
+     50
+    ]
+   },
+   "claims": [
+    "Every tested stop degraded mean-reversion performance (Connors' team)."
+   ],
+   "entities": [
+    "Larry Connors",
+    "Stanley Druckenmiller",
+    "RSI(2)"
+   ],
+   "caveats": [
+    "Result is for mean-reversion systems; gap-through-stop risk remains. Full episode on YouTube (link in bio)."
+   ]
+  },
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "100-ai-apps-repo-github-aiagents",
+  "title": "Awesome LLM Apps: 100+ open-source AI apps in one repo",
+  "category": "AI",
+  "summary": "The awesome-llm-apps repo collects 100+ runnable open-source AI apps — RAG apps, multi-agent apps, MCP agents — and the reel demos cloning the AI Web Scraper from the list and handing the clone command to a coding agent. Verified: Shubhamsaboo/awesome-llm-apps, Apache-2.0, ~147.9k stars by Dec 11-13, 2026, so the '140,000+ stars' claim is correct and now understated. Most comments just ask for the link; one commenter gives the two run options (OpenAI API or local Ollama, streamlit run ai_scrapper.py).",
+  "creator": "Code Nova",
+  "published_date": "2026-11-25",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Shubhamsaboo/awesome-llm-apps on GitHub",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "source": "video",
+    "status": "live"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1472138295115242/",
+    "saved_date": "2026-12-13",
+    "creator": "Code Nova"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-13",
+  "last_seen": "2026-12-13",
+  "references": [
+   {
+    "label": "awesome-llm-apps deep dive",
+    "url": "https://andrew.ooo/posts/awesome-llm-apps-deep-dive/",
+    "confirms": "Confirms the repo, 100+ runnable agent/RAG apps, Apache-2.0, 146,847 stars on Dec 4, 2026."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Dark GitHub screen recording: Getting Started, clone/install commands, OpenAI API key and Streamlit run steps.",
+   "Narration: 100+ open-source AI apps, 140,000+ stars; RAG, multi-agent and MCP examples.",
+   "Demo: open AI Web Scraper from the list, copy the clone command into a coding agent, it generates the scraping agent. Clone URL for Shubhamsaboo/awesome-llm-apps shown on screen."
+  ],
+  "ai_brief": {
+   "task": "Start from a runnable example app instead of a blank repo.",
+   "inputs": [
+    "github.com/Shubhamsaboo/awesome-llm-apps",
+    "OpenAI API key or local Ollama"
+   ],
+   "steps": [
+    "Pick an app from the list (demo: AI Web Scraper).",
+    "Clone it, or paste the clone command into a coding agent.",
+    "Run it (Streamlit) with an API key or local Ollama."
+   ],
+   "key_values": {
+    "apps": "100+",
+    "stars_dec13": "~147.9k"
+   },
+   "claims": [
+    "100+ apps, 140,000+ stars — verified, now understated."
+   ],
+   "entities": [
+    "awesome-llm-apps",
+    "Streamlit",
+    "Ollama"
+   ],
+   "caveats": [
+    "Example quality varies; one commenter calls most of them useless without prior knowledge."
+   ]
+  },
+  "video": {
+   "duration_sec": 30,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "piyushikaamriti-s-video",
+  "title": "DeepSeek Harness: record stars, but not free and unlimited",
+  "category": "AI",
+  "summary": "The reel claims DeepSeek Harness broke GitHub records — 74,000 stars in a day, 200,000 in two weeks — and is 'like Claude Code but free and unlimited', running locally with no subscription. The star record is real (74,578 day one, 200K in 15 days, ~294k by Dec 13; MIT-licensed official harness released Aug 13, 2026 in developer preview), but free/unlimited is not: the harness software is free, model/API usage is billed pay-as-you-go. Comments push back hard ('not free', 'no es gratis', 'harness is free but DeepSeek access is not'). The video shows a dark agent UI building a London salon website.",
+  "creator": "Piyushikaamriti",
+  "published_date": "2026-12-12",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/29563584970002641/",
+    "saved_date": "2026-12-12",
+    "creator": "Piyushikaamriti"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-12",
+  "last_seen": "2026-12-12",
+  "references": [
+   {
+    "label": "DeepSeek Harness",
+    "url": "https://deepseek.com/harness/en/",
+    "confirms": "Confirms the official MIT-licensed plugin-based harness (dsh) in developer/public preview since Aug 13, 2026."
+   },
+   {
+    "label": "Star history: DeepSeek Harness",
+    "url": "https://www.star-history.com/blog/deepseek-harness-beats-openclaw-fastest-200k-stars/",
+    "confirms": "Confirms 74,578 stars day one and 200K in 15 days; model usage is still billed, so 'free and unlimited' is contradicted."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Dark agent UI building a London salon website: prompt, thinking/bash steps, image contact sheet, model/token/cache stats.",
+   "Narration claims 74,000 stars in one day, 200,000 in two weeks, free and unlimited, runs on your computer, plain-English tasks, builds complete websites.",
+   "No link or comment keyword; comments dispute free/unlimited and note API/deposit costs."
+  ],
+  "ai_brief": {
+   "task": "Evaluate DeepSeek's agent harness as a Claude Code alternative.",
+   "inputs": [
+    "deepseek-ai/deepseek-harness",
+    "A DeepSeek API key (billed)"
+   ],
+   "steps": [
+    "Install the harness.",
+    "Give it a plain-English task; it writes files and builds automatically."
+   ],
+   "key_values": {
+    "stars_day_one": 74578,
+    "stars_15_days": 200000,
+    "stars_dec13": "~294k"
+   },
+   "claims": [
+    "74k stars in a day / 200k in two weeks — verified.",
+    "Free and unlimited — contradicted; API usage is pay-as-you-go."
+   ],
+   "entities": [
+    "DeepSeek Harness",
+    "Claude Code"
+   ],
+   "caveats": [
+    "Developer preview; breaking changes expected. Budget for API costs."
+   ]
+  },
+  "video": {
+   "duration_sec": 38,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "a-26-year-futures-trader-on",
+  "title": "Morad Askar: trade the statistics — initial balance and overnight stats",
+  "category": "Finance",
+  "summary": "Morad Askar, 26-year futures trader (SOES bandit turned EdgeClear brokerage founder), trades from 24-26 memorized market statistics updated monthly. Two he names: the overnight stat — if the overnight high is taken, the chance the overnight low also goes is about 2%, so an open overnight stat is a target with high historical probability; and the IB stat — the initial balance (first hour's high/low) sees one side taken out 98.2% of the time in Nasdaq by his numbers, higher when opening inside the prior day's IB, and once the IB high breaks there is still a 28% chance of the IB low. Independent data puts NQ at 96.2% and ES at 97.8%, varying with IB width — direction right, exact figure sample-dependent. Talking head, no charts.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-11",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1625837115538476/",
+    "saved_date": "2026-12-11",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-11",
+  "last_seen": "2026-12-11",
+  "references": [
+   {
+    "label": "Edge Clear LLC at CME",
+    "url": "https://www.cmegroup.com/tools-information/find-a-broker/edge-clear-llc.html",
+    "confirms": "Confirms EdgeClear as a futures broker with Morad Askar as contact."
+   },
+   {
+    "label": "Initial balance breakout statistics",
+    "url": "https://tradingstats.net/initial-balance-breakout-statistics/",
+    "confirms": "Independent 2015-2025 data: 96.2% of NQ days and 97.8% of ES days break at least one IB side — close to, but below, the 98.2% claim, and IB-width dependent."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Askar talking-head close-up, burned-in captions; no charts in sampled frames; sign-in dialog returned before the end.",
+   "24-26 statistics recited from memory, updated monthly: 1st standard deviation of daily range and of initial balance, overnight stats, opening range stats.",
+   "IB stat: first hour high/low, 98.2% Nasdaq probability one side is taken out; open inside prior IB = higher and more explosive; after IB high breaks, 28% chance of IB low.",
+   "Overnight stat: overnight high taken means ~2% chance of overnight low; an open overnight stat is his target."
+  ],
+  "ai_brief": {
+   "task": "Use initial-balance and overnight statistics as targets instead of opinions.",
+   "inputs": [
+    "NQ/ES intraday data",
+    "First-hour high/low (initial balance)",
+    "Overnight (Globex) high/low"
+   ],
+   "steps": [
+    "Mark the IB and overnight range before the open.",
+    "If one overnight extreme is taken, treat the other as ~2% — do not target it.",
+    "If an overnight stat is still open, target it; size for the IB break, do not scale out early."
+   ],
+   "key_values": {
+    "ib_takeout_nasdaq_claimed_pct": 98.2,
+    "ib_takeout_nq_independent_pct": 96.2,
+    "ib_low_after_high_break_pct": 28,
+    "overnight_both_sides_pct": 2
+   },
+   "claims": [
+    "98.2% IB takeout in Nasdaq (Askar's stats; independent data 96.2% NQ)."
+   ],
+   "entities": [
+    "Morad Askar",
+    "EdgeClear",
+    "initial balance"
+   ],
+   "caveats": [
+    "Stats are product- and sample-dependent; verify on your own data. Comments ask whether the stats are public — unanswered."
+   ]
+  },
+  "video": {
+   "duration_sec": 95,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "your-ai-team-needs-a-job",
+  "title": "Grok Bot's three levels: prompting, delegation, always-on team",
+  "category": "AI",
+  "summary": "A paid-partnership Grok Bot demo: level 1 prompting (ask for five content ideas — 'so behind'), level 2 delegation (chief agent puts together next week's content via specialist bots), level 3 always-on bots that suggest the next move — his chief bot 'Big Tony' groups customer questions into objections and briefs campaigns unprompted, with voice-mode brain dumps. Setup underneath: the brain (offer, customer questions, goals, examples), the workflow (who researches/drafts/checks, which decisions come back to you), the tools (connected with right permissions). Start with one repeatable job. The 'Opus 5.5 in Grok Bot' claim checks out — Opus 5.5 is a real Anthropic model and Grok Bot routes some tasks to it — but there is no model picker, so you cannot choose or verify which model ran. Setup guide is comment-BOT gated.",
+  "creator": "Oliver Merrick",
+  "published_date": "2026-12-08",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Setup guide + bot templates — comment BOT",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/61572484477049/videos/1182043191451847/",
+    "saved_date": "2026-12-11",
+    "creator": "Oliver Merrick"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-11",
+  "last_seen": "2026-12-11",
+  "references": [
+   {
+    "label": "Grok docs: Claude Opus 5.5",
+    "url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-5",
+    "confirms": "Confirms Opus 5.5 is a real Anthropic model available in Grok Bot; no model picker or published routing rules."
+   },
+   {
+    "label": "Grok Bot + Opus 5.5",
+    "url": "https://slash-digital.io/en/insights/grok-bot-claude-opus-5-5/",
+    "confirms": "Confirms Grok Bot routes some tasks to Opus 5.5 since Oct 6-7, 2026; it does not power all of Grok Bot."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Presenter pointing at monitor/laptop diagrams; on-screen '3 LEVELS', 'DELEGATION', 'One Bot. A team. A business.'; 1:07 shown in player.",
+   "Level 3 demo: Big Tony pulls customer questions/objections, go-to-market bot builds a campaign unasked, voice mode to approve and redirect.",
+   "Setup: brain, workflow, tools. CTA on screen: comment BOT for the setup guide and bot templates."
+  ],
+  "ai_brief": {
+   "task": "Give an AI team a job description: brain, workflow, tools.",
+   "inputs": [
+    "Grok Bot",
+    "Your offer, customer questions, goals, examples of good work"
+   ],
+   "steps": [
+    "Load the brain: offer, questions, goals, good examples.",
+    "Define the workflow: who researches, drafts, checks; which decisions return to you.",
+    "Connect tools with the right permissions.",
+    "Start with one repeatable job (group customer questions into objections), check output before adding more."
+   ],
+   "key_values": {
+    "levels": 3
+   },
+   "claims": [
+    "Always-on bots suggest the next move; Opus 5.5 usable inside Grok Bot."
+   ],
+   "entities": [
+    "Grok Bot",
+    "Big Tony",
+    "Claude Opus 5.5",
+    "Notion"
+   ],
+   "caveats": [
+    "Paid partnership (#grokpartner). Guide/templates are DM-gated; model routing is not user-verifiable."
+   ]
+  },
+  "video": {
+   "duration_sec": 67,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "save-this-workflow-ecc-brings-64",
+  "title": "ECC: 64 agents and 261 skills for your coding tool",
+  "category": "AI",
+  "summary": "ECC (formerly Everything Claude Code) is a free MIT-licensed agent-harness pack that installs into Claude Code, Cursor or Codex via plugin marketplace: plan (an agent maps your architecture), build, secure (runs its own attacks), test (grinds to 80% coverage). The reel's numbers — one developer, 10 months, 250,000 stars, 64 agents, 261 skills — matched an earlier state; by Dec 13, 2026 it is 72 agents, 328 skills and ~322k stars. Install: /plugin marketplace add https://github.com/affaan-m/ECC then /plugin install ecc@ecc.",
+  "creator": "Eli Sadler",
+  "published_date": "2026-12-10",
+  "published_known": true,
+  "links": [
+   {
+    "label": "affaan-m/ECC on GitHub",
+    "url": "https://github.com/affaan-m/ECC",
+    "source": "video",
+    "status": "live"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1954144702217787/",
+    "saved_date": "2026-12-10",
+    "creator": "Eli Sadler"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "references": [
+   {
+    "label": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "confirms": "Confirms ECC identity, MIT license and install commands; counts have grown past the reel's (72 agents, 328 skills, ~322k stars on Dec 13, 2026)."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Presenter close-up then desk/laptop b-roll, burned-in captions.",
+   "Claims: one developer shipped it alone in 10 months, 250,000 stars, install in 30 seconds via slash plugin marketplace add + install.",
+   "Plan/build/secure/test agents; 80% coverage target; 64 agents, 261 skills, free. CTA: save and follow."
+  ],
+  "ai_brief": {
+   "task": "Install a ready-made agent/skill pack into Claude Code, Cursor or Codex.",
+   "inputs": [
+    "github.com/affaan-m/ECC",
+    "Claude Code / Cursor / Codex"
+   ],
+   "steps": [
+    "Run /plugin marketplace add https://github.com/affaan-m/ECC",
+    "Run /plugin install ecc@ecc",
+    "Use its plan/build/secure/test agents on your repo."
+   ],
+   "key_values": {
+    "agents_reel": 64,
+    "skills_reel": 261,
+    "agents_dec13": 72,
+    "skills_dec13": 328,
+    "coverage_target_pct": 80
+   },
+   "claims": [
+    "250,000 stars, built by one developer in 10 months (reel; stars now higher)."
+   ],
+   "entities": [
+    "ECC",
+    "Claude Code",
+    "Cursor",
+    "Codex"
+   ],
+   "caveats": [
+    "A large third-party skill pack — audit what you install; counts move fast."
+   ]
+  },
+  "video": {
+   "duration_sec": 50,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "4b-hedge-fund-trader-build-your",
+  "title": "Jordi Visser: build your own AI research team, then paper-trade it",
+  "category": "Finance",
+  "summary": "Jordi Visser (former Morgan Stanley MD, former president/CIO of the $4B Weiss Multi-Strategy Advisers) runs five named AI agents with jobs and paper-trades the process: agent 1 fundamentals, earnings and analyst news; agent 2 X sentiment, bull and bear cases; agent 3 technicals — only stocks above a rising 200-day moving average; build from there and ask AI how to build a good process. 'You'll be shocked at how you can develop a process.' Talking head, no charts. A commenter asks the right question: are you ready to give agents a 100k brokerage? Visser's answer in the reel is paper-trade first.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-11-28",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1355294353289576/",
+    "saved_date": "2026-12-10",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "references": [
+   {
+    "label": "Institutional Investor: Weiss Multi-Strategy",
+    "url": "https://www.institutionalinvestor.com/article/2bstlewb1nug6l1c52lts/corner-office/how-a-hedge-fund-is-moving-beyond-its-charismatic-founder",
+    "confirms": "Confirms Weiss at $4 billion AUM (at that article's time) and Visser as president/CIO, previously Morgan Stanley head of equity derivatives."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Visser talking head, title overlay about building an AI research team, burned-in captions; no charts.",
+   "Five agents, pick five names, paper-trade for a period, develop a process.",
+   "Agent 1 fundamentals/earnings/news; agent 2 X bull/bear sentiment; agent 3 technicals above a rising 200-day only."
+  ],
+  "ai_brief": {
+   "task": "Set up a five-agent AI research team and paper-trade its process.",
+   "inputs": [
+    "An agent framework",
+    "Earnings/news, X sentiment, price data with 200-day SMA"
+   ],
+   "steps": [
+    "Name five agents and give each a job.",
+    "Agent 1: fundamentals and earnings. Agent 2: X sentiment bull/bear. Agent 3: technicals, only above a rising 200-day.",
+    "Paper-trade for a period; iterate the process before any real money."
+   ],
+   "key_values": {
+    "agents": 5,
+    "trend_filter_days": 200
+   },
+   "claims": [
+    "You will be shocked how you can develop a process (Visser)."
+   ],
+   "entities": [
+    "Jordi Visser",
+    "Weiss Multi-Strategy Advisers"
+   ],
+   "caveats": [
+    "Research process, not a validated strategy; paper-trade first. Full episode on YouTube (link in bio)."
+   ]
+  },
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "adam-grimes-tape-deception",
+  "title": "Adam Grimes: a lot of the tape is put there to fool you",
+  "category": "Finance",
+  "summary": "Adam Grimes has read the tape and also been the person filling big orders in thin stocks without showing his hand. The tricks: need to buy 20,000 shares, show 100 or 200 and iceberg the rest; want to buy, post a big sell order way above the market so tape readers see selling pressure. 'A lot of what you see on the tape is by nature deceptive.' Interview close-up; audio could not be verified in the watch, so narration is reported from Facebook's transcript. Split out of the GEX concept — this is tape deception, not gamma exposure. A commenter notes a Level 2 sell order that never executes never reaches the tape.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-11-19",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1675704117463737/",
+    "saved_date": "2026-12-08",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Grimes interview close-up gesturing; on-screen title 'How do you know if you're getting good order flow data?'; Titans end card.",
+   "Transcript: displayed liquidity is deceptive; he has been on both sides in thin stocks, options and quiet currencies.",
+   "Buy 20,000 showing 100-200 with the rest iceberged; or post a big sell above market to fake selling pressure while buying."
+  ],
+  "ai_brief": {
+   "task": "Discount displayed liquidity when reading the tape or book.",
+   "inputs": [
+    "Level 2 / tape feed"
+   ],
+   "steps": [
+    "Assume displayed size is a fraction of true size (icebergs).",
+    "Treat far-away large orders as possible decoys, not intent.",
+    "Confirm with executed volume, not displayed orders."
+   ],
+   "key_values": {
+    "example_order_shares": 20000,
+    "displayed_shares": "100-200"
+   },
+   "claims": [
+    "A lot of what you see on the tape is by nature deceptive (Grimes)."
+   ],
+   "entities": [
+    "Adam Grimes",
+    "Titans Of Tomorrow"
+   ],
+   "caveats": [
+    "Audio unverified in watch; reported from transcript. Full episode on Titans YouTube."
+   ]
+  },
+  "video": {
+   "duration_sec": 42,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "i-m-very-picky-about-every",
+  "title": "The uranium choke points: UEC mines, SOLS converts, LEU enriches",
+  "category": "Finance",
+  "summary": "Behind a 'comment CLUB' funnel, the actual content is a uranium supply-chain thesis: the US aims to quadruple nuclear capacity (a policy target — EO 14300, ~100 GW to 400 GW by 2050 — not a forecast), and three companies control consecutive choke points: UEC (Uranium Energy, largest domestic producer, mining), SOLS (Solstice Advanced Materials, sole US UF6 conversion via Metropolis Works), LEU (Centrus Energy, enrichment — though today it mainly resells imported LEU and produces HALEU domestically; commercial-scale domestic LEU enrichment is a planned restart). They are steps in one chain, not competitors. The caption's 'strict criteria' framing does not match the video; research and portfolio are DM-gated, educational only.",
+  "creator": "Paul Martinelli",
+  "published_date": "2026-11-09",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Full research + portfolio — comment CLUB",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1445269933711204/",
+    "saved_date": "2026-12-08",
+    "creator": "Paul Martinelli"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [
+   {
+    "label": "Solstice nuclear energy services",
+    "url": "https://www.solstice.com/us/en/applications/nuclear-energy-services",
+    "confirms": "Confirms SOLS as sole US UF6 conversion supplier via Metropolis Works."
+   },
+   {
+    "label": "Centrus Energy profile",
+    "url": "https://www.nasdaq.com/articles/forget-oklo-and-nuscale-centrus-energy-safer-way-bet-nuclear",
+    "confirms": "Confirms LEU enrichment/HALEU role, with the nuance that commercial domestic LEU enrichment is planned, not current output."
+   },
+   {
+    "label": "EO 14300 (nuclear expansion)",
+    "url": "https://public-inspection.federalregister.gov/2025-09798.pdf",
+    "confirms": "Confirms quadrupling is a policy target: ~100 GW (2024) to 400 GW by 2050."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Presenter outdoors by house/palms, overlay text boxes, end overlay 'Comment CLUB…'.",
+   "Three consecutive steps: UEC mines, Solstice converts, Centrus enriches; every reactor needs all three, none can be skipped.",
+   "Described as 3 of 60 stocks in a $1M portfolio; comment club for research and positions."
+  ],
+  "ai_brief": {
+   "task": "Map a supply chain's choke points before picking stocks in it.",
+   "inputs": [
+    "UEC, SOLS, LEU filings"
+   ],
+   "steps": [
+    "List each consecutive step (mine, convert, enrich).",
+    "Identify the sole/near-sole domestic supplier at each step.",
+    "Check what each actually produces today vs plans."
+   ],
+   "key_values": {
+    "tickers": [
+     "UEC",
+     "SOLS",
+     "LEU"
+    ],
+    "portfolio_stocks_claimed": 60
+   },
+   "claims": [
+    "US will quadruple nuclear capacity — policy target, not forecast.",
+    "Three companies control the choke points."
+   ],
+   "entities": [
+    "Uranium Energy (UEC)",
+    "Solstice Advanced Materials (SOLS)",
+    "Centrus Energy (LEU)"
+   ],
+   "caveats": [
+    "Funnel content, not financial advice; caption framing mismatches the video."
+   ]
+  },
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "3-best-al-free-indicators-on",
+  "title": "Three free 'AI' TradingView indicators, ranked",
+  "category": "Finance",
+  "summary": "A ranked list of three free TradingView indicators with AI branding: #3 Pattern Scanner AI by AlgoCode (patterns with entry, stop and two targets; suggested minimum reward/risk 1.2), #2 Supertrend AI by LuxAlgo (nine supertrends with clustering and a 0-10 flip score), #1 AI Trend Detection (neural-network oscillator, cyan/purple triangles; claimed 45% wins at 2:1 with the trend vs 31% against — creator's figures, no backtest shown). Post read returned 404 for this reel, so creator and publish date are unknown; it played fine in the browser watch. CTA is save it and test on demo — the right instinct.",
+  "creator": "Unknown — see reel",
+  "published_date": "2026-12-08",
+  "published_known": false,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1149615197805082/",
+    "saved_date": "2026-12-08",
+    "creator": "Unknown — see reel"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Animated TradingView-style chart screen recording, numbered indicator cards, burned-in captions.",
+   "#3 Pattern Scanner AI (AlgoCode): entry/stop/two targets, min reward/risk 1.2. #2 Supertrend AI (LuxAlgo): nine supertrends, clustering, 0-10 flip score.",
+   "#1 AI Trend Detection: neural-network oscillator; claimed 45% wins at 2:1 with trend vs 31% against. CTA: save and test on demo."
+  ],
+  "ai_brief": {
+   "task": "Test free AI-branded indicators on demo before trusting them.",
+   "inputs": [
+    "TradingView",
+    "Pattern Scanner AI (AlgoCode)",
+    "Supertrend AI (LuxAlgo)",
+    "AI Trend Detection"
+   ],
+   "steps": [
+    "Add each indicator on a demo chart.",
+    "Check entries/stops/targets against your own rules.",
+    "Backtest the claimed win rates yourself."
+   ],
+   "key_values": {
+    "pattern_scanner_min_rr": 1.2,
+    "supertrends": 9,
+    "flip_score_range": "0-10",
+    "claimed_win_with_trend_pct": 45,
+    "claimed_win_against_pct": 31
+   },
+   "claims": [
+    "45% wins at 2:1 with trend vs 31% against (creator's figures, unverified)."
+   ],
+   "entities": [
+    "AlgoCode",
+    "LuxAlgo",
+    "TradingView"
+   ],
+   "caveats": [
+    "Post read 404 — creator/date unknown. No backtest shown in the reel."
+   ]
+  },
+  "video": {
+   "duration_sec": 65,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "this-was-all-made-with-claude",
+  "title": "Claude for Open Source: six months of Claude Ultra, plus Higgsfield MCP",
+  "category": "AI",
+  "summary": "Two claims in Hindi/English narration. First: Anthropic's Claude for Open Source gives eligible maintainers/contributors six months of Claude Ultra (the $200/month top tier, renamed from Max 20x in late Oct 2026) free — verified in Anthropic's terms, capped at 10,000 recipients with eligibility bars, so 'apply anyway' is the creator's advice, not a guarantee. Second: connect Higgsfield MCP to Claude (Settings, Connectors, Add custom connector, paste link) to earn back credits spent on Seedance 2.5 commercial/UGC videos, with a discount claim for 'this week only'. The workflow link is comment-ULTRA gated; a YouTube link is in the caption.",
+  "creator": "Digi Shubham",
+  "published_date": "2026-12-07",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Full video on YouTube",
+    "url": "https://youtu.be/2DheTfWXedA",
+    "source": "caption",
+    "status": "live"
+   },
+   {
+    "label": "Workflow + application steps — comment ULTRA",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/4738103053087061/",
+    "saved_date": "2026-12-08",
+    "creator": "Digi Shubham"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [
+   {
+    "label": "Anthropic: Claude for Open Source terms",
+    "url": "https://www.anthropic.com/claude-for-oss-terms",
+    "confirms": "Confirms six months complimentary Claude Ultra for eligible open-source maintainers/contributors, capped at 10,000 recipients."
+   },
+   {
+    "label": "Claude Ultra free for open source",
+    "url": "https://scalr.sg/blog/claude-ultra-free-open-source/",
+    "confirms": "Confirms Ultra is the current $200/mo top-tier name (renamed from Max 20x late Oct 2026)."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Presenter in lower half, graphics/screen steps above, burned-in captions, end Follow/Comment graphic.",
+   "Form leads to the $200 Claude Ultra plan free for six months with 'unlimited' models (creator's wording).",
+   "Higgsfield MCP setup: Settings > Connectors > Add custom connector > paste link > connect account; Seedance 2.5 credit-back and discount claims."
+  ],
+  "ai_brief": {
+   "task": "Apply for Claude for Open Source; optionally wire Higgsfield MCP into Claude.",
+   "inputs": [
+    "An open-source project you maintain/contribute to",
+    "Claude account",
+    "Higgsfield account (optional)"
+   ],
+   "steps": [
+    "Open the Claude for Open Source page and submit the form.",
+    "If approved, Ultra runs six months free.",
+    "For Higgsfield: Settings > Connectors > Add custom connector, paste the MCP link, connect the account."
+   ],
+   "key_values": {
+    "ultra_price_usd_month": 200,
+    "free_months": 6,
+    "recipient_cap": 10000
+   },
+   "claims": [
+    "6 months of Ultra free — verified with eligibility cap.",
+    "Earn back every Higgsfield credit — creator's claim, unverified."
+   ],
+   "entities": [
+    "Anthropic",
+    "Claude Ultra",
+    "Higgsfield",
+    "Seedance 2.5"
+   ],
+   "caveats": [
+    "Eligibility bars apply; discount/credit-back claims are time-boxed marketing."
+   ]
+  },
+  "video": {
+   "duration_sec": 50,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "the-difference-between-cheap-and-premium",
+  "title": "Cheap vs premium is motion: six micro-interaction details",
+  "category": "Design & Web",
+  "summary": "Premium apps are not faster, they move better — six motion details slowed down with numbers: button press sinks to 95% then springs back; pull-to-refresh finger moves 100%, list only 35%; rolling digits land 100 ms apart; drag-to-reorder lifts to 105% while others slide away; card expand ease-out over 350 ms; success tick draws circle first, then tick, 470 ms. On-screen text carries it (dark 'Cheap vs Premium' title, phone finance UI); no narration heard and no transcript, so music/effects are unverified. A commenter asks for a ready-to-use Claude skill for exactly this.",
+  "creator": "Motion Ui Interface",
+  "published_date": "2026-11-02",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1146520814389665/",
+    "saved_date": "2026-12-08",
+    "creator": "Motion Ui Interface"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Dark grid title 'Cheap vs Premium', '6 MOTION DETAILS', phone finance UI ('Good morning, Alex', $48,260.24, Continue button).",
+   "Six details with numbers from the caption: 95% button sink, 35% pull-to-refresh list travel, 100 ms digit stagger, 105% drag lift, 350 ms card expand, 470 ms success tick.",
+   "No narration heard in unmuted pass, no transcript — audio unverified."
+  ],
+  "ai_brief": {
+   "task": "Apply six numeric motion details to make an app feel premium.",
+   "inputs": [
+    "Your app UI",
+    "Animation library with spring/ease control"
+   ],
+   "steps": [
+    "Button press: scale to 95%, spring back.",
+    "Pull-to-refresh: list travels 35% of finger distance.",
+    "Rolling numbers: stagger digits 100 ms.",
+    "Drag reorder: lift item to 105%, slide others away.",
+    "Card expand: ease-out, 350 ms.",
+    "Success tick: circle first, then tick, 470 ms total."
+   ],
+   "key_values": {
+    "button_sink_pct": 95,
+    "pull_refresh_list_pct": 35,
+    "digit_stagger_ms": 100,
+    "drag_lift_pct": 105,
+    "card_expand_ms": 350,
+    "success_tick_ms": 470
+   },
+   "claims": [
+    "The difference between cheap and premium is mostly motion."
+   ],
+   "entities": [
+    "Motion Ui Interface"
+   ],
+   "caveats": [
+    "Numbers are the creator's recipes, not a standard; respect reduced-motion settings."
+   ]
+  },
+  "video": {
+   "duration_sec": 38,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "the-sign-literally-means-cross-out",
+  "title": "The % sign means cross out two zeros",
+  "category": "Education & Math",
+  "summary": "A mental-math trick with the mechanism shown: percent means divide by 100, so cross out two zeros across the two numbers — 5% of 300 = 5x3 = 15; 20% of 70 = 2x7 = 14; 6% of 50 crosses one zero, 6x5=30, cross the other zero for 3; 3% of 210 = 63 with one decimal shift = 6.3; no zeros at all (2% of 243) multiply then move the decimal two places: 486 to 4.86. Animated whiteboard, equations on screen. A commenter states the underlying concept plainly: you are dividing by 100. Good one for Heer.",
+  "creator": "MathVerse",
+  "published_date": "2026-12-08",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/2144100059826514/",
+    "saved_date": "2026-12-08",
+    "creator": "MathVerse"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Animated whiteboard/hand drawing percent examples in sequence; equations are on-screen text.",
+   "5% of 300 = 15; 20% of 70 = 14; 6% of 50 = 3 (cross one zero, then the other).",
+   "3% of 210 = 6.3 (one decimal shift); 2% of 243 = 4.86 (multiply, move decimal two places)."
+  ],
+  "ai_brief": {
+   "task": "Compute a percent of a number mentally by crossing out two zeros.",
+   "inputs": [
+    "Any 'a% of b' problem"
+   ],
+   "steps": [
+    "Cross out two zeros total across a and b.",
+    "Multiply what remains.",
+    "For each zero you could not cross, move the decimal one place left."
+   ],
+   "key_values": {
+    "examples": [
+     "5% of 300 = 15",
+     "20% of 70 = 14",
+     "6% of 50 = 3",
+     "3% of 210 = 6.3",
+     "2% of 243 = 4.86"
+    ]
+   },
+   "claims": [
+    "The % sign literally means cross out two zeros."
+   ],
+   "entities": [
+    "MathVerse"
+   ],
+   "caveats": [
+    "It is divide-by-100 in disguise; teach the concept with the trick."
+   ]
+  },
+  "video": {
+   "duration_sec": 65,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "pynecore-strategies-449-strategies-471-indicators",
+  "title": "PyneCore Strategies: 449 TradingView strategies compiled to Python",
+  "category": "Finance",
+  "summary": "PyneCore Strategies compiles the 1,000 most-liked open-source Pine scripts on TradingView to Python: 449 strategies, 471 indicators, 85 libraries, each checked against TradingView (bit-exact or trade-by-trade within tolerance). Backtest offline on your own candles; net profit, drawdown, profit factor and win rate go to CSV; free crypto data via CCXT, stocks need your own candles; no TradingView account; ships with skills so Claude can run them. Counts verified; the caption's repo credit (theonetrade/pynecore-strategies) could not be verified — the corpus appears to live under pine2pyne, and theonetrade's verified repo is pynecore-skills. Link is comment-STRATEGIES gated. Education only, not affiliated with TradingView.",
+  "creator": "Bhupesh Thukral",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Repo link — comment STRATEGIES",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1743728057083498/",
+    "saved_date": "2026-12-08",
+    "creator": "Bhupesh Thukral"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "references": [
+   {
+    "label": "PyneCore Strategies counts",
+    "url": "https://www.libhunt.com/topic/pine-script",
+    "confirms": "Confirms 449 strategies, 471 indicators, 85 Pine libraries compiled Pine-to-Python."
+   },
+   {
+    "label": "pynecore-strategies sources",
+    "url": "https://deepwiki.com/pine2pyne/pynecore-strategies/2.1-indicator-sources",
+    "confirms": "Places the repo under pine2pyne/pynecore-strategies, not theonetrade as the caption credits."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Cream graphic cards: '1,000 OPEN-SOURCE SCRIPTS', '01 — 449 strategies', PyneSys source and not-affiliated note.",
+   "Narration: pick a strategy, give it candles, backtest offline; skills let Claude run them; free data is crypto, stocks bring your own candles.",
+   "Test hundreds at once without TradingView or a browser. CTA: comment strategies for the link."
+  ],
+  "ai_brief": {
+   "task": "Backtest hundreds of community Pine strategies offline in Python.",
+   "inputs": [
+    "PyneCore Strategies repo",
+    "Candle data (crypto via CCXT free; stocks your own)"
+   ],
+   "steps": [
+    "Get the repo (link DM-gated in the reel; verify owner first).",
+    "Pick a strategy, feed it candles.",
+    "Read net profit, drawdown, profit factor, win rate from CSV."
+   ],
+   "key_values": {
+    "strategies": 449,
+    "indicators": 471,
+    "libraries": 85,
+    "source_scripts": 1000
+   },
+   "claims": [
+    "Each script checked against TradingView bit-exact or within tolerance (creator)."
+   ],
+   "entities": [
+    "PyneCore",
+    "PyneSys",
+    "TradingView",
+    "CCXT"
+   ],
+   "caveats": [
+    "Caption's GitHub credit unverified — confirm the real repo before installing. Education only."
+   ]
+  },
+  "video": {
+   "duration_sec": 40,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "pulcini-iceberg-hidden-orders",
+  "title": "Scott Pulcini: big firms show only 10% of the order",
+  "category": "Finance",
+  "summary": "Futures scalper Scott Pulcini on iceberg orders: big firms pay to hide size, displaying about 10% in the book — a 1,000-lot iceberg shows 100 lots in the depth of market with 900 behind it. When price trades into that 100 and then moves away from the level, someone is right and someone is wrong, and that reaction is what he trades. Talking head with microphone, title overlay '$15M scalper: big firms show only 10% of their order'. Split out of the GEX concept — hidden orders, not gamma. Same mechanic Grimes describes from the other side in this week's tape reel.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-03",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1140846552262798/",
+    "saved_date": "2026-12-07",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Pulcini talking head with microphone, burned-in captions, title overlay about showing 10% of the order.",
+   "1,000-lot iceberg example: 100 displayed, 900 hidden; a big player hammers the 100 and price moves away instead.",
+   "'That's what I take advantage of' — trade the reaction when the level holds."
+  ],
+  "ai_brief": {
+   "task": "Spot iceberg defense at a level and trade the reaction.",
+   "inputs": [
+    "Depth-of-market / order book feed"
+   ],
+   "steps": [
+    "Watch a displayed level absorb repeated hitting without breaking.",
+    "Infer hidden size behind the displayed lots (~10% shown).",
+    "When price moves away from the level, trade with the defender."
+   ],
+   "key_values": {
+    "displayed_pct": 10,
+    "example_iceberg_lots": 1000,
+    "example_displayed_lots": 100
+   },
+   "claims": [
+    "Firms pay to display only about 10% of their order (Pulcini)."
+   ],
+   "entities": [
+    "Scott Pulcini",
+    "Titans Of Tomorrow"
+   ],
+   "caveats": [
+    "Discretionary read, no backtest shown. Full episode on YouTube (link in bio)."
+   ]
+  },
+  "video": {
+   "duration_sec": 35,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "your-icons-are-the-reason-your",
+  "title": "Five icon libraries, and the one-set-one-stroke rule",
+  "category": "Design & Web",
+  "summary": "Your icons look like everyone else's because Lucide (2px stroke, the default everyone ships) is in every app. Alternatives by job: Phosphor, six weights thin to duotone — regular in the app, duotone on the landing page, one set; Heroicons from the Tailwind team, outline/solid/mini, ~300 clean icons; Tabler, 5,000+, widest pick for obscure icons like a forklift; Iconoir, lighter editorial line for calm interfaces. The rule that makes any of them look custom: one set per product, match its stroke to your font weight. Counts checked: Lucide is now 2,098 icons (reel says 1,500+), Phosphor 1,512, Heroicons 324, Tabler 5,491 outline + 1,054 filled, Iconoir 1,383 + 288. UX Engine link is comment-LINK gated. Watch held on the Lucide card, so other cards are reported from transcript.",
+  "creator": "Design Motion",
+  "published_date": "2026-12-04",
+  "published_known": true,
+  "links": [
+   {
+    "label": "UX Engine — comment LINK",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1144657391310960/",
+    "saved_date": "2026-12-07",
+    "creator": "Design Motion"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "references": [
+   {
+    "label": "Open-source icon sets compared",
+    "url": "https://dbggr.dev/articles/open-source-icon-sets-compared/",
+    "confirms": "Confirms current counts: Lucide 2,098 (2px stroke), Phosphor 1,512 in six weights, Heroicons 324, Tabler 5,491+1,054, Iconoir 1,383+288 at 1.5px."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Dark UI card 'Seen it before.', Fieldnote menu icons, pill 'Lucide · ISC · 1,500+'; playback held on that frame in sampling.",
+   "Transcript walks all five: Lucide default, Phosphor six weights, Heroicons ~300, Tabler 5,000+, Iconoir editorial.",
+   "Rule: one set per product, stroke matched to font weight. CTA: comment LINK for UX Engine."
+  ],
+  "ai_brief": {
+   "task": "Pick one icon library per product and make it look custom.",
+   "inputs": [
+    "Lucide / Phosphor / Heroicons / Tabler / Iconoir"
+   ],
+   "steps": [
+    "Choose by job: default Lucide, weights Phosphor, clean Heroicons, coverage Tabler, editorial Iconoir.",
+    "Use one set per product only.",
+    "Match icon stroke to font weight so icons and labels look drawn by one hand."
+   ],
+   "key_values": {
+    "lucide_icons": 2098,
+    "phosphor_icons": 1512,
+    "phosphor_weights": 6,
+    "heroicons": 324,
+    "tabler_outline": 5491,
+    "iconoir_regular": 1383
+   },
+   "claims": [
+    "Lucide's ubiquity is why apps look alike."
+   ],
+   "entities": [
+    "Lucide",
+    "Phosphor",
+    "Heroicons",
+    "Tabler",
+    "Iconoir",
+    "UX Engine"
+   ],
+   "caveats": [
+    "Other library cards not visually verified (playback held); reported from transcript."
+   ]
+  },
+  "video": {
+   "duration_sec": 48,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "4b-hedge-fund-trader-only-25",
+  "title": "Jordi Visser: only 25% of stocks beat the market — short the losers",
+  "category": "Finance",
+  "summary": "Since ChatGPT launched (Nov 1), only about 25% of the S&P 1500 — roughly 350 of 1,500 companies — have outperformed an index that nearly doubled (+97%). Visser calls it disruption: Amazon won, 100 retail mall stocks lost. His suggested expression is not stock-picking the winners but the pair: short the disrupted names, long the index — it has been better to be short the name than long the index as a pair trade. Visual: Visser under a grid with about a quarter of squares highlighted. His figures, stated in the reel; no source shown.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1445442684243516/",
+    "saved_date": "2026-12-07",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "references": [
+   {
+    "label": "Institutional Investor: Weiss Multi-Strategy",
+    "url": "https://www.institutionalinvestor.com/article/2bstlewb1nug6l1c52lts/corner-office/how-a-hedge-fund-is-moving-beyond-its-charismatic-founder",
+    "confirms": "Confirms Visser's Weiss president/CIO and Morgan Stanley background; the 25%/~350 figures are his, from the reel."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Visser lower frame, top graphic grid with about one-quarter of squares highlighted yellow, word-by-word captions.",
+   "S&P 1500 up ~97% since ChatGPT launch; only ~350 of 1,500 beat it.",
+   "Trade expression: short the losers, long the index; Amazon vs 100 mall stocks as the example."
+  ],
+  "ai_brief": {
+   "task": "Express disruption as short-losers/long-index instead of picking winners.",
+   "inputs": [
+    "S&P 1500 constituents and returns since Nov 2022"
+   ],
+   "steps": [
+    "Measure breadth: share of stocks beating the index.",
+    "Identify structurally disrupted names.",
+    "Pair short losers against long index rather than concentrating in winners."
+   ],
+   "key_values": {
+    "index_gain_pct": 97,
+    "pct_beating_index": 25,
+    "stocks_beating": "~350 of 1500"
+   },
+   "claims": [
+    "Only 25% beat the doubling market (Visser's figures)."
+   ],
+   "entities": [
+    "Jordi Visser",
+    "S&P 1500"
+   ],
+   "caveats": [
+    "Pair trades carry borrow, squeeze and timing risk; figures unverified against index data."
+   ]
+  },
+  "video": {
+   "duration_sec": 55,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "he-ran-a-4-billion-hedge",
+  "title": "Jordi Visser's one check: never big below a falling 200-day",
+  "category": "Finance",
+  "summary": "Before any big position, Visser checks one thing: 'I will never be big in anything if it's below the 200-day moving average and the 200-day moving average is pointed downward. Plain and simple.' The market knows more than you; even when you think it is wrong, it is always right; you do not need to be early — wait for the 200-day to turn up, then size up. Same rule his AI research team's technical agent uses in this week's other Visser reel. Audio could not be verified in the watch and there is no transcript, so content is reported from caption and burned-in captions. Comments split between 'solid advice' and Bitcoin/200-day wreckage stories.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-10-18",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1749292356334078/",
+    "saved_date": "2026-12-07",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "references": [
+   {
+    "label": "Institutional Investor: Weiss Multi-Strategy",
+    "url": "https://www.institutionalinvestor.com/article/2bstlewb1nug6l1c52lts/corner-office/how-a-hedge-fund-is-moving-beyond-its-charismatic-founder",
+    "confirms": "Confirms Visser's background; the 200-day rule is stated in the caption."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Visser talking head with burned-in captions, Titans end card; audio unverified despite unmuting/restarting.",
+   "Caption rule: never big below a downward-pointing 200-day moving average.",
+   "Wait for the 200-day to turn up, then size up; being early is not required."
+  ],
+  "ai_brief": {
+   "task": "Gate position size on the 200-day moving average's level and slope.",
+   "inputs": [
+    "200-day SMA and its slope"
+   ],
+   "steps": [
+    "If price is below a downward 200-day, do not size big.",
+    "Wait for the 200-day to turn up.",
+    "Then size up."
+   ],
+   "key_values": {
+    "sma_days": 200
+   },
+   "claims": [
+    "The market is always right, even when you think it is wrong (Visser)."
+   ],
+   "entities": [
+    "Jordi Visser"
+   ],
+   "caveats": [
+    "Trend filter, not an entry system; whipsaws in ranges. Audio unverified in watch."
+   ]
+  },
+  "video": {
+   "duration_sec": 70,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "google-just-blocked-ai-agents-from",
+  "title": "Google: AI agents must reach Gmail through MCP from Feb 1, 2027",
+  "category": "AI",
+  "summary": "Google announced Nov 24, 2026 that external AI agents must reach Gmail, Drive and Calendar through its Workspace MCP servers or CLI instead of calling REST APIs directly, from Feb 1, 2027. The reel's numbers check out: Gmail MCP server with ~30 tools, free Standard tier of 5,000 requests/day/project/product, Scaled-tier billing from Apr 1, 2027, derived data (embeddings, memory indexes, profiles) capped at 30 days, no training on emails, immediate cutoff for rule breaks. Nuances the reel skips: internal-only agents are exempt, direct REST is limited to Standard quotas rather than outright blocked, and the 30-day cap covers derived data, not the emails themselves. Directly relevant to any Gmail-agent setup.",
+  "creator": "Tech Learning Zone",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/3971227733019105/",
+    "saved_date": "2026-12-07",
+    "creator": "Tech Learning Zone"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "references": [
+   {
+    "label": "Google Workspace updates: MCP servers and usage tiers",
+    "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+    "confirms": "Confirms GA MCP servers and the Feb 1, 2027 requirement for external AI agents."
+   },
+   {
+    "label": "Google Workspace quota and usage tiers",
+    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+    "confirms": "Confirms 5,000 free requests/day/project/product on Standard and Scaled billing from Apr 1, 2027."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Dark animated text/graphics, Gmail 'M' card and 'MCP ONLY', burned-in captions.",
+   "From Feb 1 agents use Google's MCP servers or CLI; normal non-agent apps keep the API.",
+   "30 Gmail tools, 5,000 free requests, paid from Apr 1; 30-day memory/profile limit, no training on emails, cutoff for violations. CTA: send to whoever built your Gmail agent."
+  ],
+  "ai_brief": {
+   "task": "Migrate a Gmail/Drive/Calendar agent from REST APIs to Google's MCP servers.",
+   "inputs": [
+    "Google Workspace MCP servers / gwscli",
+    "Your agent's Google API calls"
+   ],
+   "steps": [
+    "Mark the integration as an AI agent.",
+    "Point it at the Gmail/Drive/Calendar MCP servers instead of REST.",
+    "Budget usage: 5,000 free requests/day/project/product, Scaled billing from Apr 1, 2027.",
+    "Expire derived memory/profiles within 30 days; never train on user data."
+   ],
+   "key_values": {
+    "effective": "2027-02-01",
+    "free_requests_per_day": 5000,
+    "billing_from": "2027-04-01",
+    "derived_data_max_days": 30,
+    "gmail_tools": 30
+   },
+   "claims": [
+    "Agents must come through Google's MCP door (reel) — confirmed with nuances."
+   ],
+   "entities": [
+    "Google Workspace",
+    "Gmail MCP",
+    "Drive",
+    "Calendar"
+   ],
+   "caveats": [
+    "Internal-only agents exempt; REST limited to Standard quotas, not fully blocked."
+   ]
+  },
+  "video": {
+   "duration_sec": 75,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "bla-anti-reverse-engineering-trap",
+  "title": "BLA: a trap that makes AI reverse-engineering burn its budget",
+  "category": "AI",
+  "summary": "The mapper filed this under REA because it mentions reverse engineering — it is the opposite: BLA (Blind LLM Agents), a free MIT-licensed MCP/CLI you run on your app right before shipping. It hides decoy code, canary credentials and junk data inside the build so an AI agent trying to clone it goes in circles and burns its budget, while real users notice nothing. Verified: github.com/qybaihe/bla, created Oct 25, 2026, explicitly targeting morluto/rea. Caveats from the repo itself: it raises analysis cost, it does not encrypt or guarantee secrecy, token-amplification figures are modeled estimates, and hardening can bloat shipped files substantially. Link and one-line command are comment-TRAP gated.",
+  "creator": "Felix H Mohr",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Link + one-line command — comment TRAP",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/29989621640726110/",
+    "saved_date": "2026-12-06",
+    "creator": "Felix H Mohr"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "qybaihe/bla",
+    "url": "https://github.com/qybaihe/bla",
+    "confirms": "Confirms BLA (Blind LLM Agents), MIT, npm bla-agents, hardening shipped builds against AI reverse-engineering agents including morluto/rea; no secrecy guarantee."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Animated presenter/avatar, 'YOUR APP' vs 'AI CLONE' copying-progress graphic, captions at top.",
+   "Run BLA before shipping; decoy code and junk data send reverse-engineering agents in circles.",
+   "Real users notice nothing, app works the same. CTA: comment trap for link and one-line command."
+  ],
+  "ai_brief": {
+   "task": "Harden a shipped app build against AI cloning/reverse-engineering agents.",
+   "inputs": [
+    "github.com/qybaihe/bla",
+    "Your app build"
+   ],
+   "steps": [
+    "Run BLA on the build right before shipping.",
+    "Ship the hardened build; decoys waste an analyzing agent's budget.",
+    "Verify real-user behavior and file size after hardening."
+   ],
+   "key_values": {},
+   "claims": [
+    "Agents go in circles and burn budget; users notice nothing (creator)."
+   ],
+   "entities": [
+    "BLA",
+    "REA"
+   ],
+   "caveats": [
+    "Raises cost, does not guarantee secrecy; can bloat files. Test before shipping."
+   ]
+  },
+  "video": {
+   "duration_sec": 26,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "anthropic-s-ceo-how-to-build",
+  "title": "One-person business with Claude: Nate Herk's $1M build",
+  "category": "AI",
+  "summary": "A repost of Nate Herk's long YouTube video (caption credits him and links the original; two funnel links in the caption are his agency roadmap and Skool community). Dario Amodei predicted in May 2025 that the first one-person billion-dollar company would appear in 2026; Herk turns the interview examples into three filters — capital-deploying businesses, software, and automated sales/support — then builds 'Agent Report Card', QA software that runs a client's support agent through 16 mystery-shopper tests (first run 88, 14 pass/2 fail; after fixes 94, with a private-data export failure still open). Math: $499/month needs 168 customers for $1M ARR; he does not have them yet — first milestone is five paying agencies. Multi-minute landscape video; watch sampled the intro, full narration from transcript.",
+  "creator": "Hasnain Morani",
+  "published_date": "2026-12-05",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Original video by Nate Herk on YouTube",
+    "url": "https://youtu.be/QDsenEcAJIk",
+    "source": "caption",
+    "status": "live"
+   },
+   {
+    "label": "AI Automation Society Skool (free resources)",
+    "url": "https://www.skool.com/ai-automation-society/about?el=how-to-build-a-1-person-business-with-claude",
+    "source": "caption",
+    "status": "live"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1646119960314850/",
+    "saved_date": "2026-12-06",
+    "creator": "Hasnain Morani"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "One-person unicorn prediction",
+    "url": "https://extraedition.shop/blogs/glossary/one-person-unicorn",
+    "confirms": "Confirms Amodei answered '2026' in May 2025; no one-person billion-dollar company on public record as of Nov 2026."
+   },
+   {
+    "label": "Nate Herk video",
+    "url": "https://www.branzly.com/video/nate-herk-ai-automation-anthropic-s-ceo-how-to-build-a-1-person-business-with-claude-youtube-video-earnings",
+    "confirms": "Confirms the video and its hypothetical $1M zero-employee build."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Dario Amodei interview clip, one-person billion-dollar company text, then narrator/graphics; only intro sampled before dialog returned.",
+   "Three filters derived from Dario (no official checklist): deploy capital, build software, automate sales/support.",
+   "Build: Agent Report Card, 16 tests, scores 88 then 94, billing-dispute and data-export failures diagnosed with Claude.",
+   "Sales/support agent drafts and escalates money/data decisions; Clay finds prospects, drafts stay unsent. $499/mo x 168 customers = $1M ARR, not yet achieved."
+  ],
+  "ai_brief": {
+   "task": "Pick and build a one-person software business with automated sales/support.",
+   "inputs": [
+    "Claude / Claude Code",
+    "A repeatable, low-customization product idea"
+   ],
+   "steps": [
+    "Apply the filters: skip capital-heavy, choose software, require automatable sales/support.",
+    "Compare ideas with Claude as devil's advocate: who pays, can software deliver, can one person support it.",
+    "Build the product; test with mystery-shopper cases and keep evidence.",
+    "Automate routine sales/support; escalate money and private-data decisions to the founder.",
+    "Find prospects (Clay), draft outreach, review before sending."
+   ],
+   "key_values": {
+    "price_usd_month": 499,
+    "customers_for_1m_arr": 168,
+    "tests": 16,
+    "scores": [
+     88,
+     94
+    ]
+   },
+   "claims": [
+    "First one-person billion-dollar company in 2026 (Amodei prediction, May 2025).",
+    "$1M ARR at 168 customers — hypothetical, not achieved."
+   ],
+   "entities": [
+    "Dario Amodei",
+    "Nate Herk",
+    "Claude",
+    "Agent Report Card",
+    "Clay"
+   ],
+   "caveats": [
+    "Funnel content for an agency/Skool; reposted by a third party. Duration multi-minute, not measured."
+   ]
+  },
+  "video": {
+   "duration_sec": null,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "your-vibe-coded-app-might-be",
+  "title": "Slopfix: $10,000 to delete your vibe-coded app's excess code",
+  "category": "AI",
+  "summary": "Slopfix is three senior engineers who clean up vibe-coded apps in one week for $10,000: AI forgets what it wrote, duplicates logic, and the codebase becomes a mess nobody can fix — so they map every screen first, then delete everything the app does not need, using AI to do the deleting. Verified real: free analysis first, pay proportional to hitting the agreed code-reduction target (promise 50%, deliver 20%, pay $4,000), Claude Code used 'on a very short leash' — so $10k is the full-target price, not a flat fee. Visual: three men counting cash under a $10,000 overlay.",
+  "creator": "100xEngineers",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1667490651520947/",
+    "saved_date": "2026-12-06",
+    "creator": "100xEngineers"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "Slopfix",
+    "url": "https://odra.dev/slopfix/",
+    "confirms": "Confirms one week, three senior engineers, $10,000 at full target with proportional pay and free analysis first."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Three men counting stacks of cash, large '$10,000' overlay, burned-in captions.",
+   "Day one the app looks perfect; features pile up, AI duplicates logic, mess becomes unfixable.",
+   "One week: document screens, delete unneeded code with AI, paid by how much code disappears."
+  ],
+  "ai_brief": {
+   "task": "Clean up an AI-generated codebase by mapping screens, then deleting.",
+   "inputs": [
+    "Your vibe-coded app",
+    "A screen-by-screen behavior map"
+   ],
+   "steps": [
+    "Write down everything the app does, screen by screen.",
+    "Delete duplicated/unneeded code (AI-assisted, tightly supervised).",
+    "Verify behavior against the map after each cut."
+   ],
+   "key_values": {
+    "price_usd": 10000,
+    "duration_weeks": 1,
+    "engineers": 3
+   },
+   "claims": [
+    "Paid by how much code disappears (reel); proportional to target (site)."
+   ],
+   "entities": [
+    "Slopfix",
+    "Claude Code"
+   ],
+   "caveats": [
+    "$10k is full-target price, not flat. The method is copyable without hiring them."
+   ]
+  },
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "would-you-design-components-instead-of",
+  "title": "Google A2UI: design components, agents assemble the screens",
+  "category": "Design & Web",
+  "summary": "Google's A2UI lets AI agents respond with real interactive interfaces — cards, date pickers, buttons inside the conversation — instead of walls of text, assembled from a catalog of components developers already defined, like your own design system. Implication for designers: less time on individual screens, more on the components and systems AI uses to build interfaces on the fly. Verified: A2UI 1.0, first stable release of the open Agent-to-User Interface protocol, shipped Nov 11, 2026; agents stream declarative JSON, each app renders native components (web React/Angular/Lit, Flutter, SwiftUI; Jetpack Compose renderer still 0.9.1 at launch).",
+  "creator": "Griffin Wooldridge",
+  "published_date": "2026-11-26",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1150217710946788/",
+    "saved_date": "2026-12-06",
+    "creator": "Griffin Wooldridge"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "Google Developers Blog: A2UI 1.0",
+    "url": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences",
+    "confirms": "Confirms A2UI 1.0 stable release Nov 11, 2026, declarative JSON rendered with native components; Compose renderer still 0.9.1."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Presenter lower frame, Google/A2UI graphics above, burned-in captions.",
+   "Trip-booking example: interactive cards, date pickers and buttons in chat instead of text options.",
+   "Interfaces use your design-system components, not random generated UI; designers shift to components/systems."
+  ],
+  "ai_brief": {
+   "task": "Let agents return interactive UI built from your component catalog.",
+   "inputs": [
+    "A2UI protocol/SDKs",
+    "Your design-system components"
+   ],
+   "steps": [
+    "Define a component catalog agents may use.",
+    "Agent streams declarative JSON describing the interface.",
+    "Your app renders it with native components."
+   ],
+   "key_values": {
+    "version": "1.0",
+    "released": "2026-11-11"
+   },
+   "claims": [
+    "Google killed the chatbot reply (presenter's framing)."
+   ],
+   "entities": [
+    "Google A2UI",
+    "Griffin Wooldridge"
+   ],
+   "caveats": [
+    "New protocol; renderer maturity varies by platform."
+   ]
+  },
+  "video": {
+   "duration_sec": 50,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "market-wizard-more-indicators-make-you",
+  "title": "Linda Raschke: indicators lag price — use ATR and percentage functions",
+  "category": "Finance",
+  "summary": "Linda Raschke, featured in Jack Schwager's The New Market Wizards, argues moving averages and oscillators are built from the first and second derivative of price, so price is always one step ahead: an oscillator may smooth noise but will never test into a system with positive edge. For a statistically significant model, ATR and percentage functions work much better. Caption credits her with day-trading the S&P since the contract was born and a $300M fund beating 99.7% of hedge funds over five years — checked: New Market Wizards and a 17th-of-4,500 five-year BarclayHedge ranking (~99.6%) confirm; the $300M figure appears only in podcast-derived summaries and is not independently verified.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-06",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1860245788553662/",
+    "saved_date": "2026-12-06",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "Linda Raschke profile",
+    "url": "https://kagels-trading.com/blog/linda-raschke/",
+    "confirms": "Confirms The New Market Wizards (1992) and 17th of 4,500 five-year BarclayHedge ranking (~99.6%); $300M fund size not independently verified."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Raschke talking head with small animated line chart above, burned-in captions.",
+   "Moving averages/oscillators are first/second derivatives of price; price is always one step ahead.",
+   "No positive-edge system from lagging indicators; ATR and percentage functions test better."
+  ],
+  "ai_brief": {
+   "task": "Build systems from ATR/percentage functions instead of lagging indicators.",
+   "inputs": [
+    "Price data",
+    "ATR and percentage-change functions"
+   ],
+   "steps": [
+    "Drop moving-average/oscillator signals as edge sources.",
+    "Express rules in ATR multiples and percentages.",
+    "Backtest for statistically significant edge."
+   ],
+   "key_values": {
+    "barclayhedge_rank": "17 of 4500 (5-year)"
+   },
+   "claims": [
+    "You cannot create a positive-edge system from first/second derivatives of price (Raschke)."
+   ],
+   "entities": [
+    "Linda Raschke",
+    "Jack Schwager"
+   ],
+   "caveats": [
+    "Strong claim stated as experience, not shown as a test in the reel."
+   ]
+  },
+  "video": {
+   "duration_sec": 50,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "market-wizard-never-add-to-a",
+  "title": "Mark Minervini: never add to a loser",
+  "category": "Finance",
+  "summary": "Minervini on averaging down: great at $50, love it at $40, love it at $30 is overriding the math. He is right only about half the time, sometimes less, and the fundamentals people who add because the story has not changed are behind almost every blow-up he has seen. Talking head with a descending line chart and three circled points. Second Minervini lesson in the saves (the first: not cutting losses is the cardinal sin) and the direct counterweight to this week's Connors no-stops reel — different systems, different rules.",
+  "creator": "Titans Of Tomorrow",
+  "published_date": "2026-12-05",
+  "published_known": true,
+  "links": [],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/1113052075087465/",
+    "saved_date": "2026-12-06",
+    "creator": "Titans Of Tomorrow"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [],
+  "analysis_level": "video",
+  "bullets": [
+   "Minervini talking head, descending line chart above with three circled points, burned-in captions.",
+   "Loved at 50, then 40, then 30: overriding the math.",
+   "Right about half the time; almost every blow-up is the add-when-story-unchanged type."
+  ],
+  "ai_brief": {
+   "task": "Refuse to average down into a losing position.",
+   "inputs": [
+    "Position rules set before entry"
+   ],
+   "steps": [
+    "Define exit math before buying.",
+    "If price falls, do not add because the story is unchanged.",
+    "Accept being right only about half the time; protect capital."
+   ],
+   "key_values": {
+    "example_prices": [
+     50,
+     40,
+     30
+    ],
+    "win_rate_claimed": "~50%"
+   },
+   "claims": [
+    "Almost every blow-up is that type of person (Minervini)."
+   ],
+   "entities": [
+    "Mark Minervini"
+   ],
+   "caveats": [
+    "Growth-stock context; mean-reversion systems (Connors) argue the opposite on stops."
+   ]
+  },
+  "video": {
+   "duration_sec": 40,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
+  "concept_key": "new-series-step-6-paw-pads",
+  "title": "Grooming step 6: paw pads, belly and sanitary with precision clippers",
+  "category": "Pets & Simba",
+  "summary": "Step 6 of the at-home grooming series (step 5 was clipper work for an even groom): paw pads, belly and sanitary areas with small precision clippers — clip gently, no pressure, scooping outward movement away from sanitary areas, no guard, small controlled movements, take your time around sensitive areas. She uses FuzzyFix Pet Grooming Nova clippers; the link is comment-NOVA gated, and the product could not be verified from a primary retail/manufacturer source (affiliate-style sites describe a FuzzyFix PC611VX Nova). Music/lyrics only, no narration; close-up hands clip a curly doodle's leg/paw. Her disclaimer stands: home groomer, not a professional; stop if the dog is uncomfortable. Simba note: precision work around pads/sanitary is the sensitive-area step — go slow, and his LM6 kit is a different tool than her Nova.",
+  "creator": "Lexi.doodle.Adventures",
+  "published_date": "2026-12-05",
+  "published_known": true,
+  "links": [
+   {
+    "label": "FuzzyFix Nova clippers — comment NOVA",
+    "url": "",
+    "source": "caption",
+    "status": "dm-only"
+   }
+  ],
+  "reels": [
+   {
+    "permalink": "https://facebook.com/reel/2279955149569269/",
+    "saved_date": "2026-12-06",
+    "creator": "Lexi.doodle.Adventures"
+   }
+  ],
+  "reel_count": 1,
+  "first_seen": "2026-12-06",
+  "last_seen": "2026-12-06",
+  "references": [
+   {
+    "label": "FuzzyFix Nova clipper roundup",
+    "url": "https://wellfizz.com/best-dog-grooming-clippers-for-home-use/",
+    "confirms": "Affiliate-style sites describe a FuzzyFix PC611VX Nova; no manufacturer/primary retail listing found, so specs are unverified."
+   }
+  ],
+  "analysis_level": "video",
+  "bullets": [
+   "Close-up hands using purple electric clippers on a curly doodle's leg/paw on a grooming table; music/lyrics only, no narration.",
+   "On-screen text: 'Paw pads, Belly & Sanitary — Precision clipping with Fuzzy Fix Nova clippers'.",
+   "Caption rules: gentle, no pressure, scooping outward away from sanitary areas, no guard, small controlled movements."
+  ],
+  "ai_brief": {
+   "task": "Clip paw pads, belly and sanitary areas safely at home.",
+   "inputs": [
+    "Small precision clippers (she uses FuzzyFix Nova)",
+    "Grooming table"
+   ],
+   "steps": [
+    "Use clippers without a guard.",
+    "Clip gently with no pressure, scooping outward away from sanitary areas.",
+    "Small controlled movements; let clippers glide over the coat.",
+    "Stop if the dog is uncomfortable."
+   ],
+   "key_values": {},
+   "claims": [
+    "Precision is key in delicate areas (creator)."
+   ],
+   "entities": [
+    "Lexi.Luna | Ari",
+    "FuzzyFix Nova"
+   ],
+   "caveats": [
+    "Home groomer, not a professional. Product unverified from primary source; link DM-gated."
+   ]
+  },
+  "video": {
+   "duration_sec": 55,
+   "analyzed_at": "2026-12-13",
+   "method": "browser watch of the Reel (on-screen text + visuals + narration where audible) + post read + comments; narration cross-checked against Facebook video_transcript where returned; durations estimated from playback unless shown in player"
+  }
+ },
+ {
   "concept_key": "new-series-part-5-at-home",
   "title": "At-home grooming, part 5: clipper work for an even groom",
   "category": "Pets & Simba",

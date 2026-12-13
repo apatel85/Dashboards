@@ -6,10 +6,10 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Twenty-six concepts so far are analyzed from the actual video, not just its
+Fifty-four concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
 v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
-v1.2.6 backfill batch 4, Dec 11, 2026):
+v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -37,13 +37,13 @@ five decisions),
 SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
 `tdd-footprint-chart-elite-a-propietary` (delta flip + sell imbalance),
 `claude-code-builds-for-desktop-this` (UX Engine 2.3 mobile rules),
-`comment-boardui-and-i-ll-send` (BoardUI, 105 components). Method: one browser watch per batch (on-screen text +
+`comment-boardui-and-i-ll-send` (BoardUI, 105 components), plus the 28 Dec 13 concepts: `microsoft-freehand-is-an-open-source`, `multica-is-a-source-available-self`, `2-period-rsi-pioneer-stops-made`, `100-ai-apps-repo-github-aiagents`, `piyushikaamriti-s-video` (DeepSeek Harness), `a-26-year-futures-trader-on`, `your-ai-team-needs-a-job`, `save-this-workflow-ecc-brings-64`, `4b-hedge-fund-trader-build-your`, `i-m-very-picky-about-every` (uranium choke points), `3-best-al-free-indicators-on`, `this-was-all-made-with-claude`, `the-difference-between-cheap-and-premium`, `the-sign-literally-means-cross-out`, `adam-grimes-tape-deception`, `pynecore-strategies-449-strategies-471-indicators`, `pulcini-iceberg-hidden-orders`, `your-icons-are-the-reason-your`, `4b-hedge-fund-trader-only-25`, `he-ran-a-4-billion-hedge`, `google-just-blocked-ai-agents-from`, `bla-anti-reverse-engineering-trap`, `anthropic-s-ceo-how-to-build`, `your-vibe-coded-app-might-be`, `would-you-design-components-instead-of`, `market-wizard-more-indicators-make-you`, `market-wizard-never-add-to-a`, `new-series-step-6-paw-pads`. Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 131 concepts are still caption-level until
+the watch. The remaining 131 concepts (185 total − 54 video-level) are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
@@ -65,25 +65,25 @@ Search covers bullets + AI-brief task/steps/entities, not just titles
 and summaries. Full pipeline spec:
 `~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
 
-## Counts (refresh Dec 6, 2026 — v1.2.5)
+## Counts (refresh Dec 13, 2026 — v1.2.7)
 
-- **175 distinct Reels** saved Sep 28 – Dec 6, 2026
-- **157 consolidated concepts** after merging repeats — 154 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
-- **18 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh)
-- **6 new concepts in the main tabs** (saved Dec 5 – Dec 6, 2026)
+- **203 distinct Reels** saved Sep 28 – Dec 13, 2026
+- **185 consolidated concepts** after merging repeats — 182 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
+- **18 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh; Dec 13 added 28 reels as 28 new concepts, 0 consolidations — the mapper's 3 keyword consolidations were false positives, split back out: Grimes tape deception and Pulcini icebergs are not GEX, and the BLA trap reel is the opposite of REA)
+- **28 new concepts in the main tabs** (saved Dec 6 – Dec 13, 2026), all video-level
 
 Categories (re-derived from the caption/transcript text, not the rough
 keyword labels in the export):
 
 | Category | Reels | Concepts |
 |---|---|---:|
-| AI | 79 | 71 |
-| Finance | 53 | 44 |
-| Pets & Simba | 10 | 10 |
-| Education & Math | 7 | 7 |
+| AI | 90 | 82 |
+| Finance | 65 | 56 |
+| Pets & Simba | 11 | 11 |
+| Education & Math | 8 | 8 |
 | Wellness | 2 | 2 |
 | Lifestyle | 2 | 2 |
-| Design & Web | 11 | 11 |
+| Design & Web | 14 | 14 |
 | Other | 11 | 10 |
 
 ## The concept_key rule (dedupe / consolidation)
@@ -99,7 +99,7 @@ keyword labels in the export):
 - Distinct Reels stay distinct. In the main list, same-concept duplicates
   never appear as separate rows.
 - The dedupe registry is `data/seen.json`: permalink →
-  `{first_seen_date, concept_key}`. Every one of the 175 permalinks is
+  `{first_seen_date, concept_key}`. Every one of the 203 permalinks is
   listed there and inside its concept's `reels` array in `data/reels.json`.
 
 Merges in this refresh (14 saves folded into 8 concepts):
@@ -127,8 +127,8 @@ is not a Reel and is not counted in the 99.
 
 ## What's New
 
-Definition (v1.2.5): items saved since the previous refresh date
-(Dec 5, 2026), i.e. `saved_date >= 2026-12-05`. They are marked NEW in the
+Definition (v1.2.7): items saved since the previous refresh date
+(Dec 6, 2026), i.e. `saved_date >= 2026-12-06`. They are marked NEW in the
 app, with first-seen date, category, and a 1–2 line summary each. The
 definition and the refresh date are stated in the What's New tab itself.
 (Definition v1.0.0/v1.1.0 was the 7 days before the refresh date.)
