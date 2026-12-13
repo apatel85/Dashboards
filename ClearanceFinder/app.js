@@ -1,6 +1,8 @@
 (function(){
 "use strict";
 var DEALS=window.DEALS||[];
+var META=window.META||{label:"Dec 11, 2026"};
+document.getElementById("refreshed").textContent="Last refreshed: "+META.label+(META.version?" · v"+META.version:"");
 var $=function(id){return document.getElementById(id)};
 var money=function(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
@@ -80,7 +82,7 @@ function detail(d){
  '<p class="meta2">Model '+esc(d.model)+' · Internet #'+esc(d.internet)+(d.sku?" · Store SKU "+esc(d.sku):"")+(d.rating?" · Rating ★ "+esc(d.rating):"")+(d.note?"<br>"+esc(d.note):"")+'</p>'+
  '<h3>Where it is on clearance</h3><table><thead><tr><th>Store</th><th>Price</th><th>Off</th><th>Stock</th><th>Location</th></tr></thead><tbody>'+rows+'</tbody></table>'+
  '<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">View at Home Depot</a>'+
- '<p class="meta2">Checked Dec 11, 2026. In-store clearance only — call the store with the Internet # to confirm stock before driving.</p>';
+ '<p class="meta2">Checked '+esc(META.label)+'. In-store clearance only — call the store with the Internet # to confirm stock before driving.</p>';
  $("modal").hidden=false;
 }
 $("grid").addEventListener("click",function(e){

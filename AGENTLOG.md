@@ -1,5 +1,10 @@
 # AGENTLOG — Dashboards (repo root)
 
+## 2026-12-13 — v1.0.1 — ClearanceFinder: last-refreshed timestamp + weekly refresh schedule
+- **Request:** Ankit asked for a weekly refresh (same usage-limit rule as Saved Reels: defer to Tuesday if close to the weekly limit) and a last-refreshed timestamp at the top of the app.
+- **Change:** Header now shows "Last refreshed: <date> · v<version>" from window.META in data.js (currently Dec 11, 2026 data). Weekly refresh scheduled Friday ~8am ET (clearance cuts land mostly Tue–Fri, Thursday largest), deferring to Tuesday ~6am ET at ≥80% Muse weekly usage. Cache-busters bumped to ?v=2.
+- **Verification:** Headless Chromium render at 390px — timestamp shows, 80 cards, no overflow.
+
 ## 2026-12-13 — v1.0.0 — ClearanceFinder added (Home Depot clearance dashboard)
 - **Request:** Ankit asked for an interactive dashboard of the Dec 11 Home Depot clearance sweep (East Windsor 08520 + stores within 20 miles), hosted on GitHub.
 - **Change:** Added `ClearanceFinder/` (index.html, style.css, app.js, data.js) — 80 verified clearance rows (43 East Windsor + 37 steep at 8 surrounding stores), 61 unique products, card grid with image/price/discount/store/stock/aisle/link, search + store/category/discount/distance filters, sort, best-per-product toggle, detail view with per-store comparison, localStorage shortlist. Shared PIN gate tag included. Prices/stock are Dec 11, 2026 readings.
