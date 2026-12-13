@@ -6,10 +6,11 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Fifty-four concepts so far are analyzed from the actual video, not just its
+Fifty-nine concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
 v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
-v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level):
+v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level +
+v1.2.8 backfill batch 5, Dec 13, 2026):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -37,13 +38,18 @@ five decisions),
 SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
 `tdd-footprint-chart-elite-a-propietary` (delta flip + sell imbalance),
 `claude-code-builds-for-desktop-this` (UX Engine 2.3 mobile rules),
-`comment-boardui-and-i-ll-send` (BoardUI, 105 components), plus the 28 Dec 13 concepts: `microsoft-freehand-is-an-open-source`, `multica-is-a-source-available-self`, `2-period-rsi-pioneer-stops-made`, `100-ai-apps-repo-github-aiagents`, `piyushikaamriti-s-video` (DeepSeek Harness), `a-26-year-futures-trader-on`, `your-ai-team-needs-a-job`, `save-this-workflow-ecc-brings-64`, `4b-hedge-fund-trader-build-your`, `i-m-very-picky-about-every` (uranium choke points), `3-best-al-free-indicators-on`, `this-was-all-made-with-claude`, `the-difference-between-cheap-and-premium`, `the-sign-literally-means-cross-out`, `adam-grimes-tape-deception`, `pynecore-strategies-449-strategies-471-indicators`, `pulcini-iceberg-hidden-orders`, `your-icons-are-the-reason-your`, `4b-hedge-fund-trader-only-25`, `he-ran-a-4-billion-hedge`, `google-just-blocked-ai-agents-from`, `bla-anti-reverse-engineering-trap`, `anthropic-s-ceo-how-to-build`, `your-vibe-coded-app-might-be`, `would-you-design-components-instead-of`, `market-wizard-more-indicators-make-you`, `market-wizard-never-add-to-a`, `new-series-step-6-paw-pads`. Method: one browser watch per batch (on-screen text +
+`comment-boardui-and-i-ll-send` (BoardUI, 105 components), plus the 28 Dec 13 concepts: `microsoft-freehand-is-an-open-source`, `multica-is-a-source-available-self`, `2-period-rsi-pioneer-stops-made`, `100-ai-apps-repo-github-aiagents`, `piyushikaamriti-s-video` (DeepSeek Harness), `a-26-year-futures-trader-on`, `your-ai-team-needs-a-job`, `save-this-workflow-ecc-brings-64`, `4b-hedge-fund-trader-build-your`, `i-m-very-picky-about-every` (uranium choke points), `3-best-al-free-indicators-on`, `this-was-all-made-with-claude`, `the-difference-between-cheap-and-premium`, `the-sign-literally-means-cross-out`, `adam-grimes-tape-deception`, `pynecore-strategies-449-strategies-471-indicators`, `pulcini-iceberg-hidden-orders`, `your-icons-are-the-reason-your`, `4b-hedge-fund-trader-only-25`, `he-ran-a-4-billion-hedge`, `google-just-blocked-ai-agents-from`, `bla-anti-reverse-engineering-trap`, `anthropic-s-ceo-how-to-build`, `your-vibe-coded-app-might-be`, `would-you-design-components-instead-of`, `market-wizard-more-indicators-make-you`, `market-wizard-never-add-to-a`, `new-series-step-6-paw-pads`, plus batch 5:
+`subscribe-for-free` (SMB Deal Hunter, buy a boring business),
+`comment-markdown-for-the-link` (Microsoft MarkItDown),
+`comment-clone-and-i-ll-send` (VEED Clone avatar, sponsored),
+`i-did-not-see-this-coming` (Nod by n8n, sponsored),
+`api-anything-enables-turning-any-website` (goodnight000/api-anything). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 131 concepts (185 total − 54 video-level) are still caption-level until
+the watch. The remaining 126 concepts (185 total − 59 video-level) are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
