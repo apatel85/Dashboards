@@ -82,20 +82,29 @@ function filtered(){
   if(s==="price")return a.clearance-b.clearance;
   if(s==="dist")return a.dist-b.dist||b.pct-a.pct;
   if(s==="stock")return (b.stock||0)-(a.stock||0)||b.pct-a.pct;
+  if(s==="new")return (b.first_seen||"").localeCompare(a.first_seen||"")||b.pct-a.pct;
+  if(s==="old")return (a.first_seen||"").localeCompare(b.first_seen||"")||b.pct-a.pct;
   return b.pct-a.pct||b.save-a.save;
  });
  return rows;
 }
+function isNew(d){
+ if(!d.first_seen||!META.refreshed)return false;
+ var days=(new Date(META.refreshed)-new Date(d.first_seen))/86400000;
+ return days>=0&&days<=7;
+}
+function fmtDate(s){if(!s)return"";var p=s.split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])}
 function card(d){
  var gold=d.pct>=60,steep=d.pct>=50,fav=!!favs[key(d)];
  return '<article class="card'+(gold?" gold":steep?" steep":"")+'" data-k="'+esc(key(d))+'" tabindex="0">'+
  '<div class="thumb"><img loading="lazy" src="'+esc(d.img)+'" alt="'+esc(d.name)+'" onerror="this.style.opacity=0.15">'+
  '<span class="badge'+(gold?" gold":"")+'">'+(gold?"★ ":"")+d.pct.toFixed(1)+'% off</span>'+
+ (isNew(d)?'<span class="newbadge">NEW</span>':"")+
  '<button class="star'+(fav?" on":"")+'" data-star="'+esc(key(d))+'" aria-label="Shortlist">'+(fav?"★":"☆")+'</button></div>'+
  '<div class="body"><div class="cat">'+esc(d.cat)+'</div><div class="name">'+esc(d.name)+'</div>'+
  '<div class="price"><b>'+money(d.clearance)+'</b><s>'+money(d.regular)+'</s><span class="save">Save '+money(d.save)+'</span></div>'+
  '<div class="meta2"><strong>'+esc(d.store)+'</strong> · '+(d.dist===0?"home store":d.dist.toFixed(2)+" mi")+'<br>'+
- (d.stock==null?'<span>Qty not shown — check store</span>':'<span class="'+(d.stock<=2?"stock-low":"")+'">Qty '+d.stock+' in stock'+(d.stock<=2?" — call first":"")+'</span>')+' · '+esc(d.loc)+(d.rating?" · ★ "+esc(d.rating):"")+'</div>'+
+ (d.stock==null?'<span>Qty not shown — check store</span>':'<span class="'+(d.stock<=2?"stock-low":"")+'">Qty '+d.stock+' in stock'+(d.stock<=2?" — call first":"")+'</span>')+' · '+esc(d.loc)+(d.rating?" · ★ "+esc(d.rating):"")+(d.first_seen?' · Found '+fmtDate(d.first_seen):"")+'</div>'+
  '<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">View ↗</a></div></article>';
 }
 function activeFilters(){

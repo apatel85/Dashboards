@@ -1,3 +1,8 @@
+## 2026-12-13 — ClearanceFinder v1.3.0: newest/oldest sort, NEW flag, removal rule
+- Request: sort newest-to-oldest deal; refresh flags new items with when found; previous deals no longer valid/present get removed.
+- Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=8). Every row first_seen (backfill HD 2026-12-11, Lowe's/Walmart 2026-12-13); green NEW badge when first_seen within 7 days of refresh; "Found <date>" on cards; Sort Newest/Oldest first. REFRESH.md + Friday cron: carry first_seen forward, new=today, missing deals removed (failed retailer keeps prior rows).
+- Verification: independent verifier PASS 4/4 (129 rows, first_seen 80/30/19, math 0 violations, sort/badge code, ?v=8); render 390/768/1280 dark+light no overflow/errors.
+
 ## 2026-12-13 — ux-design-skill: Mock B is a baseline, not the default
 - Request: Ankit — note in the skill file that Mock B is just a baseline; agent should consider other designs and use judgment for best UX.
 - Changed: ux-design-skill/SKILL.md section 2 (same note added to local working copy). ClearanceFinder Retail theme cited as the example.
