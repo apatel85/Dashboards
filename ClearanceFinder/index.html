@@ -7,59 +7,77 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>ClearanceFinder — store clearance near 08520</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<header class="top">
+<header class="chrome">
   <div class="wrap">
-    <div class="brand"><span class="logo">%</span><div>
-      <h1>ClearanceFinder</h1>
-      <p>Home Depot · Lowe's · Walmart store clearance near East Windsor 08520</p>
-      <p class="refreshed" id="refreshed"></p>
-    </div></div>
-    <div class="stats" id="stats"></div>
-    <p class="notice">Clearance is in-store only, while supplies last. Call the store to confirm before driving for stock 1–2. Surrounding stores show the steep subset only (≥50% off, or ≥40% saving ≥$50, or ≥30% saving ≥$100). Refreshes weekly (Friday morning).</p>
+    <div class="brandrow">
+      <span class="logo" aria-hidden="true">%</span>
+      <div class="brandtext">
+        <h1>ClearanceFinder</h1>
+        <p class="refreshed" id="refreshed"></p>
+      </div>
+      <button id="aboutBtn" class="iconbtn" aria-expanded="false" aria-controls="about" aria-label="About these deals">i</button>
+    </div>
+    <div class="storerow">
+      <div class="storedd">
+        <button id="storeBtn" class="storebtn" aria-expanded="false" aria-haspopup="true">All stores ▾</button>
+        <div id="storePanel" class="storepanel" hidden role="group" aria-label="Choose stores"></div>
+      </div>
+      <button id="best40" class="best40 on" aria-pressed="true">★ Best ≥40%</button>
+    </div>
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search product, brand, model…" aria-label="Search deals">
+      <button id="filterBtn" class="filterbtn" aria-expanded="false" aria-controls="filters">Filters<span id="filterCount" class="fcount" hidden></span></button>
+      <div class="viewtoggle" role="group" aria-label="View">
+        <button data-view="list" aria-label="List view" title="List">☰</button>
+        <button data-view="small" aria-label="Small grid" title="Small grid">▦</button>
+        <button data-view="large" aria-label="Large grid" title="Large grid">▣</button>
+      </div>
+    </div>
+    <section id="filters" class="filters" hidden aria-label="Filters">
+      <div class="frow">
+        <label>Category<select id="cat"><option value="">All categories</option></select></label>
+        <label>Sort<select id="sort">
+          <option value="pct">% off (best first)</option>
+          <option value="save">$ saving</option>
+          <option value="price">Price low → high</option>
+          <option value="dist">Distance</option>
+          <option value="stock">Stock</option>
+        </select></label>
+      </div>
+      <div class="frow chips" id="tier" role="group" aria-label="Discount">
+        <button data-tier="0" class="on">All discounts</button>
+        <button data-tier="60">★ ≥60% off</button>
+        <button data-tier="50">≥50% off</button>
+        <button data-tier="-50">&lt;50% off</button>
+      </div>
+      <div class="frow chips" id="dist" role="group" aria-label="Distance">
+        <button data-dist="99" class="on">≤20 mi</button>
+        <button data-dist="0">Home store</button>
+        <button data-dist="10">≤10 mi</button>
+        <button data-dist="15">≤15 mi</button>
+      </div>
+      <div class="frow toggles">
+        <label><input type="checkbox" id="best"> Best per product</label>
+        <label><input type="checkbox" id="low"> Low stock (≤2)</label>
+        <label><input type="checkbox" id="favonly"> ★ Shortlist</label>
+        <button id="reset" class="ghost">Reset all</button>
+      </div>
+    </section>
+    <section id="about" class="about" hidden>
+      <div class="stats" id="stats"></div>
+      <p class="notice">Home Depot · Lowe's · Walmart store clearance near East Windsor 08520. In-store only, while supplies last — call before driving for stock 1–2. Lowe's/Walmart show the screened ≥40%-off subset; Walmart doesn't publish exact qty. Refreshes weekly, Friday morning.</p>
+    </section>
+    <p class="countrow"><span id="count"></span><span id="shortlist"></span></p>
   </div>
 </header>
 
-<nav class="tabs"><div class="wrap" id="tabs" role="tablist" aria-label="Deal views"></div></nav>
-<div class="toolbar"><div class="wrap">
-  <div class="row">
-    <input id="q" type="search" placeholder="Search product, brand, model, SKU…" aria-label="Search">
-    <select id="store" aria-label="Store"><option value="">All stores</option></select>
-    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-    <select id="sort" aria-label="Sort">
-      <option value="pct">Sort: % off</option>
-      <option value="save">Sort: $ saving</option>
-      <option value="price">Sort: price low→high</option>
-      <option value="dist">Sort: distance</option>
-      <option value="stock">Sort: stock</option>
-    </select>
-  </div>
-  <div class="row chips" id="tier">
-    <button data-tier="0" class="on">All discounts</button>
-    <button data-tier="60">★ ≥60% off</button>
-    <button data-tier="50">≥50% off</button>
-    <button data-tier="-50">&lt;50% off</button>
-  </div>
-  <div class="row chips" id="dist">
-    <button data-dist="99" class="on">≤20 mi</button>
-    <button data-dist="0">Home store</button>
-    <button data-dist="10">≤10 mi</button>
-    <button data-dist="15">≤15 mi</button>
-  </div>
-  <div class="row toggles">
-    <label><input type="checkbox" id="best"> Best per product only</label>
-    <label><input type="checkbox" id="low"> Low stock (≤2) only</label>
-    <label><input type="checkbox" id="favonly"> ★ Shortlist only</label>
-    <button id="reset" class="ghost">Reset</button>
-  </div>
-  <div class="row meta"><span id="count"></span><span id="shortlist"></span></div>
-</div></div>
-
-<main class="wrap"><section class="grid" id="grid"></section>
-<p class="empty" id="empty" hidden>No deals match those filters. <button id="reset2" class="ghost">Reset filters</button></p>
-<footer>Data: homedepot.com in-store clearance (“See low price”) · East Windsor #0982 + Hamilton, West Windsor, South Brunswick, Ewing, Freehold, Marlboro, Milltown, Old Bridge II (steep subset) · Avg/Regular = regular/online “was” price.</footer>
+<main class="wrap">
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="empty" hidden>No deals match those filters.<br><button id="reset2" class="ghost">Reset filters</button></p>
+  <footer>Regular = retailer's was/regular price. Prices and stock change fast — confirm in store.</footer>
 </main>
 
 <div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true">
@@ -67,7 +85,7 @@
   <div id="detail"></div>
 </div></div>
 
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

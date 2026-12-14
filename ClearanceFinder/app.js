@@ -7,7 +7,7 @@ var $=function(id){return document.getElementById(id)};
 var money=function(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var favs={};try{favs=JSON.parse(localStorage.getItem("cf-favs")||"{}")}catch(e){}
-var state={tier:0,dist:99,tab:"best40"};
+var state={tier:0,dist:99,best40:true,stores:{}};
 DEALS.forEach(function(d){if(!d.retailer)d.retailer="Home Depot"});
 function saveFavs(){try{localStorage.setItem("cf-favs",JSON.stringify(favs))}catch(e){}}
 function key(d){return d.store+"|"+d.internet}
@@ -22,34 +22,49 @@ $("stats").innerHTML=
  '<div class="stat"><b>'+DEALS.filter(function(d){return d.pct>=60}).length+' ★</b><span>at ≥60% off</span></div>'+
  '<div class="stat"><b>'+money(maxSave)+'</b><span>biggest $ saving</span></div>';
 /* filter options */
-Object.keys(stores).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;$("store").appendChild(o)});
 var cats={};DEALS.forEach(function(d){cats[d.cat]=1});
 Object.keys(cats).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;$("cat").appendChild(o)});
-/* tabs: Best overall >=40% first, then All, then one per store */
-var tabDefs=[{id:"best40",label:"★ Best overall ≥40%"},{id:"all",label:"All deals"}];
-Object.keys(stores).sort(function(a,b){
+/* store multi-select dropdown: all / single / multiple */
+var storeList=Object.keys(stores).sort(function(a,b){
  var da=Math.min.apply(null,DEALS.filter(function(d){return d.store===a}).map(function(d){return d.dist}));
  var db=Math.min.apply(null,DEALS.filter(function(d){return d.store===b}).map(function(d){return d.dist}));
  return da-db||a.localeCompare(b);
-}).forEach(function(st){
- var n=DEALS.filter(function(d){return d.store===st}).length;
- tabDefs.push({id:"store:"+st,label:st+" ("+n+")"});
 });
-function renderTabs(){
- $("tabs").innerHTML=tabDefs.map(function(t){
-  return '<button role="tab" data-tab="'+esc(t.id)+'" class="'+(state.tab===t.id?"on":"")+'" aria-selected="'+(state.tab===t.id)+'">'+esc(t.label)+'</button>';
- }).join("");
+function selectedStores(){return storeList.filter(function(s){return state.stores[s]})}
+function renderStorePanel(){
+ var sel=selectedStores();
+ $("storePanel").innerHTML=
+  '<label class="storeopt all"><input type="checkbox" id="storeAll"'+(sel.length===0?" checked":"")+'> All stores ('+DEALS.length+')</label>'+
+  storeList.map(function(st){
+   var n=DEALS.filter(function(d){return d.store===st}).length;
+   return '<label class="storeopt"><input type="checkbox" data-store="'+esc(st)+'"'+(state.stores[st]?" checked":"")+'> '+esc(st)+' ('+n+')</label>';
+  }).join("");
+ $("storeBtn").textContent=(sel.length===0?"All stores":sel.length===1?sel[0]:sel.length+" stores")+" ▾";
 }
-$("tabs").addEventListener("click",function(e){
- var b=e.target.closest("[data-tab]");if(!b)return;
- state.tab=b.getAttribute("data-tab");renderTabs();render();
+$("storePanel").addEventListener("change",function(e){
+ if(e.target.id==="storeAll"){state.stores={}}
+ else{var st=e.target.getAttribute("data-store");if(e.target.checked)state.stores[st]=1;else delete state.stores[st]}
+ renderStorePanel();render();
 });
+$("storeBtn").addEventListener("click",function(){
+ var p=$("storePanel"),open=p.hidden;
+ p.hidden=!open;$("storeBtn").setAttribute("aria-expanded",String(open));
+});
+document.addEventListener("click",function(e){
+ if(!e.target.closest(".storedd")){$("storePanel").hidden=true;$("storeBtn").setAttribute("aria-expanded","false")}
+});
+$("best40").addEventListener("click",function(){
+ state.best40=!state.best40;
+ $("best40").classList.toggle("on",state.best40);
+ $("best40").setAttribute("aria-pressed",String(state.best40));
+ render();
+});
+renderStorePanel();
 function filtered(){
- var q=$("q").value.trim().toLowerCase(),st=$("store").value,ct=$("cat").value;
+ var q=$("q").value.trim().toLowerCase(),ct=$("cat").value,sel=selectedStores();
  var rows=DEALS.filter(function(d){
-  if(state.tab==="best40"&&d.pct<40)return false;
-  if(state.tab.indexOf("store:")===0&&d.store!==state.tab.slice(6))return false;
-  if(st&&d.store!==st)return false;
+  if(state.best40&&d.pct<40)return false;
+  if(sel.length&&sel.indexOf(d.store)<0)return false;
   if(ct&&d.cat!==ct)return false;
   if(state.tier===60&&d.pct<60)return false;
   if(state.tier===50&&d.pct<50)return false;
@@ -81,11 +96,20 @@ function card(d){
  '<div class="price"><b>'+money(d.clearance)+'</b><s>'+money(d.regular)+'</s><span class="save">Save '+money(d.save)+'</span></div>'+
  '<div class="meta2"><strong>'+esc(d.store)+'</strong> · '+(d.dist===0?"home store":d.dist.toFixed(2)+" mi")+'<br>'+
  (d.stock==null?'<span>Qty not shown — check store</span>':'<span class="'+(d.stock<=2?"stock-low":"")+'">Qty '+d.stock+' in stock'+(d.stock<=2?" — call first":"")+'</span>')+' · '+esc(d.loc)+(d.rating?" · ★ "+esc(d.rating):"")+'</div>'+
- '<div class="ids">Model '+esc(d.model)+' · Internet #'+esc(d.internet)+(d.sku?" · SKU "+esc(d.sku):"")+'</div>'+
- '<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">View at '+esc(d.retailer)+'</a></div></article>';
+ '<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">View ↗</a></div></article>';
+}
+function activeFilters(){
+ var n=0;
+ if(selectedStores().length)n++; if(!state.best40)n++; if($("cat").value)n++;
+ if($("sort").value!=="pct")n++;
+ if(state.tier!==0)n++; if(state.dist!==99)n++;
+ if($("best").checked)n++; if($("low").checked)n++; if($("favonly").checked)n++;
+ return n;
 }
 function render(){
  var rows=filtered();
+ var fc=activeFilters(),badge=$("filterCount");
+ badge.hidden=fc===0; badge.textContent=fc;
  $("grid").innerHTML=rows.map(card).join("");
  $("empty").hidden=rows.length>0;
  $("count").textContent="Showing "+rows.length+" of "+DEALS.length+" deals · "+Object.keys(stores).length+" stores";
@@ -117,12 +141,37 @@ $("grid").addEventListener("click",function(e){
 $("close").addEventListener("click",function(){$("modal").hidden=true});
 $("modal").addEventListener("click",function(e){if(e.target===$("modal"))$("modal").hidden=true});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")$("modal").hidden=true});
-["q","store","cat","sort","best","low","favonly"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+["q","cat","sort","best","low","favonly"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
 function chips(id,attr,parse){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call($(id).children,function(x){x.classList.remove("on")});b.classList.add("on");state[attr]=parse(b.getAttribute("data-"+attr));render()})}
 chips("tier","tier",Number);chips("dist","dist",Number);
-function reset(){$("q").value="";$("store").value="";$("cat").value="";$("sort").value="pct";$("best").checked=false;$("low").checked=false;$("favonly").checked=false;state={tier:0,dist:99,tab:"best40"};renderTabs();
+function reset(){$("q").value="";$("cat").value="";$("sort").value="pct";$("best").checked=false;$("low").checked=false;$("favonly").checked=false;state={tier:0,dist:99,best40:true,stores:{}};$("best40").classList.add("on");$("best40").setAttribute("aria-pressed","true");renderStorePanel();
  Array.prototype.forEach.call($("tier").children,function(x,i){x.classList.toggle("on",i===0)});
  Array.prototype.forEach.call($("dist").children,function(x,i){x.classList.toggle("on",i===0)});render()}
 $("reset").addEventListener("click",reset);$("reset2").addEventListener("click",reset);
-renderTabs();render();
+function togglePanel(btnId,panelId){
+ var b=$(btnId),p=$(panelId);
+ b.addEventListener("click",function(){
+  var open=p.hidden;
+  p.hidden=!open; b.setAttribute("aria-expanded",String(open));
+ });
+}
+togglePanel("filterBtn","filters");
+togglePanel("aboutBtn","about");
+/* View mode: list / small grid / large grid, remembered */
+var viewMode=localStorage.getItem("cf-view")||"list";
+function applyView(){
+ var g=$("grid"); g.classList.remove("small","large");
+ if(viewMode!=="list")g.classList.add(viewMode);
+ document.querySelectorAll(".viewtoggle button").forEach(function(b){
+  b.classList.toggle("on",b.dataset.view===viewMode);
+  b.setAttribute("aria-pressed",String(b.dataset.view===viewMode));
+ });
+}
+document.querySelectorAll(".viewtoggle button").forEach(function(b){
+ b.addEventListener("click",function(){
+  viewMode=b.dataset.view; localStorage.setItem("cf-view",viewMode); applyView();
+ });
+});
+applyView();
+render();
 })();

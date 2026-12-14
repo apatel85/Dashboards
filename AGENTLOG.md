@@ -1,3 +1,9 @@
+## 2026-12-13 — ClearanceFinder v1.2.0: UX redesign, retail theme, store dropdown
+- Request: UX/UI optimized per GitHub ux-design-skill v1.2.0 (global gate); compact header/tiles; list/small/large grid choice; store dropdown (all/single/multiple) on mobile+desktop; Lowe's pictures missing; design options offered, Ankit picked Retail deal-hunter and said publish.
+- Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=7). Sticky chrome 189px (title+store dropdown+Best>=40% toggle+search/Filters/view toggle); filters+stats collapsed; compact tiles; view mode remembered; retail theme light+dark. Data unchanged 129 rows (HD 80 Dec 11 + Lowe's 30 + Walmart 19), 115 >=40%; Lowe's images backfilled 30/30.
+- Verification: independent verifier PASS 5/5 (129 rows row-for-row, math 0 violations, images 30/30, gate.js first, ?v=7, no dead refs); headless render 390/768/1280 dark+light, 115 cards, no overflow/errors. Phone check = final gate.
+- Note: HD API refresh blocked HTTP 403 Dec 13 evening; next Fri Dec 18 8am weekly refresh.
+
 ## 2026-12-13 — ClearanceFinder v1.1.0: Lowe's + Walmart, Best-overall tab
 - Request: add Lowe's and Walmart store-level markdowns; Best overall >=40% tab first, then a tab per store, best deal on top, qty in stock where obtainable; efficient data method per retailer.
 - Changed: ClearanceFinder/index.html, app.js, style.css, data.js. Tabs (Best >=40% default / All / 13 store tabs), retailer on cards, qty shown or "Qty not shown". Data: HD 80 (Dec 11) + Lowe's 30 (W. Windsor #1185, Hamilton #1046, Back Aisle pickup qty) + Walmart 19 (East Windsor #3266, Hamilton #2518, pickup, no exact qty) = 129 rows, 115 >=40%.
