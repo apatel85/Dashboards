@@ -1,3 +1,9 @@
+## 2026-12-13 — ClearanceFinder v1.1.0: Lowe's + Walmart, Best-overall tab
+- Request: add Lowe's and Walmart store-level markdowns; Best overall >=40% tab first, then a tab per store, best deal on top, qty in stock where obtainable; efficient data method per retailer.
+- Changed: ClearanceFinder/index.html, app.js, style.css, data.js. Tabs (Best >=40% default / All / 13 store tabs), retailer on cards, qty shown or "Qty not shown". Data: HD 80 (Dec 11) + Lowe's 30 (W. Windsor #1185, Hamilton #1046, Back Aisle pickup qty) + Walmart 19 (East Windsor #3266, Hamilton #2518, pickup, no exact qty) = 129 rows, 115 >=40%.
+- Verification: independent verifier PASS 6/6 (counts, math 0 violations, no dup keys, data.js row-for-row, tabs/sort/null-stock, URL domains); headless Chromium 390px render 115 cards, 15 tabs, no crash. Phone check pending.
+- Note: HD API refresh rate-limited (HTTP 206) Dec 13; retry scheduled same evening. Lowe's/Walmart are screened >=40% subsets, not exhaustive.
+
 # AGENTLOG — Dashboards (repo root)
 
 ## 2026-12-13 — v1.0.1 — ClearanceFinder: last-refreshed timestamp + weekly refresh schedule

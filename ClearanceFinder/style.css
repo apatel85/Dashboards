@@ -47,3 +47,8 @@ footer{color:var(--ink2);font-size:12px;line-height:1.5;padding:8px 0 32px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12px;text-transform:uppercase}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr;gap:10px}.name{font-size:13px}.price b{font-size:19px}.body{padding:10px}h1{font-size:22px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg,#fff);border-bottom:1px solid rgba(128,128,128,.25)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#f96302;border-color:#f96302;color:#fff;font-weight:700}
