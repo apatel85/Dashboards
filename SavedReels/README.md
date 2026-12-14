@@ -86,10 +86,10 @@ verdict (`use`, `try-with-care`, `reference-only`, `skip`), which of Ankit's
 projects it applies to, and whether an agent should open the video (with the
 link and what to look for). Spec: `AGENT_BRIEF_SPEC.md`.
 
-- 28 concepts (the Dec 13 refresh) have hand-written briefs (`auto: false`).
-- The other 157 have script-guessed header fields (`auto: true`) until the
-  analyzer or a person writes them; 121 of those are caption-only
-  (`evidence: caption`) and point the agent at the video.
+- All 185 briefs are hand-written (`auto: false`, Dec 14, 2026).
+- `evidence: video` on 105 (64 analysed from the video, plus 41 watched
+  later and marked with `watched_on`); the other 80 are caption-only and
+  point the agent at the video.
 - `data/agent-briefs.jsonl` — one compact line per concept for agents.
 - `scripts/build_briefs.py` fills missing briefs, rewrites the JSONL and syncs
   the embedded page data; `--check` must pass before a push.

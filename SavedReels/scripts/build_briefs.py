@@ -137,10 +137,21 @@ def open_video(r, evidence):
     return ov
 
 
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def evidence_of(r):
+    """video if the record was analysed from the video, or a person watched it later (watched_on)."""
+    if r.get("analysis_level") == "video":
+        return "video"
+    w = (r.get("ai_brief") or {}).get("watched_on")
+    return "video" if isinstance(w, str) and DATE.match(w) else "caption"
+
+
 def fill(r, today):
     b = r.setdefault("ai_brief", {})
     auto = b.get("schema") != SCHEMA or b.get("auto", False)
-    evidence = "video" if r.get("analysis_level") == "video" else "caption"
+    evidence = evidence_of(r)
     guessed = {
         "evidence": evidence,
         "what_it_is": first_sentence(r.get("summary")),
@@ -176,7 +187,7 @@ def fill(r, today):
     # Keep a stable key order: v2 header first, then the step-level fields.
     order = ["schema", "evidence", "what_it_is", "format", "purpose", "sponsored", "gated_link",
              "verdict", "applies_to", "open_video", "confidence", "task", "inputs", "steps",
-             "key_values", "claims", "entities", "caveats", "updated", "auto"]
+             "key_values", "claims", "entities", "caveats", "watched_on", "updated", "auto"]
     r["ai_brief"] = {k: b[k] for k in order if k in b} | {k: v for k, v in b.items() if k not in order}
 
 
@@ -205,7 +216,9 @@ def problems(r):
         out.append(f"{key}: bad open_video")
     if b.get("confidence") not in CONF:
         out.append(f"{key}: bad confidence")
-    ev = "video" if r.get("analysis_level") == "video" else "caption"
+    ev = evidence_of(r)
+    if "watched_on" in b and not (isinstance(b["watched_on"], str) and DATE.match(b["watched_on"])):
+        out.append(f"{key}: watched_on must be YYYY-MM-DD")
     if b.get("evidence") != ev:
         out.append(f"{key}: evidence should be {ev}")
     if ev == "caption" and b.get("confidence") == "high":
@@ -218,7 +231,7 @@ def problems(r):
 def compact(r):
     b = r["ai_brief"]
     keep = ["what_it_is", "evidence", "format", "purpose", "sponsored", "gated_link", "verdict",
-            "applies_to", "confidence", "task", "steps", "claims", "caveats", "open_video"]
+            "applies_to", "confidence", "task", "steps", "claims", "caveats", "open_video", "watched_on"]
     line = {"concept_key": r["concept_key"], "title": r["title"], "category": r["category"]}
     line.update({k: b[k] for k in keep if k in b})
     return line

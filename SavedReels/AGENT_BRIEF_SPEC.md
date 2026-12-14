@@ -13,7 +13,8 @@ claims, entities, caveats) are unchanged; v2 adds the header fields below in fro
 | Field | Values | Meaning |
 |---|---|---|
 | `schema` | `reel-brief/2` | Brief version. |
-| `evidence` | `video` \| `caption` | `video` = someone watched the reel (`analysis_level: video`); `caption` = built from the caption/post only. Set by the script from `analysis_level`. |
+| `evidence` | `video` \| `caption` | `video` = someone watched the reel (`analysis_level: video`, or `watched_on` is set); `caption` = built from the caption/post only. Set by the script. |
+| `watched_on` | `YYYY-MM-DD` (optional) | The day a person watched a reel whose record is still caption-level. Makes `evidence` `video`, so `open_video.need` can be `optional` or `not-needed`. If only part was caught, say so in `verdict.reason` and keep `need` at `recommended`. |
 | `what_it_is` | one sentence | The nature of the video: who or what is on screen, and what it is about. Not a sales line. |
 | `format` | `talking-head`, `interview-clip`, `screen-recording`, `presenter-with-graphics`, `motion-graphic`, `whiteboard`, `demo`, `b-roll-voiceover`, `unknown` | What the video looks like. Tells an agent whether there is anything to see (a talking head has nothing a transcript lacks; a motion demo does). |
 | `purpose` | `tool-showcase`, `how-to`, `strategy-rule`, `opinion-insight`, `news`, `list-roundup`, `promo`, `unknown` | What the creator wants the viewer to take away. |

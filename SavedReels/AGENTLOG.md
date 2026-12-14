@@ -6,7 +6,10 @@
 - **What changed:**
   - New brief schema `reel-brief/2` (spec: `AGENT_BRIEF_SPEC.md`): `what_it_is`, `format`, `purpose`, `sponsored`, `gated_link`, `verdict {rating, reason}`, `applies_to`, `open_video {need, why, look_for, url}`, `confidence`, `evidence`, `updated`, `auto`. Old step-level fields kept.
   - 28 new concepts (Dec 13 refresh): header fields hand-written after re-checking each idea (verdicts: 10 use, 6 try-with-care, 11 reference-only, 1 skip).
-  - 157 other concepts: header fields guessed by `scripts/build_briefs.py` (`auto: true`); 121 caption-only briefs say to open the video.
+  - 157 other concepts: first guessed by `scripts/build_briefs.py`, then (same day, on Ankit's Dec 14 03:34 UTC ask) rewritten by hand from each record, the Dec 5 video-pass notes and fresh source checks; `auto: false` on all 185.
+  - 8 reels whose caption gave no topic were watched signed-out on Dec 14 (JP Middleton funnel, MiroFish, Google Elephant-Goldfish Model, Kushal Lodha momentum, Michael Rollins testing, free-LLM aggregator, kids' ponytail, Varun Mayya three repos); claims checked against the repos, the Nifty200 Momentum 30 methodology and Cloudflare's security-audit-skill README.
+  - New optional field `ai_brief.watched_on` (YYYY-MM-DD): a caption-level record that a person watched later now reports `evidence: video` (41 records: 33 from the Dec 5 video pass, 8 from Dec 14). Spec and `build_briefs.py --check` updated.
+  - Verdicts now: 53 use, 38 try-with-care, 71 reference-only, 20 skip, 3 potential-fake. Open the video: 4 required, 88 recommended, 37 optional, 56 not needed.
   - Corrections from validation: PyneCore repo credit is right after all — `theonetrade/pynecore-strategies` exists (MIT, checked Dec 14); the `pine2pyne` repo named earlier does not. Google Workspace record: the 30-day derived-data cap and no-training rule were not found on Google's pages, so they are no longer stated as checked; added the tools-safety page and the agent-flag OAuth step.
   - Page: the "For an AI agent" block now shows on every card with the new fields and an "Open the reel" link; verdict pill on cards with a written verdict; search covers what-it-is, applies-to and verdict.
   - New files: `AGENT_BRIEF_SPEC.md`, `scripts/build_briefs.py`, `data/agent-briefs.jsonl`.
