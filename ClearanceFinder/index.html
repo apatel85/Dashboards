@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>ClearanceFinder — store clearance near 08520</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="chrome">
@@ -30,6 +30,10 @@
     <div class="searchrow">
       <input id="q" type="search" placeholder="Search product, brand, model…" aria-label="Search deals">
       <button id="filterBtn" class="filterbtn" aria-expanded="false" aria-controls="filters">Filters<span id="filterCount" class="fcount" hidden></span></button>
+      <div class="sortdd">
+        <button id="sortBtn" class="filterbtn" aria-expanded="false" aria-haspopup="true">Sort ▾</button>
+        <div id="sortPanel" class="storepanel sortpanel" hidden role="group" aria-label="Sort deals"></div>
+      </div>
       <div class="viewtoggle" role="group" aria-label="View">
         <button data-view="list" aria-label="List view" title="List">☰</button>
         <button data-view="small" aria-label="Small grid" title="Small grid">▦</button>
@@ -39,15 +43,6 @@
     <section id="filters" class="filters" hidden aria-label="Filters">
       <div class="frow">
         <label>Category<select id="cat"><option value="">All categories</option></select></label>
-        <label>Sort<select id="sort">
-          <option value="pct">% off (best first)</option>
-          <option value="save">$ saving</option>
-          <option value="price">Price low → high</option>
-          <option value="dist">Distance</option>
-          <option value="stock">Stock</option>
-          <option value="new">Newest first</option>
-          <option value="old">Oldest first</option>
-        </select></label>
       </div>
       <div class="frow chips" id="tier" role="group" aria-label="Discount">
         <button data-tier="0" class="on">All discounts</button>
@@ -87,7 +82,7 @@
   <div id="detail"></div>
 </div></div>
 
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

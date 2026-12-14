@@ -1,3 +1,8 @@
+## 2026-12-13 — ClearanceFinder v1.4.0: Sort button next to Filters
+- Request: sort control beside Filters so sorting does not require expanding the filter section.
+- Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=9). Sort dropdown (7 options incl. Newest/Oldest) in sticky search row; sort select removed from Filters panel; non-default sort counts in filter badge.
+- Verification: independent verifier PASS 3/3; render 390/768/1280 dark+light, 115 cards, no overflow/errors.
+
 ## 2026-12-13 — ClearanceFinder v1.3.0: newest/oldest sort, NEW flag, removal rule
 - Request: sort newest-to-oldest deal; refresh flags new items with when found; previous deals no longer valid/present get removed.
 - Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=8). Every row first_seen (backfill HD 2026-12-11, Lowe's/Walmart 2026-12-13); green NEW badge when first_seen within 7 days of refresh; "Found <date>" on cards; Sort Newest/Oldest first. REFRESH.md + Friday cron: carry first_seen forward, new=today, missing deals removed (failed retailer keeps prior rows).
