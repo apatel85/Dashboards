@@ -1,3 +1,8 @@
+## 2026-12-13 — ux-design-skill: Mock B is a baseline, not the default
+- Request: Ankit — note in the skill file that Mock B is just a baseline; agent should consider other designs and use judgment for best UX.
+- Changed: ux-design-skill/SKILL.md section 2 (same note added to local working copy). ClearanceFinder Retail theme cited as the example.
+- Verification: note present in both copies; no other skill content changed.
+
 ## 2026-12-13 — ClearanceFinder v1.2.0: UX redesign, retail theme, store dropdown
 - Request: UX/UI optimized per GitHub ux-design-skill v1.2.0 (global gate); compact header/tiles; list/small/large grid choice; store dropdown (all/single/multiple) on mobile+desktop; Lowe's pictures missing; design options offered, Ankit picked Retail deal-hunter and said publish.
 - Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=7). Sticky chrome 189px (title+store dropdown+Best>=40% toggle+search/Filters/view toggle); filters+stats collapsed; compact tiles; view mode remembered; retail theme light+dark. Data unchanged 129 rows (HD 80 Dec 11 + Lowe's 30 + Walmart 19), 115 >=40%; Lowe's images backfilled 30/30.

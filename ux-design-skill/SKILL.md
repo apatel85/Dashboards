@@ -29,6 +29,7 @@ Precedence: the user's explicit instructions, then the product's existing system
 - Commit to one design system that fits the direction (editorial, Swiss grid, brutalist, soft rounded, dark technical, magazine collage) and execute it well. Do not mix systems.
 - **Suggest styles before committing.** Name two or three popular styles that fit this app type, one line each on why it fits and one trade-off each. Recommend one and let the user pick, or accept "you pick". Starting points: a daily briefing or finance app leans editorial ledger; a pet-care or household app leans soft rounded with large touch targets; a coaching app leans bold, high-contrast, phone-first; a content or marketing site leans magazine collage or Swiss grid. Never present one style as the only option when the brief leaves style open.
 - A choice the brief pins down is never replaced by a generic default.
+- **Mock B is just a baseline, not the default design** (Ankit, 2026-12-13). For every app, actively consider other designs/templates that fit the app type and use judgment for the best user experience; offer 2-3 rendered style options with a recommendation and let Ankit pick. Example: ClearanceFinder (deal-hunting) beat Mock B editorial with a Retail deal-hunter theme (red price hero, orange % badges) — his pick, shipped v1.2.0. Mock B portable structure (three-role type, pills, collapsed-by-default, tokens) may carry over; its look must earn its place per app.
 
 ## 3. Plan before building
 
