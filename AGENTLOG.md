@@ -1,3 +1,8 @@
+## 2026-12-18 — IPTVGuide v0.3.0: US locals + country-aware matching
+- Request: Ankit asked whether local US channels and India/US programming were mapped correctly.
+- Changed: added NBC/ABC/CBS/FOX/PBS/CW/MY local categories + epgshare01 US LOCALS source + callsign matching (769 local stations matched); country-aware source preference so India feeds no longer take US schedules of same-named channels. Guide now 4,035 channels / 1,137 real-schedule / 183,306 programmes incl. placeholders.
+- Verification: independent verifier PASS (counts reconcile, KATU Portland + Zee Cinema spot-checks correct, secrecy scan clean; caveat: 14 cross-country global-channel picks, &FLIX identity unverified).
+
 ## 2026-12-18 — IPTVGuide v0.2.0: daily EPG refresh deployed
 - Request: Ankit approved deploying the daily refresh to the Dashboards repo.
 - Changed: IPTVGuide/{build_epg.py,add_placeholders.py,sources.json,channels.csv} + .github/workflows/epg-daily.yml (cron 10:10 UTC daily + manual; public XMLTV sources only, no provider credentials; honest placeholders for loop channels; collapse guard keeps last good guide; publishes IPTVGuide/guide.xml.gz in place so the TiviMate redirect link never changes).

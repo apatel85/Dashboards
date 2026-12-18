@@ -126,14 +126,25 @@ def main():
         source_report.append({"source": label, "programmes_kept": 0,
                               "channels_matched": 0})
 
-    # One winner per wanted channel: best rank, then earliest source.
+    def wanted_country(r):
+        tid=(r.get("tvg_id") or "").lower(); cat=(r.get("category") or "").upper()
+        if tid.endswith(".in") or "INDIA" in cat or r["name"].startswith("IN|"):
+            return "IN"
+        if tid.endswith(".us") or "USA" in cat or r["name"].startswith("US|"):
+            return "US"
+        return None
+    # One winner per wanted channel: country match first (an India channel
+    # must not take the US schedule of a same-named channel), then rank.
     programmes, matched, chosen = [], set(), {}
     for r in wanted:
         pool = [c for c in candidates.values()
                 if c["row"]["tvg_id"] == r["tvg_id"] and c["programmes"]]
         if not pool:
             continue
-        best = min(pool, key=lambda c: (c["rank"], c["source_idx"], c["order"]))
+        wc = wanted_country(r)
+        best = min(pool, key=lambda c: (
+            0 if wc and sources[c["source_idx"]].get("country") == wc else 1,
+            c["rank"], c["source_idx"], c["order"]))
         programmes.extend(best["programmes"])
         matched.add(r["tvg_id"])
         chosen[r["name"]] = {"source": best["source"],
