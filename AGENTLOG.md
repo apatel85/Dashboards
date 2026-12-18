@@ -1,3 +1,8 @@
+## 2026-12-18 — IPTVGuide v0.2.0: daily EPG refresh deployed
+- Request: Ankit approved deploying the daily refresh to the Dashboards repo.
+- Changed: IPTVGuide/{build_epg.py,add_placeholders.py,sources.json,channels.csv} + .github/workflows/epg-daily.yml (cron 10:10 UTC daily + manual; public XMLTV sources only, no provider credentials; honest placeholders for loop channels; collapse guard keeps last good guide; publishes IPTVGuide/guide.xml.gz in place so the TiviMate redirect link never changes).
+- Verification: independent verifier PASS (YAML/paths/CLI, channels.csv secrecy scan 0 credentials/URLs, guard simulation at 364 real ch/45,873 programmes and 3,308 ch/98,865 full, fail-safe publish). TiviMate attach confirmed on Xtream by Ankit Dec 18; Stalker check pending.
+
 ## 2026-12-18 — IPTVGuide v0.1.0: EPG guide published
 - Request: Ankit asked for a public GitHub-hosted EPG link TiviMate can fetch (Muse file link returned 403 to the app).
 - Changed: added IPTVGuide/test-guide.xml.gz (3-channel attach test) and IPTVGuide/guide.xml.gz (3,308 filtered channels, 98,865 programmes: 364 real-schedule channels from public XMLTV + honest placeholders for loop channels). No credentials/stream URLs.

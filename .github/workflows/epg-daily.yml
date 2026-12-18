@@ -1,0 +1,59 @@
+# Dashboards-repo variant: copy to .github/workflows/epg-daily.yml in
+# apatel85/Dashboards. Scripts + channels.csv live in IPTVGuide/ next to the
+# published guide.xml.gz, so the is.gd redirect TiviMate uses never changes.
+# NO provider credentials: public XMLTV sources only.
+# Deploy commit must also carry an AGENTLOG.md entry (repo rule).
+name: Build IPTV EPG guide
+on:
+  schedule:
+    - cron: "10 10 * * *"   # 10:10 UTC = 05:10 EST / 06:10 EDT
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: iptv-epg-daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build guide from public sources
+        run: >-
+          python3 IPTVGuide/build_epg.py
+          --config IPTVGuide/sources.json
+          --channels IPTVGuide/channels.csv
+          --out-dir IPTVGuide/dist --days 7
+      - name: Add honest placeholders for loop channels
+        run: python3 IPTVGuide/add_placeholders.py
+      - name: Refuse to publish a collapsed guide (keep last good)
+        run: |
+          python3 - <<'PY'
+          import gzip, json, sys
+          import xml.etree.ElementTree as ET
+          c = json.load(open("IPTVGuide/dist/coverage.json"))
+          root = ET.fromstring(gzip.open("IPTVGuide/dist/guide-full.xml.gz", "rb").read())
+          chans = len(root.findall("channel")); progs = len(root.findall("programme"))
+          print(f"real: {c['channels_with_programmes']} ch / {c['programmes']} programmes; "
+                f"full: {chans} ch / {progs} programmes")
+          # Dec 18 2026 baseline: 364 real ch / 45,873 real programmes /
+          # 3,308 full ch / 98,865 full programmes. Thresholds catch a dead
+          # major source without blocking normal day-to-day variation.
+          if c["channels_with_programmes"] < 250 or c["programmes"] < 25000:
+              sys.exit("Real-guide coverage collapsed - not publishing")
+          if chans < 3000 or progs < 80000:
+              sys.exit("Full guide collapsed - not publishing")
+          PY
+      - name: Publish guide.xml.gz in place (same URL, redirect unchanged)
+        run: |
+          cp IPTVGuide/dist/guide-full.xml.gz IPTVGuide/guide.xml.gz
+          cp IPTVGuide/dist/coverage.json IPTVGuide/coverage.json
+          git config user.name epg-bot
+          git config user.email epg-bot@users.noreply.github.com
+          git add IPTVGuide/guide.xml.gz IPTVGuide/coverage.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "EPG guide $(date -u +%F)"
+          git push
