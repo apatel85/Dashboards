@@ -1,3 +1,8 @@
+## 2026-12-18 — IPTVGuide v0.1.0: EPG guide published
+- Request: Ankit asked for a public GitHub-hosted EPG link TiviMate can fetch (Muse file link returned 403 to the app).
+- Changed: added IPTVGuide/test-guide.xml.gz (3-channel attach test) and IPTVGuide/guide.xml.gz (3,308 filtered channels, 98,865 programmes: 364 real-schedule channels from public XMLTV + honest placeholders for loop channels). No credentials/stream URLs.
+- Verification: both Pages URLs return 200; test guide gunzips with 108 TEST GUIDE programmes. TiviMate attach result pending Ankit's check. Daily auto-refresh not yet wired.
+
 ## 2026-12-18 — ClearanceFinder v1.5.1: weekly refresh (HD API blocked)
 - Request: Friday weekly refresh, ZIPs 08520 (20 mi) + 22150 (10 mi), all three retailers; usage 13% at gate.
 - Changed: ClearanceFinder/index.html (?v=11 cache-busters), data.js. 248 deals / 18 stores / 232 >=40% (was 205/16/191). Lowe's (63) + Walmart (30) fully re-swept Dec 18 browser Back Aisle/clearance, >=40%, images on all rows; 65 prior Lowe's/Walmart deals not re-found removed. Home Depot GraphQL API returned HTTP 403 for every NJ+VA store (Akamai, retested), so browser fallback screened subset added 45 new + 2 updated HD rows (incl. first Annandale VA #4640 + Falls Church VA #4608 rows); prior HD rows kept and HD removals deferred until a successful API sweep — header label states HD data Dec 11-18 (API blocked). 6 browser rows with placeholder-looking image URLs excluded as unverifiable. 108 new deals (first_seen 2026-12-18).
