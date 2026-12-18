@@ -31,15 +31,23 @@ var storeList=Object.keys(stores).sort(function(a,b){
  return da-db||a.localeCompare(b);
 });
 function selectedStores(){return storeList.filter(function(s){return state.stores[s]})}
+var storeQuery="";
+function storeHay(st){var d=DEALS.filter(function(x){return x.store===st})[0]||{};return (st+" "+(d.retailer||"")+" "+(d.zip||"")+" "+st.replace(/[^0-9]/g,"")).toLowerCase()}
 function renderStorePanel(){
  var sel=selectedStores();
+ var q=storeQuery.trim().toLowerCase();
+ var shown=q?storeList.filter(function(st){return q.split(/\s+/).every(function(t){return storeHay(st).indexOf(t)>=0})}):storeList;
  $("storePanel").innerHTML=
+  '<input id="storeSearch" class="storesearch" type="search" placeholder="Search store name, # or ZIP\u2026" aria-label="Search stores by name, number or ZIP" value="'+esc(storeQuery)+'" autocomplete="off">'+
   '<label class="storeopt all"><input type="checkbox" id="storeAll"'+(sel.length===0?" checked":"")+'> All stores ('+DEALS.length+')</label>'+
-  storeList.map(function(st){
+  (shown.length?shown.map(function(st){
    var n=DEALS.filter(function(d){return d.store===st}).length;
    return '<label class="storeopt"><input type="checkbox" data-store="'+esc(st)+'"'+(state.stores[st]?" checked":"")+'> '+esc(st)+' ('+n+')</label>';
-  }).join("");
- $("storeBtn").textContent=(sel.length===0?"All stores":sel.length===1?sel[0]:sel.length+" stores")+" ▾";
+  }).join(""):'<div class="storeopt">No store matches \u201c'+esc(storeQuery)+'\u201d</div>');
+ var si=$("storeSearch");
+ si.addEventListener("input",function(){storeQuery=si.value;var pos=si.selectionStart;renderStorePanel();var n=$("storeSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+ si.addEventListener("click",function(e){e.stopPropagation()});
+ $("storeBtn").textContent=(sel.length===0?"All stores":sel.length===1?sel[0]:sel.length+" stores")+" \u25be";
 }
 $("storePanel").addEventListener("change",function(e){
  if(e.target.id==="storeAll"){state.stores={}}
@@ -48,7 +56,7 @@ $("storePanel").addEventListener("change",function(e){
 });
 $("storeBtn").addEventListener("click",function(){
  var p=$("storePanel"),open=p.hidden;
- p.hidden=!open;$("storeBtn").setAttribute("aria-expanded",String(open));
+ p.hidden=!open;$("storeBtn").setAttribute("aria-expanded",String(open));if(open){var si=$("storeSearch");if(si)si.focus()}
 });
 document.addEventListener("click",function(e){
  if(!e.target.closest(".storedd")){$("storePanel").hidden=true;$("storeBtn").setAttribute("aria-expanded","false")}

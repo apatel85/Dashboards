@@ -1,3 +1,9 @@
+## 2026-12-17 — ClearanceFinder v1.5.0: ZIP 22150 stores + store search
+- Request: add stores within 10 mi of ZIP 22150; API route where possible; search box in All Stores dropdown (name/number/ZIP); ZIP-radius model going forward.
+- Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=10). 205 deals / 16 stores / 191 >=40%. Added Springfield VA HD #4617 top 30 steepest via federation-gateway API (83 steep of 309 listed), Lowe's Alexandria VA #0715 (25) + Fairfax VA #3274 (21) browser sweep, all images. Store dropdown search filters by name, store number, retailer, ZIP.
+- Verification: independent verifier PASS all checks (counts, math 0 violations, no dups, 205/205 images, data.js row-for-row, gate.js first, cache-busters); render 390/768/1280 no overflow, chrome 189px.
+- Known gaps: other 6 HD stores within 10 mi of 22150 rate-limited (HTTP 206) after Springfield, retry on weekly refresh; no VA Walmart store rows (connector returns shipping only).
+
 ## 2026-12-13 — ClearanceFinder v1.4.0: Sort button next to Filters
 - Request: sort control beside Filters so sorting does not require expanding the filter section.
 - Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=9). Sort dropdown (7 options incl. Newest/Oldest) in sticky search row; sort select removed from Filters panel; non-default sort counts in filter badge.
