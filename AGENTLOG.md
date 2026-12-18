@@ -1,3 +1,9 @@
+## 2026-12-18 — ClearanceFinder v1.5.1: weekly refresh (HD API blocked)
+- Request: Friday weekly refresh, ZIPs 08520 (20 mi) + 22150 (10 mi), all three retailers; usage 13% at gate.
+- Changed: ClearanceFinder/index.html (?v=11 cache-busters), data.js. 248 deals / 18 stores / 232 >=40% (was 205/16/191). Lowe's (63) + Walmart (30) fully re-swept Dec 18 browser Back Aisle/clearance, >=40%, images on all rows; 65 prior Lowe's/Walmart deals not re-found removed. Home Depot GraphQL API returned HTTP 403 for every NJ+VA store (Akamai, retested), so browser fallback screened subset added 45 new + 2 updated HD rows (incl. first Annandale VA #4640 + Falls Church VA #4608 rows); prior HD rows kept and HD removals deferred until a successful API sweep — header label states HD data Dec 11-18 (API blocked). 6 browser rows with placeholder-looking image URLs excluded as unverifiable. 108 new deals (first_seen 2026-12-18).
+- Verification: independent verifier PASS (counts/math/sort/dups/first_seen/removals re-derived, data.js == all-retailers.json); headless render 390/768/1280, 232 cards under Best >=40%, no overflow/errors. Design unchanged (v1.5.0 retail theme).
+- Known limits: HD rows Dec 11-17 may include sold-out items until API access returns; Alexandria/Hybla Valley/Merrifield/Fairfax Circle HD VA still no rows; no VA Walmart store rows.
+
 ## 2026-12-17 — ClearanceFinder v1.5.0: ZIP 22150 stores + store search
 - Request: add stores within 10 mi of ZIP 22150; API route where possible; search box in All Stores dropdown (name/number/ZIP); ZIP-radius model going forward.
 - Changed: ClearanceFinder/index.html, app.js, style.css, data.js (?v=10). 205 deals / 16 stores / 191 >=40%. Added Springfield VA HD #4617 top 30 steepest via federation-gateway API (83 steep of 309 listed), Lowe's Alexandria VA #0715 (25) + Fairfax VA #3274 (21) browser sweep, all images. Store dropdown search filters by name, store number, retailer, ZIP.
