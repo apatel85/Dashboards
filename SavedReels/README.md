@@ -6,12 +6,12 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-Sixty-four concepts so far are analyzed from the actual video, not just its
+117 concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
 v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
 v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level +
 v1.2.8 backfill batch 5, Dec 13, 2026 +
-v1.2.9 backfill batch 6, Dec 13, 2026):
+v1.2.9 backfill batch 6, Dec 13, 2026 + v1.2.10 refresh, Dec 18, 2026 — all 56 new reels video-level, 53 concepts newly analyzed incl. `supernova-indicator` upgraded; 3 more reels merged into already-video-level FreeHand/Obscura/ECC concepts):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -49,13 +49,13 @@ SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
 `you-need-to-use-these` (Dan Martell 30 AI prompt shortcuts),
 `save-this-grooming-tip-4-dog` (4 grooming tips, FuzzyFix promo),
 `8-figure-options-trader-why-i` (Brando, size for zero),
-`a-quant-who-trades-over-a` (Narang 60/260 trend rule). Method: one browser watch per batch (on-screen text +
+`a-quant-who-trades-over-a` (Narang 60/260 trend rule), plus the 53 Dec 18 concepts: `kishan-chawla-theta-vocabulary-test`, `ema-crossover-volume-powerful-trading-strategy`, `oi-cpr-ema-20-strategy-powerful`, `vaibhav-sisinty-scale-ai-framework`, `catching-footprints-of-market-makers-banks`, `aitmpl-has-1-000-ready-to`, `6-free-claude-skills-that-feel`, `stop-watching-charts-all-day-start`, `strata-local-model-claude-code`, `polished-pooch-chlorhexidine-diatomaceous-earth-skin-protocol`, `volume-profile-fair-value-gap-fvg`, `dropshipping-com-ia`, `your-order-book-is-being-manipulated`, `ai-is-secretly-wasting-your-limit`, `fable-5-2-built-this-store`, `stay-for-one-important-discovery-at`, `comment-moneymap-and-i-ll-send`, `send-this-to-a-friend-who`, `abeteddymaruta-top-8-trading-toolkit`, `send-this-to-your-unemployed-friend`, `comment-beginner-and-i-ll-send`, `comment-alternative-and-i-ll-send`, `the-fastest-way-to-burn-through`, `rebuild-your-homepage-from-a-link`, `3-free-ai-schools-to-learn`, `five-tokens-that-turn-a-gray`, `spinners-make-users-wait-skeletons-make`, `your-app-fits-the-laptop-on`, `awesome-claude-trading-by-ritonchain-is`, `this-is-how-small-brands-take`, `whatsapp-restaurant-ai-automation-order-now`, `5-al-indicators-on-tradingview-tested`, `comment-guide-and-i-ll-send`, `a-clearer-plan-for-trade-exits`, `400m-asset-manager-check-these-3`, `stop-paying-thousands-for-salesforce-or`, `gpt-6-3-astra-is-insaneeeee`, `over-504k-stars-on-github-and`, `supernova-indicator`, `anand-volume-profile-dom-intraday`, `priyanshu-uttam-anchored-vwap-fibonacci-618`, `anand-vwap-bands-delta-absorption`, `anand-volume-profile-delta-divergence`, `volume-profile-cumulative-volume-delta-cvd`, `fastsh-windows-claude-code-token-saver`, `anand-cpr-vwap-supertrend`, `anand-vwap-ema50-pullback`, `anand-market-profile-engulfing-vwap`, `anand-multi-timeframe-vwap`, `anand-vwap-rvol-intraday`, `drysdale-vwap-wave-volume-delta-time`, `anand-volume-profile-vwap-hvn`, `anand-pcr-supertrend-vwap`. Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 121 concepts (185 total − 64 video-level) are still caption-level until
+the watch. The remaining 120 concepts (237 total − 117 video-level) are still caption-level until
 backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
@@ -77,25 +77,25 @@ Search covers bullets + AI-brief task/steps/entities, not just titles
 and summaries. Full pipeline spec:
 `~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
 
-## Counts (refresh Dec 13, 2026 — v1.2.7)
+## Counts (refresh Dec 18, 2026 — v1.2.10)
 
-- **203 distinct Reels** saved Sep 28 – Dec 13, 2026
-- **185 consolidated concepts** after merging repeats — 182 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
-- **18 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh; Dec 13 added 28 reels as 28 new concepts, 0 consolidations — the mapper's 3 keyword consolidations were false positives, split back out: Grimes tape deception and Pulcini icebergs are not GEX, and the BLA trap reel is the opposite of REA)
-- **28 new concepts in the main tabs** (saved Dec 6 – Dec 13, 2026), all video-level
+- **259 distinct Reels** saved Sep 28 – Dec 17, 2026
+- **237 consolidated concepts** after merging repeats — 234 in the main tabs (3 concepts flagged potential-fake hold the 5 repos in the Potential fake tab)
+- **22 repeat saves merged** into shared concepts (14 in the Nov 24 refresh + Micron 4→1 and sellBird→harvey in the Dec 5 refresh; Dec 13 added 28 reels as 28 new concepts, 0 consolidations — the mapper's 3 keyword consolidations were false positives, split back out. Dec 18: the mapper's 14 consolidations into `vwap`/`gex-orderflow`/`omniroute` were likewise all false positives — distinct named combo strategies, split back out, those concepts reverting to 1/2/3 saves — while 4 true merges the mapper missed were folded in: FreeHand, Obscura and ECC second saves, and the Sykes Supernova reel into `supernova-indicator`)
+- **52 new concepts in the main tabs** (saved Dec 13 – Dec 17, 2026), all video-level; What's New shows 59 (the 52 new + 4 merge targets + 3 concepts saved Dec 13 already shown in the previous refresh, cutoff overlap)
 
 Categories (re-derived from the caption/transcript text, not the rough
 keyword labels in the export):
 
 | Category | Reels | Concepts |
 |---|---|---:|
-| AI | 91 | 83 |
-| Finance | 65 | 56 |
-| Pets & Simba | 11 | 11 |
+| AI | 116 | 105 |
+| Finance | 91 | 81 |
+| Pets & Simba | 12 | 12 |
 | Education & Math | 8 | 8 |
 | Wellness | 2 | 2 |
 | Lifestyle | 2 | 2 |
-| Design & Web | 14 | 14 |
+| Design & Web | 18 | 18 |
 | Other | 10 | 9 |
 
 ## The concept_key rule (dedupe / consolidation)
@@ -111,7 +111,7 @@ keyword labels in the export):
 - Distinct Reels stay distinct. In the main list, same-concept duplicates
   never appear as separate rows.
 - The dedupe registry is `data/seen.json`: permalink →
-  `{first_seen_date, concept_key}`. Every one of the 203 permalinks is
+  `{first_seen_date, concept_key}`. Every one of the 259 permalinks is
   listed there and inside its concept's `reels` array in `data/reels.json`.
 
 Merges in this refresh (14 saves folded into 8 concepts):
@@ -139,8 +139,8 @@ is not a Reel and is not counted in the 99.
 
 ## What's New
 
-Definition (v1.2.7): items saved since the previous refresh date
-(Dec 6, 2026), i.e. `saved_date >= 2026-12-06`. They are marked NEW in the
+Definition (v1.2.10): items saved since the previous refresh date
+(Dec 13, 2026), i.e. `saved_date >= 2026-12-13`. They are marked NEW in the
 app, with first-seen date, category, and a 1–2 line summary each. The
 definition and the refresh date are stated in the What's New tab itself.
 (Definition v1.0.0/v1.1.0 was the 7 days before the refresh date.)
