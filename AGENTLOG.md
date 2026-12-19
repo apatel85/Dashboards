@@ -1,3 +1,8 @@
+## 2026-12-18 — ClearanceFinder v1.5.2: old-deal revalidation rule + Ryobi brush removed
+- Request: refresh must revalidate old deals; if available at another selected location show that, if nowhere selected remove it (RYOBI brush example).
+- Changed: ClearanceFinder data.js/index.html (?v=12), 247 deals. RYOBI EZClean brush RY3112SB removed — verified Dec 18 evening not in stock / not on clearance at East Windsor or any of 8 surrounding NJ stores (ship-to-store $49.97 only). REFRESH.md + Friday/Tuesday cron bodies updated: prior deals must be re-confirmed in stock to stay; API-blocked fallback must browser-recheck prior rows, unrecheckable removed/labeled unverified.
+- Verification: counts/math re-derived locally (247, 231 >=40%, 0 math violations, Ryobi absent).
+
 ## 2026-12-18 — IPTVGuide v0.3.1: daily guard thresholds raised
 - Request: Ankit approved pushing the guard fix before the first unattended run.
 - Changed: epg-daily.yml collapse guard raised to v0.3.0 scale (real >=900 ch / >=90,000 programmes, full >=3,800 / >=150,000) plus per-source floors EPGTalk US >=100 and epgshare01 US LOCALS >=600; India sources deliberately floorless.
