@@ -1,0 +1,44 @@
+name: ClearanceFinder HD pull
+
+# Same pattern as dealfinder-refresh.yml / epg-daily.yml: scheduled +
+# manual workflow_dispatch, script in repo, results committed back.
+# Manual-only until the Dec 18 2026 test proves HD's API answers from
+# GitHub runner IPs (local VM egress was 206/403 rate-limited).
+# To enable weekly: add schedule cron '30 12 * * 5' (Fri 07:30 EST).
+on:
+  workflow_dispatch:
+    inputs:
+      stores:
+        description: 'Store IDs comma-separated (blank = all 16; test with 982)'
+        required: false
+        default: '982'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clearancefinder-hd
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    name: Pull HD clearance via GraphQL API
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run HD pull (polite sequential, honest UA)
+        run: >-
+          python3 ClearanceFinder/pipeline/hd_pull.py
+          --stores "${{ inputs.stores }}"
+      - name: Commit results back
+        run: |
+          git config user.name clearancefinder-bot
+          git config user.email clearancefinder-bot@users.noreply.github.com
+          git add ClearanceFinder/pipeline/hd-rows.json ClearanceFinder/pipeline/hd-summary.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "ClearanceFinder HD pull $(date -u +%F) stores=${{ inputs.stores }}"
+          git push

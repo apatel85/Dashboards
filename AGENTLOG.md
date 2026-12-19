@@ -1,3 +1,8 @@
+## 2026-12-18 — ClearanceFinder: HD pull GitHub Action (test)
+- Request: workaround for HD API rate-limit (206/403 from local VM) — GitHub workflow/action like DealFinder/EPG/paper-bot setups, manual trigger.
+- Changed: .github/workflows/clearancefinder-hd.yml (workflow_dispatch, stores input, manual-only until test passes), ClearanceFinder/pipeline/hd_pull.py + searchModel.graphql (16 stores both ZIPs, steep tiers, cap 30 non-home, polite 2.5s, honest UA, commits hd-rows.json/hd-summary.json back; exits nonzero if all stores blocked).
+- Verification: py_compile clean; live test dispatch next.
+
 ## 2026-12-18 — ClearanceFinder v1.5.2: old-deal revalidation rule + Ryobi brush removed
 - Request: refresh must revalidate old deals; if available at another selected location show that, if nowhere selected remove it (RYOBI brush example).
 - Changed: ClearanceFinder data.js/index.html (?v=12), 247 deals. RYOBI EZClean brush RY3112SB removed — verified Dec 18 evening not in stock / not on clearance at East Windsor or any of 8 surrounding NJ stores (ship-to-store $49.97 only). REFRESH.md + Friday/Tuesday cron bodies updated: prior deals must be re-confirmed in stock to stay; API-blocked fallback must browser-recheck prior rows, unrecheckable removed/labeled unverified.
