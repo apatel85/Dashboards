@@ -1,5 +1,12 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-19 — v1.3.0 — Brief branch merged onto the Dec 18 refresh
+
+- **User request:** (Dec 18, 2026, 21:01 ET) "Merge and publish" the agent-brief branch and the skills-library lessons.
+- **What changed:** `claude/reel-brief-v2` merged into main on top of v1.2.10. Records merged field by field against the common base: the 185 hand-written v2 briefs carried over; v1.2.10's merges, splits and new reels kept. One record changed on both sides: `supernova-indicator` (now video-level with the Pine parameters on screen) got a new hand-written header, verdict try-with-care (rebuild and backtest the rules; don't pay). The 52 concepts new in v1.2.10 got script-guessed header fields (`auto: true`, unrated) over the analyzer's step fields. Totals: 259 reels / 237 concepts; evidence video 158, caption 79.
+- **Verification status:** builder's checks — `build_briefs.py --check` passed, embedded JSON == reels.json, `node --check` on page JS.
+- **Still open:** hand-write the 52 new header fields; the local analyzer (`refresh.py`, `rebuild.py`, spec) should run `scripts/build_briefs.py` after each refresh so new reels get v2 briefs, and the Sunday Dec 20 refresh must not overwrite the v2 fields.
+
 ## 2026-12-18 — v1.2.10 — Refresh: 56 new reels analyzed video-level; finance strategies extracted
 
 - **User request:** go through the newly added reels and wrap up analyzing them properly; report where things stand with the remaining reels that still need a detailed brief for the AI agent; for the newly added finance reels, send a note to the agent working on stock analysis to analyze the strategies, come up with a method, backtest it, draft a plan, and report what they are going to test. Usage at start: 13% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
@@ -13,6 +20,23 @@
   - Remaining AI-brief backlog: **120 caption-level concepts** of 237 still need video-level briefs (backfill newest first, batches of 5, stop at 80% weekly usage).
 - **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, every video-level record carries bullets + ai_brief (7 keys), seen.json bijection (259 permalinks exactly once each, concept_keys updated for splits/merges/renames), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
 - **Still open:** backfill continues (120 caption-level concepts left) in batches of 5, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh must reconcile with this manual v1.2.10 (cutoff Dec 13) rather than duplicate it.
+
+## 2026-12-14 — v1.3.0 (branch, merged Dec 19) — AI agent brief on every concept
+
+- **User request:** (Dec 13, 2026, 22:07 ET) analyze the newly added reels; every reel should have an AI Agent Structure brief that helps an agent understand the nature of the video, and the agent can open the video for more; then update skills, instructions, design files and global agent instructions after validating.
+- **What changed:**
+  - New brief schema `reel-brief/2` (spec: `AGENT_BRIEF_SPEC.md`): `what_it_is`, `format`, `purpose`, `sponsored`, `gated_link`, `verdict {rating, reason}`, `applies_to`, `open_video {need, why, look_for, url}`, `confidence`, `evidence`, `updated`, `auto`. Old step-level fields kept.
+  - 28 new concepts (Dec 13 refresh): header fields hand-written after re-checking each idea (verdicts: 10 use, 6 try-with-care, 11 reference-only, 1 skip).
+  - 157 other concepts: first guessed by `scripts/build_briefs.py`, then (same day, on Ankit's Dec 14 03:34 UTC ask) rewritten by hand from each record, the Dec 5 video-pass notes and fresh source checks; `auto: false` on all 185.
+  - 8 reels whose caption gave no topic were watched signed-out on Dec 14 (JP Middleton funnel, MiroFish, Google Elephant-Goldfish Model, Kushal Lodha momentum, Michael Rollins testing, free-LLM aggregator, kids' ponytail, Varun Mayya three repos); claims checked against the repos, the Nifty200 Momentum 30 methodology and Cloudflare's security-audit-skill README.
+  - New optional field `ai_brief.watched_on` (YYYY-MM-DD): a caption-level record that a person watched later now reports `evidence: video` (41 records: 33 from the Dec 5 video pass, 8 from Dec 14). Spec and `build_briefs.py --check` updated.
+  - Verdicts now: 53 use, 38 try-with-care, 71 reference-only, 20 skip, 3 potential-fake. Open the video: 4 required, 88 recommended, 37 optional, 56 not needed.
+  - Corrections from validation: PyneCore repo credit is right after all — `theonetrade/pynecore-strategies` exists (MIT, checked Dec 14); the `pine2pyne` repo named earlier does not. Google Workspace record: the 30-day derived-data cap and no-training rule were not found on Google's pages, so they are no longer stated as checked; added the tools-safety page and the agent-flag OAuth step.
+  - Page: the "For an AI agent" block now shows on every card with the new fields and an "Open the reel" link; verdict pill on cards with a written verdict; search covers what-it-is, applies-to and verdict.
+  - New files: `AGENT_BRIEF_SPEC.md`, `scripts/build_briefs.py`, `data/agent-briefs.jsonl`.
+  - Totals unchanged: 203 reels / 185 concepts; 64 video-level, 121 caption-level.
+- **Verification status:** builder's checks — `build_briefs.py --check` passed (every record has all v2 fields with valid values; embedded JSON == reels.json; JSONL in sync), `node --check` on page JS, page script run in Node against the data: 182 cards render, each with a brief and a reel link. Not yet seen in a browser or on a phone. Branch only, not merged to main or published.
+- **Still open:** the analyzer's local spec (`~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`), `refresh.py` and `rebuild.py` live on Ankit's machine and need to write v2 briefs and run `build_briefs.py` after each refresh; if `rebuild.py` rewrites the page script it must keep the new brief block. Backfill should rewrite header fields and set `auto: false`.
 
 ## 2026-12-13 — v1.2.9 — Backfill batch 6: 5 more concepts analyzed from the video
 

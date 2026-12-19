@@ -23,3 +23,4 @@ It is **PUBLIC** — never put secrets, API keys, or personal data in any file h
 | VoiceInsight/ | meeting summarizer |
 | PointsPlanner/ | award-points planner (balances in browser only) |
 | RipCloudScanner/ | live Ripster cloud scanner replica (Schwab via TradeDesk sign-in; rules from private repo apatel85/RipCloudScanner) |
+| SavedReels/ | saved Facebook reels digest; agents read `SavedReels/data/agent-briefs.jsonl` (spec `SavedReels/AGENT_BRIEF_SPEC.md`) |

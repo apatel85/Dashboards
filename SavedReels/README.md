@@ -66,7 +66,8 @@ New fields per concept (only on video-level records):
   ("In the video" on the card)
 - `ai_brief`: `{task, inputs, steps, key_values, claims, entities,
   caveats}` — rendered in a collapsed "For an AI agent" block, so
-  another agent can follow the video without re-watching it
+  another agent can follow the video without re-watching it. From v1.3.0
+  every concept (caption-level too) has one; see the next section
 - `links`: `{label, url, source, status}` — links from the video or
   notes; `status: dm-only` where the creator gates the link behind a
   comment keyword (the card says so instead of guessing a URL)
@@ -76,6 +77,24 @@ New fields per concept (only on video-level records):
 Search covers bullets + AI-brief task/steps/entities, not just titles
 and summaries. Full pipeline spec:
 `~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
+
+## AI agent brief on every concept (from v1.3.0, Dec 14, 2026)
+
+Every concept now carries `ai_brief` with schema `reel-brief/2`: what the
+video is, its format and purpose, whether it is sponsored or link-gated, a
+verdict (`use`, `try-with-care`, `reference-only`, `skip`), which of Ankit's
+projects it applies to, and whether an agent should open the video (with the
+link and what to look for). Spec: `AGENT_BRIEF_SPEC.md`.
+
+- 185 briefs are hand-written (`auto: false`, Dec 14, 2026). The 52 concepts
+  added in the Dec 18 refresh have script-guessed header fields (`auto: true`,
+  verdict `unrated`) on top of the analyzer's video-level step fields.
+- `evidence: video` on 158 (117 analysed from the video, plus 41 watched
+  later and marked with `watched_on`); the other 79 are caption-only and
+  point the agent at the video.
+- `data/agent-briefs.jsonl` — one compact line per concept for agents.
+- `scripts/build_briefs.py` fills missing briefs, rewrites the JSONL and syncs
+  the embedded page data; `--check` must pass before a push.
 
 ## Counts (refresh Dec 18, 2026 — v1.2.10)
 
