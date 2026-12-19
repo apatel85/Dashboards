@@ -1,5 +1,29 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-19 — v1.2.12 — Backfill batch 8: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 8 = the next 14 newest caption-level concepts (saved Nov 27–29, 2026). Usage at batch start: 40% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 19, 2026, 10:28–10:49 ET, audio not heard on any reel, durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked on 12/14 — the 2 without (theo, RAG) record narration from burned-in captions/watch only; web-verified references):
+    - `get-more-usage-for-your-claude` (Practicaly AI, Nov 28, ~40s): delegate token-heavy tasks to local Inkling 2 Mini via Ollama; Opus-4.5-parity claim overstated; wiring path not shown.
+    - `jp-nov-2026-reel-30-mp4` (JP Middleton, Nov 29, ~50s): AI-agency pitch to boring local businesses, DM 'GOLDRUSH' funnel (promotional, no #ad); title/summary replaced, recategorized Other → AI; $25M is lifetime revenue, partly documented (~$14.4M read out), no profit figure.
+    - `what-s-a-theo` (Julia's Algos, Oct 2, ~60s): theo vs market price, Black-Scholes inputs, $2.50 example; desk slang, no transcript.
+    - `how-machine-learning-reads-a-candlestick` (Hunid Capital EP059, Nov 24, ~175s): OHLC features, cross-entropy, chronological held-out test; recognition ≠ prediction ≠ profit, synthetic data.
+    - `if-you-re-preparing-for-an` (Bashiri Smith, Oct 24, ~120s): RAG pipeline walkthrough, retrieval-vs-generation debugging; no transcript; Drive guide unverified.
+    - `comment-distill-and-i-ll-send` (Chase AI, Nov 26, ~45s): skill-distill loop verified (sybil-solutions, MIT, ~1,543 stars Dec 19, 2 commits) — stale 'repo not verified' audit note replaced; masterclass funnel.
+    - `level-radar-key-levels` (Technical Trading, Nov 26, ~75s): Level Radar touch odds; creator 16y NQ calibration (70%→~70%, open 50%→~45%, no repaint) vs independent BTC test modestly optimistic; calibration tool, not a signal.
+    - `design-skills-roundup-5` (100xEngineers, Nov 29, ~50s): Taste Skill / Impeccable / Unslop / Hallmark / Vercel guidelines all verified public repos — stale audit note replaced; links DM-gated.
+    - `we-asked-fable-5-2-to` (LuxAlgo, Nov 26, ~120s): Vela vendor ad (no #ad), Fable 5.2 one-prompt price-action indicator; win streaks cherry-picked, no backtest; pricing recorded.
+    - `comment-phone-and-i-ll-send` (Andi Xiong, Nov 28, ~40s): PhoneBox verified (ersinkoc/phonebox, MIT, ~18,329 stars) — stale audit note replaced; unsigned Windows agents caveat.
+    - `a-1m-business-run-by-53` (Andi Xiong, Nov 26, ~60s): 53-agent org illustrated; $1M/53/zero-employees unverified per caption's own honest note.
+    - `a-one-person-company-with-56` (Andi Xiong, Nov 28, ~55s): 56-agent sales/marketing loop illustrated; count unevidenced, no results shown.
+    - `broadcom-can-bounce-at-any-moment` (Signal Street, Nov 11, ~60s): $290 triple-test thesis; claimed prior rallies misdated vs price history, stock undercut to $278 Nov 25; actual bounce Dec 9 earnings to $391.05 Dec 18.
+    - `the-best-stock-market-year-is` (Signal Street / Malik, Nov 17, ~60s): presidential-cycle year-3 stats verified price-only (mean +17.2%, 17/19, worst −0.7%, 19 obs) — history, not forecast; newsletter funnel.
+  - All 14 creator 'Unknown — see reel' values resolved and real publish dates recorded at concept level (`published_known: true`). One category change (JP Middleton Other → AI): category table AI 117 reels/106 concepts, Other 9/8; AI tab 102→103. What's New unchanged at 59 (cutoff Dec 13, 2026 — backfill does not move it).
+  - Totals unchanged: 259 reels / 237 concepts; video-level 131→145, caption-level remaining 106→92; tabs All 234, AI 103, Finance 81, What's New 59, Consolidated 12, Potential fake 5.
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, 14 records carry bullets + ai_brief (7 keys), seen.json bijection unchanged (259 permalinks exactly once), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
+- **Still open:** backfill continues (92 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh must reconcile with v1.2.12 (cutoff Dec 13) rather than duplicate it.
+
 ## 2026-12-18 — v1.2.11 — Backfill batch 7: 14 more concepts analyzed from the video (batch size widened)
 
 - **User request:** backfill, newest first, stop at 80% of the weekly Muse plan limit (approved Dec 5, 2026, 17:37 ET); on Dec 18, 2026 Ankit widened the batch size from 5 to 14. Batch 7 = the next 14 newest caption-level concepts (saved Nov 29 – Dec 1, 2026; harvey's newest save Dec 1). Usage at batch start: 32% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
