@@ -1,11 +1,28 @@
 # AGENTLOG — SavedReels
 
-## 2026-12-19 — v1.3.0 — Brief branch merged onto the Dec 18 refresh
+## 2026-12-18 — v1.2.11 — Backfill batch 7: 14 more concepts analyzed from the video (batch size widened)
 
-- **User request:** (Dec 18, 2026, 21:01 ET) "Merge and publish" the agent-brief branch and the skills-library lessons.
-- **What changed:** `claude/reel-brief-v2` merged into main on top of v1.2.10. Records merged field by field against the common base: the 185 hand-written v2 briefs carried over; v1.2.10's merges, splits and new reels kept. One record changed on both sides: `supernova-indicator` (now video-level with the Pine parameters on screen) got a new hand-written header, verdict try-with-care (rebuild and backtest the rules; don't pay). The 52 concepts new in v1.2.10 got script-guessed header fields (`auto: true`, unrated) over the analyzer's step fields. Totals: 259 reels / 237 concepts; evidence video 158, caption 79.
-- **Verification status:** builder's checks — `build_briefs.py --check` passed, embedded JSON == reels.json, `node --check` on page JS.
-- **Still open:** hand-write the 52 new header fields; the local analyzer (`refresh.py`, `rebuild.py`, spec) should run `scripts/build_briefs.py` after each refresh so new reels get v2 briefs, and the Sunday Dec 20 refresh must not overwrite the v2 fields.
+- **User request:** backfill, newest first, stop at 80% of the weekly Muse plan limit (approved Dec 5, 2026, 17:37 ET); on Dec 18, 2026 Ankit widened the batch size from 5 to 14. Batch 7 = the next 14 newest caption-level concepts (saved Nov 29 – Dec 1, 2026; harvey's newest save Dec 1). Usage at batch start: 32% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 18, 2026, 21:43–22:00 ET, audio not heard except harvey's newest reel where audio was heard; burned-in captions in all 14; durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked on 11/14 — the 3 without (Martell AI OS, Brando, GrokBot) record narration source honestly; web-verified references):
+    - `my-exact-ai-productivity-setup-for` (Dan Martell, Nov 3, ~45s): ChatGPT computer-use + pinned projects + Bland/GrokBot calling; setup DM-gated ('AI OS'), '10x' unverified.
+    - `8-figure-options-trader-brando-explains` (Titans Of Tomorrow, Nov 2, ~62s): wait-for-setups patience; eight-figure outcome is show/Brando claim, unverified.
+    - `how-to-replace-your-tasks-with` (Dan Martell, Nov 9, ~40s): replacement ladder admin → delivery → marketing; 92% figure rhetorical.
+    - `40-year-nyse-floor-trader-3` (Titans Of Tomorrow / Peter Tuchman, Dec 1, ~28s): three $50 losses, machine off, go home; burned-in title says 41 years vs caption 40 — noted.
+    - `1m-payout-trader-the-80-rule` (Titans Of Tomorrow / Vince Koehn, Nov 30, ~25s): prior-day value-area re-entry, 5-minute acceptance; independent backtest ~50% ES classic / 58% strictest, not 80%; $1M payout unverified.
+    - `building-an-ai-agent-in-60` (Dan Martell, Oct 31, ~50s): GrokBot receptionist 'Jolene' demo; 60s is setup time, production caveats recorded.
+    - `scrape-the-whole-internet-for-free` (Nivedan Rathi, Nov 25, ~82s): Scrapling (~109.8k stars, BSD-3), ScrapeGraphAI (33,173 stars, MIT, BYO-LLM costs), Agent Reach (MIT, logged-in-session access, ban risk) — stale 'repo not verified' audit note replaced.
+    - `5-stupidly-simple-steps-to-not` (DigitalSamaritan, Nov 30, ~100s): VAULT account-hardening steps; sponsored #gammapartner flagged; Kiwix (caption) vs LastBook (slide) discrepancy recorded.
+    - `harvey` (Steve Tan newest save, Dec 1, ~60s, audio heard): sellBird sales agent, AGPL-3.0, approval-by-default with optional autopilot — 'drafts only' nuance corrected; paid plan + ~$7/mo mailbox.
+    - `silicon-valley-shaking-running-claude-locally` (Singh in USA, Nov 29, ~45s): title/summary corrected — Claude Code harness on Thinking Machines Inkling 2 Mini (26.4B/3.4B active, Apache 2.0), not Claude running locally; lab benchmarks flagged.
+    - `what-if-you-left-a-server` (Speedy Devv, Nov 29, ~82s): open-server experiment (74s first attack, 9,000+ attempts claimed), ZMap/CT-log discovery, UFW/SSH-key/.env/Docker advice.
+    - `add-one-of-these-to-the` (Allen Butts, Nov 28, ~40s): three prompt lines (95% clarifying, top 0.1%, reframe); '10x genius mode' unmeasured.
+    - `ever-wonder-how-the-most-successful` (Julia's Algos, Nov 22, ~82s): HMM regime detection; RenTech 60% corrected to Medallion ~66% gross/~39% net with HMM-only attribution unproven; Baum co-founder claim false.
+    - `things-you-didn-t-know-you` (Practicaly AI, Nov 12, ~50s): Google Deep Review, 2 free/week verified; pilot figure corrected to over 15,000 papers (Google), not 16,000+.
+  - All 14 creator 'Unknown — see reel' values resolved and real publish dates recorded at concept level (`published_known: true`). No category changes. What's New unchanged at 59 (cutoff Dec 13, 2026 — backfill does not move it).
+  - Totals unchanged: 259 reels / 237 concepts; video-level 117→131, caption-level remaining 120→106; tabs All 234, AI 102, Finance 81, What's New 59, Consolidated 12, Potential fake 5.
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, 14 records carry bullets + ai_brief (7 keys), seen.json bijection unchanged (259 permalinks exactly once), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
+- **Still open:** backfill continues (106 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh must reconcile with v1.2.10/v1.2.11 (cutoff Dec 13) rather than duplicate it.
 
 ## 2026-12-18 — v1.2.10 — Refresh: 56 new reels analyzed video-level; finance strategies extracted
 
@@ -20,23 +37,6 @@
   - Remaining AI-brief backlog: **120 caption-level concepts** of 237 still need video-level briefs (backfill newest first, batches of 5, stop at 80% weekly usage).
 - **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, every video-level record carries bullets + ai_brief (7 keys), seen.json bijection (259 permalinks exactly once each, concept_keys updated for splits/merges/renames), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
 - **Still open:** backfill continues (120 caption-level concepts left) in batches of 5, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh must reconcile with this manual v1.2.10 (cutoff Dec 13) rather than duplicate it.
-
-## 2026-12-14 — v1.3.0 (branch, merged Dec 19) — AI agent brief on every concept
-
-- **User request:** (Dec 13, 2026, 22:07 ET) analyze the newly added reels; every reel should have an AI Agent Structure brief that helps an agent understand the nature of the video, and the agent can open the video for more; then update skills, instructions, design files and global agent instructions after validating.
-- **What changed:**
-  - New brief schema `reel-brief/2` (spec: `AGENT_BRIEF_SPEC.md`): `what_it_is`, `format`, `purpose`, `sponsored`, `gated_link`, `verdict {rating, reason}`, `applies_to`, `open_video {need, why, look_for, url}`, `confidence`, `evidence`, `updated`, `auto`. Old step-level fields kept.
-  - 28 new concepts (Dec 13 refresh): header fields hand-written after re-checking each idea (verdicts: 10 use, 6 try-with-care, 11 reference-only, 1 skip).
-  - 157 other concepts: first guessed by `scripts/build_briefs.py`, then (same day, on Ankit's Dec 14 03:34 UTC ask) rewritten by hand from each record, the Dec 5 video-pass notes and fresh source checks; `auto: false` on all 185.
-  - 8 reels whose caption gave no topic were watched signed-out on Dec 14 (JP Middleton funnel, MiroFish, Google Elephant-Goldfish Model, Kushal Lodha momentum, Michael Rollins testing, free-LLM aggregator, kids' ponytail, Varun Mayya three repos); claims checked against the repos, the Nifty200 Momentum 30 methodology and Cloudflare's security-audit-skill README.
-  - New optional field `ai_brief.watched_on` (YYYY-MM-DD): a caption-level record that a person watched later now reports `evidence: video` (41 records: 33 from the Dec 5 video pass, 8 from Dec 14). Spec and `build_briefs.py --check` updated.
-  - Verdicts now: 53 use, 38 try-with-care, 71 reference-only, 20 skip, 3 potential-fake. Open the video: 4 required, 88 recommended, 37 optional, 56 not needed.
-  - Corrections from validation: PyneCore repo credit is right after all — `theonetrade/pynecore-strategies` exists (MIT, checked Dec 14); the `pine2pyne` repo named earlier does not. Google Workspace record: the 30-day derived-data cap and no-training rule were not found on Google's pages, so they are no longer stated as checked; added the tools-safety page and the agent-flag OAuth step.
-  - Page: the "For an AI agent" block now shows on every card with the new fields and an "Open the reel" link; verdict pill on cards with a written verdict; search covers what-it-is, applies-to and verdict.
-  - New files: `AGENT_BRIEF_SPEC.md`, `scripts/build_briefs.py`, `data/agent-briefs.jsonl`.
-  - Totals unchanged: 203 reels / 185 concepts; 64 video-level, 121 caption-level.
-- **Verification status:** builder's checks — `build_briefs.py --check` passed (every record has all v2 fields with valid values; embedded JSON == reels.json; JSONL in sync), `node --check` on page JS, page script run in Node against the data: 182 cards render, each with a brief and a reel link. Not yet seen in a browser or on a phone. Branch only, not merged to main or published.
-- **Still open:** the analyzer's local spec (`~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`), `refresh.py` and `rebuild.py` live on Ankit's machine and need to write v2 briefs and run `build_briefs.py` after each refresh; if `rebuild.py` rewrites the page script it must keep the new brief block. Backfill should rewrite header fields and set `auto: false`.
 
 ## 2026-12-13 — v1.2.9 — Backfill batch 6: 5 more concepts analyzed from the video
 

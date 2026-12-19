@@ -6,12 +6,12 @@ https://apatel85.github.io/Dashboards/SavedReels/
 
 ## Video-level analysis (from v1.2.1, Dec 5, 2026)
 
-117 concepts so far are analyzed from the actual video, not just its
+131 concepts so far are analyzed from the actual video, not just its
 caption (v1.2.1 pilot + v1.2.2 backfill batch 1 + v1.2.3 backfill batch 2 +
 v1.2.4 backfill batch 3, Dec 5, 2026 + v1.2.5 weekly refresh, Dec 6, 2026 +
 v1.2.6 backfill batch 4, Dec 11, 2026 + v1.2.7 weekly refresh, Dec 13, 2026 — all 28 new reels video-level +
 v1.2.8 backfill batch 5, Dec 13, 2026 +
-v1.2.9 backfill batch 6, Dec 13, 2026 + v1.2.10 refresh, Dec 18, 2026 — all 56 new reels video-level, 53 concepts newly analyzed incl. `supernova-indicator` upgraded; 3 more reels merged into already-video-level FreeHand/Obscura/ECC concepts):
+v1.2.9 backfill batch 6, Dec 13, 2026 + v1.2.10 refresh, Dec 18, 2026 — all 56 new reels video-level, 53 concepts newly analyzed incl. `supernova-indicator` upgraded; 3 more reels merged into already-video-level FreeHand/Obscura/ECC concepts + v1.2.11 backfill batch 7, Dec 18, 2026 — batch size widened to 14 at Ankit's word):
 `new-series-part-5-at-home` (grooming Part 5), `i-keep-getting-asked-so-i`
 (Ultimuttologist Q&A — her 5-in-1 Bravura clippers),
 `stop-paying-for-basic-online-tools` (JellyKit, 540+ tools),
@@ -49,14 +49,14 @@ SectorSPDRs), `your-layout-isn-t-ugly-your` (UX Engine spacing rules),
 `you-need-to-use-these` (Dan Martell 30 AI prompt shortcuts),
 `save-this-grooming-tip-4-dog` (4 grooming tips, FuzzyFix promo),
 `8-figure-options-trader-why-i` (Brando, size for zero),
-`a-quant-who-trades-over-a` (Narang 60/260 trend rule), plus the 53 Dec 18 concepts: `kishan-chawla-theta-vocabulary-test`, `ema-crossover-volume-powerful-trading-strategy`, `oi-cpr-ema-20-strategy-powerful`, `vaibhav-sisinty-scale-ai-framework`, `catching-footprints-of-market-makers-banks`, `aitmpl-has-1-000-ready-to`, `6-free-claude-skills-that-feel`, `stop-watching-charts-all-day-start`, `strata-local-model-claude-code`, `polished-pooch-chlorhexidine-diatomaceous-earth-skin-protocol`, `volume-profile-fair-value-gap-fvg`, `dropshipping-com-ia`, `your-order-book-is-being-manipulated`, `ai-is-secretly-wasting-your-limit`, `fable-5-2-built-this-store`, `stay-for-one-important-discovery-at`, `comment-moneymap-and-i-ll-send`, `send-this-to-a-friend-who`, `abeteddymaruta-top-8-trading-toolkit`, `send-this-to-your-unemployed-friend`, `comment-beginner-and-i-ll-send`, `comment-alternative-and-i-ll-send`, `the-fastest-way-to-burn-through`, `rebuild-your-homepage-from-a-link`, `3-free-ai-schools-to-learn`, `five-tokens-that-turn-a-gray`, `spinners-make-users-wait-skeletons-make`, `your-app-fits-the-laptop-on`, `awesome-claude-trading-by-ritonchain-is`, `this-is-how-small-brands-take`, `whatsapp-restaurant-ai-automation-order-now`, `5-al-indicators-on-tradingview-tested`, `comment-guide-and-i-ll-send`, `a-clearer-plan-for-trade-exits`, `400m-asset-manager-check-these-3`, `stop-paying-thousands-for-salesforce-or`, `gpt-6-3-astra-is-insaneeeee`, `over-504k-stars-on-github-and`, `supernova-indicator`, `anand-volume-profile-dom-intraday`, `priyanshu-uttam-anchored-vwap-fibonacci-618`, `anand-vwap-bands-delta-absorption`, `anand-volume-profile-delta-divergence`, `volume-profile-cumulative-volume-delta-cvd`, `fastsh-windows-claude-code-token-saver`, `anand-cpr-vwap-supertrend`, `anand-vwap-ema50-pullback`, `anand-market-profile-engulfing-vwap`, `anand-multi-timeframe-vwap`, `anand-vwap-rvol-intraday`, `drysdale-vwap-wave-volume-delta-time`, `anand-volume-profile-vwap-hvn`, `anand-pcr-supertrend-vwap`. Method: one browser watch per batch (on-screen text +
+`a-quant-who-trades-over-a` (Narang 60/260 trend rule), plus the 53 Dec 18 concepts: `kishan-chawla-theta-vocabulary-test`, `ema-crossover-volume-powerful-trading-strategy`, `oi-cpr-ema-20-strategy-powerful`, `vaibhav-sisinty-scale-ai-framework`, `catching-footprints-of-market-makers-banks`, `aitmpl-has-1-000-ready-to`, `6-free-claude-skills-that-feel`, `stop-watching-charts-all-day-start`, `strata-local-model-claude-code`, `polished-pooch-chlorhexidine-diatomaceous-earth-skin-protocol`, `volume-profile-fair-value-gap-fvg`, `dropshipping-com-ia`, `your-order-book-is-being-manipulated`, `ai-is-secretly-wasting-your-limit`, `fable-5-2-built-this-store`, `stay-for-one-important-discovery-at`, `comment-moneymap-and-i-ll-send`, `send-this-to-a-friend-who`, `abeteddymaruta-top-8-trading-toolkit`, `send-this-to-your-unemployed-friend`, `comment-beginner-and-i-ll-send`, `comment-alternative-and-i-ll-send`, `the-fastest-way-to-burn-through`, `rebuild-your-homepage-from-a-link`, `3-free-ai-schools-to-learn`, `five-tokens-that-turn-a-gray`, `spinners-make-users-wait-skeletons-make`, `your-app-fits-the-laptop-on`, `awesome-claude-trading-by-ritonchain-is`, `this-is-how-small-brands-take`, `whatsapp-restaurant-ai-automation-order-now`, `5-al-indicators-on-tradingview-tested`, `comment-guide-and-i-ll-send`, `a-clearer-plan-for-trade-exits`, `400m-asset-manager-check-these-3`, `stop-paying-thousands-for-salesforce-or`, `gpt-6-3-astra-is-insaneeeee`, `over-504k-stars-on-github-and`, `supernova-indicator`, `anand-volume-profile-dom-intraday`, `priyanshu-uttam-anchored-vwap-fibonacci-618`, `anand-vwap-bands-delta-absorption`, `anand-volume-profile-delta-divergence`, `volume-profile-cumulative-volume-delta-cvd`, `fastsh-windows-claude-code-token-saver`, `anand-cpr-vwap-supertrend`, `anand-vwap-ema50-pullback`, `anand-market-profile-engulfing-vwap`, `anand-multi-timeframe-vwap`, `anand-vwap-rvol-intraday`, `drysdale-vwap-wave-volume-delta-time`, `anand-volume-profile-vwap-hvn`, `anand-pcr-supertrend-vwap`, plus batch 7: `my-exact-ai-productivity-setup-for` (Dan Martell AI OS, DM-gated), `8-figure-options-trader-brando-explains` (Brando patience, claims unverified), `how-to-replace-your-tasks-with` (Martell replacement ladder), `40-year-nyse-floor-trader-3` (Tuchman three-losses rule), `1m-payout-trader-the-80-rule` (Koehn value-area 80% rule; backtests ~50–58%), `building-an-ai-agent-in-60` (GrokBot receptionist demo), `scrape-the-whole-internet-for-free` (Scrapling/ScrapeGraphAI/Agent Reach verified), `5-stupidly-simple-steps-to-not` (VAULT hardening, sponsored #gammapartner), `harvey` (sellBird sales agent, AGPL-3.0), `silicon-valley-shaking-running-claude-locally` (Inkling 2 Mini — not Claude locally), `what-if-you-left-a-server` (open-server attack experiment), `add-one-of-these-to-the` (three prompt lines), `ever-wonder-how-the-most-successful` (RenTech/HMM, claims corrected), `things-you-didn-t-know-you` (Google Deep Review, 15,000+ pilot papers). Method: one browser watch per batch (on-screen text +
 visuals + narration; durations estimated — the signed-out player shows
 no duration), `post read` + `post comments read` per reel, web-verified
 references. No video file URL could be extracted from Facebook, so there
 is no locally generated transcript — where Facebook's `video_transcript`
 is returned, the narration is reported from it and cross-checked against
-the watch. The remaining 120 concepts (237 total − 117 video-level) are still caption-level until
-backfilled (newest first, batches of 5, stop at 80% of the weekly Muse
+the watch. The remaining 106 concepts (237 total − 131 video-level) are still caption-level until
+backfilled (newest first, batches of 14 since Dec 18, 2026, stop at 80% of the weekly Muse
 plan limit — see `video-analysis-spec-2026-12-05.md`, backfill section).
 
 New fields per concept (only on video-level records):
@@ -66,8 +66,7 @@ New fields per concept (only on video-level records):
   ("In the video" on the card)
 - `ai_brief`: `{task, inputs, steps, key_values, claims, entities,
   caveats}` — rendered in a collapsed "For an AI agent" block, so
-  another agent can follow the video without re-watching it. From v1.3.0
-  every concept (caption-level too) has one; see the next section
+  another agent can follow the video without re-watching it
 - `links`: `{label, url, source, status}` — links from the video or
   notes; `status: dm-only` where the creator gates the link behind a
   comment keyword (the card says so instead of guessing a URL)
@@ -77,24 +76,6 @@ New fields per concept (only on video-level records):
 Search covers bullets + AI-brief task/steps/entities, not just titles
 and summaries. Full pipeline spec:
 `~/workspace/facebook-saved/video-analysis-spec-2026-12-05.md`.
-
-## AI agent brief on every concept (from v1.3.0, Dec 14, 2026)
-
-Every concept now carries `ai_brief` with schema `reel-brief/2`: what the
-video is, its format and purpose, whether it is sponsored or link-gated, a
-verdict (`use`, `try-with-care`, `reference-only`, `skip`), which of Ankit's
-projects it applies to, and whether an agent should open the video (with the
-link and what to look for). Spec: `AGENT_BRIEF_SPEC.md`.
-
-- 185 briefs are hand-written (`auto: false`, Dec 14, 2026). The 52 concepts
-  added in the Dec 18 refresh have script-guessed header fields (`auto: true`,
-  verdict `unrated`) on top of the analyzer's video-level step fields.
-- `evidence: video` on 158 (117 analysed from the video, plus 41 watched
-  later and marked with `watched_on`); the other 79 are caption-only and
-  point the agent at the video.
-- `data/agent-briefs.jsonl` — one compact line per concept for agents.
-- `scripts/build_briefs.py` fills missing briefs, rewrites the JSONL and syncs
-  the embedded page data; `--check` must pass before a push.
 
 ## Counts (refresh Dec 18, 2026 — v1.2.10)
 
