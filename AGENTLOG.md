@@ -1,3 +1,8 @@
+## 2026-12-19 — IPTVGuide v0.3.2: Supabase dispatch primary, GitHub cron backup
+- Request: Ankit - GitHub dropped the Dec 19 10:10 UTC scheduled run; trigger via Supabase so runs arrive as manual dispatches.
+- Changed: workflow schedule moved 10:10 -> 16:10 UTC (backup). Primary trigger: Supabase pg_cron 10:10 UTC -> pg_net workflow_dispatch (SQL in workspace iptv-epg/supabase-epg-trigger.sql; token in Supabase Vault, Ankit runs SQL).
+- Verification: independent verifier reviewed SQL (3 fixes applied: pg_cron/pg_net install form, 10s timeout, empty search_path).
+
 ## 2026-12-18 — ClearanceFinder: HD pull GitHub Action (test)
 - Request: workaround for HD API rate-limit (206/403 from local VM) — GitHub workflow/action like DealFinder/EPG/paper-bot setups, manual trigger.
 - Changed: .github/workflows/clearancefinder-hd.yml (workflow_dispatch, stores input, manual-only until test passes), ClearanceFinder/pipeline/hd_pull.py + searchModel.graphql (16 stores both ZIPs, steep tiers, cap 30 non-home, polite 2.5s, honest UA, commits hd-rows.json/hd-summary.json back; exits nonzero if all stores blocked).

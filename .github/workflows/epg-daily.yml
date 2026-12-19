@@ -6,7 +6,7 @@
 name: Build IPTV EPG guide
 on:
   schedule:
-    - cron: "10 10 * * *"   # 10:10 UTC = 05:10 EST / 06:10 EDT
+    - cron: "10 16 * * *"  # backup only; primary trigger is Supabase pg_cron dispatch at 10:10 UTC (GitHub dropped the Dec 19 schedule run)   # 10:10 UTC = 05:10 EST / 06:10 EDT
   workflow_dispatch: {}
 permissions:
   contents: write
