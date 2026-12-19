@@ -463,3 +463,19 @@ Overall: 12.5% win rate, avg -6.1% (n=8)
 p_up calibration:
   - predicted 50-60%: actual 0% (n=3, miscal -55 pts)
   - predicted 60-70%: actual 0% (n=1, miscal -65 pts)
+
+## 2026-12-19
+Judged: 8 ideas (≥30d hold) · Pending: 23
+Overall: 12.5% win rate, avg -5.3% (n=8)
+- congress_buys_any: with 20% (n=5) vs without 0% (n=3) → lift 20 pts
+- congress_buys_2plus: with 25% (n=4) vs without 0% (n=4) → lift 25 pts
+- insider_clusters: with null% (n=0) vs without 12.5% (n=8) → lift n/a pts
+- unusual_options: with 0% (n=2) vs without 16.7% (n=6) → lift -16.7 pts
+- trend_template_pass: with 0% (n=3) vs without 20% (n=5) → lift -20 pts
+- sentiment_positive: with 0% (n=2) vs without 16.7% (n=6) → lift -16.7 pts
+- stage_2: with 0% (n=3) vs without 20% (n=5) → lift -20 pts
+- clean_quality: with null% (n=0) vs without 12.5% (n=8) → lift n/a pts
+- high_score: with 0% (n=2) vs without 16.7% (n=6) → lift -16.7 pts
+p_up calibration:
+  - predicted 50-60%: actual 0% (n=3, miscal -55 pts)
+  - predicted 60-70%: actual 0% (n=1, miscal -65 pts)
