@@ -1,3 +1,10 @@
+## 2026-12-19 — IPTVGuide v0.4.0: callsign fix + US2 source + aliases
+- Request: Ankit reported CBS/AMC/Cinemax EPG missing; approved combined fix.
+- Root cause: callsign extractor required 4-5 letters, missing 3-letter stations incl. CBS KYW Philadelphia.
+- Changed: channels.csv regenerated (3-5 letter callsigns, -DT2/-LD suffixes, WEST stoplist, duplicate subchannel handling, Cinemax HD West/AMC+ aliases); build_epg.py multi-row matching + +/-& preserving normalization; sources.json adds epgshare01 US2.
+- Result: 1,138 -> 1,247 channels with real listings (US LOCALS 824, US2 59). Outer/Thriller Max remain placeholder (closed Aug 2025).
+- Verification: independent verifier FAIL round 1 (&XPLORE/AMC+ normalization), fixed, PASS round 2 (counts re-derived, 0 overlaps).
+
 ## 2026-12-19 — IPTVGuide v0.3.2: Supabase dispatch primary, GitHub cron backup
 - Request: Ankit - GitHub dropped the Dec 19 10:10 UTC scheduled run; trigger via Supabase so runs arrive as manual dispatches.
 - Changed: workflow schedule moved 10:10 -> 16:10 UTC (backup). Primary trigger: Supabase pg_cron 10:10 UTC -> pg_net workflow_dispatch (SQL in workspace iptv-epg/supabase-epg-trigger.sql; token in Supabase Vault, Ankit runs SQL).

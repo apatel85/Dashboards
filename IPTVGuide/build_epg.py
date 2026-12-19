@@ -27,12 +27,16 @@ from pathlib import Path
 QUALITY = {"hd", "fhd", "uhd", "4k", "sd"}
 
 def norm_strict(s):
-    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+    # Preserve + and & as words: AMC+ must not collapse to AMC,
+    # &XPLORE must not collapse to XPLORE.
+    s = (s or "").lower().replace("+", "plus").replace("&", "and")
+    return re.sub(r"[^a-z0-9]+", "", s)
 
 def norm(s):
     # Drop quality only as whole tokens: stripping the substring "hd"
     # anywhere mangles real names and merges SD/HD feeds into one match.
-    return "".join(t for t in re.split(r"[^a-z0-9]+", (s or "").lower())
+    s = (s or "").lower().replace("+", " plus ").replace("&", " and ")
+    return "".join(t for t in re.split(r"[^a-z0-9]+", s)
                    if t and t not in QUALITY)
 
 def open_source(src):
@@ -68,13 +72,17 @@ def main():
     sources = json.loads(Path(args.config).read_text())["sources"]
     with open(args.channels, newline="", encoding="utf-8-sig") as f:
         wanted = [r for r in csv.DictReader(f) if r.get("name") and r.get("tvg_id")]
-    by_id = {r["match_id"]: r for r in wanted if r.get("match_id")}
+    by_id = {}
+    for r in wanted:
+        if r.get("match_id"):
+            by_id.setdefault(r["match_id"], []).append(r)
     by_strict, by_loose = {}, {}
     for r in wanted:
         for key in (r.get("match_name"), r["name"]):
             if key:
-                by_strict.setdefault(norm_strict(key), r)
-                by_loose.setdefault(norm(key), r)
+                for table, k in ((by_strict, norm_strict(key)), (by_loose, norm(key))):
+                    if r not in table.setdefault(k, []):
+                        table[k].append(r)
 
     now = datetime.now(timezone.utc)
     window_end = now + timedelta(days=args.days)
@@ -94,34 +102,37 @@ def main():
         for event, elem in ET.iterparse(stream, events=("end",)):
             if elem.tag == "channel":
                 names = [d.text or "" for d in elem.findall("display-name")]
-                row, rank = by_id.get(elem.get("id")), 0
-                if not row:
-                    row, rank = next(((by_strict[norm_strict(n)], 1) for n in names
-                                      if norm_strict(n) in by_strict), (None, None))
-                if not row:
-                    row, rank = next(((by_loose[norm(n)], 2) for n in names
-                                      if norm(n) in by_loose), (None, None))
-                if row:
-                    id_map[elem.get("id")] = (row, rank)
+                hits = [(r, 0) for r in by_id.get(elem.get("id"), [])]
+                if not hits:
+                    hits = [(r, 1) for n in names for r in by_strict.get(norm_strict(n), [])]
+                if not hits:
+                    hits = [(r, 2) for n in names for r in by_loose.get(norm(n), [])]
+                # dedupe rows, keep best rank
+                best = {}
+                for r, rank in hits:
+                    if r["tvg_id"] not in best or rank < best[r["tvg_id"]][1]:
+                        best[r["tvg_id"]] = (r, rank)
+                if best:
+                    id_map[elem.get("id")] = list(best.values())
                 elem.clear()
             elif elem.tag == "programme":
-                hit = id_map.get(elem.get("channel"))
+                hits = id_map.get(elem.get("channel")) or []
                 start, stop = parse_time(elem.get("start")), parse_time(elem.get("stop"))
                 title = (elem.findtext("title") or "").strip()
-                if hit and title and stop and start and stop > now - timedelta(hours=6) and start < window_end:
-                    row, rank = hit
-                    key = (row["tvg_id"], sidx, elem.get("channel"))
-                    cand = candidates.setdefault(key, {
-                        "row": row, "rank": rank, "source_idx": sidx,
-                        "source": label, "source_channel_id": elem.get("channel"),
-                        "order": order, "programmes": [], "seen": set()})
-                    order += 1
-                    dedup = (start, title.lower())
-                    if dedup not in cand["seen"]:
-                        cand["seen"].add(dedup)
-                        elem.set("channel", row["tvg_id"])
-                        cand["programmes"].append(
-                            (start, ET.tostring(elem, encoding="unicode")))
+                for row, rank in hits:
+                  if title and stop and start and stop > now - timedelta(hours=6) and start < window_end:
+                      key = (row["tvg_id"], sidx, elem.get("channel"))
+                      cand = candidates.setdefault(key, {
+                          "row": row, "rank": rank, "source_idx": sidx,
+                          "source": label, "source_channel_id": elem.get("channel"),
+                          "order": order, "programmes": [], "seen": set()})
+                      order += 1
+                      dedup = (start, title.lower())
+                      if dedup not in cand["seen"]:
+                          cand["seen"].add(dedup)
+                          elem.set("channel", row["tvg_id"])
+                          cand["programmes"].append(
+                              (start, ET.tostring(elem, encoding="unicode")))
                 elem.clear()
         source_report.append({"source": label, "programmes_kept": 0,
                               "channels_matched": 0})
