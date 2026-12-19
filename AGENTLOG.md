@@ -1,3 +1,8 @@
+## 2026-12-18 — IPTVGuide v0.3.1: daily guard thresholds raised
+- Request: Ankit approved pushing the guard fix before the first unattended run.
+- Changed: epg-daily.yml collapse guard raised to v0.3.0 scale (real >=900 ch / >=90,000 programmes, full >=3,800 / >=150,000) plus per-source floors EPGTalk US >=100 and epgshare01 US LOCALS >=600; India sources deliberately floorless.
+- Verification: independent verifier PASS (baseline publishes; US LOCALS death, EPGTalk death, and aggregate collapse all blocked; India IN4 loss still publishes by design).
+
 ## 2026-12-18 — IPTVGuide v0.3.0: US locals + country-aware matching
 - Request: Ankit asked whether local US channels and India/US programming were mapped correctly.
 - Changed: added NBC/ABC/CBS/FOX/PBS/CW/MY local categories + epgshare01 US LOCALS source + callsign matching (769 local stations matched); country-aware source preference so India feeds no longer take US schedules of same-named channels. Guide now 4,035 channels / 1,137 real-schedule / 183,306 programmes incl. placeholders.

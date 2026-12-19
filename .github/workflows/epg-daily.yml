@@ -39,13 +39,22 @@ jobs:
           chans = len(root.findall("channel")); progs = len(root.findall("programme"))
           print(f"real: {c['channels_with_programmes']} ch / {c['programmes']} programmes; "
                 f"full: {chans} ch / {progs} programmes")
-          # Dec 18 2026 baseline: 364 real ch / 45,873 real programmes /
-          # 3,308 full ch / 98,865 full programmes. Thresholds catch a dead
-          # major source without blocking normal day-to-day variation.
-          if c["channels_with_programmes"] < 250 or c["programmes"] < 25000:
+          # Dec 18 2026 v0.3.0 baseline: 1,137 real ch / 131,142 real
+          # programmes / 4,035 full ch / 183,306 full programmes.
+          # Thresholds (~21-31% headroom) catch a dead major source
+          # without blocking normal day-to-day variation. Per-source
+          # floors for the two big US sources; India sources have no
+          # floor so a small hiccup there cannot freeze US data.
+          if c["channels_with_programmes"] < 900 or c["programmes"] < 90000:
               sys.exit("Real-guide coverage collapsed - not publishing")
-          if chans < 3000 or progs < 80000:
+          if chans < 3800 or progs < 150000:
               sys.exit("Full guide collapsed - not publishing")
+          floors = {"EPGTalk US": 100, "epgshare01 US LOCALS": 600}
+          for src in c["sources"]:
+              floor = floors.get(src["source"])
+              if floor and src.get("channels_matched", 0) < floor:
+                  sys.exit(f"{src['source']} collapsed "
+                           f"({src.get('channels_matched', 0)} < {floor}) - not publishing")
           PY
       - name: Publish guide.xml.gz in place (same URL, redirect unchanged)
         run: |
