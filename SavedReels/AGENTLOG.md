@@ -1,5 +1,28 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — v1.2.17 — Backfill batch 12: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 12 run at Ankit's word Dec 20, 2026; What's New cutoff stays Dec 18, 2026.
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 20, 2026, 11:53–12:27 ET; transcripts 0/14 so the watch is primary; oracle-free-cloud + tradingagents audio not heard, grooming/gum audio fragments only; durations estimated, oracle/gum unknown; `post read` + `post comments read` per reel; web-verified references):
+    - `ai-terms-guide` (HelloWorldavani, Oct 25, ~35s): 20-term infographic; DM-gated guide unverified.
+    - `free-stack-10-repos` (Hyperautomation Labs, Jun 1, ~450s): full 10 watch-confirmed incl. AutoHedge (live Solana — excluded) and Claude Ads, the pair the old summary hid; 'free' = free code, keys/data/capital yours; Nov 24 audit points retained.
+    - `oracle-free-cloud` (Hyperautomation Labs, Oct 17, duration unknown, newest of 2 saves): Always Free current Arm 2 OCPU/12GB (halved June 2026); watch/caption spec discrepancy flagged; capacity frequently unprovisionable, home region locked, idle reclaim.
+    - `dog-grooming-tips` (Lexi.doodle.Adventures, Oct 21, ~80s): WATCH tips recorded — eye-area clipping, brushing too hard, dry coat properly. Metadata-derived leg-lift/sanitary/brush-upward tips contradicted by watch, dropped, discrepancy flagged in caveats; not reel content.
+    - `claude-repos-day30` (The Digi Door, Oct 24, ~75s): 10-repo list watch-confirmed (REA, Ponytail, Hallmark, Humanizer, Onyx, Impeccable, UI/UX Pro Max, Last 30 Days, Scrapling, Diagram Design); probable labels removed.
+    - `nvidia-nemotron-harness` (Cornpop.studio, Oct 25, ~45s): watch confirms Nemotron 3 Ultra (550B/55B-active, 1M context, datacenter-scale); '5x faster'/'unlimited free API'/'most reliable' unverified; harness point stands.
+    - `strix-pentest` (Saurabh Srivastava, Sep 25, ~30s): official usestrix/strix added; copycat-fork warning retained; Docker + LLM key, own-apps-only.
+    - `trade-guide` (Viral Coder, Oct 24, ~50s): Trader Skill 11 skills / 1000 charts / Time Machine / Bloomberg-$1000 claim; sponsored, DM-gated, matching public repo identity inferred not confirmed; nothing tradable as presented.
+    - `gex-orderflow` (Leah Farnsworth, Oct 23, ~28s, newest of 2 saves): conflation split — footprint study list was the older Tyler save; payout anecdote (September, Max Pain/Put Wall, no parameters); GEX dealer-sign assumption stated.
+    - `ai-coding-rules-checklist` (Ankit Jain, Oct 23, ~75s): rules + unit/integration/TDD + security self-attack watch-confirmed; token-cost and same-agent blind-spot caveats.
+    - `vwap` (RdY Investments, Nov 8 2025, ~150s): settings watch-confirmed (session anchor, HLC3, 1m only, bands off, after 10am ET); 'hedge funds cannot buy above VWAP' corrected — execution benchmark, not a ceiling.
+    - `tradingagents` (David Delaney, Oct 10, ~50s, newest of 5 saves, audio not heard): conflation split — Claude Code five-agent prompt pack vs Tauric repo; repo research-only, debate structure only on v0.7.1 tag.
+    - `dog-gum-colors` (Faiq Ali, Oct 20, static chart): incomplete per Merck triage — no capillary refill test, yellow = liver OR hemolysis, red oversimplified (gingivitis/early shock), pigmented/gray/spotted omissions; action thresholds added.
+    - `ict-nq-es` (TC Trades Tyler, Oct 19, ~25s): watch identifies TTrades Liquidity, Arjo FVG, ICT 2022 Ep2; codified ES/NQ tests profit factor 0.66–0.94.
+  - Totals: 264 reels, 241 concepts (unchanged); video-level 191→205, caption-level remaining 50→36; tabs All 238, AI 109, Finance 83, What's New 5 (cutoff Dec 18, 2026, unchanged), Consolidated 13, Potential fake 5. Categories unchanged (AI 124/112, Finance 94/83, Pets & Simba 12/12, Design & Web 18/18, Education & Math 8/8, Other 4/4, Wellness 2/2, Lifestyle 2/2 reels/concepts).
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** backfill continues (36 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage.
+
 ## 2026-12-20 — v1.2.16 — Backfill batch 11: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 11 = the next 14 newest caption-level concepts (saved Oct 26 – Nov 16, 2026), run at Ankit's word Dec 20, 2026 after the Sunday refresh (v1.2.15); What's New cutoff stays Dec 18, 2026.
