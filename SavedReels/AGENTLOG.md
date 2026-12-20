@@ -1,5 +1,28 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — v1.2.16 — Backfill batch 11: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 11 = the next 14 newest caption-level concepts (saved Oct 26 – Nov 16, 2026), run at Ankit's word Dec 20, 2026 after the Sunday refresh (v1.2.15); What's New cutoff stays Dec 18, 2026.
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 20, 2026, 10:47–11:12 ET, audio heard on all — real-estate-crm no narration, music credit only — durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked where returned; web-verified references):
+    - `rea` (Derek Holloway, Nov 11, ~33s, newest of 4 saves): no Anthropic ban naming REA — broad cyber classifiers; OpenCode + DeepSeek Flash workaround; authorized use only, official install sources (fake-repo trojan warning).
+    - `security-audit-emergent` (Mayank Shah, Nov 14, ~150s): 85-check Emergent pre-launch audit, sponsorship disclosed in caption; checks themselves uninspected; key-leak/hacker-review/prompt-injection/polling lessons sound but generic.
+    - `colibri-glm` (Derek Holloway, Nov 7, ~55s): GLM 5.2 744B disk-streamed on a laptop — at 0.05–0.1 tok/s cold on 25GB RAM, the speed the reel omits; ~40B active/token.
+    - `goldfish-link` (Vishnu.ai, Nov 12, ~45s): Google Elephant-Goldfish Model spec-first workflow verified (Apache-2.0); recategorized Other → AI, title updated.
+    - `xtool-ai-jobs` (Farhan Rakhangi, Nov 10, ~32s): xtool iOS-without-Mac; 'native Windows' is WSL + USB passthrough, 'zero dollars' ignores Apple ID/SDK/7-day expiry/paid program; title updated.
+    - `kushal-lodha` (Kushal Lodha, Aug 18, ~38s, newest of 2 saves, no transcript): momentum-investing resources (Minervini, Kullamägi, Khatavkar MoMo, Mehrotra, Portfolio Yoga); recategorized Other → Finance, title updated.
+    - `sma200-rsi10` (Sahil Sawhney, Nov 5, ~90s): watch resolves entry RSI(10) < 30 next open (not < 10), exit RSI > 40 or 10 days, stop below swing low; Teo 88.89% = S&P 500, 36 trades 1996–2019, 2.13%/yr, post-2019 retest random; Indian +34.8%/78% claim unreproducible (universe/sizing/costs unstated).
+    - `rate-of-change-50d` (Titans Of Tomorrow / Jordi Visser, Nov 8, ~38s): 50-day ROC rolling to zero = frustrated-holder warning; no threshold, rule or performance claimed; $4B = Weiss peak AUM, not a current fund.
+    - `grok-bot` (Roadto100KPortfolio, Nov 3, ~40s): six-Grok-bot trading desk pitch; $90→$14k / $87→$8k are unverified third-party anecdotes; guide DM-gated.
+    - `ai-engineer-six-skills` (Bashiri Smith, Oct 25, ~18s): six skills/projects (RAG, agents, LLMOps caching, evals, LoRA, guardrails); free guide funnels to paid BASWE.Ai Skool community; 'halves API bill' unverified.
+    - `oversold-screen` (Jimmy Ellis, Nov 9, ~30s): Finviz recipe exact (mcap >$2B, RSI(14) <30, avg vol >1M, USA) — NO results/tickers shown, so the Nov 9 list's outcome is uncheckable, stated plainly on the card; no trend guardrail.
+    - `michael-rollins` (Michael Rollins, Nov 7, ~110s): vibe coding vs software engineering — unit/integration/e2e/performance tests + CI/CD; recategorized Other → AI, title updated.
+    - `real-estate-crm` (Code & Chill, Oct 29, ~22s): Lintel template is a paid product ($91, was $130), sample data, front-end only — backend still to build; title updated.
+    - `ai-inference-explainer` (Ansh Mehra, Oct 24, ~165s): inference theme explainer, no tickers/rules/performance — nothing to backtest.
+  - Totals: 264 reels, 241 concepts (unchanged); video-level 177→191, caption-level remaining 64→50; tabs All 238, AI 109, Finance 83, What's New 5 (cutoff Dec 18, 2026, unchanged), Consolidated 13, Potential fake 5. Categories: AI 124/112, Finance 94/83, Other 4/4 (reels/concepts); rebuild.py category summaries updated to match.
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** backfill continues (50 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage.
+
 ## 2026-12-20 — v1.2.15 — Weekly refresh: 5 new reels, 4 new concepts, 1 consolidated
 
 - **Run:** Sunday Dec 20, 2026 09:00 ET scheduled refresh (`refresh.py`: fetched 100, new 5, mapper consolidated 1, no limit hit). Previous refresh date for cutoff: 2026-12-18 (last refresh-log entry before the run, per WEEKLY-REFRESH.md §2 — not the eyebrow, which backfill batches had moved to Dec 20).
