@@ -1,5 +1,29 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — v1.2.13 — Backfill batch 9: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 9 = the next 14 newest caption-level concepts (saved Nov 20–27, 2026). Usage at batch start: 49% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 20, 2026, 00:17–01:02 ET, audio heard on all reels, durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked on 12/14 — travel-hacking and top10 have no transcript, narration from watch/caption only; web-verified references; stock calls outcome-checked through Dec 18, 2026):
+    - `micron-pattern` (Signal Street, Nov 13, ~50s; newest of 4 saves): accumulation/shakeout call, $1,250 target — '100-year-old pattern' framing not in reel, removed; call failed as stated (-29.6% to $548.13 Nov 25, $806.37 Dec 18).
+    - `iren-is-at-the-most-important` (Signal Street, Nov 19, ~38s): $15–16 support failed immediately ($14.41 close reel day, $11.07 low Dec 14); $10 trendline untested.
+    - `when-claude-made-the-same-mistake` (Jason Cumbers, Nov 12, ~75s): locked roadmap gate vs advisory notes; PreToolUse hook inferred, not named in reel.
+    - `sandisk-has-one-final-crash-left` (Signal Street, Nov 27, ~55s): Elliott final-crash call did not happen (stale $67 at publication, close was $85.36; $92.32 Dec 18); 1.618 math inconsistent.
+    - `can-a-simple-triple-rsi-strategy` (Quantified Strategies, Nov 27, ~180s): full rules in reel; ~90% win rate confirmed by two independent replications, but ~5% time in market, ~6.1%/yr standalone vs ~10.9%/yr buy-and-hold, worst trade -7.4%, decayed to ~81% since 2020.
+    - `comment-roadmap-and-i-ll-send` (Chase AI, Nov 27, ~160s): 10 Claude upgrades all real Anthropic features; 'MCP 2.0'/'Claude Apps' are creator labels; beta/plan limits recorded; masterclass funnel.
+    - `7-free-claude-code-skills-you` (Ben Kimball, Nov 24, ~70s): all seven repos verified live Dec 20 (Hallmark, Anatomy, ECC, Impeccable, Ponytail, mattpocock/skills, Cloudflare security-audit) — stale 'repo not verified' audit note replaced.
+    - `this-ocr-model-reads-a-full` (100xEngineers, Nov 27, ~55s): OCRia-nano-1 released 2026-11-23 (not Nov 3), 8.1M params, modified Open RAIL-M $2M/$2M commercial caps, confident-error risk noted.
+    - `4-stocks-trading-at-significant-discounts` (My Trading Journey, Nov 25, ~115s): GOOGL/BA/UBER/HIMS implied-value screen; by Dec 18 only GOOGL rose (+1.3%), others -4.7%/-8.0%/-9.7% — did not play out.
+    - `ai-job-search` (Jai Arora Vuyyuru, Nov 17, ~48s): repo verified 76,622 stars Dec 20; drafts never auto-send and Claude Code required, correcting reel claims; public-fork personal-data warning kept.
+    - `travel-hacking-toolkit` (Sanskar Prajapati, Oct 29, ~42s): borski/travel-hacking-toolkit verified; award search needs Seats.aero Pro (~$8/mo); no transcript.
+    - `expert-council` (Duncan Rogoff, Nov 5, ~43s): inferred repo nateherkai/roast-room labeled as inferred; simulations only, ideation not counsel.
+    - `claude-skills-top10` (Vaibhav Sisinty, 2026-05-14, ~780s): dated post, counts stale; 3 official Anthropic skills + Vercel find-skills verified, six repo-less; no transcript.
+    - `edge-zero-145b` (Ethan Vance, Nov 20, ~60s): Edge0-145B real (2026-11-12) but laptop/80+ tok/s headline is a composite across machines, benchmarks vendor-internal, no independent reproduction, commercial license restricted.
+  - All 14 creator values resolved and real publish dates recorded at concept level (`published_known: true`). No category changes; category table unchanged (AI 117 reels/106 concepts, Finance 91/81, Pets & Simba 12/12, Design & Web 18/18, Education & Math 8/8, Other 9/8, Wellness 2/2, Lifestyle 2/2). What's New unchanged at 59 (cutoff Dec 13, 2026).
+  - Totals unchanged: 259 reels / 237 concepts; video-level 145→159, caption-level remaining 92→78; tabs All 234, AI 103, Finance 81, What's New 59, Consolidated 12, Potential fake 5.
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, 14 records carry bullets + ai_brief (7 keys), seen.json bijection unchanged (259 permalinks exactly once), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
+- **Still open:** backfill continues (78 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh (today 9am ET) must reconcile with v1.2.13 (cutoff Dec 13) rather than duplicate it.
+
 ## 2026-12-19 — v1.2.12 — Backfill batch 8: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 8 = the next 14 newest caption-level concepts (saved Nov 27–29, 2026). Usage at batch start: 40% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).
