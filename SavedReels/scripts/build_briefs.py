@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
-"""Fill and check the AI agent brief (schema reel-brief/2) on every SavedReels concept.
+"""Build the AI agent briefs (schema reel-brief/3) for SavedReels.
 
 Usage (stdlib only, run from anywhere):
-  python3 SavedReels/scripts/build_briefs.py          # fill missing fields, write files
+  python3 SavedReels/scripts/build_briefs.py          # write data/agent-briefs.jsonl
   python3 SavedReels/scripts/build_briefs.py --check  # verify only; exit 1 on any problem
+  python3 SavedReels/scripts/build_briefs.py --queue  # list concepts whose header is missing or stale
+  python3 SavedReels/scripts/build_briefs.py --stamp KEY [KEY ...]
+        # after re-checking a header: set its fingerprint to the current record and updated to today
 
-What it does:
-  1. Every record in data/reels.json gets ai_brief with the v2 fields (see AGENT_BRIEF_SPEC.md).
-     Hand-written fields are never overwritten. Fields it has to guess are recomputed only while
-     ai_brief.auto is true; a person or the analyzer sets auto to false after writing them.
-  2. Writes data/agent-briefs.jsonl: one compact line per concept for agents.
-  3. Copies data/reels.json into the embedded <script id="data"> block of index.html.
+Two sources, one output:
+  data/reels.json          owned by the reels analyzer (refresh/backfill). Read only here.
+  data/brief-headers.json  owned by people and the weekly review. Hand-written header fields
+                           (verdict, applies_to, open_video, ...) keyed by concept_key.
+  data/agent-briefs.jsonl  generated: one line per concept = header + the analyzer's step fields.
+                           This is what agents read.
+
+The analyzer can rewrite reels.json and index.html freely; the headers survive because they
+live in their own file. A header is "stale" when the record it was written against has
+changed since (fingerprint differs): agents still get it, flagged, and the weekly review
+re-checks it. Spec: SavedReels/AGENT_BRIEF_SPEC.md.
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REELS = os.path.join(ROOT, "data", "reels.json")
+HEADERS = os.path.join(ROOT, "data", "brief-headers.json")
 JSONL = os.path.join(ROOT, "data", "agent-briefs.jsonl")
-HTML = os.path.join(ROOT, "index.html")
-SCHEMA = "reel-brief/2"
+SCHEMA = "reel-brief/3"
 
 FORMATS = {"talking-head", "interview-clip", "screen-recording", "presenter-with-graphics",
            "motion-graphic", "whiteboard", "demo", "b-roll-voiceover", "unknown"}
@@ -119,158 +127,148 @@ def guess_applies(r):
     return tags[:3]
 
 
-def open_video(r, evidence):
-    urls = [x["permalink"] for x in r.get("reels") or []]
-    if evidence == "video":
-        ov = {"need": "optional",
-              "why": "This brief was written from the video; open it only for exact on-screen detail.",
-              "look_for": []}
-    else:
-        ov = {"need": "recommended",
-              "why": "This brief was built from the caption only; nobody has watched the video yet.",
-              "look_for": ["what the video actually shows (format and on-screen text)",
-                           "tool, repo, ticker or product names",
-                           "numbers or steps the narration states"]}
-    ov["url"] = urls[0] if urls else ""
-    if len(urls) > 1:
-        ov["other_urls"] = urls[1:]
-    return ov
-
-
+TAGS = {name for name, _, _ in PROJECTS}
+HEADER_KEYS = ["what_it_is", "format", "purpose", "sponsored", "verdict", "applies_to",
+               "open_video", "confidence", "watched_on", "updated", "fingerprint"]
+STEP_KEYS = ["task", "inputs", "steps", "key_values", "claims", "entities", "caveats"]
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def evidence_of(r):
-    """video if the record was analysed from the video, or a person watched it later (watched_on)."""
+def fingerprint(r):
+    """Short hash of what a header is written against: the analyzer's content for the concept."""
+    basis = {"level": r.get("analysis_level", "caption"), "summary": r.get("summary", ""),
+             "bullets": r.get("bullets") or [],
+             "reels": sorted(x.get("permalink", "") for x in r.get("reels") or []),
+             "refs": sorted(x.get("url", "") for x in r.get("references") or [])}
+    return hashlib.sha1(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def evidence_of(r, h):
     if r.get("analysis_level") == "video":
         return "video"
-    w = (r.get("ai_brief") or {}).get("watched_on")
+    w = (h or {}).get("watched_on")
     return "video" if isinstance(w, str) and DATE.match(w) else "caption"
 
 
-def fill(r, today):
-    b = r.setdefault("ai_brief", {})
-    auto = b.get("schema") != SCHEMA or b.get("auto", False)
-    evidence = evidence_of(r)
-    guessed = {
-        "evidence": evidence,
+def urls(r):
+    return [x["permalink"] for x in r.get("reels") or [] if x.get("permalink")]
+
+
+def guessed_header(r):
+    ev = evidence_of(r, None)
+    return {
         "what_it_is": first_sentence(r.get("summary")),
-        "format": guess_format(r),
-        "purpose": guess_purpose(r),
-        "sponsored": guess_sponsored(r),
-        "gated_link": guess_gated(r),
-        "verdict": guess_verdict(r),
-        "applies_to": guess_applies(r),
-        "open_video": open_video(r, evidence),
-        "confidence": "medium" if evidence == "video" else "low",
+        "format": guess_format(r), "purpose": guess_purpose(r), "sponsored": guess_sponsored(r),
+        "verdict": guess_verdict(r), "applies_to": guess_applies(r),
+        "open_video": {"need": "optional" if ev == "video" else "recommended",
+                       "why": ("The analyzer watched the video; open it only for exact on-screen detail."
+                               if ev == "video" else "Built from the caption only; nobody has watched the video yet."),
+                       "look_for": []},
+        "confidence": "low",
     }
-    for k, v in guessed.items():
-        if k not in b or (auto and b.get("auto", True)):
-            b[k] = v
-    # Facts that must always track the record, whoever wrote the brief.
-    b["evidence"] = evidence
-    b["gated_link"] = guess_gated(r) or b.get("gated_link", False) is True
-    ov = b.setdefault("open_video", open_video(r, evidence))
-    urls = [x["permalink"] for x in r.get("reels") or []]
-    ov["url"] = urls[0] if urls else ""
-    if len(urls) > 1:
-        ov["other_urls"] = urls[1:]
-    else:
-        ov.pop("other_urls", None)
-    if evidence == "caption" and ov.get("need") in ("not-needed", "optional"):
+
+
+def build(r, headers):
+    key = r["concept_key"]
+    h = headers.get(key)
+    auto = h is None
+    hdr = guessed_header(r) if auto else h
+    ev = evidence_of(r, None if auto else h)
+    ov = dict(hdr.get("open_video") or {})
+    u = urls(r)
+    ov["url"] = u[0] if u else ""
+    if len(u) > 1:
+        ov["other_urls"] = u[1:]
+    if ev == "caption" and ov.get("need") in ("not-needed", "optional"):
         ov["need"] = "recommended"
-    if r.get("audit") == "potential-fake":
-        b["verdict"] = guessed["verdict"] if b.get("verdict", {}).get("rating") != "potential-fake" else b["verdict"]
-    b["schema"] = SCHEMA
-    b.setdefault("auto", auto)
-    b.setdefault("updated", today)
-    # Keep a stable key order: v2 header first, then the step-level fields.
-    order = ["schema", "evidence", "what_it_is", "format", "purpose", "sponsored", "gated_link",
-             "verdict", "applies_to", "open_video", "confidence", "task", "inputs", "steps",
-             "key_values", "claims", "entities", "caveats", "watched_on", "updated", "auto"]
-    r["ai_brief"] = {k: b[k] for k in order if k in b} | {k: v for k, v in b.items() if k not in order}
-
-
-def problems(r):
-    out = []
-    b = r.get("ai_brief")
-    key = r.get("concept_key")
-    if not isinstance(b, dict):
-        return [f"{key}: no ai_brief"]
-    for k in V2_KEYS:
-        if k not in b:
-            out.append(f"{key}: ai_brief.{k} missing")
-    if b.get("schema") != SCHEMA:
-        out.append(f"{key}: schema is not {SCHEMA}")
-    if b.get("format") not in FORMATS:
-        out.append(f"{key}: bad format {b.get('format')}")
-    if b.get("purpose") not in PURPOSES:
-        out.append(f"{key}: bad purpose {b.get('purpose')}")
-    if b.get("sponsored") not in (True, False, "unknown"):
-        out.append(f"{key}: bad sponsored")
-    v = b.get("verdict") or {}
-    if v.get("rating") not in RATINGS or not v.get("reason"):
-        out.append(f"{key}: bad verdict")
-    ov = b.get("open_video") or {}
-    if ov.get("need") not in NEEDS or not ov.get("why") or not ov.get("url", "").startswith("https://"):
-        out.append(f"{key}: bad open_video")
-    if b.get("confidence") not in CONF:
-        out.append(f"{key}: bad confidence")
-    ev = evidence_of(r)
-    if "watched_on" in b and not (isinstance(b["watched_on"], str) and DATE.match(b["watched_on"])):
-        out.append(f"{key}: watched_on must be YYYY-MM-DD")
-    if b.get("evidence") != ev:
-        out.append(f"{key}: evidence should be {ev}")
-    if ev == "caption" and b.get("confidence") == "high":
-        out.append(f"{key}: caption-only brief cannot be high confidence")
-    if not b.get("auto") and b.get("verdict", {}).get("rating") == "unrated":
-        out.append(f"{key}: hand-written brief still unrated")
-    return out
-
-
-def compact(r):
-    b = r["ai_brief"]
-    keep = ["what_it_is", "evidence", "format", "purpose", "sponsored", "gated_link", "verdict",
-            "applies_to", "confidence", "task", "steps", "claims", "caveats", "open_video", "watched_on"]
-    line = {"concept_key": r["concept_key"], "title": r["title"], "category": r["category"]}
-    line.update({k: b[k] for k in keep if k in b})
+    rating = (hdr.get("verdict") or {}).get("rating")
+    verdict = hdr.get("verdict")
+    if r.get("audit") == "potential-fake" and rating != "potential-fake":
+        verdict = guess_verdict(r)
+    line = {"concept_key": key, "title": r.get("title", ""), "category": r.get("category", ""),
+            "schema": SCHEMA, "evidence": ev,
+            "what_it_is": hdr.get("what_it_is"), "format": hdr.get("format"), "purpose": hdr.get("purpose"),
+            "sponsored": hdr.get("sponsored"), "gated_link": guess_gated(r), "verdict": verdict,
+            "applies_to": hdr.get("applies_to") or [], "open_video": ov, "confidence": hdr.get("confidence")}
+    if not auto and h.get("watched_on"):
+        line["watched_on"] = h["watched_on"]
+    ab = r.get("ai_brief") or {}
+    for k in STEP_KEYS:
+        if ab.get(k):
+            line[k] = ab[k]
+    line["header"] = {"source": "guessed" if auto else "hand",
+                      "updated": None if auto else h.get("updated"),
+                      "stale": False if auto else h.get("fingerprint") != fingerprint(r)}
     return line
 
 
+def header_problems(key, h, known):
+    out = []
+    if key not in known:
+        out.append(f"{key}: header has no matching concept in reels.json (renamed or merged?)")
+    for k in HEADER_KEYS:
+        if k != "watched_on" and k not in h:
+            out.append(f"{key}: header.{k} missing")
+    if h.get("format") not in FORMATS:
+        out.append(f"{key}: bad format {h.get('format')}")
+    if h.get("purpose") not in PURPOSES:
+        out.append(f"{key}: bad purpose {h.get('purpose')}")
+    if h.get("sponsored") not in (True, False, "unknown"):
+        out.append(f"{key}: bad sponsored")
+    v = h.get("verdict") or {}
+    if v.get("rating") not in RATINGS - {"unrated"} or not v.get("reason"):
+        out.append(f"{key}: verdict needs a rating other than unrated and a reason")
+    if set(h.get("applies_to") or []) - TAGS or len(h.get("applies_to") or []) > 3:
+        out.append(f"{key}: applies_to must be up to 3 of {sorted(TAGS)}")
+    ov = h.get("open_video") or {}
+    if ov.get("need") not in NEEDS or not ov.get("why"):
+        out.append(f"{key}: bad open_video")
+    if h.get("confidence") not in CONF:
+        out.append(f"{key}: bad confidence")
+    for k in ("watched_on", "updated"):
+        if k in h and not (isinstance(h[k], str) and DATE.match(h[k])):
+            out.append(f"{key}: {k} must be YYYY-MM-DD")
+    return out
+
+
 def main():
-    check = "--check" in sys.argv
-    today = os.environ.get("BRIEF_DATE") or __import__("datetime").date.today().isoformat()
-    raw = open(REELS, encoding="utf-8").read()
-    data = json.loads(raw)
-    if not check:
-        for r in data:
-            fill(r, today)
-    errs = [p for r in data for p in problems(r)]
-    reels_text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
-    embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    if "</" in embedded:
-        errs.append("data contains '</', which would break the embedded script block")
-    jsonl_text = "".join(json.dumps(compact(r), ensure_ascii=False, separators=(",", ":")) + "\n" for r in data)
-    html = open(HTML, encoding="utf-8").read()
-    m = re.search(r'(<script type="application/json" id="data">)(.*?)(</script>)', html, re.S)
-    if not m:
-        errs.append("index.html: embedded data block not found")
+    check, queue = "--check" in sys.argv, "--queue" in sys.argv
+    data = json.load(open(REELS, encoding="utf-8"))
+    headers = json.load(open(HEADERS, encoding="utf-8")) if os.path.exists(HEADERS) else {}
+    known = {r["concept_key"] for r in data}
+    errs = [p for k, h in sorted(headers.items()) for p in header_problems(k, h, known)]
+    for r in data:
+        h = headers.get(r["concept_key"])
+        if h and evidence_of(r, h) == "caption" and h.get("confidence") == "high":
+            errs.append(f"{r['concept_key']}: caption-only brief cannot be high confidence")
+    lines = [build(r, headers) for r in data]
+    text = "".join(json.dumps(l, ensure_ascii=False, separators=(",", ":")) + "\n" for l in lines)
+    missing = [l["concept_key"] for l in lines if l["header"]["source"] == "guessed"]
+    stale = [l["concept_key"] for l in lines if l["header"]["stale"]]
+    fp = {r["concept_key"]: fingerprint(r) for r in data}
+    if queue:
+        for k in missing:
+            print("missing", k, fp[k])
+        for k in stale:
+            print("stale", k, fp[k])
+        return
+    if "--stamp" in sys.argv:
+        today = os.environ.get("BRIEF_DATE") or __import__("datetime").date.today().isoformat()
+        keys = sys.argv[sys.argv.index("--stamp") + 1:]
+        for k in keys:
+            if k not in headers or k not in fp:
+                sys.exit(f"--stamp: no header or no concept for {k}")
+            headers[k]["fingerprint"], headers[k]["updated"] = fp[k], today
+        open(HEADERS, "w", encoding="utf-8").write(json.dumps(dict(sorted(headers.items())), indent=1, ensure_ascii=False) + "\n")
+        print(f"stamped {len(keys)}; run again without --stamp to rebuild the JSONL")
+        return
     if check:
-        if raw != reels_text:
-            errs.append("data/reels.json is not in canonical form; run without --check")
-        if m and m.group(2) != embedded:
-            errs.append("index.html embedded data differs from data/reels.json")
-        if not os.path.exists(JSONL) or open(JSONL, encoding="utf-8").read() != jsonl_text:
-            errs.append("data/agent-briefs.jsonl is out of date")
+        if not os.path.exists(JSONL) or open(JSONL, encoding="utf-8").read() != text:
+            errs.append("data/agent-briefs.jsonl is out of date; run without --check")
     else:
-        open(REELS, "w", encoding="utf-8").write(reels_text)
-        open(JSONL, "w", encoding="utf-8").write(jsonl_text)
-        if m:
-            html = html[: m.start(2)] + embedded + html[m.end(2):]
-            open(HTML, "w", encoding="utf-8").write(html)
-    auto = sum(1 for r in data if r["ai_brief"].get("auto"))
-    print(f"{len(data)} concepts, {sum(r.get('reel_count', 1) for r in data)} reels, "
-          f"{len(data) - auto} hand-written briefs, {auto} auto briefs")
+        open(JSONL, "w", encoding="utf-8").write(text)
+    print(f"{len(data)} concepts: {len(data) - len(missing)} with a hand header "
+          f"({len(stale)} stale), {len(missing)} guessed")
     if errs:
         print("\n".join(errs))
         sys.exit(1)

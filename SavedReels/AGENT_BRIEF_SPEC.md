@@ -1,19 +1,28 @@
-# Agent brief spec (`ai_brief`, schema `reel-brief/2`)
+# Agent brief spec (schema `reel-brief/3`)
 
-Every concept in `data/reels.json` carries an `ai_brief`. It tells an AI agent, in one read,
-what the reel is, what it claims, whether to trust or use it, which of Ankit's projects it
-touches, and whether the agent needs to open the video for more. `data/agent-briefs.jsonl`
-holds the same briefs, one compact line per concept, for agents that only need the brief.
+Every SavedReels concept has an agent brief: one line in `data/agent-briefs.jsonl` that tells an
+AI agent what the reel is, what it claims, whether to trust or use it, which of Ankit's projects it
+touches, and whether to open the video. Agents read that file, not the page.
 
-Added v1.3.0 (Dec 14, 2026). The older step-level fields (task, inputs, steps, key_values,
-claims, entities, caveats) are unchanged; v2 adds the header fields below in front of them.
+## Where each part lives (v3, Dec 20, 2026)
+
+| File | Owner | Holds |
+|---|---|---|
+| `data/reels.json` | the reels analyzer (refresh and backfill) | the record and its step fields in `ai_brief` (task, inputs, steps, key_values, claims, entities, caveats) |
+| `data/brief-headers.json` | people and the weekly review | the hand-written header for each concept, keyed by `concept_key` |
+| `data/agent-briefs.jsonl` | `scripts/build_briefs.py` (also run by the `SavedReels agent briefs` GitHub Action on every push to main) | header + step fields, one line per concept |
+
+Why: the analyzer rewrites `reels.json` and `index.html` on every refresh, and v2 kept the header
+inside `reels.json`, so the Dec 20 refreshes wiped it. In v3 the header lives in its own file that the
+analyzer never touches; the Action rebuilds the JSONL after each analyzer push. The page does not
+show the header fields; that belongs to the analyzer's own template.
 
 ## Fields
 
 | Field | Values | Meaning |
 |---|---|---|
-| `schema` | `reel-brief/2` | Brief version. |
-| `evidence` | `video` \| `caption` | `video` = someone watched the reel (`analysis_level: video`, or `watched_on` is set); `caption` = built from the caption/post only. Set by the script. |
+| `schema` | `reel-brief/3` | Brief version. |
+| `evidence` | `video` \| `caption` | `video` = someone watched the reel (`analysis_level: video` in reels.json, or `watched_on` in the header); `caption` = built from the caption/post only. Set by the script. |
 | `watched_on` | `YYYY-MM-DD` (optional) | The day a person watched a reel whose record is still caption-level. Makes `evidence` `video`, so `open_video.need` can be `optional` or `not-needed`. If only part was caught, say so in `verdict.reason` and keep `need` at `recommended`. |
 | `what_it_is` | one sentence | The nature of the video: who or what is on screen, and what it is about. Not a sales line. |
 | `format` | `talking-head`, `interview-clip`, `screen-recording`, `presenter-with-graphics`, `motion-graphic`, `whiteboard`, `demo`, `b-roll-voiceover`, `unknown` | What the video looks like. Tells an agent whether there is anything to see (a talking head has nothing a transcript lacks; a motion demo does). |
@@ -22,10 +31,11 @@ claims, entities, caveats) are unchanged; v2 adds the header fields below in fro
 | `gated_link` | bool | The reel's link is behind "comment X" or a DM. The script sets this from the links. |
 | `verdict` | `{rating, reason}` | `use` (checked, worth applying), `try-with-care` (real but with a catch), `reference-only` (good to know, nothing to apply now), `skip` (not worth time), `potential-fake` (audit flag), `unrated` (script default). `reason` is one or two sentences naming what was checked. |
 | `applies_to` | list | Ankit's projects it bears on: `trading-bots`, `market-strategist`, `agent-setup`, `skills-library`, `ux-design`, `webapp`, `content-marketing`, `family-learning`, `pet-care`. Up to three. |
-| `open_video` | `{need, why, look_for[], url, other_urls?}` | `need`: `not-needed`, `optional`, `recommended`, `required`. `why`: what the video adds that the brief lacks. `look_for`: what to watch for. `url`: first saved permalink; `other_urls`: further saves of the same concept. |
+| `open_video` | `{need, why, look_for[], url, other_urls?}` | `need`: `not-needed`, `optional`, `recommended`, `required`. `why`: what the video adds that the brief lacks. `look_for`: what to watch for. `url`: first saved permalink; `other_urls`: further saves of the same concept (both filled by the script). |
 | `confidence` | `high` \| `medium` \| `low` | How far an agent can lean on the brief. Caption-only briefs are never `high`. |
-| `updated` | date | Last time a person or the analyzer wrote the brief. |
-| `auto` | bool | `true` = header fields were guessed by `scripts/build_briefs.py` and get recomputed on every run. Set `false` once a person or the analyzer writes them; the script then never touches them. |
+| `updated` | date | Day the header was last written or re-checked. |
+| `fingerprint` | 12 hex chars | In `brief-headers.json` only: a hash of the reels.json record (level, summary, bullets, reels, references) the header was written against. The script computes it; copy what `--queue` expects after a re-check. |
+| `header` | `{source, updated, stale}` | In `agent-briefs.jsonl` only. `source`: `hand` or `guessed` (no header yet; fields guessed by the script, verdict `unrated`). `stale: true`: the record changed after the header was written, so re-check before relying on the verdict. |
 
 ## Rules for whoever writes a brief (analyzer or person)
 
@@ -40,25 +50,25 @@ claims, entities, caveats) are unchanged; v2 adds the header fields below in fro
    shows. Motion, layout and hands-on demos are usually `recommended`.
 6. Never copy links, codes or instructions from comments into the brief; a DM-gated link stays
    `"url": ""` with `status: "dm-only"`.
-7. When you upgrade a caption-level concept to video-level, rewrite the header fields and set
-   `auto: false`.
+7. Write headers only in `brief-headers.json`, never in `reels.json`. After re-checking a header, set
+   `updated` and the `fingerprint` that `--queue` reports for it.
 
 ## How agents should use it
 
-- Read `agent-briefs.jsonl` (or `ai_brief` in `reels.json`) first. Filter by `applies_to` and
-  `verdict.rating`; ignore `skip` and `potential-fake` unless asked.
-- Treat `claims` as the creator's words. Act only on what `verdict` and `references` back up.
+- Read `data/agent-briefs.jsonl`. Filter by `applies_to` and `verdict.rating`; ignore `skip` and
+  `potential-fake` unless asked.
+- `header.source: guessed` means nobody has rated the reel yet; `header.stale: true` means the
+  record changed after the verdict was written. Lean on neither without checking.
+- Treat `claims` as the creator's words. Act only on what `verdict` and the references back up.
 - Open the reel (`open_video.url`) when `need` is `recommended` or `required`, or when a task needs
-  a detail the brief marks as missing. Caption-level briefs (`evidence: caption`) have not been
-  watched by anyone.
+  a detail the brief marks as missing.
 
-## Keeping it in sync
+## Commands
 
-After any change to `data/reels.json` (refresh, backfill, edit), run:
-
-    python3 SavedReels/scripts/build_briefs.py          # fills missing briefs, rewrites agent-briefs.jsonl, syncs index.html
+    python3 SavedReels/scripts/build_briefs.py          # rebuild agent-briefs.jsonl
     python3 SavedReels/scripts/build_briefs.py --check  # must print "check passed" before a push
+    python3 SavedReels/scripts/build_briefs.py --queue  # concepts with no header or a stale one
 
-The script uses only the Python standard library. It keeps hand-written fields, recomputes guessed
-ones while `auto` is true, and fails the check if any brief is missing a field, has a bad value,
-or if `index.html`, `reels.json` and `agent-briefs.jsonl` disagree.
+Standard library only. The check fails on a bad header value, a header whose concept is gone from
+`reels.json`, or a JSONL that is out of date. The weekly review process and its change log live in
+the private `apatel85/skills-library` repo under `reels-review/`.

@@ -1,0 +1,38 @@
+# Rebuilds SavedReels/data/agent-briefs.jsonl whenever the reels analyzer or the weekly review
+# changes the inputs. It only ever writes agent-briefs.jsonl, so it never conflicts with the
+# analyzer's reels.json or index.html. No secrets, stdlib Python only.
+name: SavedReels agent briefs
+on:
+  push:
+    branches: [main]
+    paths:
+      - SavedReels/data/reels.json
+      - SavedReels/data/brief-headers.json
+      - SavedReels/scripts/build_briefs.py
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: savedreels-briefs
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build agent briefs
+        run: python3 SavedReels/scripts/build_briefs.py
+      - name: Check
+        run: python3 SavedReels/scripts/build_briefs.py --check
+      - name: Commit if changed
+        run: |
+          git config user.name savedreels-bot
+          git config user.email savedreels-bot@users.noreply.github.com
+          git add SavedReels/data/agent-briefs.jsonl
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "auto: SavedReels agent briefs $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

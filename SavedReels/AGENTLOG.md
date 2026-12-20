@@ -1,5 +1,12 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — agent briefs v3 (no page change) — hand-written headers moved out of reels.json
+
+- **User request:** (Dec 20, 2026, 13:07 ET) review the info extracted for AI models, improve skills and instructions, run it weekly on Wednesdays, test and validate first, keep a change log that can be reverted, central location in GitHub.
+- **What changed:** the v1.3.0 hand-written brief headers (verdict, applies_to, open_video, ...) lived inside `data/reels.json` and were wiped by the Dec 18–20 refreshes. They now live in `data/brief-headers.json` (185 restored from commit 43960ef), which the analyzer never touches. `scripts/build_briefs.py` (schema reel-brief/3) only reads `reels.json` and writes `data/agent-briefs.jsonl`; new `--queue` lists missing or stale headers and `--stamp` marks a header re-checked. New Action `.github/workflows/savedreels-briefs.yml` rebuilds the JSONL after every push that changes the inputs. Spec rewritten (`AGENT_BRIEF_SPEC.md`). `reels.json` and `index.html` not touched.
+- **Verification status:** `build_briefs.py --check` passed: 241 concepts, 185 hand headers (86 stale since the backfills), 56 guessed.
+- **Still open:** weekly review works through the stale and missing headers. Change log and runbook: private repo `apatel85/skills-library`, folder `reels-review/`.
+
 ## 2026-12-20 — v1.2.17 — Backfill batch 12: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 12 run at Ankit's word Dec 20, 2026; What's New cutoff stays Dec 18, 2026.
