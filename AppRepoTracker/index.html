@@ -241,12 +241,13 @@
     <p class="rule"><strong>Standing rule:</strong> every new app or dashboard gets an entry here by default, with a brief description of what it includes, its last-updated date, and its source. Each future update also records the Muse thread it came from.</p>
     <p class="thread-note"><strong>About “Updated from”:</strong> Muse threads are private to the owner's Muse account — there is no public link into a thread. This field names the thread (chat name + date) so it can be found in the Muse chat list; it is not a clickable public URL and never exposes thread content.</p>
     <div class="counts">
-      <span class="count-chip"><b>61</b> entries</span>
-      <span class="count-chip"><b>36</b> live apps</span>
-      <span class="count-chip"><b>9</b> mocks / demos</span>
+      <span class="count-chip"><b>75</b> entries</span>
+      <span class="count-chip"><b>38</b> live apps</span>
+      <span class="count-chip"><b>8</b> mocks / demos</span>
       <span class="count-chip"><b>9</b> documents / plans</span>
       <span class="count-chip"><b>1</b> automation</span>
-      <span class="count-chip"><b>6</b> archived</span>
+      <span class="count-chip"><b>12</b> archived</span>
+      <span class="count-chip"><b>7</b> other repos / side branches</span>
       <span class="count-chip warn"><b id="flagCount">–</b> with open flags</span>
     </div>
   </header>
@@ -262,6 +263,7 @@
     <nav class="nav-row" aria-label="Sections">
       <a href="#live">Live Apps</a>
       <a href="#archived">Archived</a>
+      <a href="#other">Other repos</a>
       <a href="#mocks">Mocks / Demos</a>
       <a href="#docs">Documents / Plans</a>
       <a href="#automations">Automations</a>
@@ -273,7 +275,43 @@
 
   <!-- ================= LIVE APPS ================= -->
   <section id="live">
-    <div class="sec-head"><h2>Live Apps</h2><span class="n">36</span></div>
+    <div class="sec-head"><h2>Live Apps</h2><span class="n">38</span></div>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="/Dashboards/ClearanceFinder/" target="_blank" rel="noopener">ClearanceFinder</a></h3>
+        <a class="ext" href="/Dashboards/ClearanceFinder/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Store clearance finder: Home Depot, Lowe&rsquo;s and Walmart clearance deals near ZIP 08520 (20 mi) and 22150 (10 mi), 40%+ off highlighted, with store search by name, number, retailer or ZIP. Weekly refresh rechecks old deals and drops ones no longer in stock. PIN-gated.</p>
+      <div class="meta">
+        <span><span class="k">Updated</span> 2026-12-18 (v1.5.2)</span>
+        <span><span class="k">Updated from</span> Repo history (AGENTLOG)</span>
+        <span><span class="k">Source</span> GitHub repo (ClearanceFinder/index.html + data.js, pipeline/hd_pull.py, PIN gate)</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="/Dashboards/IPTVGuide/guide.xml.gz" target="_blank" rel="noopener">IPTV Guide (EPG feed)</a></h3>
+        <a class="ext" href="/Dashboards/IPTVGuide/guide.xml.gz" target="_blank" rel="noopener">Guide file <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">TV guide (XMLTV) file for TiviMate, built daily from public guide sources with honest placeholders for loop channels; about 1,250 channels with real listings. A data file, not a web page; no gate.</p>
+      <div class="meta">
+        <span><span class="k">Updated</span> 2026-12-19 (v0.4.0)</span>
+        <span><span class="k">Updated from</span> Repo history (AGENTLOG)</span>
+        <span><span class="k">Source</span> GitHub repo (IPTVGuide/build_epg.py, channels.csv, sources.json; daily epg-daily workflow publishes guide.xml.gz in place)</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">InvestIQ V2</a></h3>
+        <a class="ext" href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Live property listings app (InvestIQ V2 &mdash; Real Estate Intelligence, live data). Still on main and opens; earlier listed under Archived by mistake. PIN-gated.</p>
+      <div class="meta">
+        <span><span class="k">Updated</span> Date/version unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+        <span><span class="k">Source</span> GitHub repo (InvestIQV2/index.html, PIN gate)</span>
+      </div>
+    </article>
     <article class="entry">
       <div class="entry-top">
         <h3><a href="/Dashboards/CareerLaunch/" target="_blank" rel="noopener">CareerLaunch</a></h3>
@@ -351,7 +389,7 @@
         <h3><a href="/Dashboards/InvestIQ/" target="_blank" rel="noopener">InvestIQ (v1)</a></h3>
         <a class="ext" href="/Dashboards/InvestIQ/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
-      <p class="desc">Real-estate investing dashboard: rent estimates, cap rates, short-term vs long-term rental comparison and market insights by ZIP (HUD and Census scoring). Superseded by InvestIQ V2. PIN-gated.</p>
+      <p class="desc">Real-estate investing dashboard: rent estimates, cap rates, short-term vs long-term rental comparison and market insights by ZIP (HUD and Census scoring). Superseded by InvestIQ V2. The page title now reads &ldquo;InvestIQ Live&rdquo;; the folder is close to the docs/InvestIQ copy. PIN-gated.</p>
       <div class="meta">
         <span><span class="k">Updated</span> 2026-08-16</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
@@ -590,14 +628,14 @@
 
 <article class="entry">
       <div class="entry-top">
-        <h3>App Repo Tracker</h3>
-        <span class="badge local">Muse artifact</span>
+        <h3><a href="/Dashboards/AppRepoTracker/" target="_blank" rel="noopener">App Repo Tracker</a></h3>
+        <a class="ext" href="/Dashboards/AppRepoTracker/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
-      <p class="desc">Master registry of every app, dashboard, mock, document, and automation built for Ankit, with links, descriptions, last-updated dates, sources, and status flags. This page itself.</p>
+      <p class="desc">Master registry of every app, dashboard, mock, document, and automation built for Ankit, with links, descriptions, last-updated dates, sources, and status flags. This page itself. PIN-gated.</p>
       <div class="meta">
-        <span><span class="k">Updated</span> 2026-10-27</span>
-        <span><span class="k">Updated from</span> Quixera Enhancement — Oct 27, 2026</span>
-        <span class="loc"><span class="k">Slug</span> <span class="mono">app-repo-tracker</span> <button class="copy-btn" type="button" data-copy="app-repo-tracker">Copy</button></span>
+        <span><span class="k">Updated</span> 2026-12-20 (v1.0.16)</span>
+        <span><span class="k">Updated from</span> vidreel-analyzer &mdash; Dec 20, 2026 (apps master list)</span>
+        <span><span class="k">Source</span> GitHub repo (AppRepoTracker/index.html + AGENTLOG.md); first built as a Muse artifact (app-repo-tracker)</span>
       </div>
     </article>
 
@@ -660,17 +698,6 @@
 
     
 
-    <article class="entry">
-      <div class="entry-top">
-        <h3><a href="/Dashboards/SimbaTelemetry/" target="_blank" rel="noopener">Simba Telemetry</a></h3>
-        <a class="ext" href="/Dashboards/SimbaTelemetry/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-      </div>
-      <p class="desc">Simba health/activity telemetry dashboard.</p>
-      <div class="meta">
-        <span><span class="k">Updated</span> 2026-10-18 (version unconfirmed)</span>
-        <span><span class="k">Updated from</span> —</span>
-      </div>
-    </article>
 
     <article class="entry" data-flag="1">
       <div class="entry-top">
@@ -742,7 +769,7 @@
   </section>
   <!-- ================= ARCHIVED ================= -->
   <section id="archived">
-    <div class="sec-head"><h2>Archived</h2><span class="n">6</span></div>
+    <div class="sec-head"><h2>Archived</h2><span class="n">12</span></div>
 <article class="entry">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/BFCMTracker" target="_blank" rel="noopener">BFCMTracker</a></h3>
@@ -822,6 +849,163 @@
         <span><span class="k">Updated from</span> —</span>
       </div>
     </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CapitolPulse" target="_blank" rel="noopener">CapitolPulse</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CapitolPulse" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Live Congress trading tracker (single page with assets).</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> Unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CongressTradeTracker" target="_blank" rel="noopener">Congress Trade Tracker (older build)</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CongressTradeTracker" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Older Congress &amp; White House trade tracker with a Python ETL and app (app.py, etl.py); the live tracker is at docs/.</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> Unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PawPulse" target="_blank" rel="noopener">PawPulse</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PawPulse" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Cavapoo care tracker PWA (installable, offline).</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> Unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PL_CSO" target="_blank" rel="noopener">PL_CSO dashboard</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PL_CSO" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">CSO P&amp;L dashboard as one HTML file (PL_CSO_Dashboard.html).</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> Unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/Sales%26COGS" target="_blank" rel="noopener">Sales &amp; COGS dashboard</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/Sales%26COGS" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Sales and COGS dashboard as one HTML file (Sales_COGS_Dashboard.html).</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> Unconfirmed</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TradeDeskV2" target="_blank" rel="noopener">TradeDeskV2</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TradeDeskV2" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">TradeDesk with the cleaner UI, reading TradeDesk&rsquo;s data (V2 created 2026-11-12).</p>
+      <div class="meta">
+        <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
+        <span><span class="k">Updated</span> 2026-11-12 (created)</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= OTHER REPOS / SIDE BRANCHES ================= -->
+  <section id="other">
+    <div class="sec-head"><h2>Other repos &amp; side branches</h2><span class="n">7</span></div>
+    <p class="sec-note">Apps that live outside Dashboards main: separate repos, side branches, and one entry whose folder is missing.</p>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://apatel85.github.io/tradegenie/" target="_blank" rel="noopener">TradeGenie</a></h3>
+        <a class="ext" href="https://apatel85.github.io/tradegenie/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Trading journal: P&amp;L stats, equity curve, analytics, playbook, AI insights, backtesting, prop-firm rules, daily goal.</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Separate public repo apatel85/tradegenie (main), GitHub Pages only, not on Cloudflare</span>
+        <span><span class="k">Updated</span> 2026-08-16</span>
+        <span><span class="k">Source</span> <a href="https://github.com/apatel85/tradegenie" target="_blank" rel="noopener">GitHub repo</a></span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://apatel85.github.io/ai-market-analyst/" target="_blank" rel="noopener">Daily Market Brief</a></h3>
+        <a class="ext" href="https://apatel85.github.io/ai-market-analyst/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Mobile daily stock market brief, installable as an app.</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Separate public repo apatel85/ai-market-analyst (main), GitHub Pages only, not on Cloudflare</span>
+        <span><span class="k">Updated</span> 2026-05-20</span>
+        <span><span class="k">Source</span> <a href="https://github.com/apatel85/ai-market-analyst" target="_blank" rel="noopener">GitHub repo</a></span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/CSO_Inventory/blob/main/CSO_Inventory_v1.html" target="_blank" rel="noopener">CSO Inventory v1</a></h3>
+        <a class="ext" href="https://github.com/apatel85/CSO_Inventory/blob/main/CSO_Inventory_v1.html" target="_blank" rel="noopener">Repo file <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Single-file inventory tool for Cricket Store Online. No GitHub Pages site; opens by downloading the file.</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Separate public repo apatel85/CSO_Inventory (main)</span>
+        <span><span class="k">Updated</span> 2026-05-20</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/StockMarketResearch/tree/daily-briefing-app-17263322209186605240/daily-sector-briefing" target="_blank" rel="noopener">Daily Sector Briefing</a></h3>
+        <a class="ext" href="https://github.com/apatel85/StockMarketResearch/tree/daily-briefing-app-17263322209186605240/daily-sector-briefing" target="_blank" rel="noopener">Repo folder <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Daily sector analysis reports built by a scheduled workflow. No GitHub Pages site.</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Separate public repo apatel85/StockMarketResearch, branch daily-briefing-app-17263322209186605240</span>
+        <span><span class="k">Updated</span> 2026-05-31</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/releases/tag/voiceflow-v0.9.6" target="_blank" rel="noopener">VoiceFlow AI</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/releases/tag/voiceflow-v0.9.6" target="_blank" rel="noopener">Latest release <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Windows and Android dictation app: speech to clean text, offline speech model, optional cloud polish. Installers are on GitHub Releases.</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Dashboards side branch ccr-892c15ed-srsze5, folder VoiceFlowAI/ (not on main, not on Cloudflare)</span>
+        <span><span class="k">Updated</span> 2026-12-07 (v0.9.6)</span>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/claude/blissful-brahmagupta-j40wbd/QuixeraLibrarySimple" target="_blank" rel="noopener">Quixera Library Simple</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/claude/blissful-brahmagupta-j40wbd/QuixeraLibrarySimple" target="_blank" rel="noopener">Repo folder <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Quixera Library mockup (simpler version).</p>
+      <div class="meta">
+        <span><span class="k">Where</span> Dashboards side branch claude/blissful-brahmagupta-j40wbd, folder QuixeraLibrarySimple/ (not on main)</span>
+        <span><span class="k">Updated</span> 2026-11-13</span>
+      </div>
+    </article>
+    <article class="entry" data-flag="1">
+      <div class="entry-top">
+        <h3>Simba Telemetry</h3>
+      </div>
+      <p class="desc">Simba health/activity telemetry dashboard.</p>
+      <div class="meta">
+        <span><span class="k">Updated</span> 2026-10-18 (version unconfirmed)</span>
+        <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+      <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> missing. The SimbaTelemetry folder is not in any branch of the Dashboards repo, so the old link went nowhere and was removed.</span></div>
+    </article>
   </section>
 
 
@@ -829,21 +1013,10 @@
   <section id="mocks">
     
 
-    <article class="entry">
-      <div class="entry-top">
-        <h3><a href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">InvestIQ V2</a></h3>
-        <a class="ext" href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-      </div>
-      <p class="desc">Live property listings app.</p>
-      <div class="meta">
-        <span><span class="k">Updated</span> Date/version unconfirmed</span>
-        <span><span class="k">Updated from</span> —</span>
-      </div>
-    </article>
 
     
 
-    <div class="sec-head"><h2>Mocks / Demos</h2><span class="n">9</span></div>
+    <div class="sec-head"><h2>Mocks / Demos</h2><span class="n">8</span></div>
     <p class="sec-note">Concepts only, not live products. Platform artifacts open in Muse by slug.</p>
 
     <article class="entry">
