@@ -1,5 +1,29 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — v1.2.14 — Backfill batch 10: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 10 = the next 14 newest caption-level concepts (saved Nov 17–20, 2026), run at Ankit's word Dec 20, 2026, 07:50 ET ahead of the 09:00 ET Sunday refresh. Usage was 52% of the weekly Muse plan limit after the Batch 9 push earlier Dec 20 (reset Dec 22, 2026, 19:25 ET).
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 20, 2026, 07:50–08:01 ET, audio not heard on any reel, durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked where returned — three-repos, claude-scraper, fish-link and self-improving-agents have no transcript; self-improving-agents is a 20:07 talk sampled opening ~35s only, middle/end not observed, talk content verified from external transcript/summary; web-verified references):
+    - `three-repos-150k` (Varun Mayya, Oct 30, ~180s): watch confirms Hallmark + Cloudflare security-audit-skill + AI Job Search — all already audited/adopted Nov 24, 2026; stale 'repo not verified' note replaced.
+    - `deft-team-skills` (Deft Skills, Nov 20, ~60s): real product, $49 zip via Polar, speed skill free; blind-test wins are internal AI-judge scores on made-up apps — audit stays UNCERTAIN/potential-fake, audit fields unchanged.
+    - `seven-repos-agents` (Coding Simplified Space, Nov 11, ~230s): identities verified (rohitg00/agentmemory, K-Dense-AI/scientific-agent-skills, volcengine/OpenViking AGPLv3); 'Anthropic Cybersecurity Skills' not affiliated with Anthropic; memory-system overlap noted.
+    - `gbrain-idea-miner` (Practicaly AI, Nov 16, ~95s): skill text free/copyable (gbrain.io v1.0.0), value needs meeting/journal data + note-taker; paid-model-call and transcript-privacy caveats.
+    - `mit-paul-cheek` (MIT Sloan, Nov 5, ~185s): 130 ideas / six parallel ventures corroborated, but 'testing' is agent simulation on secondary research, challenged in-session; no venture results.
+    - `claude-scraper` (Ben Kimball, Sep 28, ~65s): watch confirms Scrapling (BSD-3, MCP + Agent Skill); ToS/session-risk caveats; title updated.
+    - `untangle-codebase` (Julian Frost, Nov 10, ~80s): caldoai/skills MIT ~1.7k stars, not Anthropic; whole-codebase refactor blast-radius warning.
+    - `ai-slop-websites` (Ben Kimball, Nov 17, ~90s): MotionSites free skill is a 16-design sample; 700+ is the paid library; title updated.
+    - `one-skill-connects-apps` (Ben Kimball, Nov 16, ~105s): CLI-Anything (HKUDS, Apache-2.0) needs target source code; generated-harness quality caveat; title updated.
+    - `omniroute` (Scale by Sarthak, Nov 12, ~75s; newest of 3 saves): ~111M tokens/month documented recurring vs 800M claim, BYO-account/eligibility gates, GPT-4/Claude-free unproven, Dec 18 CVE/account-loss/ToS warnings — audit stays UNCERTAIN/potential-fake, audit fields unchanged, Nov 24 exclusion stands.
+    - `fish-link` (Vishnu.ai, Oct 6, ~80s): watch confirms MiroFish (AGPL-3.0 swarm simulation, Shanda-backed); code free, compute not; prediction framing overstated; recategorized Other → AI, title updated.
+    - `self-improving-agents` (AI360Snap, Nov 2, 1207s): Harrison Chase Interrupt London talk; fully self-improving is Chase's North Star, not shipped; opening sampled only, caveat explicit on card.
+    - `find-skills-vercel` (100xEngineers, Nov 16, ~80s): ~4.88M installs Dec 20, ~1.7M-skill directory; -g -y confirmation-skip, skills.sh telemetry, mixed audits.
+    - `karpathy-skills` (100xEngineers, Nov 7, ~60s): ~242k stars, not by Karpathy, MIT declared but no LICENSE file, pinned-link claim failed; already adopted as karpathy-coding-rules.
+  - All 14 creator values resolved and real publish dates recorded at concept level (`published_known: true`). One category change: `fish-link` Other → AI (AI tab 103→104; category table AI 118 reels/107 concepts, Other 8/7; rebuild.py category summaries updated to match). What's New unchanged at 59 (cutoff Dec 13, 2026).
+  - Totals unchanged: 259 reels / 237 concepts; video-level 159→173, caption-level remaining 78→64; tabs All 234, AI 104, Finance 81, What's New 59, Consolidated 12, Potential fake 5.
+- **Verification status:** builder's checks — embedded JSON == reels.json, `node --check` on page JS, 0 raw records, 14 records carry bullets + ai_brief (7 keys), seen.json bijection unchanged (259 permalinks exactly once), PIN gate tag at line 4, boot-check, tabs/hero re-derived from data. Independent verification pending — push only on PASS.
+- **Still open:** backfill continues (64 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage. Phone check by Ankit is the final gate — layout at 390px still not verified on a real device. Sunday Dec 20 scheduled refresh (today 9am ET) must reconcile with v1.2.14 (cutoff Dec 13) rather than duplicate it.
+
 ## 2026-12-20 — v1.2.13 — Backfill batch 9: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 9 = the next 14 newest caption-level concepts (saved Nov 20–27, 2026). Usage at batch start: 49% of the weekly Muse plan limit (reset Dec 22, 2026, 19:25 ET).

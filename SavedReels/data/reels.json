@@ -1884,18 +1884,34 @@
   "concept_key": "omniroute",
   "title": "OmniRoute: free AI tokens by pooling provider free tiers",
   "category": "AI",
-  "summary": "A free router that pools the free tiers of Google, Groq, Mistral, NVIDIA, Cerebras, Cloudflare and more behind one endpoint, switching providers when one hits a limit. Three saves cover it: the 800M-token pitch, the full VS Code setup walkthrough (providers, PATH fix, priority order and round-robin), and the 1.5B-token claim. Caution: Socket blocked OmniRoute's npm package in May 2026 over malware concerns; fixes shipped in v3.8.6 and the repo moved to a new org (cheaper-inference) in Oct 2026 — install the current version only and do not route anything sensitive through it.",
+  "summary": "Newest of three OmniRoute saves (Scale by Sarthak): pitch is 800M+ free tokens/month pooling Google/Groq/Mistral/NVIDIA/Cerebras/Cloudflare free tiers behind one endpoint, frontier models included, vs $20–200/mo. The project's own docs contradict the headline: bring your own eligible provider accounts, no issued aggregate budget, signup/key/approval/payment-method gates; documented recurring steady grant is ~111M tokens/month across 26 pools (audited Nov 23), Cerebras is a one-time $5 credit needing a payment method, and GPT-4/Claude-free is unproven. Security: Socket.dev blocked npm 3.8.5 May 2026, fixes in 3.8.6, repo moved to cheaper-inference Oct 2026, Dec 18 analysis flags two critical CVEs (run 3.8.55+, private port, API keys only; product logins/OAuth not authorized for router use — account-loss risk). Audit stays UNCERTAIN/potential-fake; excluded from setup Nov 24.",
   "creator": "Scale by Sarthak",
-  "published_date": "2026-11-13",
+  "published_date": "2026-11-12",
   "published_known": true,
   "links": [
    {
+    "label": "Scale by Sarthak on Facebook",
+    "url": "https://facebook.com/Scalebysarthak",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Repo via DM (comment TOKENS)",
+    "source": "caption/transcript",
+    "status": "dm-only",
+    "url": ""
+   },
+   {
     "label": "OmniRoute repo",
-    "url": "https://github.com/cheaper-inference/OmniRoute"
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "source": "prior audit",
+    "status": "verified"
    },
    {
     "label": "Setup commands (PDF)",
-    "url": "https://github.com/codingsimplified/Claude_Tips/blob/main/OmniRoute_Claude_Code_Commands.pdf"
+    "url": "https://github.com/codingsimplified/Claude_Tips/blob/main/OmniRoute_Claude_Code_Commands.pdf",
+    "source": "prior audit",
+    "status": "verified"
    }
   ],
   "reels": [
@@ -1918,7 +1934,70 @@
   "reel_count": 3,
   "first_seen": "2026-10-14",
   "last_seen": "2026-11-18",
-  "audit": "potential-fake"
+  "audit": "potential-fake",
+  "analysis_level": "video",
+  "bullets": [
+   "Scale by Sarthak; 800M tokens claim on screen, free tiers Google/Groq/Mistral/NVIDIA/Cerebras/Cloudflare, vs $20–200/mo.",
+   "One request routes across pooled free tiers with failover; GPT-4/Claude/Gemini/Llama/Mistral claimed free.",
+   "CTA: comment TOKENS for the repo."
+  ],
+  "ai_brief": {
+   "task": "Excluded: do not route work code or secrets through OmniRoute (standing rule). If ever revisited: 3.8.55+, replace default password, private port, API keys only, no product-login proxying.",
+   "inputs": [
+    "Project FREE-TIERS docs",
+    "Dec 18 safety analysis"
+   ],
+   "steps": [
+    "Record ~111M/month documented recurring vs 800M claim; BYO accounts and eligibility gates.",
+    "Keep UNCERTAIN audit and Nov 24 exclusion."
+   ],
+   "key_values": {
+    "claimed_tokens_month": "800M+",
+    "documented_recurring_month": "~111M",
+    "pools": 26,
+    "min_safe_version": "3.8.55+"
+   },
+   "claims": [
+    "Creator claim: 800M+ free tokens/month, frontier models included, one endpoint.",
+    "Project's own docs (cheaper-inference/OmniRoute) contradict the headline: bring your own eligible provider accounts; OmniRoute does not issue the advertised aggregate budget; signup/API key/approval/payment method may be required; provider limits/privacy/terms apply; a fresh install may have zero eligible routes.",
+    "Project free-tier reference (audited Nov 23, 2026): documented recurring steady grant ~111M tokens/month across 26 pools plus unquantifiable no-cap providers; historical 1.5B/1.6B headlines are not a current usable budget. Cerebras is a one-time $5 credit requiring a payment method, expiring in 30 days - not a recurring quota.",
+    "GPT-4/Claude-free claim not established by project docs."
+   ],
+   "entities": [
+    "Scale by Sarthak",
+    "OmniRoute (cheaper-inference/OmniRoute)",
+    "Google",
+    "Groq",
+    "Mistral",
+    "NVIDIA",
+    "Cerebras",
+    "Cloudflare",
+    "Socket.dev"
+   ],
+   "caveats": [
+    "AUDIT STATUS: keep UNCERTAIN/potential-fake. 800M figure is misleading as a usable free budget (~111M documented recurring, BYO accounts, eligibility/payment-method gates); frontier-model-free claim unproven.",
+    "Security history: Socket.dev blocked npm 3.8.5 in May 2026 (potential malware/obfuscation/install scripts; no malware confirmed); maintainer fixed two real vulnerabilities in 3.8.6 (Cloud Sync credential overwrite, Keychain Import exposure). Repo moved to cheaper-inference Oct 2026.",
+    "Later safety analysis (Dec 18, 2026): two critical CVEs - run 3.8.55+, replace default password, keep port private, API keys only; product logins/OAuth not authorized for proxy/router use (account-loss risk); credentials AES-256-GCM but plaintext mode if storage key missing; auto-routing can send prompts to forgotten providers under their terms; TLS fingerprint impersonation / ToS-questionable providers.",
+    "Lead-magnet self-promo; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "BYO eligible provider accounts; no issued aggregate budget; signup/key/approval/payment-method gates; provider terms apply.",
+    "label": "OmniRoute free-tiers guide (project docs)",
+    "url": "https://github.com/cheaper-inference/OmniRoute/blob/release/v3.8.53/docs/getting-started/FREE-TIERS-GUIDE.md"
+   },
+   {
+    "confirms": "Audited Nov 23, 2026: ~111M tokens/month documented recurring across 26 pools; Cerebras one-time $5 credit, payment method required, 30-day expiry.",
+    "label": "OmniRoute free-tier reference (project docs)",
+    "url": "https://github.com/cheaper-inference/OmniRoute/blob/main/docs/reference/FREE_TIERS.md"
+   }
+  ],
+  "video": {
+   "duration_sec": 75,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "comment-alternative-and-i-ll-send",
@@ -12706,13 +12785,38 @@
  },
  {
   "concept_key": "three-repos-150k",
-  "title": "3 GitHub repos with 150,000+ stars combined",
+  "title": "3 repos, 150k+ stars: Hallmark, security-audit, AI Job Search",
   "category": "AI",
-  "summary": "Three highly-starred GitHub repos the creator says put you ahead of most AI users. The caption does not name the repos, so the value is in watching the video, not the save itself.",
+  "summary": "Varun Mayya's three repos, confirmed on screen in the watch: Nutlope/hallmark (~40.5k stars shown, anti-AI-slop design skill with sloplint), cloudflare/security-audit-skill (~51.5k, multi-phase audit), and MadsLorentzen/ai-job-search (job-search skill with /scrape and tracker) — 150,000+ stars combined at reel time. All three were already audited Nov 24, 2026: Hallmark and security-audit adopted as review/audit gates, AI Job Search reviewed for CareerLaunch (private copy only; public fork leaks profile data). Nothing new to adopt from this save.",
   "creator": "Varun Mayya",
   "published_date": "2026-10-30",
   "published_known": true,
-  "links": [],
+  "links": [
+   {
+    "label": "Varun Mayya on Facebook",
+    "url": "https://facebook.com/profile.php?id=61594557257522",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Hallmark repo",
+    "source": "research",
+    "status": "verified live Dec 20, 2026 (Batch 9)",
+    "url": "https://github.com/Nutlope/hallmark"
+   },
+   {
+    "label": "Cloudflare security-audit-skill repo",
+    "source": "research",
+    "status": "verified live Dec 20, 2026 (Batch 9)",
+    "url": "https://github.com/cloudflare/security-audit-skill"
+   },
+   {
+    "label": "AI Job Search repo",
+    "source": "research",
+    "status": "verified live Dec 20, 2026 (Batch 9)",
+    "url": "https://github.com/ai-job-search-dev/ai-job-search"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2177423396528207/",
@@ -12723,17 +12827,83 @@
   "reel_count": 1,
   "first_seen": "2026-11-20",
   "last_seen": "2026-11-20",
-  "audit_note": "Repo not verified (Nov 24 audit): the Reel names no repos, so there is nothing to check — the value is in the video, not the save."
+  "audit_note": "Repo check (Dec 20, 2026): watch confirms Hallmark, Cloudflare security-audit-skill, AI Job Search — all three already audited/adopted Nov 24, 2026. Supersedes Nov 24 'repo not verified' note.",
+  "analysis_level": "video",
+  "bullets": [
+   "Varun Mayya walks three GitHub repos; names confirmed on screen (no transcript).",
+   "1. Nutlope/hallmark ~40.5k stars shown, usehallmark.com, install `npx skills add nutlope/hallmark -g`, sloplint check.",
+   "2. cloudflare/security-audit-skill ~51.5k shown, multi-phase audit with an SSRF example.",
+   "3. MadsLorentzen/ai-job-search, /scrape command and application tracker shown.",
+   "CTA: comment 'Link' for the repos."
+  ],
+  "ai_brief": {
+   "task": "No action: all three repos already audited/adopted Nov 24, 2026; treat reel as confirmation, not a new lead.",
+   "inputs": [
+    "Hallmark + security-audit gates already in setup",
+    "AI Job Search private-copy warning"
+   ],
+   "steps": [
+    "Use Hallmark as design review (sloplint), security-audit as pre-launch gate, per existing rules.",
+    "AI Job Search only as a private copy; it drafts, never auto-sends."
+   ],
+   "key_values": {
+    "combined_stars_claim": "150,000+",
+    "hallmark_stars_shown": "~40.5k",
+    "security_audit_stars_shown": "~51.5k",
+    "ai_job_search_stars_dec20": 76622
+   },
+   "claims": [
+    "Creator claim: three repos exceed 150,000 stars combined (caption only; no transcript).",
+    "Identification from cross-posts/comments, confirmed on screen in watch: Hallmark (Nutlope, anti-AI-slop design skill, ~40.5k stars at reel time), Cloudflare security-audit-skill (~51.5k), AI Job Search (~67.1k then; 76,622 by Dec 20, 2026 per Batch 9 check) - combined total clears 150k.",
+    "All three were already audited Nov 24, 2026: Hallmark and Cloudflare security-audit adopted as review/audit gates; AI Job Search reviewed for CareerLaunch (private copy only, public fork leaks profile data)."
+   ],
+   "entities": [
+    "Varun Mayya",
+    "Hallmark (Nutlope/hallmark)",
+    "Cloudflare security-audit-skill",
+    "AI Job Search (ai-job-search-dev/ai-job-search)"
+   ],
+   "caveats": [
+    "Watch confirms the three repos on screen (Hallmark, Cloudflare security-audit-skill, AI Job Search); no transcript, spoken content from watch/caption only.",
+    "Star counts are popularity, not quality; one commenter said Hallmark 'sucks' and another asked about security-audit false positives.",
+    "AI Job Search creator claim (69 applications / 20 interviews) remains unverified; it drafts for review, it does not apply on your behalf."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Same video cross-posted Oct 30, 2026; comment snippets name Hallmark and Cloudflare security-audit-skill repos.",
+    "label": "Instagram cross-post of same Oct 30 video",
+    "url": "https://www.instagram.com/reel/DfH6Z5NzECg/"
+   }
+  ],
+  "video": {
+   "duration_sec": 180,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; no Facebook video_transcript returned — spoken content from watch/caption only, flagged in caveats; duration estimated from playback"
+  }
  },
  {
   "concept_key": "deft-team-skills",
   "title": "Deft: 11 Claude Code skills act as a senior team",
   "category": "AI",
-  "summary": "Eleven role-based skills (architect, tech lead, designer, copywriter, security engineer, speed engineer and more) that split a vibe-coded app's build across specialists instead of one generalist. Each role was tested blind against the best free skill for its job, per the creator.",
-  "creator": "Unknown — see reel",
+  "summary": "Deft's own pitch: 11 paid Claude Code skills framed as a senior team (architect, tech lead, UI/UX designer, copywriter, conversion, SEO, AI search, content, speed, security). The product is real — $49 once for all 11 as a zip via Polar, speed skill free, no public repo — but the headline 'blind-tested against the best free skill' wins are Deft's internal AI-judge scores on made-up apps with Deft-picked competitors and no public methodology or raw results. Audit status stays UNCERTAIN/potential-fake: existence resolved, superiority claim not validated.",
+  "creator": "Deft Skills",
   "published_date": "2026-11-20",
-  "published_known": false,
-  "links": [],
+  "published_known": true,
+  "links": [
+   {
+    "label": "Deft Skills on Facebook",
+    "url": "https://facebook.com/profile.php?id=61595856747834",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Deft skills via DM (comment TEAM)",
+    "source": "caption/transcript",
+    "status": "dm-only",
+    "url": ""
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1656417599595840/",
@@ -12744,20 +12914,116 @@
   "reel_count": 1,
   "first_seen": "2026-11-20",
   "last_seen": "2026-11-20",
-  "audit": "potential-fake"
+  "audit": "potential-fake",
+  "analysis_level": "video",
+  "bullets": [
+   "Kinetic brand promo; 11 role skills listed on screen (architect, tech lead, UI/UX, copy, conversion, SEO, AI search, content, speed, security).",
+   "Claim: every role blind-tested against the best free skill on made-up apps and won.",
+   "No price on screen. CTA: comment TEAM for DM delivery."
+  ],
+  "ai_brief": {
+   "task": "Do not buy on the blind-test claim; free skills cover the same roles. Revisit only if independent methodology/results appear.",
+   "inputs": [
+    "deftskills.dev pricing/test pages",
+    "Existing free skill set"
+   ],
+   "steps": [
+    "Note verified facts: $49 all 11 / $29 group / $19 UI designer / speed free, zip via Polar.",
+    "Keep UNCERTAIN audit; superiority claim is internal AI-judge scoring on invented apps."
+   ],
+   "key_values": {
+    "skills": 11,
+    "price_all_usd": 49,
+    "price_group_usd": 29,
+    "ui_designer_usd": 19,
+    "speed_engineer": "free"
+   },
+   "claims": [
+    "Creator claim: all 11 roles beat the best free alternative in blind tests (internal, AI-judge scored; e.g. related Deft reel: UI designer 240/300 vs best free 215 vs no-skill 180).",
+    "Verified Dec 20, 2026: product is real and sold at deftskills.dev - all 11 skills $49 once, one group $29, UI designer alone $19, speed engineer free; delivered as a zip of plain-text skill files for Claude Code and Codex, sold via Polar as merchant of record.",
+    "Site's own test pages disclose the businesses are made up and results are that version's unedited work; competitor selection is Deft's own study pick."
+   ],
+   "entities": [
+    "Deft Skills",
+    "deftskills.dev",
+    "Claude Code",
+    "Codex",
+    "Polar"
+   ],
+   "caveats": [
+    "AUDIT STATUS: keep UNCERTAIN/potential-fake. The product exists and pricing is transparent ($49 zip, no public repo), which resolves 'does it exist' - but the headline blind-test superiority claim rests on Deft's own made-up apps, own competitor picks, and AI-judge scores with no public methodology or raw results. That does not decisively validate the reel's claim.",
+    "Paid closed zip: cannot inspect full skills before buying (site shows excerpts only); free alternatives cover the same roles.",
+    "Self-promotional brand post; no #ad disclosure (it is the seller's own account).",
+    "Related Deft posts show some users reporting DMs never arrived and one token-cost concern."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "11 roles, $49 all / $29 group / $19 UI designer / speed free; zip download into .claude/skills; Claude Code + Codex.",
+    "label": "Deft storefront",
+    "url": "https://deftskills.dev/"
+   },
+   {
+    "confirms": "$49 one-time, sold by Polar, buyer needs own Claude Code/Codex account, not affiliated with Anthropic/OpenAI.",
+    "label": "Deft terms",
+    "url": "https://deftskills.dev/terms/"
+   },
+   {
+    "confirms": "Blind-test framing: same job vs best free skill and no skill; businesses made up; competitor picked by Deft's study.",
+    "label": "Deft security-engineer test page",
+    "url": "https://deftskills.dev/roles/security-engineer/"
+   }
+  ],
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "seven-repos-agents",
   "title": "7 GitHub repos to build AI agents",
   "category": "AI",
-  "summary": "Browser Use (agents driving a real browser), agent memory, 160+ scientific agent skills, diagram design for Claude Code, Anthropic's cybersecurity skills, harness-engineering patterns and OpenViking context. Full repo links are gated behind a comment on the Reel.",
+  "summary": "Coding Simplified Space listicle of 7 agent-building repos, identities verified Dec 20: Browser Use, rohitg00/agentmemory (Apache-2.0 persistent memory), K-Dense-AI/scientific-agent-skills (160+ skills, 50+ databases), Diagram Design, 'Anthropic Cybersecurity Skills' (~35.6k shown, ATT&CK/NIST — NOT affiliated with Anthropic despite the name), ai-boost/awesome-harness-engineering (curated reading list, not a tool), and volcengine/OpenViking (AGPLv3 context database, heavy setup). Listicle, not evaluation; Agent Memory and OpenViking overlap.",
   "creator": "Coding Simplified Space",
   "published_date": "2026-11-11",
   "published_known": true,
   "links": [
    {
+    "label": "Coding Simplified Space on Facebook",
+    "url": "https://facebook.com/profile.php?id=61556509444719",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Repo links via DM (comment repos)",
+    "source": "caption/transcript",
+    "status": "dm-only",
+    "url": ""
+   },
+   {
+    "label": "Agent Memory repo",
+    "source": "research",
+    "status": "identified Dec 20, 2026",
+    "url": "https://github.com/rohitg00/agentmemory"
+   },
+   {
+    "label": "Scientific Agent Skills repo",
+    "source": "research",
+    "status": "identified Dec 20, 2026",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills"
+   },
+   {
+    "label": "OpenViking repo",
+    "source": "research",
+    "status": "identified Dec 20, 2026",
+    "url": "https://github.com/volcengine/OpenViking"
+   },
+   {
     "label": "Browser Use (headliner repo)",
-    "url": "https://github.com/browser-use/browser-use"
+    "url": "https://github.com/browser-use/browser-use",
+    "source": "prior audit",
+    "status": "verified"
    }
   ],
   "reels": [
@@ -12770,17 +13036,92 @@
   "reel_count": 1,
   "first_seen": "2026-11-19",
   "last_seen": "2026-11-19",
-  "audit_note": "Repo check (Nov 24 audit): Browser Use and Diagram Design check out; the cybersecurity skills are NOT affiliated with Anthropic despite the name; OpenViking is AGPLv3 with heavy setup; the rest are niche or a reading list."
+  "audit_note": "Repo check (Dec 20, 2026): identities verified — rohitg00/agentmemory (Apache-2.0), K-Dense-AI/scientific-agent-skills, volcengine/OpenViking (AGPLv3, heavy setup); cybersecurity skills NOT affiliated with Anthropic; Agent Memory/OpenViking overlap. Updates Nov 24 audit.",
+  "analysis_level": "video",
+  "bullets": [
+   "Hindi/Hinglish walkthrough of seven repos, one by one.",
+   "Browser Use (real browser workflows), Agent Memory (cross-session memory), Scientific Agent Skills 160+/50+ databases.",
+   "Diagram Design; Anthropic Cybersecurity Skills ~35.6k shown with ATT&CK/NIST framing.",
+   "ai-boost/awesome-harness-engineering reading list; OpenViking unified context.",
+   "CTA: comment 'repos' for links."
+  ],
+  "ai_brief": {
+   "task": "Pick at most one memory system (Agent Memory vs OpenViking overlap); verify provenance before installing any skill pack, especially the unaffiliated 'Anthropic' cybersecurity one.",
+   "inputs": [
+    "Existing memory setup",
+    "Repo licenses: agentmemory Apache-2.0, OpenViking AGPLv3"
+   ],
+   "steps": [
+    "Browser Use / Diagram Design already checked out in Nov 24 audit.",
+    "Treat OpenViking benchmark claims as project-run; Awesome Harness Engineering is reading, not tooling."
+   ],
+   "key_values": {
+    "repos": 7,
+    "scientific_skills": "160+",
+    "cybersecurity_stars_shown": "~35.6k"
+   },
+   "claims": [
+    "Creator claim: these seven repos cover what an agent is missing (browser, memory, skills, context).",
+    "Verified identities: Agent Memory = rohitg00/agentmemory (Apache-2.0, MCP/REST/hooks persistent memory); Scientific Agent Skills = K-Dense-AI/scientific-agent-skills (160-177 skills); OpenViking = volcengine/OpenViking (ByteDance/Volcengine context database, viking:// filesystem, AGPLv3).",
+    "Prior audit stands: Browser Use and Diagram Design check out; 'Anthropic Cybersecurity Skills' is not affiliated with Anthropic despite the name; OpenViking is heavy setup; Awesome Harness Engineering is a curated reading list, not a tool."
+   ],
+   "entities": [
+    "Coding Simplified Space",
+    "Browser Use",
+    "rohitg00/agentmemory",
+    "K-Dense-AI/scientific-agent-skills",
+    "Diagram Design",
+    "Anthropic Cybersecurity Skills (unaffiliated)",
+    "Awesome Harness Engineering",
+    "volcengine/OpenViking"
+   ],
+   "caveats": [
+    "Listicle, not evaluation: no install testing, licensing, or overlap analysis (Agent Memory and OpenViking overlap; both add another memory system to maintain).",
+    "OpenViking benchmark claims (e.g. 57% to 80% memory QA; DolphinBench 79.2%) are the project's own tests.",
+    "Cybersecurity skills name implies Anthropic endorsement that does not exist - verify provenance before installing any skill pack.",
+    "Self-promotional channel post; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Same seven repos; agentmemory Apache-2.0 MCP/REST/hooks; scientific-agent-skills scope; OpenViking viking:// context filesystem; all live Nov 11, 2026.",
+    "label": "DEV write-up of same 7-repo list",
+    "url": "https://dev.to/cpamash9/7-github-repos-for-ai-agents-that-are-actually-worth-bookmarking-306k"
+   },
+   {
+    "confirms": "Volcengine context database unifying memory/RAG/skills; project-run DolphinBench 475/600 (79.2%).",
+    "label": "OpenViking GitHub",
+    "url": "https://github.com/volcengine/OpenViking"
+   }
+  ],
+  "video": {
+   "duration_sec": 230,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "gbrain-idea-miner",
   "title": "GBrain Idea Miner: automate jobs spotted in your meetings",
   "category": "AI",
-  "summary": "A free skill from the CEO of Y Combinator that reads your last two days of meetings each morning and suggests jobs to automate from what you actually discussed, skipping anything already automated. Needs a connected AI meeting note-taker.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-19",
-  "published_known": false,
-  "links": [],
+  "summary": "Practicaly AI on Garry Tan's GBrain Idea Miner: a free, copyable SKILL.md (gbrain.io, garrytan/gskills v1.0.0) that each morning mines the last 48 hours of meetings and journal entries, checks existing skills, and writes a dated page of 3–6 ranked automation ideas, skipping already-automated jobs. The skill text is free; the value needs real meeting/journal data plus a connected note-taker, fact extraction can trigger paid model calls, and meeting transcripts are untrusted, private input.",
+  "creator": "Practicaly AI",
+  "published_date": "2026-11-16",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Practicaly AI on Facebook",
+    "url": "https://facebook.com/practicalyAI",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Series spreadsheet (link in bio)",
+    "source": "caption",
+    "status": "link-in-bio-only, URL not in caption",
+    "url": ""
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2104308820276963/",
@@ -12791,17 +13132,83 @@
   "reel_count": 1,
   "first_seen": "2026-11-19",
   "last_seen": "2026-11-19",
-  "audit_note": "Repo check (Nov 24 audit): not a standalone free skill — needs the full GBrain setup plus a connected calendar and meeting note-taker."
+  "audit_note": "Repo check (Dec 20, 2026): skill text IS free/copyable (gbrain.io v1.0.0), correcting Nov 24 note; value requires meeting/journal data + note-taker, possible paid model calls, transcript-privacy care.",
+  "analysis_level": "video",
+  "bullets": [
+   "GBrain Idea Miner by Garry Tan (gbrain.io) shown; free skill.",
+   "Setup: install skill, connect an AI meeting note-taker.",
+   "Daily loop: morning read of last two days of meetings, suggests automatable jobs, skips already-automated ones."
+  ],
+  "ai_brief": {
+   "task": "Optional pattern to copy: mine own meeting/journal notes for automation ideas; redact credentials/private data first and budget model calls.",
+   "inputs": [
+    "Meeting/journal notes",
+    "Note-taker (Granola/Circleback) or equivalent",
+    "Existing skills list to dedupe against"
+   ],
+   "steps": [
+    "Copy SKILL.md into any AI (free); connect note-taker/memory data.",
+    "Run each morning over last 48h; output 3–6 ranked ideas on a dated page."
+   ],
+   "key_values": {
+    "window_hours": 48,
+    "ideas_per_run": "3-6",
+    "skill_version": "1.0.0"
+   },
+   "claims": [
+    "Creator claim: free skill from Garry Tan that surfaces automation ideas from your meetings daily.",
+    "Verified Dec 20, 2026: official skill page exists (gbrain.io, garrytan/gskills idea-miner v1.0.0); SKILL.md is free to copy into any AI. It mines last-48-hours meetings AND journal entries, checks existing skills, writes a dated idea-miner page with 3-6 ranked ideas."
+   ],
+   "entities": [
+    "Practicaly AI",
+    "Garry Tan",
+    "GBrain",
+    "Idea Miner",
+    "Granola",
+    "Circleback"
+   ],
+   "caveats": [
+    "Skill text is free/copyable, but useful operation needs real memory/meeting data (GBrain notes plus calendar/note-taker such as Granola/Circleback); garbage in, garbage ideas out.",
+    "Fact extraction can trigger paid model calls if an API key is configured - 'free skill' is not zero running cost.",
+    "Privacy: meeting transcripts are untrusted input; redact credentials/private data and respect visibility before feeding them to an agent.",
+    "Series/link-in-bio promo; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Free copyable SKILL.md v1.0.0; mines 48h meetings + journal, checks existing skills, writes dated page with 3-6 ranked ideas; needs note-taker/memory data.",
+    "label": "GBrain Idea Miner skill page",
+    "url": "https://gbrain.io/skills/github.com/garrytan/gskills/idea-miner"
+   }
+  ],
+  "video": {
+   "duration_sec": 95,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "mit-paul-cheek",
   "title": "MIT Sloan: AI agents test 130 startup ideas overnight",
   "category": "AI",
-  "summary": "MIT Sloan lecturer Paul Cheek asked an AI agent for startup ideas and got 130 back; his point is that agents can test several ventures at once overnight, so the founder's job shifts from listing ideas to choosing which one to build.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-19",
-  "published_known": false,
-  "links": [],
+  "summary": "MIT Sloan's Paul Cheek (AI+X series): an agent returned 130 startup ideas, and his 'parallel entrepreneurship' thesis is to test six ventures at once overnight with agents (24 steps, $0, $19/dev card shown), then pour heart and soul into the winner. Corroborated as stated — but 'testing' is agent simulation on secondary research, not customer validation; an entrepreneurship professor challenged exactly that in the session Q&A and Aulet conceded it was not yet a business. No evidence any venture reached customers or revenue. Institutional/book promo context.",
+  "creator": "MIT Sloan School of Management",
+  "published_date": "2026-11-05",
+  "published_known": true,
+  "links": [
+   {
+    "label": "MIT Sloan School of Management on Facebook",
+    "url": "https://facebook.com/MITSloan",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "MIT Sloan link from caption",
+    "source": "caption",
+    "status": "in caption",
+    "url": "https://bit.ly/4dNgU0D"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1656193455913076/",
@@ -12811,17 +13218,92 @@
   ],
   "reel_count": 1,
   "first_seen": "2026-11-19",
-  "last_seen": "2026-11-19"
+  "last_seen": "2026-11-19",
+  "analysis_level": "video",
+  "bullets": [
+   "MIT Sloan Paul Cheek talk clip; 130 ideas, 6 building, 24 steps, $0 and $19/dev figures on screen; mitsloan.mit.edu shown.",
+   "Agents work overnight on plans, segmentation, validation, emails/ads across six parallel ventures.",
+   "Thesis: as rapid validation commoditizes, human judgment picks which venture deserves full commitment."
+  ],
+  "ai_brief": {
+   "task": "Treat as thesis, not results: parallel agent simulation can shortlist ideas, but customer interviews/market validation still decide.",
+   "inputs": [
+    "130 generated ideas",
+    "Agent simulation output"
+   ],
+   "steps": [
+    "Generate wide, simulate six in parallel overnight, shortlist.",
+    "Validate the shortlist with real customers before committing; simulation alone proved nothing here."
+   ],
+   "key_values": {
+    "ideas": 130,
+    "parallel_ventures": 6,
+    "steps_shown": 24,
+    "demo_minutes": "~30"
+   },
+   "claims": [
+    "Speaker claim: 130 ideas from one agent; six ventures testable simultaneously overnight.",
+    "Corroborated: same figures in MIT Sloan's own posts and a digest of the Oct 30, 2026 Aulet/Cheek AI+X session; live demo built a startup kit in ~30 minutes on free trials.",
+    "No evidence presented that any of the six ventures reached customers, revenue, or product-market fit."
+   ],
+   "entities": [
+    "MIT Sloan School of Management",
+    "Paul Cheek",
+    "Bill Aulet",
+    "AI+X speaker series"
+   ],
+   "caveats": [
+    "'Test/validate' here is agent simulation on secondary research, not customer interviews or market validation - an entrepreneurship professor in the session Q&A made exactly this point; Aulet conceded it was not yet a business.",
+    "Institutional promo for MIT Sloan AI leadership (Cheek has a forthcoming book, 'No One Works Here'); treat as thesis/marketing, not results.",
+    "Parallel-venture framing ignores focus/opportunity cost - the main commenter objection."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "130 ideas, six ventures overnight, ~30-min demo; Q&A pushback that demo is simulation on secondary research, not customer validation.",
+    "label": "AI+X session digest (Aulet and Cheek)",
+    "url": "https://news.leverageai.io/ideas/mit-sloan-ai-remaking-entrepreneurship"
+   },
+   {
+    "confirms": "Cheek's AIDE thesis, forthcoming book, ARR-per-employee framing - institutional thought-leadership context.",
+    "label": "MIT Sloan: AI-driven enterprises",
+    "url": "https://mitsloan.mit.edu/ideas-made-to-matter/why-ai-driven-enterprises-are-future-entrepreneurship"
+   }
+  ],
+  "video": {
+   "duration_sec": 185,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "claude-scraper",
-  "title": "Free Claude web scraper",
+  "title": "Scrapling: free Claude web scraper skill",
   "category": "AI",
-  "summary": "A Claude-based tool that scrapes the web for you. The caption is thin (a teaser plus hashtags), so the setup and limits are only in the video.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-19",
-  "published_known": false,
-  "links": [],
+  "summary": "Ben Kimball's 'free Claude scraper' is Scrapling, confirmed on screen (`from scrapling.fetchers import StealthyFetcher`, 'looks like a real browser'): D4Vinci/Scrapling, BSD-3-Clause Python scraping framework (~110k stars in Dec 20 crawl) with MCP server + Agent Skill, stealth browser, adaptive parsing, Markdown output. Already verified in Batch 7's scraping roundup. Anti-bot bypass raises site-ToS/legal review, proxies/compute can cost money, and saved login state plus agent browsing is a credential/session risk.",
+  "creator": "Ben Kimball",
+  "published_date": "2026-09-28",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Ben Kimball on Facebook",
+    "url": "https://facebook.com/profile.php?id=61593561712324",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Scraper access via DM (comment Scrape)",
+    "source": "caption/comments",
+    "status": "dm-only",
+    "url": ""
+   },
+   {
+    "label": "Scrapling repo",
+    "source": "research",
+    "status": "identified Dec 20, 2026 (watch-confirmed)",
+    "url": "https://github.com/D4Vinci/Scrapling"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/2597734150657594/",
@@ -12832,17 +13314,84 @@
   "reel_count": 1,
   "first_seen": "2026-11-19",
   "last_seen": "2026-11-19",
-  "audit_note": "Repo not verified (Nov 24 audit): the Reel names no tool or repo, so there is nothing to check."
+  "audit_note": "Repo check (Dec 20, 2026): watch confirms Scrapling (D4Vinci/Scrapling, BSD-3, MCP + Agent Skill); supersedes Nov 24 'repo not verified' note. ToS/session-risk caveats apply.",
+  "analysis_level": "video",
+  "bullets": [
+   "Ben Kimball teaser; Scrapling confirmed on screen with StealthyFetcher import shown.",
+   "Pitch: stealth fetcher that looks like a real browser, free skill for Claude.",
+   "CTA: comment 'Scrape' for access."
+  ],
+  "ai_brief": {
+   "task": "Use Scrapling directly from its repo if scraping is needed; check target-site ToS first and never hand it saved login sessions casually.",
+   "inputs": [
+    "D4Vinci/Scrapling (BSD-3)",
+    "Target site terms"
+   ],
+   "steps": [
+    "Install from repo (MCP server / Agent Skill available), not via DM funnel.",
+    "Budget proxies/compute; compliance is the user's responsibility."
+   ],
+   "key_values": {
+    "license": "BSD-3-Clause",
+    "stars_dec20_crawl": "~110k"
+   },
+   "claims": [
+    "Creator claim (caption only): a free Claude scraper worth waiting for; comment 'Scrape' for access.",
+    "Identification confirmed on screen in watch: Scrapling (D4Vinci/Scrapling), BSD-3-Clause Python scraping framework, ~110k stars in Dec 20 search crawl, with MCP server + Agent Skill, stealth browser, adaptive parsing, Markdown output."
+   ],
+   "entities": [
+    "Ben Kimball",
+    "Scrapling (D4Vinci/Scrapling)",
+    "Claude"
+   ],
+   "caveats": [
+    "Watch confirms Scrapling on screen (StealthyFetcher import); no transcript, spoken content from watch/caption only.",
+    "Anti-bot/Cloudflare bypass and fingerprint spoofing raise site-ToS/legal review; proxies/compute can cost money despite 'free'.",
+    "Saved login state + agent browsing is a credential/session risk; compliance is the user's responsibility.",
+    "Lead-magnet self-promo; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "BSD-3-Clause Python scraper, MCP server + Agent Skill, stealth/adaptive parsing; ~110k stars in search crawl.",
+    "label": "Scrapling GitHub",
+    "url": "https://github.com/D4Vinci/Scrapling"
+   }
+  ],
+  "video": {
+   "duration_sec": 65,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; no Facebook video_transcript returned — spoken content from watch/caption only, flagged in caveats; duration estimated from playback"
+  }
  },
  {
   "concept_key": "untangle-codebase",
   "title": "Claude Code Untangle Codebase skill cleans messy projects",
   "category": "AI",
-  "summary": "A Claude Code skill that finds duplicated logic, unnecessary wrappers and temporary workarounds in a codebase and cleans them up, improving code quality over time.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-18",
-  "published_known": false,
-  "links": [],
+  "summary": "Julian Frost on Untangle Codebase: a skill that hunts duplicated logic, unnecessary wrappers, and temporary workarounds so agents read less per change and break less. Verified Dec 20: caldoai/skills, MIT, ~1.7k stars, install `npx skills add caldoai/skills --skill untangle-codebase` — by caldoai, NOT an Anthropic/Claude Code release despite the caption. Its SKILL.md runs a thorough whole-codebase refactor (inventory, redesign from first principles, fix, behavior-check): high blast radius, so branch + tests + decision-log review are mandatory.",
+  "creator": "Julian Frost",
+  "published_date": "2026-11-10",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Julian Frost on Facebook",
+    "url": "https://facebook.com/profile.php?id=61595746088197",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "untangle-codebase SKILL.md (from comments)",
+    "source": "comments",
+    "status": "public URL supplied in comments",
+    "url": "https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md"
+   },
+   {
+    "label": "caldoai/skills repo",
+    "source": "research",
+    "status": "verified Dec 20, 2026",
+    "url": "https://github.com/caldoai/skills"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1501430348555215/",
@@ -12853,17 +13402,85 @@
   "reel_count": 1,
   "first_seen": "2026-11-18",
   "last_seen": "2026-11-18",
-  "audit_note": "Repo check (Nov 24 audit): by caldoai, NOT released by Anthropic/Claude Code despite the Reel's claim; small, niche cleanup utility."
+  "audit_note": "Repo check (Dec 20, 2026): caldoai/skills MIT ~1.7k stars, NOT Anthropic/Claude Code; whole-codebase refactor blast-radius warning added. Updates Nov 24 audit.",
+  "analysis_level": "video",
+  "bullets": [
+   "Julian Frost walkthrough; duplicated logic/wrappers/workarounds framing, terminal proxy example shown.",
+   "Goal: cleaner structure so coding agents change code more cheaply and debug faster."
+  ],
+  "ai_brief": {
+   "task": "If used, run on a branch with tests and review the decision log; preserve unrelated work and report unverified parts (the skill itself says so).",
+   "inputs": [
+    "caldoai/skills (MIT)",
+    "Target repo with test suite"
+   ],
+   "steps": [
+    "Install via skills CLI; run inventory -> redesign -> fix -> behavior checks.",
+    "Review every change before merge; whole-codebase autonomous refactor is high-blast-radius."
+   ],
+   "key_values": {
+    "license": "MIT",
+    "stars_dec20": "~1.7k",
+    "install": "npx skills add caldoai/skills --skill untangle-codebase"
+   },
+   "claims": [
+    "Creator claim: skill untangles a whole codebase in one pass.",
+    "Verified Dec 20, 2026: caldoai/skills (MIT, created Oct 25, 2026, ~1.7k stars); install 'npx skills add caldoai/skills --skill untangle-codebase'. SKILL.md runs a thorough refactor: inventory hidden/needless links, redesign from first principles, fix everything, verify with behavior checks; optional comment/test cleanup.",
+    "Not an Anthropic/Claude Code release - caption attribution is wrong."
+   ],
+   "entities": [
+    "Julian Frost",
+    "caldoai/skills",
+    "untangle-codebase",
+    "Claude Code"
+   ],
+   "caveats": [
+    "Whole-codebase autonomous refactor is high-blast-radius: run on a branch with tests and review the decision log; skill itself says preserve unrelated work and report unverified parts.",
+    "One commenter argues decision docs (e.g. Superpowers) prevent the mess upstream; another recounts Claude deleting work - anecdote, not evidence about this skill.",
+    "No #ad disclosure; creator content post."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "MIT, install via skills CLI or plugin marketplace; untangle-codebase listed; not Anthropic.",
+    "label": "caldoai/skills GitHub",
+    "url": "https://github.com/caldoai/skills"
+   }
+  ],
+  "video": {
+   "duration_sec": 80,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "ai-slop-websites",
-  "title": "AI tools that beat AI-slop websites",
+  "title": "MotionSites skill: design references vs AI-slop websites",
   "category": "AI",
-  "summary": "A roundup of AI tools the creator says actually work for building websites, as an antidote to generic AI-generated sites. The caption names no tools, so the list is only in the video.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-18",
-  "published_known": false,
-  "links": [],
+  "summary": "Ben Kimball's anti-AI-slop pick is MotionSites: claimed 700+ website designs as a free open-source skill for Claude/Codex (420+ shown on screen, motionsites.ai, github.com/Motionsites-AI/claude-skill). Verified Dec 20: the free skill is a sample — current README lists 16 hand-picked designs, 76 hero videos, 55+ recipes; the 700+ figure is the paid/full library (Unlimited 500+ prompts, ~$129/3mo–$299 lifetime per one analysis). Code/instructions MIT, example media MotionSites-copyright. Design references help taste, not correctness; compare Hallmark, already adopted.",
+  "creator": "Ben Kimball",
+  "published_date": "2026-11-17",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Ben Kimball on Facebook",
+    "url": "https://facebook.com/profile.php?id=61593561712324",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Repo via DM (comment WEBSITE)",
+    "source": "transcript",
+    "status": "dm-only",
+    "url": ""
+   },
+   {
+    "label": "MotionSites claude-skill repo",
+    "source": "research",
+    "status": "verified Dec 20, 2026",
+    "url": "https://github.com/Motionsites-AI/claude-skill"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1908975663259235/",
@@ -12873,17 +13490,83 @@
   ],
   "reel_count": 1,
   "first_seen": "2026-11-18",
-  "last_seen": "2026-11-18"
+  "last_seen": "2026-11-18",
+  "analysis_level": "video",
+  "bullets": [
+   "Ben Kimball; MotionSites 700+ designs claimed, 420+ shown; motionsites.ai and free GitHub skill on screen.",
+   "Agent uses designs as a reference library and screenshots its own output to self-improve.",
+   "CTA: comment 'web site' for the repo."
+  ],
+  "ai_brief": {
+   "task": "Free sample only (16 designs); do not expect the 700+ library free. Hallmark remains the adopted design-review gate.",
+   "inputs": [
+    "Motionsites-AI/claude-skill README",
+    "Hallmark (already adopted)"
+   ],
+   "steps": [
+    "Use free sample as reference if wanted; screenshot loop still needs human design judgment.",
+    "Paid library pricing recorded in claims; lead-magnet funnel, no #ad."
+   ],
+   "key_values": {
+    "claimed_designs": "700+",
+    "free_designs": 16,
+    "free_hero_videos": 76,
+    "free_recipes": "55+",
+    "stars_dec18": "~3,662"
+   },
+   "claims": [
+    "Creator claim: 700+ designs, free and open-source.",
+    "Verified Dec 20, 2026: Motionsites-AI/claude-skill (created Oct 26, 2026) is a free sample/funnel - current README lists 16 hand-picked designs, 76 hero videos, 55+ recipes (earlier version 40 examples). The 700 figure is the paid/full library, not the free skill contents.",
+    "Paid MotionSites Unlimited is 500+ prompts (one analysis: $129/3 months, $279/year, $299 lifetime). Code/instructions MIT; example prompts/media copyright MotionSites, usable in built sites. ~3,662 stars Dec 18; repo not updated since Nov 23 per same analysis."
+   ],
+   "entities": [
+    "Ben Kimball",
+    "MotionSites",
+    "Motionsites-AI/claude-skill",
+    "Claude",
+    "Codex"
+   ],
+   "caveats": [
+    "Headline conflates paid library size with free skill contents - free tier is a small sample.",
+    "Design-reference skills help taste, not correctness; screenshot loop still needs human design judgment (compare Hallmark, already adopted).",
+    "Lead-magnet self-promo for a paid product; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Free skill is a sample (16 designs/76 hero videos/55+ recipes in current README); 700+ is the paid library; MIT code, MotionSites-copyright media.",
+    "label": "MotionSites claude-skill GitHub",
+    "url": "https://github.com/Motionsites-AI/claude-skill"
+   }
+  ],
+  "video": {
+   "duration_sec": 90,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "one-skill-connects-apps",
-  "title": "One Claude skill connects almost any app",
+  "title": "CLI-Anything: one skill builds CLIs for almost any app",
   "category": "AI",
-  "summary": "A single Claude skill that connects Claude to many apps to automate workflows. The caption names no skill, so the install details are only in the video.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-18",
-  "published_known": false,
-  "links": [],
+  "summary": "Ben Kimball's 'one skill connects almost any app' is CLI-Anything (HKUDS, Apache-2.0, University of Hong Kong data-intelligence lab; 57.8k stars shown, clianything.cc): Claude Code inspects an app's source and generates a CLI harness so the agent can drive it without a prebuilt MCP — Shotcut/draw.io/LibreOffice shown, smart-glasses/TV/AC anecdotes. 'Almost any' overstates: it needs target source code, Python 3.10+, and a frontier model; closed apps are out of reach, and some generated harnesses allegedly never call the real backend — verify before trusting.",
+  "creator": "Ben Kimball",
+  "published_date": "2026-11-16",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Ben Kimball on Facebook",
+    "url": "https://facebook.com/profile.php?id=61593561712324",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "GitHub repo via DM (comment FREE)",
+    "source": "transcript",
+    "status": "dm-only",
+    "url": ""
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1476492170581715/",
@@ -12894,17 +13577,83 @@
   "reel_count": 1,
   "first_seen": "2026-11-18",
   "last_seen": "2026-11-18",
-  "audit_note": "Repo not verified (Nov 24 audit): the Reel names no skill or repo, so there is nothing to check."
+  "audit_note": "Repo check (Dec 20, 2026): CLI-Anything (HKUDS, Apache-2.0) identified; needs source code, generated-harness quality caveat. Supersedes Nov 24 'repo not verified' note.",
+  "analysis_level": "video",
+  "bullets": [
+   "Ben Kimball; CLI-Anything HKUDS 57.8k shown, clianything.cc; Shotcut/draw.io/LibreOffice examples, no-MCP framing.",
+   "Claude Code analyzes source and builds its own CLI connection; creator smart-glasses anecdote, community TVs/ACs.",
+   "Admits MCPs are not dead. CTA: comment FREE for the repo."
+  ],
+  "ai_brief": {
+   "task": "Candidate for source-available apps only; verify generated harnesses actually call the real backend, scope credentials, confirm destructive actions.",
+   "inputs": [
+    "HKUDS/CLI-Anything (Apache-2.0)",
+    "Target app source code",
+    "Python 3.10+ + frontier model"
+   ],
+   "steps": [
+    "Generate harness from source; register via CLI-Hub (79 harnesses + 24 public CLIs in sources).",
+    "Test harness end-to-end before agent use on real devices/accounts."
+   ],
+   "key_values": {
+    "license": "Apache-2.0",
+    "stars_shown": "57.8k",
+    "cli_hub": "79 harnesses + 24 public CLIs"
+   },
+   "claims": [
+    "Creator claim: one skill connects almost any app.",
+    "Verified Dec 20, 2026: HKUDS/CLI-Anything, Apache-2.0, from University of Hong Kong's data-intelligence lab; generator plugin plus CLI-Hub registry (79 harnesses + 24 public CLIs in sources). Needs Python 3.10+, a frontier model, and target source code.",
+    "Star counts vary by source/date (54k+ in one guide, ~74.7k Dec 19 in another) - treat as approximate."
+   ],
+   "entities": [
+    "Ben Kimball",
+    "CLI-Anything (HKUDS)",
+    "Claude Code",
+    "MCP",
+    "CLI-Hub"
+   ],
+   "caveats": [
+    "'Almost any app' overstates: needs source code access; closed apps without source/APIs are out of reach.",
+    "Generated harness quality not guaranteed; some shipped harnesses allegedly never call the real backend render step - verify before trusting.",
+    "Agent driving real devices/accounts widens blast radius; scope credentials and confirm destructive actions.",
+    "Lead-magnet self-promo; no #ad disclosure. One commenter notes the idea is not new."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "HKUDS Apache-2.0 generator + CLI-Hub; Python 3.10+/frontier model/source needed; generated-harness quality caveats.",
+    "label": "CLI-Anything review",
+    "url": "https://andrew.ooo/posts/cli-anything-hkuds-agent-native-cli-generator-review/"
+   }
+  ],
+  "video": {
+   "duration_sec": 105,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "fish-link",
-  "title": "Comment 'Fish' for the link",
-  "category": "Other",
-  "summary": "Caption only says to comment 'Fish' for the link. The video's topic is not in the export, so this save is a pointer with no usable content until the Reel is opened.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-17",
-  "published_known": false,
-  "links": [],
+  "title": "MiroFish: swarm-intelligence simulation (comment 'Fish')",
+  "category": "AI",
+  "summary": "Vishnu.ai's 'comment Fish' save is MiroFish, confirmed on screen: 666ghj/MiroFish, AGPL-3.0 open-source swarm-intelligence simulation (Shanda-backed, OASIS/CAMEL-AI core) — seed document to knowledge graph/personas/memory to simulated social platforms (1,000 fake customers shown) to report. Code is free, compute is not: Node 18+, Python 3.11–3.12, an LLM API key, and Zep Cloud, with high token consumption. 'Predicting anything' overstates — simulated agents are not a representative sample and outputs are not statistics. Recategorized Other → AI.",
+  "creator": "Vishnu.ai",
+  "published_date": "2026-10-06",
+  "published_known": true,
+  "links": [
+   {
+    "label": "Vishnu.ai on Facebook",
+    "url": "https://facebook.com/profile.php?id=61575761192434",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Link via DM (comment Fish)",
+    "source": "caption",
+    "status": "dm-only",
+    "url": ""
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1276129941357198/",
@@ -12914,17 +13663,75 @@
   ],
   "reel_count": 1,
   "first_seen": "2026-11-17",
-  "last_seen": "2026-11-17"
+  "last_seen": "2026-11-17",
+  "analysis_level": "video",
+  "bullets": [
+   "Vishnu.ai; MiroFish confirmed on screen, 1,000 fake customers, swarm framing, Shanda backed, AGPL-3.0 shown.",
+   "CTA: comment Fish for the link."
+  ],
+  "ai_brief": {
+   "task": "Treat as scenario simulation, not prediction; budget LLM/Zep compute before any run and beware lookalike hosted paid sites.",
+   "inputs": [
+    "666ghj/MiroFish (AGPL-3.0)",
+    "Node 18+, Python 3.11-3.12, LLM API key, Zep Cloud"
+   ],
+   "steps": [
+    "Seed document -> graph/personas/memory -> simulated platforms -> report.",
+    "Validate outputs against real data; never present as statistics."
+   ],
+   "key_values": {
+    "license": "AGPL-3.0",
+    "fake_customers_shown": 1000,
+    "stars_oct2026": "~75.8k-77.1k"
+   },
+   "claims": [
+    "Creator claim (caption only): comment Fish for the link; no topic stated.",
+    "Identification confirmed on screen in watch: MiroFish (666ghj/MiroFish), AGPL-3.0, created Nov 26, 2025, Shanda-supported/incubated, OASIS/CAMEL-AI simulation core. Seed document -> knowledge graph/personas/memory -> simulated social platforms -> report. ~75.8k-77.1k stars in Oct 2026 sources."
+   ],
+   "entities": [
+    "Vishnu.ai",
+    "MiroFish (666ghj/MiroFish)",
+    "OASIS",
+    "CAMEL-AI",
+    "Zep Cloud",
+    "Shanda"
+   ],
+   "caveats": [
+    "Watch confirms MiroFish on screen; no transcript, spoken content from watch/caption only.",
+    "Running it needs Node 18+, Python 3.11-3.12, an LLM API key, and Zep Cloud; code is free, compute is not (high token consumption).",
+    "'Predicting anything' framing overstates: simulated agents are not a representative sample and outputs are not statistics.",
+    "Independent hosted paid sites can be confused with the official project. Lead-magnet self-promo; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "AGPL-3.0 swarm-simulation engine, OASIS/CAMEL-AI core, seed-doc to simulated-platforms to report pipeline; needs LLM key + Zep Cloud.",
+    "label": "MiroFish GitHub",
+    "url": "https://github.com/666ghj/MiroFish?utm_source=nuelink&utm_medium=social&utm_campaign=naitivesocial"
+   }
+  ],
+  "video": {
+   "duration_sec": 80,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; no Facebook video_transcript returned — spoken content from watch/caption only, flagged in caveats; duration estimated from playback"
+  }
  },
  {
   "concept_key": "self-improving-agents",
   "title": "AI agents that learn from their own mistakes (LangChain)",
   "category": "AI",
-  "summary": "LangChain CEO Harrison Chase's 20-minute talk: agents that detect their own failures, create evaluation tests and propose their own fixes, improving across model (fine-tuning), harness (tools and prompts) and context (evolving memory).",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-17",
-  "published_known": false,
-  "links": [],
+  "summary": "AI360Snap clip of Harrison Chase's ~20-minute LangChain Interrupt London talk (Oct 27, 2026; reel 20:07, opening ~35s sampled only — middle/end not observed, no transcript): agents improving across model (fine-tuning/RL), harness (tools/prompts/workflows), and context (evolving memory), with traces + evals underneath. Chase's own caveat: a fully self-improving agent is a North Star, not something that exists today; model updates are human-started, harness changes keep a human reviewing (LangSmith Engine proposes fixes from traces), context/memory is easiest to update. Reel framing is stronger than the talk.",
+  "creator": "AI360Snap",
+  "published_date": "2026-11-02",
+  "published_known": true,
+  "links": [
+   {
+    "label": "AI360Snap on Facebook",
+    "url": "https://facebook.com/AI360Snap",
+    "source": "post read",
+    "status": "live"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1741672176896871/",
@@ -12934,17 +13741,93 @@
   ],
   "reel_count": 1,
   "first_seen": "2026-11-17",
-  "last_seen": "2026-11-17"
+  "last_seen": "2026-11-17",
+  "analysis_level": "video",
+  "bullets": [
+   "Harrison Chase, LangChain Interrupt London; 20:07 reel, opening ~35s sampled, scrub failed logged out — middle/end NOT observed.",
+   "Post caption frames Model/Harness/Context layers; no burned-in captions in sampled opening.",
+   "Talk content verified from external transcript/summary, not the reel audio (not heard)."
+  ],
+  "ai_brief": {
+   "task": "Apply the layered pattern (traces+evals, human-reviewed harness changes, evolving context memory); do not claim shipped self-improvement.",
+   "inputs": [
+    "LangSmith traces/evals",
+    "External talk transcript"
+   ],
+   "steps": [
+    "Instrument traces and evals first; let tooling propose harness fixes for human review.",
+    "Update context/memory continuously; model fine-tuning stays human-started."
+   ],
+   "key_values": {
+    "duration_sec": 1207,
+    "sampled_sec": "~35 opening only",
+    "talk_date": "2026-10-27",
+    "layers": "model/harness/context"
+   },
+   "claims": [
+    "Caption claim: self-improving agents via failure identification, evaluation, and proposed fixes across model/harness/context.",
+    "Verified Dec 20, 2026: talk is real ('How to Build Agents That Improve Over Time: Model, Harness, Context', Interrupt London, Oct 27, 2026). Chase explicitly calls a fully self-improving agent a North Star, not something that exists today; model updates are human-started (cost), harness changes keep a human reviewing (LangSmith Engine proposes fixes from traces), context/memory is easiest to update. Traces + evals underneath everything."
+   ],
+   "entities": [
+    "AI360Snap",
+    "Harrison Chase",
+    "LangChain",
+    "Interrupt London",
+    "LangSmith Engine",
+    "Deep Agents"
+   ],
+   "caveats": [
+    "Vision/roadmap talk, not shipped self-improving product evidence; reel framing ('learn from their own mistakes') is stronger than Chase's own North Star caveat.",
+    "No transcript in post read; spoken content not paraphrased from the reel itself - talk content verified from external transcript/summary.",
+    "Content-page promo; no #ad/product sale found. LangSmith/Deep Agents are LangChain products discussed in the talk."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Model/harness/context split, traces+evals foundation, fully self-improving = North Star not current product.",
+    "label": "Talk summary (Medium)",
+    "url": "https://davidraleche.medium.com/langchains-harrison-chase-on-improving-agents-through-the-model-harness-and-context-why-traces-ba73bfe75c27"
+   },
+   {
+    "confirms": "Chase's own framing: North Star, three agent parts, harness = control loop around the model.",
+    "label": "Talk transcript",
+    "url": "https://www.usetranscribe.io/yt/xy_7SzwsIjM/agents-improve-over-time"
+   }
+  ],
+  "video": {
+   "duration_sec": 1207,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; 20:07 talk sampled opening ~35s only — middle/end not observed; no transcript returned, talk content verified from external transcript/summary; duration estimated from playback"
+  }
  },
  {
   "concept_key": "find-skills-vercel",
   "title": "Find Skills by Vercel: search 1M+ Claude skills",
   "category": "AI",
-  "summary": "A skill that searches over a million Claude skills, checks installs, source and GitHub stars, then installs the best match in one command. Works with Claude Code, Cursor, Codex and Gemini. Link gated behind a comment.",
-  "creator": "Unknown — see reel",
-  "published_date": "2026-11-17",
-  "published_known": false,
-  "links": [],
+  "summary": "100xEngineers on Vercel's Find Skills: searches 1M+ skills on skills.sh (SAFE/CRITICAL labels shown), vets by installs/source/stars, installs the best match in one command across Claude Code/Cursor/Codex/Gemini. Verified Dec 20: vercel-labs/skills MIT ~43–44k stars, find-skills ~4.88M installs (transcript said 4.4M), directory ~1.7M skills; workflow leaderboard -> `npx skills find` -> prefer 1,000+ installs/trusted source -> install, Node 22.20+ required. Caveats: `-g -y` skips confirmation, telemetry to skills.sh unless disabled, mixed audits (Gen/Socket pass, Snyk warn) — popularity is not safety. Already in the adopted set (reviewed Nov 24).",
+  "creator": "100xEngineers",
+  "published_date": "2026-11-16",
+  "published_known": true,
+  "links": [
+   {
+    "label": "100xEngineers on Facebook",
+    "url": "https://facebook.com/100xengineers",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Skill via DM (comment SKILL)",
+    "source": "caption/transcript",
+    "status": "dm-only",
+    "url": ""
+   },
+   {
+    "label": "find-skills SKILL.md (Vercel Labs)",
+    "source": "research",
+    "status": "verified Dec 20, 2026 (Batch 9)",
+    "url": "https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md"
+   }
+  ],
   "reels": [
    {
     "permalink": "https://facebook.com/reel/1465032859103015/",
@@ -12954,19 +13837,83 @@
   ],
   "reel_count": 1,
   "first_seen": "2026-11-17",
-  "last_seen": "2026-11-17"
+  "last_seen": "2026-11-17",
+  "analysis_level": "video",
+  "bullets": [
+   "100xEngineers; Find Skills Vercel, 1M+ skills, skills.sh, `npx skills add`, SAFE/CRITICAL labels shown.",
+   "Vets installs/source/stars, installs best match across major coding agents.",
+   "CTA: comment SKILL."
+  ],
+  "ai_brief": {
+   "task": "Already adopted; always read a skill before installing and avoid -y confirmation-skip; disable telemetry if unwanted.",
+   "inputs": [
+    "vercel-labs/skills (MIT)",
+    "skills.sh leaderboard"
+   ],
+   "steps": [
+    "Find -> check installs (1,000+ preferred), source, stars -> install deliberately.",
+    "Treat install counts as popularity, not a safety guarantee."
+   ],
+   "key_values": {
+    "installs_dec20": "~4.88M",
+    "directory_skills": "~1.7M",
+    "repo_stars": "~43-44k",
+    "node_required": "22.20+"
+   },
+   "claims": [
+    "Creator claim: 1M+ skills searchable, 4.4M installs, most installed on skills.sh.",
+    "Verified Dec 20, 2026: vercel-labs/skills, MIT, ~43-44k GitHub stars mid-Dec; find-skills ~4.8M installs Dec 15 / 4.879M Dec 20 in trackers; directory ~1.706M skills Dec 8. Workflow: leaderboard -> npx skills find -> check installs (preferably 1,000+), trusted source, stars -> install. Node 22.20+ required."
+   ],
+   "entities": [
+    "100xEngineers",
+    "Vercel Labs",
+    "vercel-labs/skills",
+    "find-skills",
+    "skills.sh",
+    "Claude Code",
+    "Cursor",
+    "Codex",
+    "Gemini"
+   ],
+   "caveats": [
+    "Install command can run with -g -y (global, skips confirmation) - read the skill before installing; a skill is instructions your agent will follow.",
+    "Telemetry to skills.sh unless disabled.",
+    "Audits mixed in sources: Gen/Socket pass, Snyk warn - popularity is not a safety guarantee.",
+    "Lead-magnet self-promo; no #ad disclosure. Already in Ankit's adopted set (find-skills reviewed Nov 24, 2026)."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "Leaderboard/find/vet/install workflow, install-count and source checks before installing.",
+    "label": "find-skills SKILL.md",
+    "url": "https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md"
+   }
+  ],
+  "video": {
+   "duration_sec": 80,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "karpathy-skills",
   "title": "Karpathy Skills: four rules for AI coding assistants",
   "category": "AI",
-  "summary": "A single instruction file for Claude Code built from Andrej Karpathy's notes on how AI coding assistants go wrong. Four rules: think before coding, keep it simple, change only what is needed, and verify the work before calling it done. The Reel cites 220K+ stars; independent write-ups in Nov 2026 put it around 204K-229K. Ranked #1 in the AI repo verdict below — highest value per minute of anything in these saves.",
+  "summary": "100xEngineers on multica-ai/andrej-karpathy-skills (229k stars shown; ~242k Dec 20): a single CLAUDE.md instruction file distilled from Andrej Karpathy's public observations — think before coding, simplicity first, surgical changes, goal-driven verification. NOT by Karpathy (author forrestchang, no endorsement); MIT declared in README/plugin/SKILL.md but no LICENSE file. Caption's pinned-link claim failed — comments mostly say no link is visible; one commenter supplied the repo URL. Already adopted Nov 24 as the karpathy-coding-rules skill, ranked #1 of the reel-derived skills.",
   "creator": "100xEngineers",
   "published_date": "2026-11-07",
   "published_known": true,
   "links": [
    {
-    "label": "Karpathy Skills repo",
+    "label": "100xEngineers on Facebook",
+    "url": "https://facebook.com/100xengineers",
+    "source": "post read",
+    "status": "live"
+   },
+   {
+    "label": "Karpathy Skills repo (from comments)",
+    "source": "comments",
+    "status": "public URL supplied in comments; caption's pinned-link claim not borne out",
     "url": "https://github.com/multica-ai/andrej-karpathy-skills"
    }
   ],
@@ -12980,7 +13927,59 @@
   "reel_count": 1,
   "first_seen": "2026-11-17",
   "last_seen": "2026-11-17",
-  "audit_note": "Repo check (Nov 24 audit): NOT by Karpathy — by multica-ai, distilled from his public observations. Star claim true (~235k). Already adopted as your karpathy-coding-rules skill."
+  "audit_note": "Repo check (Dec 20, 2026): NOT by Karpathy — multica-ai/forrestchang from his public observations; ~242k stars; MIT declared, no LICENSE file; pinned-link claim failed. Already adopted as karpathy-coding-rules skill.",
+  "analysis_level": "video",
+  "bullets": [
+   "100xEngineers; multica-ai/andrej-karpathy-skills 229k stars shown, single CLAUDE.md, four rules listed.",
+   "Framed as fix for agents overcomplicating, over-editing, not checking work.",
+   "Viewer comment: pinned link not seen."
+  ],
+  "ai_brief": {
+   "task": "Already adopted as karpathy-coding-rules; keep not-by-Karpathy attribution; missing LICENSE is a minor redistribution hygiene gap.",
+   "inputs": [
+    "multica-ai/andrej-karpathy-skills",
+    "Existing karpathy-coding-rules skill"
+   ],
+   "steps": [
+    "Apply the four rules per standing AGENTS.md entry.",
+    "Never present as Karpathy's own repo."
+   ],
+   "key_values": {
+    "stars_shown": "229k",
+    "stars_dec20": "~242k",
+    "license": "MIT declared, no LICENSE file",
+    "rules": 4
+   },
+   "claims": [
+    "Creator claim: 220K+ stars, link pinned in comments.",
+    "Verified Dec 20, 2026: multica-ai/andrej-karpathy-skills, ~242k stars in search crawl (~241k Dec 15-16 sources). NOT by Karpathy - author forrestchang, derived from Karpathy's public observations, no endorsement in repo files. MIT declared in README/plugin/SKILL.md but no LICENSE file (GitHub license detection blank/NONE in some sources). Last push Apr 20, 2026.",
+    "Pinned-link claim not borne out: sampled comments are mostly Link requests saying the link is not visible; one commenter supplied the repo URL.",
+    "Already adopted Nov 24, 2026 as Ankit's karpathy-coding-rules skill (ranked #1 of the reel-derived skills)."
+   ],
+   "entities": [
+    "100xEngineers",
+    "multica-ai/andrej-karpathy-skills",
+    "Andrej Karpathy",
+    "forrestchang"
+   ],
+   "caveats": [
+    "Attribution: inspired by Karpathy, not authored/endorsed by him - never present as Karpathy's own repo.",
+    "Missing LICENSE file despite MIT declarations - minor legal hygiene gap if redistributing.",
+    "Channel promo; no #ad disclosure."
+   ]
+  },
+  "references": [
+   {
+    "confirms": "~242k stars, four rules, MIT declared without LICENSE file, not authored by Karpathy.",
+    "label": "andrej-karpathy-skills GitHub",
+    "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+   }
+  ],
+  "video": {
+   "duration_sec": 60,
+   "analyzed_at": "2026-12-20",
+   "method": "browser watch of the Reel logged out Dec 20, 2026 (on-screen text + visuals + burned-in captions; audio not heard) + post read + comments; narration cross-checked against Facebook video_transcript; duration estimated from playback"
+  }
  },
  {
   "concept_key": "rea",
