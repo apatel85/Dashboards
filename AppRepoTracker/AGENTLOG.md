@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-20 — v1.0.17 — Added Weekly SavedReels review
+- Request: Ankit (vidreel-analyzer, Dec 20) asked for the weekly Wednesday reels review, with its change log in GitHub, to be added to the tracker.
+- Change: new Automations entry "Weekly SavedReels review" (Wednesdays 2:13pm ET; log and runbook in skills-library reels-review/; briefs data in SavedReels/data/brief-headers.json, rebuilt by the savedreels-briefs.yml Action). App Repo Tracker's own entry shows v1.0.17. Counts 75 → 76 entries, 1 → 2 automations.
+- Verification: 76 articles, tags balanced. On main only; not published to Cloudflare live (Ankit's call still open).
+
 ## 2026-12-20 — v1.0.16 — Tracker brought in line with the repos
 - Request: Ankit — "Fix the tracker" (vidreel-analyzer, Dec 20), answering the offer after the Dec 19 apps master list (Google Sheet "Apps master list: GitHub and Cloudflare links").
 - Change: Live Apps gains ClearanceFinder (v1.5.2), IPTV Guide (EPG feed, v0.4.0) and InvestIQ V2 (moved from the top of the Mocks block, where it showed under Archived; it is still on main and opens). Archived gains the 6 folders on archive/2026-12-05 that were missing (CapitolPulse, CongressTradeTracker, PawPulse, PL_CSO, Sales&COGS, TradeDeskV2). New section "Other repos & side branches": TradeGenie, Daily Market Brief, CSO Inventory v1, Daily Sector Briefing, VoiceFlow AI (latest release tag), Quixera Library Simple, and Simba Telemetry (flagged missing, dead link removed). App Repo Tracker's own entry now links the page and shows v1.0.16. InvestIQ (v1) note: page title reads "InvestIQ Live". Counts 61 → 75 entries, 36 → 38 live, 9 → 8 mocks (InvestIQ V2 had been counted there), 6 → 12 archived, 7 other.
