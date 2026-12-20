@@ -1,5 +1,19 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-20 — v1.2.15 — Weekly refresh: 5 new reels, 4 new concepts, 1 consolidated
+
+- **Run:** Sunday Dec 20, 2026 09:00 ET scheduled refresh (`refresh.py`: fetched 100, new 5, mapper consolidated 1, no limit hit). Previous refresh date for cutoff: 2026-12-18 (last refresh-log entry before the run, per WEEKLY-REFRESH.md §2 — not the eyebrow, which backfill batches had moved to Dec 20).
+- **Mapper audit:** the mapper's 1 consolidation was a false positive — Bruno Souza's five-Claude-Code-add-ons roundup folded into `omniroute`; split into `five-claude-code-plugins-bruno-souza`, OmniRoute back to 3 saves. One true merge the mapper missed: the second Figuring Out Vaibhav Sisinty clip (Rajshamani.edits, saved Dec 19) folded into `vaibhav-sisinty-scale-ai-framework` (now 2 saves). Net: 5 new reels, 4 new concepts, 1 consolidated.
+- **What changed:** all 5 new reels analyzed at video level (one logged-out browser watch Dec 20, 2026, ~08:57–09:14 ET, narration heard, durations estimated; `post read` + `post comments read` per reel; transcripts cross-checked; web-verified references):
+  - `comment-hero-and-i-ll-send` (Datasciencebrain, Dec 6, ~30s): 10 topics × 15 concepts Gen AI syllabus order; ad for ₹199 DM-gated ebook, quality unverified, similarly named free courses are different products.
+  - `five-claude-code-plugins-bruno-souza` (Bruno Souza, Dec 18, ~70s): OmniRoute ('1.6B tokens' claim vs ~111M documented, exclusion stands), Graphify, Headroom (64% dashboard claim), Anthropic's Claude Code Setup, Task Observer; caption lists ClaudeMem second where the video says Graphify.
+  - `how-to-prep-for-ai-s` (Practicaly AI, Dec 18, ~52s): WEF Future of Jobs Report 2027 (real, Dec 2026; 217M/128M/net +89M employer expectations) 'My 2032 Ladder' career prompt + Gamma deck; #gammapartner sponsored; recategorized Other → AI.
+  - `37-29-20-13-2-selling` (Tactical Data Desk, Dec 18, duration unknown): seller exhaustion 37-29-20-13-2 into the bar low vs flat-selling counter-example, ~20-point rise after; static frame and no audio in the watch, narration from transcript; vendor example, no base rate (independent count 47–55%).
+  - Vaibhav merge target updated: roadmap-promise clip, headline 'Don't Spend ₹10,000 On An AI Course…', free-roadmap link promised but absent from caption (commenters asking), recorded dm-only.
+  - Totals: 259→264 reels, 237→241 concepts; video-level 173→177, caption-level remaining 64; tabs All 238, AI 107, Finance 82, What's New 5 (cutoff Dec 18, 2026), Consolidated 13, Potential fake 5.
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** backfill continues (64 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage.
+
 ## 2026-12-20 — v1.2.14 — Backfill batch 10: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 10 = the next 14 newest caption-level concepts (saved Nov 17–20, 2026), run at Ankit's word Dec 20, 2026, 07:50 ET ahead of the 09:00 ET Sunday refresh. Usage was 52% of the weekly Muse plan limit after the Batch 9 push earlier Dec 20 (reset Dec 22, 2026, 19:25 ET).
