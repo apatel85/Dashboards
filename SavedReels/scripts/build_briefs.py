@@ -192,6 +192,8 @@ def build(r, headers):
             "applies_to": hdr.get("applies_to") or [], "open_video": ov, "confidence": hdr.get("confidence")}
     if not auto and h.get("watched_on"):
         line["watched_on"] = h["watched_on"]
+    if not auto and h.get("corrections"):
+        line["corrections"] = h["corrections"]
     ab = r.get("ai_brief") or {}
     for k in STEP_KEYS:
         if ab.get(k):
@@ -225,6 +227,8 @@ def header_problems(key, h, known):
         out.append(f"{key}: bad open_video")
     if h.get("confidence") not in CONF:
         out.append(f"{key}: bad confidence")
+    if "corrections" in h and not (isinstance(h["corrections"], list) and all(isinstance(x, str) for x in h["corrections"])):
+        out.append(f"{key}: corrections must be a list of sentences")
     for k in ("watched_on", "updated"):
         if k in h and not (isinstance(h[k], str) and DATE.match(h[k])):
             out.append(f"{key}: {k} must be YYYY-MM-DD")
