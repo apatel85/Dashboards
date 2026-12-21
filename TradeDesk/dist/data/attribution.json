@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-19T00:42:31.824Z",
+ "as_of": "2026-12-21T14:26:45.025Z",
  "min_hold_days": 30,
- "judged_count": 8,
+ "judged_count": 10,
  "pending_count": 23,
  "overall": {
-  "n": 8,
-  "win_rate": 12.5,
-  "avg_pct": -5.3
+  "n": 10,
+  "win_rate": 20,
+  "avg_pct": -2.8
  },
  "features": {
   "congress_buys_any": {
@@ -16,11 +16,11 @@
     "avg_pct": -5.3
    },
    "without": {
-    "n": 3,
-    "win_rate": 0,
-    "avg_pct": -5.3
+    "n": 5,
+    "win_rate": 20,
+    "avg_pct": -0.2
    },
-   "win_rate_lift_pts": 20
+   "win_rate_lift_pts": 0
   },
   "congress_buys_2plus": {
    "with": {
@@ -29,11 +29,11 @@
     "avg_pct": -5.6
    },
    "without": {
-    "n": 4,
-    "win_rate": 0,
-    "avg_pct": -5
+    "n": 6,
+    "win_rate": 16.7,
+    "avg_pct": -0.9
    },
-   "win_rate_lift_pts": 25
+   "win_rate_lift_pts": 8.3
   },
   "insider_clusters": {
    "with": {
@@ -42,37 +42,37 @@
     "avg_pct": null
    },
    "without": {
-    "n": 8,
-    "win_rate": 12.5,
-    "avg_pct": -5.3
+    "n": 10,
+    "win_rate": 20,
+    "avg_pct": -2.8
    },
    "win_rate_lift_pts": null
   },
   "unusual_options": {
    "with": {
-    "n": 2,
-    "win_rate": 0,
-    "avg_pct": -9.3
+    "n": 4,
+    "win_rate": 25,
+    "avg_pct": -1
    },
    "without": {
     "n": 6,
     "win_rate": 16.7,
     "avg_pct": -4
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": 8.3
   },
   "trend_template_pass": {
    "with": {
-    "n": 3,
+    "n": 4,
     "win_rate": 0,
-    "avg_pct": -5.3
+    "avg_pct": -4.9
    },
    "without": {
-    "n": 5,
-    "win_rate": 20,
-    "avg_pct": -5.3
+    "n": 6,
+    "win_rate": 33.3,
+    "avg_pct": -1.4
    },
-   "win_rate_lift_pts": -20
+   "win_rate_lift_pts": -33.3
   },
   "sentiment_positive": {
    "with": {
@@ -81,37 +81,37 @@
     "avg_pct": -6.8
    },
    "without": {
-    "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -4.8
+    "n": 8,
+    "win_rate": 25,
+    "avg_pct": -1.8
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": -25
   },
   "stage_2": {
    "with": {
-    "n": 3,
+    "n": 4,
     "win_rate": 0,
-    "avg_pct": -5.3
+    "avg_pct": -4.9
    },
    "without": {
-    "n": 5,
-    "win_rate": 20,
-    "avg_pct": -5.3
+    "n": 6,
+    "win_rate": 33.3,
+    "avg_pct": -1.4
    },
-   "win_rate_lift_pts": -20
+   "win_rate_lift_pts": -33.3
   },
   "clean_quality": {
    "with": {
-    "n": 0,
-    "win_rate": null,
-    "avg_pct": null
+    "n": 1,
+    "win_rate": 100,
+    "avg_pct": 18.3
    },
    "without": {
-    "n": 8,
-    "win_rate": 12.5,
-    "avg_pct": -5.3
+    "n": 9,
+    "win_rate": 11.1,
+    "avg_pct": -5.1
    },
-   "win_rate_lift_pts": null
+   "win_rate_lift_pts": 88.9
   },
   "high_score": {
    "with": {
@@ -120,20 +120,20 @@
     "avg_pct": -6.8
    },
    "without": {
-    "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -4.8
+    "n": 8,
+    "win_rate": 25,
+    "avg_pct": -1.8
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": -25
   }
  },
  "p_up_calibration": [
   {
    "predicted_range": "50-60%",
-   "n": 3,
-   "actual_win_rate": 0,
-   "avg_pct": -5,
-   "miscalibration_pts": -55
+   "n": 5,
+   "actual_win_rate": 20,
+   "avg_pct": 0,
+   "miscalibration_pts": -35
   },
   {
    "predicted_range": "60-70%",
@@ -143,5 +143,7 @@
    "miscalibration_pts": -65
   }
  ],
- "tuning_suggestions": []
+ "tuning_suggestions": [
+  "p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt."
+ ]
 }
