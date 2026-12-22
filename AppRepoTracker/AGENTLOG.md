@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-22 — v1.0.18 — TradeGenie and Daily Market Brief moved to Cloudflare
+- Request: Ankit — "Yes, do both" (app-development, Dec 22): move every app that was only on github.io to Cloudflare, add the new links to the tracker and publish, then make the Dashboards repo private.
+- Change: TradeGenie and Daily Market Brief were the only tracker entries whose links pointed at github.io. Both were copied into Dashboards (TradeGenie/, DailyMarketBrief/) and their entries moved from "Other repos & side branches" to the top of Live Apps with host-free links (/Dashboards/TradeGenie/, /Dashboards/DailyMarketBrief/). Counts 38 → 40 live, 7 → 5 other; 76 entries unchanged. App Repo Tracker's own entry shows v1.0.18.
+- Verification: 76 articles, tags balanced, both target folders exist on main.
+
 ## 2026-12-20 — v1.0.17 — Added Weekly SavedReels review
 - Request: Ankit (vidreel-analyzer, Dec 20) asked for the weekly Wednesday reels review, with its change log in GitHub, to be added to the tracker.
 - Change: new Automations entry "Weekly SavedReels review" (Wednesdays 2:13pm ET; log and runbook in skills-library reels-review/; briefs data in SavedReels/data/brief-headers.json, rebuilt by the savedreels-briefs.yml Action). App Repo Tracker's own entry shows v1.0.17. Counts 75 → 76 entries, 1 → 2 automations.
