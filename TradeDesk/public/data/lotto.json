@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T12:33:38.244Z",
+ "generated_at": "2026-12-22T16:34:20.439Z",
  "as_of": "2026-12-22",
  "is_friday": false,
- "universe_scanned": 97,
- "candidates_considered": 96,
+ "universe_scanned": 96,
+ "candidates_considered": 95,
  "validation_summary": {
   "S1_IGNITION": {
    "validated": true,
@@ -32,173 +32,409 @@
  },
  "candidates": [
   {
-   "ticker": "RIOT",
-   "spot": 17.55,
+   "ticker": "SPCX",
+   "spot": 147.9,
+   "direction": "PUT",
+   "setup": "CHEAP-IV",
+   "setup_validated": true,
+   "score": 85,
+   "trigger_level": 146.95,
+   "entry_trigger": "Buy put on break below $146.95 with expanding volume",
+   "invalidation": "reclaims above $147.68",
+   "targets": [
+    145,
+    140.66
+   ],
+   "expected_move_pct": 2.32,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 2.4,
+    "hot_strikes": [
+     {
+      "strike": 148,
+      "side": "call",
+      "volume": 1445,
+      "oi": 459
+     },
+     {
+      "strike": 149,
+      "side": "call",
+      "volume": 3969,
+      "oi": 827
+     },
+     {
+      "strike": 150,
+      "side": "call",
+      "volume": 10873,
+      "oi": 2260
+     },
+     {
+      "strike": 152.5,
+      "side": "call",
+      "volume": 17957,
+      "oi": 1269
+     },
+     {
+      "strike": 157.5,
+      "side": "call",
+      "volume": 3015,
+      "oi": 377
+     }
+    ],
+    "call_vol": 57002,
+    "put_vol": 45149
+   },
+   "iv_pct": 35.4,
+   "rv20_pct": 47.1,
+   "gamma_regime": "SHORT/contested",
+   "gamma_0dte": "0DTE dealer gamma SHORT $12M/1%: no clean flip nearby — moves can extend past the flip | call wall $150 | put wall $145",
+   "suggested_ticket": {
+    "strike": 146,
+    "premium": 1.08,
+    "delta": -0.29,
+    "breakeven": 144.92,
+    "breakeven_pct": 2.01,
+    "target": 145,
+    "target_source": "gamma wall",
+    "value_at_target": 1,
+    "multiple_at_target": 0.9,
+    "move_for_2x_pct": 2.75
+   },
+   "friday_pin": null,
+   "notes": [
+    "unusual activity: day vol 2.4× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±2.32%",
+    "gap -2.5%",
+    "cheap premium: IV 35% vs 20d realized 47.1%"
+   ]
+  },
+  {
+   "ticker": "MU",
+   "spot": 767.51,
    "direction": "PUT",
    "setup": "IGNITION-WATCH",
    "setup_validated": true,
-   "score": 73,
-   "trigger_level": 17.36,
-   "entry_trigger": "Buy put on break below $17.36 with expanding volume",
-   "invalidation": "reclaims above $17.45",
-   "targets": [],
-   "expected_move_pct": 5.93,
-   "expiry_0dte": null,
+   "score": 78,
+   "trigger_level": 747.85,
+   "entry_trigger": "Buy put on break below $747.85 with expanding volume",
+   "invalidation": "reclaims above $751.59",
+   "targets": [
+    760,
+    765
+   ],
+   "expected_move_pct": 3.27,
+   "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 4.1,
+    "vol_oi_ratio": 3.08,
     "hot_strikes": [
      {
-      "strike": 18,
+      "strike": 745,
       "side": "call",
-      "volume": 2411,
-      "oi": 719
+      "volume": 475,
+      "oi": 29
      },
      {
-      "strike": 18.5,
+      "strike": 747.5,
       "side": "call",
-      "volume": 1004,
-      "oi": 342
+      "volume": 160,
+      "oi": 14
      },
      {
-      "strike": 19,
+      "strike": 750,
       "side": "call",
-      "volume": 83328,
-      "oi": 848
+      "volume": 2107,
+      "oi": 73
      },
      {
-      "strike": 19.5,
+      "strike": 755,
       "side": "call",
-      "volume": 25685,
-      "oi": 353
+      "volume": 1931,
+      "oi": 58
      },
      {
-      "strike": 21,
+      "strike": 760,
       "side": "call",
-      "volume": 43655,
-      "oi": 418
+      "volume": 8330,
+      "oi": 142
      }
     ],
-    "call_vol": 158391,
-    "put_vol": 12278
+    "call_vol": 120197,
+    "put_vol": 68158
    },
-   "iv_pct": null,
-   "rv20_pct": 84.6,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $18 (+2.56%) — expect pinning near walls | call wall $18",
+   "iv_pct": 56.7,
+   "rv20_pct": 95.9,
+   "gamma_regime": "SHORT/firm",
+   "gamma_0dte": "0DTE dealer gamma SHORT $54M/1%: no clean flip nearby — moves can extend past the flip | put wall $760",
    "suggested_ticket": {
-    "strike": 17,
-    "premium": 0.31,
-    "delta": 0,
-    "breakeven": 16.69,
-    "breakeven_pct": 4.9,
-    "target": 16.51,
+    "strike": 755,
+    "premium": 6.92,
+    "delta": -0.29,
+    "breakeven": 748.08,
+    "breakeven_pct": 2.53,
+    "target": 742.44,
     "target_source": "expected-move edge",
-    "value_at_target": 0.49,
-    "multiple_at_target": 1.6,
-    "move_for_2x_pct": 6.67
+    "value_at_target": 12.56,
+    "multiple_at_target": 1.8,
+    "move_for_2x_pct": 3.44
    },
    "friday_pin": null,
    "notes": [
     "call volume dominates",
-    "unusual activity: day vol 4.1× open interest",
+    "unusual activity: day vol 3.1× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±5.93%",
-    "gap -4.6%"
+    "0DTE expected move ±3.27%",
+    "gap -4.1%"
+   ]
+  },
+  {
+   "ticker": "NVDA",
+   "spot": 135.36,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 75,
+   "trigger_level": 133.89,
+   "entry_trigger": "Buy put on break below $133.89 with expanding volume",
+   "invalidation": "reclaims above $134.56",
+   "targets": [
+    135,
+    130
+   ],
+   "expected_move_pct": 2.46,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 1.96,
+    "hot_strikes": [
+     {
+      "strike": 134,
+      "side": "call",
+      "volume": 10170,
+      "oi": 446
+     },
+     {
+      "strike": 135,
+      "side": "call",
+      "volume": 32537,
+      "oi": 4924
+     },
+     {
+      "strike": 136,
+      "side": "call",
+      "volume": 47477,
+      "oi": 1577
+     },
+     {
+      "strike": 137,
+      "side": "call",
+      "volume": 33679,
+      "oi": 887
+     },
+     {
+      "strike": 138,
+      "side": "call",
+      "volume": 29117,
+      "oi": 1631
+     }
+    ],
+    "call_vol": 290333,
+    "put_vol": 199040
+   },
+   "iv_pct": 39.4,
+   "rv20_pct": 68.9,
+   "gamma_regime": "SHORT/contested",
+   "gamma_0dte": "0DTE dealer gamma SHORT $14M/1%: flip $130 (-3.96%) — moves can extend past the flip | call wall $137 | put wall $136",
+   "suggested_ticket": {
+    "strike": 134,
+    "premium": 1.13,
+    "delta": -0.33,
+    "breakeven": 132.88,
+    "breakeven_pct": 1.84,
+    "target": 132.03,
+    "target_source": "expected-move edge",
+    "value_at_target": 1.97,
+    "multiple_at_target": 1.8,
+    "move_for_2x_pct": 2.67
+   },
+   "friday_pin": null,
+   "notes": [
+    "unusual activity: day vol 2.0× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±2.46%",
+    "gap -4.3%",
+    "dealer gamma SHORT — moves can extend (favorable for long premium)"
    ]
   },
   {
    "ticker": "META",
-   "spot": 722.49,
+   "spot": 732,
    "direction": "CALL",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 72,
-   "trigger_level": 735.88,
-   "entry_trigger": "Buy call on break above $735.88 with expanding volume",
-   "invalidation": "fails back below $732.20",
+   "setup": "CHEAP-IV",
+   "setup_validated": true,
+   "score": 73,
+   "trigger_level": 734.2,
+   "entry_trigger": "Buy call on break above $734.20 with expanding volume",
+   "invalidation": "fails back below $730.53",
    "targets": [],
-   "expected_move_pct": 1.95,
+   "expected_move_pct": 1.54,
    "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 2.27,
+    "vol_oi_ratio": 3.43,
     "hot_strikes": [
      {
-      "strike": 682.5,
+      "strike": 405,
       "side": "call",
-      "volume": 171,
-      "oi": 24
+      "volume": 139,
+      "oi": 0
      },
      {
-      "strike": 685,
+      "strike": 717.5,
       "side": "call",
-      "volume": 150,
-      "oi": 73
+      "volume": 422,
+      "oi": 84
      },
      {
-      "strike": 687.5,
+      "strike": 722.5,
       "side": "call",
-      "volume": 156,
-      "oi": 36
+      "volume": 293,
+      "oi": 111
      },
      {
-      "strike": 690,
+      "strike": 725,
       "side": "call",
-      "volume": 158,
-      "oi": 48
+      "volume": 1825,
+      "oi": 812
      },
      {
-      "strike": 705,
+      "strike": 727.5,
       "side": "call",
-      "volume": 245,
-      "oi": 50
+      "volume": 1857,
+      "oi": 438
      }
     ],
-    "call_vol": 28858,
-    "put_vol": 17706
+    "call_vol": 46399,
+    "put_vol": 24007
    },
-   "iv_pct": null,
-   "rv20_pct": 42.2,
+   "iv_pct": 27.7,
+   "rv20_pct": 38,
    "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $750 (+3.81%) — expect pinning near walls",
+   "gamma_0dte": "0DTE dealer gamma LONG +$67M/1%: flip $725 (-0.96%) — expect pinning near walls | call wall $740 | put wall $715",
    "suggested_ticket": {
-    "strike": 730,
-    "premium": 4.5,
-    "delta": 0.34,
-    "breakeven": 734.5,
-    "breakeven_pct": 1.66,
-    "target": 736.55,
-    "target_source": "expected-move edge",
-    "value_at_target": 6.55,
-    "multiple_at_target": 1.5,
-    "move_for_2x_pct": 2.29
+    "strike": 737.5,
+    "premium": 3.67,
+    "delta": 0.32,
+    "breakeven": 741.17,
+    "breakeven_pct": 1.25,
+    "target": 740,
+    "target_source": "gamma wall",
+    "value_at_target": 2.5,
+    "multiple_at_target": 0.7,
+    "move_for_2x_pct": 1.76
    },
    "friday_pin": null,
    "notes": [
     "call volume dominates",
-    "unusual activity: day vol 2.3× open interest",
+    "unusual activity: day vol 3.4× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.95%",
-    "gap +1.4%"
+    "0DTE expected move ±1.54%",
+    "gap +1.3%"
+   ]
+  },
+  {
+   "ticker": "AMD",
+   "spot": 469.1,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 68,
+   "trigger_level": 463.02,
+   "entry_trigger": "Buy put on break below $463.02 with expanding volume",
+   "invalidation": "reclaims above $465.33",
+   "targets": [],
+   "expected_move_pct": 3.17,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 2.89,
+    "hot_strikes": [
+     {
+      "strike": 455,
+      "side": "call",
+      "volume": 263,
+      "oi": 81
+     },
+     {
+      "strike": 460,
+      "side": "call",
+      "volume": 258,
+      "oi": 121
+     },
+     {
+      "strike": 462.5,
+      "side": "call",
+      "volume": 396,
+      "oi": 84
+     },
+     {
+      "strike": 465,
+      "side": "call",
+      "volume": 1363,
+      "oi": 26
+     },
+     {
+      "strike": 467.5,
+      "side": "call",
+      "volume": 1733,
+      "oi": 61
+     }
+    ],
+    "call_vol": 43717,
+    "put_vol": 49976
+   },
+   "iv_pct": 50.6,
+   "rv20_pct": 92.1,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma SHORT $8M/1%: flip $450 (-4.07%) — moves can extend past the flip | call wall $477.5 | put wall $465",
+   "suggested_ticket": {
+    "strike": 462.5,
+    "premium": 4.85,
+    "delta": -0.32,
+    "breakeven": 457.65,
+    "breakeven_pct": 2.44,
+    "target": 454.23,
+    "target_source": "expected-move edge",
+    "value_at_target": 8.27,
+    "multiple_at_target": 1.7,
+    "move_for_2x_pct": 3.48
+   },
+   "friday_pin": null,
+   "notes": [
+    "unusual activity: day vol 2.9× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±3.17%",
+    "gap -7.1%"
    ]
   },
   {
    "ticker": "AVGO",
-   "spot": 399.79,
-   "direction": "CALL",
+   "spot": 382.71,
+   "direction": "PUT",
    "setup": "IGNITION-WATCH",
    "setup_validated": true,
-   "score": 72,
-   "trigger_level": 403,
-   "entry_trigger": "Buy call on break above $403.00 with expanding volume",
-   "invalidation": "fails back below $400.99",
+   "score": 65,
+   "trigger_level": 378.66,
+   "entry_trigger": "Buy put on break below $378.66 with expanding volume",
+   "invalidation": "reclaims above $380.55",
    "targets": [],
-   "expected_move_pct": 2.4,
+   "expected_move_pct": 2.27,
    "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.93,
+    "vol_oi_ratio": 2.12,
     "hot_strikes": [
      {
       "strike": 315,
@@ -213,1568 +449,363 @@
       "oi": 3
      },
      {
-      "strike": 375,
+      "strike": 382.5,
       "side": "call",
-      "volume": 632,
-      "oi": 87
+      "volume": 1185,
+      "oi": 76
      },
      {
       "strike": 385,
       "side": "call",
-      "volume": 269,
+      "volume": 1996,
       "oi": 94
      },
      {
-      "strike": 390,
+      "strike": 387.5,
       "side": "call",
-      "volume": 448,
-      "oi": 104
+      "volume": 608,
+      "oi": 107
      }
     ],
-    "call_vol": 18488,
-    "put_vol": 10067
+    "call_vol": 15109,
+    "put_vol": 16241
    },
-   "iv_pct": null,
-   "rv20_pct": 57.8,
+   "iv_pct": 38.9,
+   "rv20_pct": 60.7,
    "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
+   "gamma_0dte": "0DTE dealer gamma SHORT $6M/1%: flip $380 (-0.71%) — moves can extend past the flip | call wall $392.5 | put wall $380",
    "suggested_ticket": {
-    "strike": 405,
-    "premium": 3.19,
-    "delta": 0.3,
-    "breakeven": 408.19,
-    "breakeven_pct": 2.1,
-    "target": 409.4,
+    "strike": 377.5,
+    "premium": 2.28,
+    "delta": -0.26,
+    "breakeven": 375.23,
+    "breakeven_pct": 1.96,
+    "target": 374.04,
     "target_source": "expected-move edge",
-    "value_at_target": 4.4,
-    "multiple_at_target": 1.4,
-    "move_for_2x_pct": 2.9
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.9× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.40%",
-    "gap +2.2%"
-   ]
-  },
-  {
-   "ticker": "NFLX",
-   "spot": 63.07,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 67,
-   "trigger_level": 63.28,
-   "entry_trigger": "Buy call on break above $63.28 with expanding volume",
-   "invalidation": "fails back below $62.96",
-   "targets": [],
-   "expected_move_pct": 2.44,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.55,
-    "hot_strikes": [
-     {
-      "strike": 62,
-      "side": "call",
-      "volume": 11118,
-      "oi": 5156
-     },
-     {
-      "strike": 63,
-      "side": "call",
-      "volume": 18668,
-      "oi": 3599
-     },
-     {
-      "strike": 64,
-      "side": "call",
-      "volume": 16231,
-      "oi": 2248
-     },
-     {
-      "strike": 65,
-      "side": "call",
-      "volume": 12051,
-      "oi": 4022
-     },
-     {
-      "strike": 67,
-      "side": "call",
-      "volume": 1425,
-      "oi": 501
-     }
-    ],
-    "call_vol": 72248,
-    "put_vol": 18432
-   },
-   "iv_pct": null,
-   "rv20_pct": 29.6,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $65 (+3.06%) — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 64,
-    "premium": 0.41,
-    "delta": 0.33,
-    "breakeven": 64.41,
-    "breakeven_pct": 2.12,
-    "target": 64.61,
-    "target_source": "expected-move edge",
-    "value_at_target": 0.61,
+    "value_at_target": 3.46,
     "multiple_at_target": 1.5,
-    "move_for_2x_pct": 2.77
+    "move_for_2x_pct": 2.55
    },
    "friday_pin": null,
    "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.6× open interest",
+    "unusual activity: day vol 2.1× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.44%",
-    "gap +2.5%"
+    "0DTE expected move ±2.27%",
+    "gap -4.3%"
    ]
   },
   {
-   "ticker": "PLTR",
-   "spot": 207.04,
-   "direction": "CALL",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 66,
-   "trigger_level": 210.97,
-   "entry_trigger": "Buy call on break above $210.97 with expanding volume",
-   "invalidation": "fails back below $209.92",
-   "targets": [],
-   "expected_move_pct": 3.16,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.4,
-    "hot_strikes": [
-     {
-      "strike": 207.5,
-      "side": "call",
-      "volume": 7093,
-      "oi": 384
-     },
-     {
-      "strike": 210,
-      "side": "call",
-      "volume": 21360,
-      "oi": 6197
-     },
-     {
-      "strike": 212.5,
-      "side": "call",
-      "volume": 12046,
-      "oi": 165
-     },
-     {
-      "strike": 215,
-      "side": "call",
-      "volume": 17216,
-      "oi": 638
-     },
-     {
-      "strike": 220,
-      "side": "call",
-      "volume": 14844,
-      "oi": 419
-     }
-    ],
-    "call_vol": 104324,
-    "put_vol": 44967
-   },
-   "iv_pct": null,
-   "rv20_pct": 56,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 210,
-    "premium": 2,
-    "delta": 0.34,
-    "breakeven": 212,
-    "breakeven_pct": 2.4,
-    "target": 213.59,
-    "target_source": "expected-move edge",
-    "value_at_target": 3.59,
-    "multiple_at_target": 1.8,
-    "move_for_2x_pct": 3.36
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.4× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±3.16%",
-    "gap +1.4%"
-   ]
-  },
-  {
-   "ticker": "GOOGL",
-   "spot": 290.16,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 64,
-   "trigger_level": 296.69,
-   "entry_trigger": "Buy call on break above $296.69 with expanding volume",
-   "invalidation": "fails back below $295.21",
-   "targets": [],
-   "expected_move_pct": 1.95,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 3.15,
-    "hot_strikes": [
-     {
-      "strike": 272.5,
-      "side": "call",
-      "volume": 135,
-      "oi": 67
-     },
-     {
-      "strike": 285,
-      "side": "call",
-      "volume": 988,
-      "oi": 275
-     },
-     {
-      "strike": 287.5,
-      "side": "call",
-      "volume": 830,
-      "oi": 347
-     },
-     {
-      "strike": 290,
-      "side": "call",
-      "volume": 3640,
-      "oi": 731
-     },
-     {
-      "strike": 292.5,
-      "side": "call",
-      "volume": 2707,
-      "oi": 1250
-     }
-    ],
-    "call_vol": 40191,
-    "put_vol": 20516
-   },
-   "iv_pct": null,
-   "rv20_pct": 45.3,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 292.5,
-    "premium": 1.82,
-    "delta": 0.38,
-    "breakeven": 294.32,
-    "breakeven_pct": 1.43,
-    "target": 295.82,
-    "target_source": "expected-move edge",
-    "value_at_target": 3.32,
-    "multiple_at_target": 1.8,
-    "move_for_2x_pct": 2.06
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 3.1× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.95%",
-    "gap +2.7%"
-   ]
-  },
-  {
-   "ticker": "AMZN",
-   "spot": 269.62,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 63,
-   "trigger_level": 270.2,
-   "entry_trigger": "Buy call on break above $270.20 with expanding volume",
-   "invalidation": "fails back below $268.85",
-   "targets": [
-    270,
-    275.34
-   ],
-   "expected_move_pct": 1.68,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 3.91,
-    "hot_strikes": [
-     {
-      "strike": 265,
-      "side": "call",
-      "volume": 1652,
-      "oi": 476
-     },
-     {
-      "strike": 267.5,
-      "side": "call",
-      "volume": 3267,
-      "oi": 406
-     },
-     {
-      "strike": 270,
-      "side": "call",
-      "volume": 9337,
-      "oi": 1532
-     },
-     {
-      "strike": 272.5,
-      "side": "call",
-      "volume": 9280,
-      "oi": 625
-     },
-     {
-      "strike": 275,
-      "side": "call",
-      "volume": 4659,
-      "oi": 181
-     }
-    ],
-    "call_vol": 35901,
-    "put_vol": 14230
-   },
-   "iv_pct": null,
-   "rv20_pct": 31.6,
-   "gamma_regime": "LONG/firm",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $277.5 (+2.92%) — expect pinning near walls | call wall $277.5",
-   "suggested_ticket": {
-    "strike": 272.5,
-    "premium": 1.1,
-    "delta": 0.34,
-    "breakeven": 273.6,
-    "breakeven_pct": 1.48,
-    "target": 277.5,
-    "target_source": "gamma wall",
-    "value_at_target": 5,
-    "multiple_at_target": 4.5,
-    "move_for_2x_pct": 1.88
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 3.9× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.68%",
-    "gap +2.0%"
-   ]
-  },
-  {
-   "ticker": "F",
-   "spot": 12.5,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 62,
-   "trigger_level": 12.56,
-   "entry_trigger": "Buy call on break above $12.56 with expanding volume",
-   "invalidation": "fails back below $12.50",
-   "targets": [],
-   "expected_move_pct": 2.4,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.27,
-    "hot_strikes": [
-     {
-      "strike": 5,
-      "side": "call",
-      "volume": 308,
-      "oi": 73
-     },
-     {
-      "strike": 6,
-      "side": "call",
-      "volume": 142,
-      "oi": 9
-     },
-     {
-      "strike": 9,
-      "side": "call",
-      "volume": 188,
-      "oi": 71
-     },
-     {
-      "strike": 9.5,
-      "side": "call",
-      "volume": 145,
-      "oi": 56
-     },
-     {
-      "strike": 10,
-      "side": "call",
-      "volume": 104,
-      "oi": 26
-     }
-    ],
-    "call_vol": 29251,
-    "put_vol": 8651
-   },
-   "iv_pct": null,
-   "rv20_pct": 45.8,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 12.5,
-    "premium": 0.16,
-    "delta": 0.51,
-    "breakeven": 12.66,
-    "breakeven_pct": 1.28,
-    "target": 12.8,
-    "target_source": "expected-move edge",
-    "value_at_target": 0.3,
-    "multiple_at_target": 1.9,
-    "move_for_2x_pct": 2.56
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.3× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.40%",
-    "gap +5.4%"
-   ]
-  },
-  {
-   "ticker": "GM",
-   "spot": 91.43,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 60,
-   "trigger_level": 92,
-   "entry_trigger": "Buy call on break above $92.00 with expanding volume",
-   "invalidation": "fails back below $91.54",
-   "targets": [],
-   "expected_move_pct": 2.18,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.16,
-    "hot_strikes": [
-     {
-      "strike": 91,
-      "side": "call",
-      "volume": 1129,
-      "oi": 75
-     },
-     {
-      "strike": 92,
-      "side": "call",
-      "volume": 681,
-      "oi": 94
-     },
-     {
-      "strike": 93,
-      "side": "call",
-      "volume": 877,
-      "oi": 9
-     },
-     {
-      "strike": 94,
-      "side": "call",
-      "volume": 117,
-      "oi": 6
-     },
-     {
-      "strike": 85,
-      "side": "put",
-      "volume": 170,
-      "oi": 45
-     }
-    ],
-    "call_vol": 4944,
-    "put_vol": 2568
-   },
-   "iv_pct": null,
-   "rv20_pct": 39.8,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 92,
-    "premium": 0.97,
-    "delta": 0.43,
-    "breakeven": 92.97,
-    "breakeven_pct": 1.68,
-    "target": 93.42,
-    "target_source": "expected-move edge",
-    "value_at_target": 1.42,
-    "multiple_at_target": 1.5,
-    "move_for_2x_pct": 2.75
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.2× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.18%",
-    "gap +7.4%"
-   ]
-  },
-  {
-   "ticker": "TGT",
-   "spot": 159.19,
+   "ticker": "QQQ",
+   "spot": 665.66,
    "direction": "PUT",
    "setup": "IGNITION-WATCH",
    "setup_validated": true,
-   "score": 59,
-   "trigger_level": 158.48,
-   "entry_trigger": "Buy put on break below $158.48 with expanding volume",
-   "invalidation": "reclaims above $159.27",
-   "targets": [],
-   "expected_move_pct": 2.05,
-   "expiry_0dte": null,
+   "score": 63,
+   "trigger_level": 664.5,
+   "entry_trigger": "Buy put on break below $664.50 with expanding volume",
+   "invalidation": "reclaims above $667.82",
+   "targets": [
+    663,
+    606.23
+   ],
+   "expected_move_pct": 1.05,
+   "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.64,
+    "vol_oi_ratio": 1.45,
     "hot_strikes": [
      {
-      "strike": 149,
+      "strike": 600,
+      "side": "call",
+      "volume": 1005,
+      "oi": 0
+     },
+     {
+      "strike": 625,
       "side": "call",
       "volume": 756,
-      "oi": 1
+      "oi": 0
      },
      {
-      "strike": 150,
+      "strike": 648,
       "side": "call",
-      "volume": 760,
-      "oi": 6
+      "volume": 228,
+      "oi": 0
      },
      {
-      "strike": 160,
+      "strike": 649,
       "side": "call",
-      "volume": 291,
-      "oi": 64
+      "volume": 378,
+      "oi": 0
      },
      {
-      "strike": 162.5,
+      "strike": 652,
       "side": "call",
-      "volume": 904,
-      "oi": 53
-     },
-     {
-      "strike": 165,
-      "side": "call",
-      "volume": 842,
-      "oi": 323
+      "volume": 165,
+      "oi": 4
      }
     ],
-    "call_vol": 4612,
-    "put_vol": 3898
+    "call_vol": 100021,
+    "put_vol": 124728
    },
-   "iv_pct": null,
-   "rv20_pct": 36,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $165 (+3.65%) — expect pinning near walls",
+   "iv_pct": 18.3,
+   "rv20_pct": 29.9,
+   "gamma_regime": "SHORT/contested",
+   "gamma_0dte": "0DTE dealer gamma SHORT $394M/1%: no clean flip nearby — moves can extend past the flip | call wall $680 | put wall $660",
    "suggested_ticket": {
-    "strike": 157.5,
-    "premium": 1.15,
-    "delta": -0.36,
-    "breakeven": 156.35,
-    "breakeven_pct": 1.78,
-    "target": 155.92,
-    "target_source": "expected-move edge",
-    "value_at_target": 1.58,
-    "multiple_at_target": 1.4,
-    "move_for_2x_pct": 2.51
+    "strike": 662,
+    "premium": 2.06,
+    "delta": -0.29,
+    "breakeven": 659.93,
+    "breakeven_pct": 0.86,
+    "target": 660,
+    "target_source": "gamma wall",
+    "value_at_target": 2,
+    "multiple_at_target": 1,
+    "move_for_2x_pct": 1.17
    },
    "friday_pin": null,
    "notes": [
-    "unusual activity: day vol 1.6× open interest",
+    "unusual activity: day vol 1.4× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.05%",
-    "gap -4.6%"
+    "0DTE expected move ±1.05%",
+    "gap -1.8%",
+    "dealer gamma SHORT — moves can extend (favorable for long premium)"
    ]
   },
   {
    "ticker": "TSLA",
-   "spot": 391.54,
+   "spot": 389.22,
    "direction": "BOTH",
    "setup": "UNUSUAL-FLOW",
    "setup_validated": null,
-   "score": 57,
+   "score": 56,
    "trigger_level": null,
    "entry_trigger": "Break of opening range with volume decides direction",
    "invalidation": "no follow-through within 30 min of trigger",
    "targets": [],
-   "expected_move_pct": 2.42,
+   "expected_move_pct": 2.02,
    "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 2.7,
+    "vol_oi_ratio": 3.93,
     "hot_strikes": [
      {
-      "strike": 315,
+      "strike": 385,
       "side": "call",
-      "volume": 110,
-      "oi": 21
+      "volume": 3969,
+      "oi": 620
+     },
+     {
+      "strike": 387.5,
+      "side": "call",
+      "volume": 12615,
+      "oi": 452
+     },
+     {
+      "strike": 390,
+      "side": "call",
+      "volume": 28923,
+      "oi": 1431
      },
      {
       "strike": 392.5,
       "side": "call",
-      "volume": 3464,
+      "volume": 12835,
       "oi": 866
      },
      {
       "strike": 395,
       "side": "call",
-      "volume": 16013,
+      "volume": 19331,
       "oi": 142
-     },
-     {
-      "strike": 397.5,
-      "side": "call",
-      "volume": 4959,
-      "oi": 242
-     },
-     {
-      "strike": 400,
-      "side": "call",
-      "volume": 14721,
-      "oi": 2733
      }
     ],
-    "call_vol": 97420,
-    "put_vol": 67782
+    "call_vol": 130766,
+    "put_vol": 109879
    },
-   "iv_pct": null,
-   "rv20_pct": 66.8,
+   "iv_pct": 24.3,
+   "rv20_pct": 55.5,
    "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls | put wall $380",
+   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls | call wall $392.5 | put wall $385",
    "suggested_ticket": null,
    "friday_pin": null,
    "notes": [
-    "unusual activity: day vol 2.7× open interest",
+    "unusual activity: day vol 3.9× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.42%"
+    "0DTE expected move ±2.02%"
    ]
   },
   {
-   "ticker": "AMD",
-   "spot": 504.94,
-   "direction": "PUT",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 57,
-   "trigger_level": 494.18,
-   "entry_trigger": "Buy put on break below $494.18 with expanding volume",
-   "invalidation": "reclaims above $496.65",
-   "targets": [],
-   "expected_move_pct": 3.81,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.2,
-    "hot_strikes": [
-     {
-      "strike": 492.5,
-      "side": "call",
-      "volume": 355,
-      "oi": 170
-     },
-     {
-      "strike": 495,
-      "side": "call",
-      "volume": 290,
-      "oi": 113
-     },
-     {
-      "strike": 497.5,
-      "side": "call",
-      "volume": 792,
-      "oi": 126
-     },
-     {
-      "strike": 500,
-      "side": "call",
-      "volume": 3156,
-      "oi": 812
-     },
-     {
-      "strike": 502.5,
-      "side": "call",
-      "volume": 800,
-      "oi": 195
-     }
-    ],
-    "call_vol": 20480,
-    "put_vol": 18398
-   },
-   "iv_pct": null,
-   "rv20_pct": 90.4,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $520 (+2.98%) — expect pinning near walls | call wall $520 | put wall $490",
-   "suggested_ticket": {
-    "strike": 495,
-    "premium": 5.75,
-    "delta": -0.2,
-    "breakeven": 489.25,
-    "breakeven_pct": 3.11,
-    "target": 490,
-    "target_source": "gamma wall",
-    "value_at_target": 5,
-    "multiple_at_target": 0.9,
-    "move_for_2x_pct": 4.25
-   },
-   "friday_pin": null,
-   "notes": [
-    "unusual activity: day vol 1.2× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±3.81%",
-    "gap -1.5%"
-   ]
-  },
-  {
-   "ticker": "BSX",
-   "spot": 45.54,
+   "ticker": "AMZN",
+   "spot": 271.19,
    "direction": "CALL",
    "setup": "UNUSUAL-FLOW",
    "setup_validated": null,
-   "score": 56,
-   "trigger_level": 45.89,
-   "entry_trigger": "Buy call on break above $45.89 with expanding volume",
-   "invalidation": "fails back below $45.66",
-   "targets": [],
-   "expected_move_pct": 2.96,
-   "expiry_0dte": null,
+   "score": 54,
+   "trigger_level": 272.33,
+   "entry_trigger": "Buy call on break above $272.33 with expanding volume",
+   "invalidation": "fails back below $270.97",
+   "targets": [
+    275.34,
+    272.33
+   ],
+   "expected_move_pct": 1.47,
+   "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.28,
+    "vol_oi_ratio": 8.77,
     "hot_strikes": [
      {
-      "strike": 44.5,
+      "strike": 267.5,
       "side": "call",
-      "volume": 280,
-      "oi": 21
+      "volume": 974,
+      "oi": 406
      },
      {
-      "strike": 45.5,
+      "strike": 270,
       "side": "call",
-      "volume": 863,
-      "oi": 41
+      "volume": 10534,
+      "oi": 1532
      },
      {
-      "strike": 46.5,
+      "strike": 272.5,
       "side": "call",
-      "volume": 197,
-      "oi": 82
+      "volume": 30682,
+      "oi": 625
      },
      {
-      "strike": 43.5,
-      "side": "put",
-      "volume": 543,
-      "oi": 10
+      "strike": 275,
+      "side": "call",
+      "volume": 22644,
+      "oi": 181
      },
      {
-      "strike": 44.5,
-      "side": "put",
-      "volume": 506,
-      "oi": 2
+      "strike": 277.5,
+      "side": "call",
+      "volume": 6862,
+      "oi": 91
      }
     ],
-    "call_vol": 2531,
-    "put_vol": 1298
+    "call_vol": 88826,
+    "put_vol": 23630
    },
-   "iv_pct": null,
-   "rv20_pct": 26.5,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $47 (+3.21%) — expect pinning near walls",
+   "iv_pct": 26.8,
+   "rv20_pct": 29.7,
+   "gamma_regime": "LONG/firm",
+   "gamma_0dte": "0DTE dealer gamma LONG +$18M/1%: no clean flip nearby — expect pinning near walls | call wall $270",
    "suggested_ticket": {
-    "strike": 46,
-    "premium": 0.35,
-    "delta": 0.39,
-    "breakeven": 46.35,
-    "breakeven_pct": 1.78,
-    "target": 46.89,
+    "strike": 272.5,
+    "premium": 1.38,
+    "delta": 0.37,
+    "breakeven": 273.88,
+    "breakeven_pct": 0.99,
+    "target": 275.19,
     "target_source": "expected-move edge",
-    "value_at_target": 0.89,
-    "multiple_at_target": 2.5,
-    "move_for_2x_pct": 2.55
+    "value_at_target": 2.69,
+    "multiple_at_target": 1.9,
+    "move_for_2x_pct": 1.5
    },
    "friday_pin": null,
    "notes": [
     "call volume dominates",
-    "unusual activity: day vol 1.3× open interest",
-    "5 strikes trading >2× their open interest",
-    "0DTE expected move ±2.96%",
-    "gap +1.2%"
-   ]
-  },
-  {
-   "ticker": "AAPL",
-   "spot": 342.01,
-   "direction": "BOTH",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 54,
-   "trigger_level": null,
-   "entry_trigger": "Break of opening range with volume decides direction",
-   "invalidation": "no follow-through within 30 min of trigger",
-   "targets": [
-    359.5,
-    342.59,
-    340,
-    337.5
-   ],
-   "expected_move_pct": 1.32,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 4.34,
-    "hot_strikes": [
-     {
-      "strike": 290,
-      "side": "call",
-      "volume": 288,
-      "oi": 11
-     },
-     {
-      "strike": 317.5,
-      "side": "call",
-      "volume": 143,
-      "oi": 43
-     },
-     {
-      "strike": 320,
-      "side": "call",
-      "volume": 476,
-      "oi": 133
-     },
-     {
-      "strike": 322.5,
-      "side": "call",
-      "volume": 151,
-      "oi": 27
-     },
-     {
-      "strike": 340,
-      "side": "call",
-      "volume": 10920,
-      "oi": 3326
-     }
-    ],
-    "call_vol": 87538,
-    "put_vol": 77788
-   },
-   "iv_pct": null,
-   "rv20_pct": 22,
-   "gamma_regime": "LONG/firm",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $352.5 (+3.07%) — expect pinning near walls",
-   "suggested_ticket": null,
-   "friday_pin": null,
-   "notes": [
-    "unusual activity: day vol 4.3× open interest",
+    "unusual activity: day vol 8.8× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.32%",
-    "gap +1.3%",
-    "dealer gamma LONG — expect pinning (headwind for long premium)"
+    "0DTE expected move ±1.47%",
+    "breaking 20-day high"
    ]
   },
   {
-   "ticker": "MSFT",
-   "spot": 458.76,
+   "ticker": "GOOGL",
+   "spot": 288.28,
    "direction": "CALL",
    "setup": "UNUSUAL-FLOW",
    "setup_validated": null,
    "score": 53,
-   "trigger_level": 465.74,
-   "entry_trigger": "Buy call on break above $465.74 with expanding volume",
-   "invalidation": "fails back below $463.41",
-   "targets": [
-    460,
-    465.74
-   ],
-   "expected_move_pct": 1.66,
+   "trigger_level": 290.17,
+   "entry_trigger": "Buy call on break above $290.17 with expanding volume",
+   "invalidation": "fails back below $288.72",
+   "targets": [],
+   "expected_move_pct": 1.6,
    "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.87,
+    "vol_oi_ratio": 1.9,
     "hot_strikes": [
      {
-      "strike": 432.5,
+      "strike": 225,
       "side": "call",
-      "volume": 125,
-      "oi": 52
+      "volume": 175,
+      "oi": 11
      },
      {
-      "strike": 435,
+      "strike": 230,
       "side": "call",
-      "volume": 235,
-      "oi": 89
+      "volume": 308,
+      "oi": 25
      },
      {
-      "strike": 437.5,
+      "strike": 235,
       "side": "call",
-      "volume": 259,
-      "oi": 77
+      "volume": 524,
+      "oi": 26
      },
      {
-      "strike": 440,
+      "strike": 237.5,
       "side": "call",
-      "volume": 347,
-      "oi": 114
+      "volume": 580,
+      "oi": 8
      },
      {
-      "strike": 462.5,
+      "strike": 287.5,
       "side": "call",
-      "volume": 2093,
-      "oi": 57
+      "volume": 934,
+      "oi": 347
      }
     ],
-    "call_vol": 23234,
-    "put_vol": 10468
+    "call_vol": 25109,
+    "put_vol": 11578
    },
-   "iv_pct": null,
-   "rv20_pct": 37.7,
-   "gamma_regime": "LONG/firm",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $472.5 (+3%) — expect pinning near walls | call wall $472.5 | put wall $445",
+   "iv_pct": 29.2,
+   "rv20_pct": 40.3,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$8M/1%: flip $290 (+0.6%) — expect pinning near walls | call wall $292.5 | put wall $285",
    "suggested_ticket": {
-    "strike": 462.5,
-    "premium": 2.48,
-    "delta": 0.37,
-    "breakeven": 464.98,
-    "breakeven_pct": 1.36,
-    "target": 472.5,
+    "strike": 290,
+    "premium": 1.56,
+    "delta": 0.36,
+    "breakeven": 291.56,
+    "breakeven_pct": 1.14,
+    "target": 292.5,
     "target_source": "gamma wall",
-    "value_at_target": 10,
-    "multiple_at_target": 4,
-    "move_for_2x_pct": 1.9
+    "value_at_target": 2.5,
+    "multiple_at_target": 1.6,
+    "move_for_2x_pct": 1.68
    },
    "friday_pin": null,
    "notes": [
     "call volume dominates",
     "unusual activity: day vol 1.9× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.66%",
-    "gap +1.5%"
-   ]
-  },
-  {
-   "ticker": "MU",
-   "spot": 800,
-   "direction": "CALL",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 53,
-   "trigger_level": 807.77,
-   "entry_trigger": "Buy call on break above $807.77 with expanding volume",
-   "invalidation": "fails back below $803.73",
-   "targets": [
-    807.77,
-    827.58
-   ],
-   "expected_move_pct": 3.77,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 2.22,
-    "hot_strikes": [
-     {
-      "strike": 780,
-      "side": "call",
-      "volume": 1063,
-      "oi": 417
-     },
-     {
-      "strike": 790,
-      "side": "call",
-      "volume": 5503,
-      "oi": 56
-     },
-     {
-      "strike": 795,
-      "side": "call",
-      "volume": 5594,
-      "oi": 251
-     },
-     {
-      "strike": 800,
-      "side": "call",
-      "volume": 11337,
-      "oi": 2592
-     },
-     {
-      "strike": 805,
-      "side": "call",
-      "volume": 3650,
-      "oi": 680
-     }
-    ],
-    "call_vol": 87576,
-    "put_vol": 48448
-   },
-   "iv_pct": null,
-   "rv20_pct": 110.9,
-   "gamma_regime": "LONG/leaning",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $825 (+3.13%) — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 815,
-    "premium": 9.26,
-    "delta": 0.22,
-    "breakeven": 824.26,
-    "breakeven_pct": 3.03,
-    "target": 830.17,
-    "target_source": "expected-move edge",
-    "value_at_target": 15.17,
-    "multiple_at_target": 1.6,
-    "move_for_2x_pct": 4.19
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 2.2× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±3.77%",
-    "dealer gamma LONG — expect pinning (headwind for long premium)"
-   ]
-  },
-  {
-   "ticker": "IBM",
-   "spot": 281.44,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 53,
-   "trigger_level": 284.37,
-   "entry_trigger": "Buy call on break above $284.37 with expanding volume",
-   "invalidation": "fails back below $282.95",
-   "targets": [],
-   "expected_move_pct": 2.81,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.08,
-    "hot_strikes": [
-     {
-      "strike": 125,
-      "side": "call",
-      "volume": 564,
-      "oi": 0
-     },
-     {
-      "strike": 130,
-      "side": "call",
-      "volume": 900,
-      "oi": 1
-     },
-     {
-      "strike": 135,
-      "side": "call",
-      "volume": 902,
-      "oi": 6
-     },
-     {
-      "strike": 140,
-      "side": "call",
-      "volume": 742,
-      "oi": 0
-     },
-     {
-      "strike": 145,
-      "side": "call",
-      "volume": 282,
-      "oi": 11
-     }
-    ],
-    "call_vol": 12855,
-    "put_vol": 1681
-   },
-   "iv_pct": null,
-   "rv20_pct": 43.2,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 285,
-    "premium": 2.15,
-    "delta": 0.36,
-    "breakeven": 287.15,
-    "breakeven_pct": 2.03,
-    "target": 289.35,
-    "target_source": "expected-move edge",
-    "value_at_target": 4.35,
-    "multiple_at_target": 2,
-    "move_for_2x_pct": 2.79
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.1× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.81%",
-    "gap +1.8%"
-   ]
-  },
-  {
-   "ticker": "NKE",
-   "spot": 32.39,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 52,
-   "trigger_level": 32.59,
-   "entry_trigger": "Buy call on break above $32.59 with expanding volume",
-   "invalidation": "fails back below $32.43",
-   "targets": [],
-   "expected_move_pct": 2.96,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.03,
-    "hot_strikes": [
-     {
-      "strike": 31,
-      "side": "call",
-      "volume": 265,
-      "oi": 8
-     },
-     {
-      "strike": 31.5,
-      "side": "call",
-      "volume": 883,
-      "oi": 3
-     },
-     {
-      "strike": 32,
-      "side": "call",
-      "volume": 4521,
-      "oi": 170
-     },
-     {
-      "strike": 32.5,
-      "side": "call",
-      "volume": 4824,
-      "oi": 2041
-     },
-     {
-      "strike": 33,
-      "side": "call",
-      "volume": 4368,
-      "oi": 503
-     }
-    ],
-    "call_vol": 24007,
-    "put_vol": 14656
-   },
-   "iv_pct": null,
-   "rv20_pct": 44.8,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls | put wall $31.5",
-   "suggested_ticket": {
-    "strike": 33,
-    "premium": 0.24,
-    "delta": 0.29,
-    "breakeven": 33.24,
-    "breakeven_pct": 2.62,
-    "target": 33.35,
-    "target_source": "expected-move edge",
-    "value_at_target": 0.35,
-    "multiple_at_target": 1.5,
-    "move_for_2x_pct": 3.37
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.0× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.96%",
-    "gap +2.0%"
-   ]
-  },
-  {
-   "ticker": "RBLX",
-   "spot": 78.08,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 51,
-   "trigger_level": 79.62,
-   "entry_trigger": "Buy call on break above $79.62 with expanding volume",
-   "invalidation": "fails back below $79.22",
-   "targets": [],
-   "expected_move_pct": 4.87,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 0.95,
-    "hot_strikes": [
-     {
-      "strike": 74,
-      "side": "call",
-      "volume": 199,
-      "oi": 88
-     },
-     {
-      "strike": 77,
-      "side": "call",
-      "volume": 334,
-      "oi": 150
-     },
-     {
-      "strike": 78,
-      "side": "call",
-      "volume": 1011,
-      "oi": 46
-     },
-     {
-      "strike": 80,
-      "side": "call",
-      "volume": 2726,
-      "oi": 348
-     },
-     {
-      "strike": 81,
-      "side": "call",
-      "volume": 287,
-      "oi": 6
-     }
-    ],
-    "call_vol": 7539,
-    "put_vol": 4272
-   },
-   "iv_pct": null,
-   "rv20_pct": 54.4,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 80,
-    "premium": 0.97,
-    "delta": 0.23,
-    "breakeven": 80.97,
-    "breakeven_pct": 3.7,
-    "target": 81.88,
-    "target_source": "expected-move edge",
-    "value_at_target": 1.88,
-    "multiple_at_target": 1.9,
-    "move_for_2x_pct": 4.94
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±4.87%",
-    "gap +8.7%",
-    "breaking 20-day high"
-   ]
-  },
-  {
-   "ticker": "NET",
-   "spot": 398,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 50,
-   "trigger_level": 399.99,
-   "entry_trigger": "Buy call on break above $399.99 with expanding volume",
-   "invalidation": "fails back below $397.99",
-   "targets": [],
-   "expected_move_pct": 4.62,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 0.67,
-    "hot_strikes": [
-     {
-      "strike": 305,
-      "side": "call",
-      "volume": 122,
-      "oi": 43
-     },
-     {
-      "strike": 397.5,
-      "side": "call",
-      "volume": 109,
-      "oi": 3
-     },
-     {
-      "strike": 407.5,
-      "side": "call",
-      "volume": 139,
-      "oi": 4
-     },
-     {
-      "strike": 410,
-      "side": "call",
-      "volume": 410,
-      "oi": 166
-     },
-     {
-      "strike": 420,
-      "side": "call",
-      "volume": 910,
-      "oi": 55
-     }
-    ],
-    "call_vol": 5960,
-    "put_vol": 5067
-   },
-   "iv_pct": null,
-   "rv20_pct": 88.1,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $415 (+4.27%) — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 407.5,
-    "premium": 4.85,
-    "delta": 0.24,
-    "breakeven": 412.35,
-    "breakeven_pct": 3.61,
-    "target": 416.4,
-    "target_source": "expected-move edge",
-    "value_at_target": 8.9,
-    "multiple_at_target": 1.8,
-    "move_for_2x_pct": 4.82
-   },
-   "friday_pin": null,
-   "notes": [
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±4.62%",
-    "gap +6.2%",
-    "breaking 20-day high"
-   ]
-  },
-  {
-   "ticker": "DIS",
-   "spot": 130.73,
-   "direction": "CALL",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 50,
-   "trigger_level": 131.17,
-   "entry_trigger": "Buy call on break above $131.17 with expanding volume",
-   "invalidation": "fails back below $130.51",
-   "targets": [],
-   "expected_move_pct": 1.74,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.14,
-    "hot_strikes": [
-     {
-      "strike": 116,
-      "side": "call",
-      "volume": 103,
-      "oi": 0
-     },
-     {
-      "strike": 128,
-      "side": "call",
-      "volume": 4617,
-      "oi": 467
-     },
-     {
-      "strike": 132,
-      "side": "call",
-      "volume": 5059,
-      "oi": 450
-     },
-     {
-      "strike": 135,
-      "side": "call",
-      "volume": 2253,
-      "oi": 932
-     },
-     {
-      "strike": 137,
-      "side": "call",
-      "volume": 536,
-      "oi": 99
-     }
-    ],
-    "call_vol": 15076,
-    "put_vol": 2561
-   },
-   "iv_pct": null,
-   "rv20_pct": 22,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 132,
-    "premium": 0.63,
-    "delta": 0.39,
-    "breakeven": 132.63,
-    "breakeven_pct": 1.45,
-    "target": 133.01,
-    "target_source": "expected-move edge",
-    "value_at_target": 1.01,
-    "multiple_at_target": 1.6,
-    "move_for_2x_pct": 1.94
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "unusual activity: day vol 1.1× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±1.74%",
-    "gap +1.2%"
-   ]
-  },
-  {
-   "ticker": "NVDA",
-   "spot": 141.44,
-   "direction": "BOTH",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 48,
-   "trigger_level": null,
-   "entry_trigger": "Break of opening range with volume decides direction",
-   "invalidation": "no follow-through within 30 min of trigger",
-   "targets": [
-    142,
-    145,
-    141,
-    140
-   ],
-   "expected_move_pct": 3.07,
-   "expiry_0dte": "2026-12-22",
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 1.8,
-    "hot_strikes": [
-     {
-      "strike": 137,
-      "side": "call",
-      "volume": 7017,
-      "oi": 887
-     },
-     {
-      "strike": 141,
-      "side": "call",
-      "volume": 20763,
-      "oi": 6210
-     },
-     {
-      "strike": 142,
-      "side": "call",
-      "volume": 28978,
-      "oi": 6526
-     },
-     {
-      "strike": 143,
-      "side": "call",
-      "volume": 23911,
-      "oi": 5746
-     },
-     {
-      "strike": 144,
-      "side": "call",
-      "volume": 13969,
-      "oi": 4488
-     }
-    ],
-    "call_vol": 262257,
-    "put_vol": 188475
-   },
-   "iv_pct": null,
-   "rv20_pct": 118.7,
-   "gamma_regime": "LONG/firm",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $146 (+3.22%) — expect pinning near walls",
-   "suggested_ticket": null,
-   "friday_pin": null,
-   "notes": [
-    "unusual activity: day vol 1.8× open interest",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±3.07%",
-    "dealer gamma LONG — expect pinning (headwind for long premium)"
-   ]
-  },
-  {
-   "ticker": "SHOP",
-   "spot": 173.65,
-   "direction": "CALL",
-   "setup": "IGNITION-WATCH",
-   "setup_validated": true,
-   "score": 48,
-   "trigger_level": 174.32,
-   "entry_trigger": "Buy call on break above $174.32 with expanding volume",
-   "invalidation": "fails back below $173.45",
-   "targets": [],
-   "expected_move_pct": 3.93,
-   "expiry_0dte": null,
-   "expiry_1dte": "2026-12-23",
-   "unusual": {
-    "vol_oi_ratio": 0.77,
-    "hot_strikes": [
-     {
-      "strike": 112,
-      "side": "call",
-      "volume": 108,
-      "oi": 8
-     },
-     {
-      "strike": 113,
-      "side": "call",
-      "volume": 152,
-      "oi": 13
-     },
-     {
-      "strike": 172.5,
-      "side": "call",
-      "volume": 861,
-      "oi": 145
-     },
-     {
-      "strike": 175,
-      "side": "call",
-      "volume": 1262,
-      "oi": 242
-     },
-     {
-      "strike": 177.5,
-      "side": "call",
-      "volume": 275,
-      "oi": 26
-     }
-    ],
-    "call_vol": 6705,
-    "put_vol": 3419
-   },
-   "iv_pct": null,
-   "rv20_pct": 56.8,
-   "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $180 (+3.66%) — expect pinning near walls",
-   "suggested_ticket": {
-    "strike": 177.5,
-    "premium": 1.67,
-    "delta": 0.25,
-    "breakeven": 179.17,
-    "breakeven_pct": 3.18,
-    "target": 180.48,
-    "target_source": "expected-move edge",
-    "value_at_target": 2.98,
-    "multiple_at_target": 1.8,
-    "move_for_2x_pct": 4.14
-   },
-   "friday_pin": null,
-   "notes": [
-    "call volume dominates",
-    "8 strikes trading >2× their open interest",
-    "0DTE expected move ±3.93%",
-    "gap +4.8%",
-    "breaking 20-day high"
+    "0DTE expected move ±1.60%"
    ]
   },
   {
    "ticker": "SMH",
-   "spot": 465.93,
+   "spot": 439.8,
    "direction": "PUT",
-   "setup": "UNUSUAL-FLOW",
-   "setup_validated": null,
-   "score": 47,
-   "trigger_level": 457.79,
-   "entry_trigger": "Buy put on break below $457.79 with expanding volume",
-   "invalidation": "reclaims above $460.08",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 51,
+   "trigger_level": 438.58,
+   "entry_trigger": "Buy put on break below $438.58 with expanding volume",
+   "invalidation": "reclaims above $440.77",
    "targets": [],
-   "expected_move_pct": 2.94,
+   "expected_move_pct": 2.36,
    "expiry_0dte": "2026-12-22",
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.21,
+    "vol_oi_ratio": 1.03,
     "hot_strikes": [
      {
       "strike": 405,
@@ -1783,134 +814,1014 @@
       "oi": 75
      },
      {
-      "strike": 420,
+      "strike": 440,
       "side": "call",
-      "volume": 180,
-      "oi": 0
+      "volume": 177,
+      "oi": 27
      },
      {
-      "strike": 495,
+      "strike": 450,
       "side": "call",
-      "volume": 189,
-      "oi": 75
+      "volume": 141,
+      "oi": 53
      },
      {
-      "strike": 340,
-      "side": "put",
-      "volume": 31029,
-      "oi": 15331
+      "strike": 455,
+      "side": "call",
+      "volume": 109,
+      "oi": 42
      },
      {
-      "strike": 420,
-      "side": "put",
-      "volume": 1149,
-      "oi": 334
+      "strike": 457.5,
+      "side": "call",
+      "volume": 649,
+      "oi": 114
      }
     ],
-    "call_vol": 2154,
-    "put_vol": 84411
+    "call_vol": 2904,
+    "put_vol": 71265
    },
-   "iv_pct": null,
-   "rv20_pct": 79.4,
+   "iv_pct": 45.4,
+   "rv20_pct": 66.2,
    "gamma_regime": null,
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $480 (+3.02%) — expect pinning near walls | put wall $452.5",
+   "gamma_0dte": "0DTE dealer gamma SHORT $17M/1%: no clean flip nearby — moves can extend past the flip | call wall $447.5 | put wall $435",
    "suggested_ticket": {
-    "strike": 460,
-    "premium": 4.1,
-    "delta": -0.29,
-    "breakeven": 455.9,
-    "breakeven_pct": 2.15,
-    "target": 452.5,
-    "target_source": "gamma wall",
-    "value_at_target": 7.5,
+    "strike": 435,
+    "premium": 3.02,
+    "delta": -0.32,
+    "breakeven": 431.98,
+    "breakeven_pct": 1.78,
+    "target": 429.43,
+    "target_source": "expected-move edge",
+    "value_at_target": 5.57,
     "multiple_at_target": 1.8,
-    "move_for_2x_pct": 3.03
+    "move_for_2x_pct": 2.46
    },
    "friday_pin": null,
    "notes": [
     "put volume dominates",
-    "unusual activity: day vol 1.2× open interest",
+    "unusual activity: day vol 1.0× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.94%"
+    "0DTE expected move ±2.36%",
+    "gap -5.6%"
    ]
   },
   {
-   "ticker": "GOOG",
-   "spot": 285.87,
+   "ticker": "PLTR",
+   "spot": 204.07,
    "direction": "CALL",
-   "setup": "IGNITION-WATCH",
+   "setup": "CHEAP-IV",
    "setup_validated": true,
    "score": 47,
-   "trigger_level": 292.66,
-   "entry_trigger": "Buy call on break above $292.66 with expanding volume",
-   "invalidation": "fails back below $291.20",
-   "targets": [
-    287.5,
-    292.66
-   ],
-   "expected_move_pct": 2.34,
+   "trigger_level": 206.24,
+   "entry_trigger": "Buy call on break above $206.24 with expanding volume",
+   "invalidation": "fails back below $205.21",
+   "targets": [],
+   "expected_move_pct": 2.87,
    "expiry_0dte": null,
    "expiry_1dte": "2026-12-23",
    "unusual": {
-    "vol_oi_ratio": 1.32,
+    "vol_oi_ratio": 0.36,
     "hot_strikes": [
      {
-      "strike": 287.5,
+      "strike": 207.5,
       "side": "call",
-      "volume": 4550,
-      "oi": 565
+      "volume": 3251,
+      "oi": 384
      },
      {
-      "strike": 290,
+      "strike": 212.5,
       "side": "call",
-      "volume": 6437,
-      "oi": 1806
+      "volume": 1688,
+      "oi": 165
      },
      {
-      "strike": 292.5,
+      "strike": 215,
       "side": "call",
-      "volume": 4940,
-      "oi": 546
+      "volume": 2698,
+      "oi": 638
      },
      {
-      "strike": 295,
+      "strike": 220,
       "side": "call",
-      "volume": 6551,
-      "oi": 834
+      "volume": 2361,
+      "oi": 419
      },
      {
-      "strike": 297.5,
+      "strike": 225,
       "side": "call",
-      "volume": 2230,
-      "oi": 877
+      "volume": 668,
+      "oi": 313
      }
     ],
-    "call_vol": 68710,
-    "put_vol": 24832
+    "call_vol": 23487,
+    "put_vol": 15221
    },
-   "iv_pct": null,
-   "rv20_pct": 43.9,
-   "gamma_regime": "LONG/firm",
-   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: no clean flip nearby — expect pinning near walls",
+   "iv_pct": 41.3,
+   "rv20_pct": 47.3,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$85M/1%: no clean flip nearby — expect pinning near walls | call wall $200",
    "suggested_ticket": {
-    "strike": 290,
-    "premium": 1.65,
-    "delta": 0.33,
-    "breakeven": 291.65,
-    "breakeven_pct": 2.02,
-    "target": 292.57,
+    "strike": 207.5,
+    "premium": 1.52,
+    "delta": 0.3,
+    "breakeven": 209.03,
+    "breakeven_pct": 2.43,
+    "target": 209.93,
     "target_source": "expected-move edge",
-    "value_at_target": 2.57,
+    "value_at_target": 2.43,
     "multiple_at_target": 1.6,
-    "move_for_2x_pct": 2.6
+    "move_for_2x_pct": 3.18
    },
    "friday_pin": null,
    "notes": [
     "call volume dominates",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±2.87%",
+    "gap -1.4%",
+    "cheap premium: IV 41% vs 20d realized 47.3%"
+   ]
+  },
+  {
+   "ticker": "SPY",
+   "spot": 726.36,
+   "direction": "BOTH",
+   "setup": "UNUSUAL-FLOW",
+   "setup_validated": null,
+   "score": 46,
+   "trigger_level": null,
+   "entry_trigger": "Break of opening range with volume decides direction",
+   "invalidation": "no follow-through within 30 min of trigger",
+   "targets": [],
+   "expected_move_pct": 0.7,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 1.57,
+    "hot_strikes": [
+     {
+      "strike": 691,
+      "side": "call",
+      "volume": 334,
+      "oi": 11
+     },
+     {
+      "strike": 725,
+      "side": "call",
+      "volume": 10163,
+      "oi": 2140
+     },
+     {
+      "strike": 726,
+      "side": "call",
+      "volume": 3004,
+      "oi": 1410
+     },
+     {
+      "strike": 727,
+      "side": "call",
+      "volume": 9524,
+      "oi": 2550
+     },
+     {
+      "strike": 728,
+      "side": "call",
+      "volume": 17536,
+      "oi": 1483
+     }
+    ],
+    "call_vol": 189574,
+    "put_vol": 226581
+   },
+   "iv_pct": 12.9,
+   "rv20_pct": 20.4,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$164M/1%: flip $722 (-0.6%) — expect pinning near walls | call wall $734 | put wall $729",
+   "suggested_ticket": null,
+   "friday_pin": null,
+   "notes": [
+    "unusual activity: day vol 1.6× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±0.70%"
+   ]
+  },
+  {
+   "ticker": "AAPL",
+   "spot": 341.26,
+   "direction": "BOTH",
+   "setup": "UNUSUAL-FLOW",
+   "setup_validated": null,
+   "score": 45,
+   "trigger_level": null,
+   "entry_trigger": "Break of opening range with volume decides direction",
+   "invalidation": "no follow-through within 30 min of trigger",
+   "targets": [
+    359.5,
+    342.59,
+    340,
+    323.2
+   ],
+   "expected_move_pct": 1.13,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 3.98,
+    "hot_strikes": [
+     {
+      "strike": 342.5,
+      "side": "call",
+      "volume": 10242,
+      "oi": 1279
+     },
+     {
+      "strike": 345,
+      "side": "call",
+      "volume": 25673,
+      "oi": 1351
+     },
+     {
+      "strike": 347.5,
+      "side": "call",
+      "volume": 21319,
+      "oi": 4518
+     },
+     {
+      "strike": 350,
+      "side": "call",
+      "volume": 18727,
+      "oi": 5121
+     },
+     {
+      "strike": 352.5,
+      "side": "call",
+      "volume": 5956,
+      "oi": 2679
+     }
+    ],
+    "call_vol": 90133,
+    "put_vol": 61596
+   },
+   "iv_pct": 20.1,
+   "rv20_pct": 20.9,
+   "gamma_regime": "LONG/firm",
+   "gamma_0dte": "0DTE dealer gamma LONG +$85M/1%: no clean flip nearby — expect pinning near walls | call wall $340 | put wall $335",
+   "suggested_ticket": null,
+   "friday_pin": null,
+   "notes": [
+    "unusual activity: day vol 4.0× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±1.13%",
+    "dealer gamma LONG — expect pinning (headwind for long premium)"
+   ]
+  },
+  {
+   "ticker": "MSFT",
+   "spot": 457.04,
+   "direction": "CALL",
+   "setup": "UNUSUAL-FLOW",
+   "setup_validated": null,
+   "score": 45,
+   "trigger_level": 462.65,
+   "entry_trigger": "Buy call on break above $462.65 with expanding volume",
+   "invalidation": "fails back below $460.34",
+   "targets": [
+    460,
+    465.74
+   ],
+   "expected_move_pct": 1.47,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 1.89,
+    "hot_strikes": [
+     {
+      "strike": 462.5,
+      "side": "call",
+      "volume": 1886,
+      "oi": 57
+     },
+     {
+      "strike": 465,
+      "side": "call",
+      "volume": 6534,
+      "oi": 2336
+     },
+     {
+      "strike": 467.5,
+      "side": "call",
+      "volume": 1149,
+      "oi": 440
+     },
+     {
+      "strike": 470,
+      "side": "call",
+      "volume": 4776,
+      "oi": 1864
+     },
+     {
+      "strike": 472.5,
+      "side": "call",
+      "volume": 2022,
+      "oi": 684
+     }
+    ],
+    "call_vol": 21565,
+    "put_vol": 12397
+   },
+   "iv_pct": 26.9,
+   "rv20_pct": 37,
+   "gamma_regime": "LONG/firm",
+   "gamma_0dte": "0DTE dealer gamma LONG +$37M/1%: flip $457.5 (+0.1%) — expect pinning near walls | call wall $460 | put wall $455",
+   "suggested_ticket": {
+    "strike": 460,
+    "premium": 2.2,
+    "delta": 0.34,
+    "breakeven": 462.2,
+    "breakeven_pct": 1.13,
+    "target": 463.74,
+    "target_source": "expected-move edge",
+    "value_at_target": 3.74,
+    "multiple_at_target": 1.7,
+    "move_for_2x_pct": 1.61
+   },
+   "friday_pin": null,
+   "notes": [
+    "call volume dominates",
+    "unusual activity: day vol 1.9× open interest",
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±1.47%",
+    "dealer gamma LONG — expect pinning (headwind for long premium)"
+   ]
+  },
+  {
+   "ticker": "MSTR",
+   "spot": 58.58,
+   "direction": "BOTH",
+   "setup": "MOMENTUM-WATCH",
+   "setup_validated": null,
+   "score": 43,
+   "trigger_level": null,
+   "entry_trigger": "Break of opening range with volume decides direction",
+   "invalidation": "no follow-through within 30 min of trigger",
+   "targets": [],
+   "expected_move_pct": 5.93,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.17,
+    "hot_strikes": [
+     {
+      "strike": 20,
+      "side": "call",
+      "volume": 402,
+      "oi": 2
+     },
+     {
+      "strike": 37,
+      "side": "put",
+      "volume": 444,
+      "oi": 4
+     },
+     {
+      "strike": 38,
+      "side": "put",
+      "volume": 105,
+      "oi": 4
+     },
+     {
+      "strike": 39,
+      "side": "put",
+      "volume": 242,
+      "oi": 40
+     },
+     {
+      "strike": 39.5,
+      "side": "put",
+      "volume": 126,
+      "oi": 5
+     }
+    ],
+    "call_vol": 22707,
+    "put_vol": 22549
+   },
+   "iv_pct": 78.5,
+   "rv20_pct": 99.8,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$24M/1%: flip $57 (-2.69%) — expect pinning near walls | call wall $59",
+   "suggested_ticket": null,
+   "friday_pin": null,
+   "notes": [
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±5.93%",
+    "gap +1.0%"
+   ]
+  },
+  {
+   "ticker": "GS",
+   "spot": 809.29,
+   "direction": "CALL",
+   "setup": "MOMENTUM-WATCH",
+   "setup_validated": null,
+   "score": 43,
+   "trigger_level": 814.49,
+   "entry_trigger": "Buy call on break above $814.49 with expanding volume",
+   "invalidation": "fails back below $810.42",
+   "targets": [
+    815,
+    820.7
+   ],
+   "expected_move_pct": 1.83,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.2,
+    "hot_strikes": [
+     {
+      "strike": 795,
+      "side": "call",
+      "volume": 141,
+      "oi": 15
+     },
+     {
+      "strike": 1005,
+      "side": "call",
+      "volume": 324,
+      "oi": 122
+     },
+     {
+      "strike": 1030,
+      "side": "call",
+      "volume": 311,
+      "oi": 100
+     }
+    ],
+    "call_vol": 2758,
+    "put_vol": 940
+   },
+   "iv_pct": 35.7,
+   "rv20_pct": 27.8,
+   "gamma_regime": "SHORT/contested",
+   "gamma_0dte": "0DTE dealer gamma SHORT $4M/1%: no clean flip nearby — moves can extend past the flip | call wall $815 | put wall $800",
+   "suggested_ticket": {
+    "strike": 817.5,
+    "premium": 4.53,
+    "delta": 0.33,
+    "breakeven": 822.02,
+    "breakeven_pct": 1.57,
+    "target": 824.09,
+    "target_source": "expected-move edge",
+    "value_at_target": 6.59,
+    "multiple_at_target": 1.5,
+    "move_for_2x_pct": 2.13
+   },
+   "friday_pin": null,
+   "notes": [
+    "call volume dominates",
+    "3 strikes trading >2× their open interest",
+    "0DTE expected move ±1.83%",
+    "gap -1.4%",
+    "dealer gamma SHORT — moves can extend (favorable for long premium)"
+   ]
+  },
+  {
+   "ticker": "RIOT",
+   "spot": 16.92,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 43,
+   "trigger_level": 16.74,
+   "entry_trigger": "Buy put on break below $16.74 with expanding volume",
+   "invalidation": "reclaims above $16.82",
+   "targets": [],
+   "expected_move_pct": 5.41,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.64,
+    "hot_strikes": [
+     {
+      "strike": 17,
+      "side": "call",
+      "volume": 1785,
+      "oi": 443
+     },
+     {
+      "strike": 17.5,
+      "side": "call",
+      "volume": 5169,
+      "oi": 653
+     },
+     {
+      "strike": 18.5,
+      "side": "call",
+      "volume": 13401,
+      "oi": 342
+     }
+    ],
+    "call_vol": 23236,
+    "put_vol": 3214
+   },
+   "iv_pct": 77.3,
+   "rv20_pct": 83.6,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma SHORT $1M/1%: no clean flip nearby — moves can extend past the flip | put wall $16.5",
+   "suggested_ticket": {
+    "strike": 16.5,
+    "premium": 0.26,
+    "delta": -0.31,
+    "breakeven": 16.25,
+    "breakeven_pct": 3.99,
+    "target": 16.01,
+    "target_source": "expected-move edge",
+    "value_at_target": 0.49,
+    "multiple_at_target": 1.9,
+    "move_for_2x_pct": 5.5
+   },
+   "friday_pin": null,
+   "notes": [
+    "call volume dominates",
+    "3 strikes trading >2× their open interest",
+    "0DTE expected move ±5.41%",
+    "gap -3.6%"
+   ]
+  },
+  {
+   "ticker": "IWM",
+   "spot": 265.42,
+   "direction": "PUT",
+   "setup": "UNUSUAL-FLOW",
+   "setup_validated": null,
+   "score": 42,
+   "trigger_level": 265.25,
+   "entry_trigger": "Buy put on break below $265.25 with expanding volume",
+   "invalidation": "reclaims above $266.58",
+   "targets": [],
+   "expected_move_pct": 0.85,
+   "expiry_0dte": "2026-12-22",
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 1.31,
+    "hot_strikes": [
+     {
+      "strike": 266,
+      "side": "call",
+      "volume": 1743,
+      "oi": 661
+     },
+     {
+      "strike": 267,
+      "side": "call",
+      "volume": 2295,
+      "oi": 213
+     },
+     {
+      "strike": 268,
+      "side": "call",
+      "volume": 1616,
+      "oi": 632
+     },
+     {
+      "strike": 259,
+      "side": "put",
+      "volume": 1099,
+      "oi": 226
+     },
+     {
+      "strike": 261,
+      "side": "put",
+      "volume": 1374,
+      "oi": 286
+     }
+    ],
+    "call_vol": 10976,
+    "put_vol": 20970
+   },
+   "iv_pct": 16.8,
+   "rv20_pct": 19.2,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$0M/1%: flip $267 (+0.6%) — expect pinning near walls | call wall $265 | put wall $267",
+   "suggested_ticket": {
+    "strike": 264,
+    "premium": 0.42,
+    "delta": -0.22,
+    "breakeven": 263.57,
+    "breakeven_pct": 0.7,
+    "target": 263.16,
+    "target_source": "expected-move edge",
+    "value_at_target": 0.84,
+    "multiple_at_target": 2,
+    "move_for_2x_pct": 0.86
+   },
+   "friday_pin": null,
+   "notes": [
+    "put volume dominates",
     "unusual activity: day vol 1.3× open interest",
     "8 strikes trading >2× their open interest",
-    "0DTE expected move ±2.34%",
-    "gap +2.6%"
+    "0DTE expected move ±0.85%"
+   ]
+  },
+  {
+   "ticker": "COIN",
+   "spot": 94.12,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 41,
+   "trigger_level": 93.94,
+   "entry_trigger": "Buy put on break below $93.94 with expanding volume",
+   "invalidation": "reclaims above $94.41",
+   "targets": [],
+   "expected_move_pct": 4.31,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.13,
+    "hot_strikes": [
+     {
+      "strike": 112,
+      "side": "call",
+      "volume": 157,
+      "oi": 18
+     },
+     {
+      "strike": 114,
+      "side": "call",
+      "volume": 371,
+      "oi": 37
+     },
+     {
+      "strike": 67,
+      "side": "put",
+      "volume": 361,
+      "oi": 0
+     },
+     {
+      "strike": 93,
+      "side": "put",
+      "volume": 315,
+      "oi": 75
+     },
+     {
+      "strike": 96,
+      "side": "put",
+      "volume": 115,
+      "oi": 36
+     }
+    ],
+    "call_vol": 4224,
+    "put_vol": 4664
+   },
+   "iv_pct": 59.7,
+   "rv20_pct": 81.6,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$14M/1%: flip $92 (-2.25%) — expect pinning near walls | call wall $95 | put wall $93.5",
+   "suggested_ticket": {
+    "strike": 92,
+    "premium": 1.1,
+    "delta": -0.3,
+    "breakeven": 90.89,
+    "breakeven_pct": 3.43,
+    "target": 90.06,
+    "target_source": "expected-move edge",
+    "value_at_target": 1.94,
+    "multiple_at_target": 1.8,
+    "move_for_2x_pct": 4.6
+   },
+   "friday_pin": null,
+   "notes": [
+    "6 strikes trading >2× their open interest",
+    "0DTE expected move ±4.31%",
+    "gap -2.8%"
+   ]
+  },
+  {
+   "ticker": "MRVL",
+   "spot": 158.3,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 41,
+   "trigger_level": 158.16,
+   "entry_trigger": "Buy put on break below $158.16 with expanding volume",
+   "invalidation": "reclaims above $158.95",
+   "targets": [],
+   "expected_move_pct": 4.3,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.52,
+    "hot_strikes": [
+     {
+      "strike": 162.5,
+      "side": "call",
+      "volume": 618,
+      "oi": 284
+     },
+     {
+      "strike": 165,
+      "side": "call",
+      "volume": 1520,
+      "oi": 610
+     },
+     {
+      "strike": 167.5,
+      "side": "call",
+      "volume": 791,
+      "oi": 226
+     },
+     {
+      "strike": 80,
+      "side": "put",
+      "volume": 377,
+      "oi": 12
+     },
+     {
+      "strike": 148,
+      "side": "put",
+      "volume": 379,
+      "oi": 48
+     }
+    ],
+    "call_vol": 11679,
+    "put_vol": 8864
+   },
+   "iv_pct": 61,
+   "rv20_pct": 84.7,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$2M/1%: flip $157.5 (-0.51%) — expect pinning near walls | call wall $162.5 | put wall $157.5",
+   "suggested_ticket": {
+    "strike": 155,
+    "premium": 1.94,
+    "delta": -0.31,
+    "breakeven": 153.06,
+    "breakeven_pct": 3.31,
+    "target": 151.5,
+    "target_source": "expected-move edge",
+    "value_at_target": 3.5,
+    "multiple_at_target": 1.8,
+    "move_for_2x_pct": 4.54
+   },
+   "friday_pin": null,
+   "notes": [
+    "8 strikes trading >2× their open interest",
+    "0DTE expected move ±4.30%",
+    "gap -9.5%"
+   ]
+  },
+  {
+   "ticker": "INTC",
+   "spot": 55.6,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 40,
+   "trigger_level": 55.45,
+   "entry_trigger": "Buy put on break below $55.45 with expanding volume",
+   "invalidation": "reclaims above $55.73",
+   "targets": [],
+   "expected_move_pct": 4.07,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.52,
+    "hot_strikes": [
+     {
+      "strike": 57,
+      "side": "call",
+      "volume": 4478,
+      "oi": 1696
+     },
+     {
+      "strike": 59,
+      "side": "call",
+      "volume": 4323,
+      "oi": 1077
+     },
+     {
+      "strike": 61,
+      "side": "call",
+      "volume": 4079,
+      "oi": 1431
+     },
+     {
+      "strike": 56,
+      "side": "put",
+      "volume": 3323,
+      "oi": 730
+     }
+    ],
+    "call_vol": 40121,
+    "put_vol": 15771
+   },
+   "iv_pct": 55.2,
+   "rv20_pct": 78.9,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$1M/1%: no clean flip nearby — expect pinning near walls | call wall $56 | put wall $57",
+   "suggested_ticket": {
+    "strike": 54,
+    "premium": 0.5,
+    "delta": -0.24,
+    "breakeven": 53.5,
+    "breakeven_pct": 3.78,
+    "target": 53.34,
+    "target_source": "expected-move edge",
+    "value_at_target": 0.66,
+    "multiple_at_target": 1.3,
+    "move_for_2x_pct": 4.68
+   },
+   "friday_pin": null,
+   "notes": [
+    "call volume dominates",
+    "4 strikes trading >2× their open interest",
+    "0DTE expected move ±4.07%",
+    "gap -6.1%"
+   ]
+  },
+  {
+   "ticker": "RBLX",
+   "spot": 76.15,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 40,
+   "trigger_level": 75.77,
+   "entry_trigger": "Buy put on break below $75.77 with expanding volume",
+   "invalidation": "reclaims above $76.15",
+   "targets": [],
+   "expected_move_pct": 3.83,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.18,
+    "hot_strikes": [
+     {
+      "strike": 78,
+      "side": "call",
+      "volume": 114,
+      "oi": 46
+     },
+     {
+      "strike": 100,
+      "side": "call",
+      "volume": 141,
+      "oi": 2
+     },
+     {
+      "strike": 75,
+      "side": "put",
+      "volume": 150,
+      "oi": 28
+     }
+    ],
+    "call_vol": 1173,
+    "put_vol": 1085
+   },
+   "iv_pct": 64.1,
+   "rv20_pct": 49.8,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$2M/1%: no clean flip nearby — expect pinning near walls | call wall $75",
+   "suggested_ticket": {
+    "strike": 75,
+    "premium": 0.71,
+    "delta": -0.33,
+    "breakeven": 74.29,
+    "breakeven_pct": 2.44,
+    "target": 73.23,
+    "target_source": "expected-move edge",
+    "value_at_target": 1.77,
+    "multiple_at_target": 2.5,
+    "move_for_2x_pct": 3.37
+   },
+   "friday_pin": null,
+   "notes": [
+    "3 strikes trading >2× their open interest",
+    "0DTE expected move ±3.83%",
+    "gap -2.5%"
+   ]
+  },
+  {
+   "ticker": "AMAT",
+   "spot": 295.63,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 39,
+   "trigger_level": 292.87,
+   "entry_trigger": "Buy put on break below $292.87 with expanding volume",
+   "invalidation": "reclaims above $294.33",
+   "targets": [],
+   "expected_move_pct": 3.72,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.32,
+    "hot_strikes": [
+     {
+      "strike": 310,
+      "side": "call",
+      "volume": 252,
+      "oi": 49
+     },
+     {
+      "strike": 210,
+      "side": "put",
+      "volume": 108,
+      "oi": 19
+     },
+     {
+      "strike": 282.5,
+      "side": "put",
+      "volume": 200,
+      "oi": 40
+     }
+    ],
+    "call_vol": 2835,
+    "put_vol": 1973
+   },
+   "iv_pct": 54.8,
+   "rv20_pct": 75.2,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma SHORT $5M/1%: no clean flip nearby — moves can extend past the flip | put wall $302.5",
+   "suggested_ticket": {
+    "strike": 290,
+    "premium": 2.81,
+    "delta": -0.29,
+    "breakeven": 287.19,
+    "breakeven_pct": 2.85,
+    "target": 284.63,
+    "target_source": "expected-move edge",
+    "value_at_target": 5.37,
+    "multiple_at_target": 1.9,
+    "move_for_2x_pct": 3.81
+   },
+   "friday_pin": null,
+   "notes": [
+    "3 strikes trading >2× their open interest",
+    "0DTE expected move ±3.72%",
+    "gap -7.0%"
+   ]
+  },
+  {
+   "ticker": "NET",
+   "spot": 387.61,
+   "direction": "PUT",
+   "setup": "IGNITION-WATCH",
+   "setup_validated": true,
+   "score": 39,
+   "trigger_level": 383.66,
+   "entry_trigger": "Buy put on break below $383.66 with expanding volume",
+   "invalidation": "reclaims above $385.58",
+   "targets": [],
+   "expected_move_pct": 3.75,
+   "expiry_0dte": null,
+   "expiry_1dte": "2026-12-23",
+   "unusual": {
+    "vol_oi_ratio": 0.19,
+    "hot_strikes": [
+     {
+      "strike": 305,
+      "side": "call",
+      "volume": 122,
+      "oi": 43
+     },
+     {
+      "strike": 322.5,
+      "side": "put",
+      "volume": 193,
+      "oi": 41
+     },
+     {
+      "strike": 327.5,
+      "side": "put",
+      "volume": 343,
+      "oi": 29
+     }
+    ],
+    "call_vol": 1370,
+    "put_vol": 1765
+   },
+   "iv_pct": 50.1,
+   "rv20_pct": 88.2,
+   "gamma_regime": null,
+   "gamma_0dte": "0DTE dealer gamma LONG +$12M/1%: flip $375 (-3.25%) — expect pinning near walls | call wall $395",
+   "suggested_ticket": {
+    "strike": 380,
+    "premium": 4.3,
+    "delta": -0.31,
+    "breakeven": 375.7,
+    "breakeven_pct": 3.07,
+    "target": 373.06,
+    "target_source": "expected-move edge",
+    "value_at_target": 6.94,
+    "multiple_at_target": 1.6,
+    "move_for_2x_pct": 4.18
+   },
+   "friday_pin": null,
+   "notes": [
+    "3 strikes trading >2× their open interest",
+    "0DTE expected move ±3.75%",
+    "gap -2.6%"
    ]
   }
  ]

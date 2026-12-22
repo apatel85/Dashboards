@@ -1,39 +1,39 @@
 {
- "as_of": "2026-12-22T14:12:56.020Z",
+ "as_of": "2026-12-22T17:19:09.919Z",
  "min_hold_days": 30,
  "judged_count": 10,
  "pending_count": 23,
  "overall": {
   "n": 10,
-  "win_rate": 20,
-  "avg_pct": -2.4
+  "win_rate": 10,
+  "avg_pct": -4
  },
  "features": {
   "congress_buys_any": {
    "with": {
     "n": 5,
-    "win_rate": 20,
-    "avg_pct": -4.8
+    "win_rate": 0,
+    "avg_pct": -6.7
    },
    "without": {
     "n": 5,
     "win_rate": 20,
-    "avg_pct": -0.1
+    "avg_pct": -1.4
    },
-   "win_rate_lift_pts": 0
+   "win_rate_lift_pts": -20
   },
   "congress_buys_2plus": {
    "with": {
     "n": 4,
-    "win_rate": 25,
-    "avg_pct": -5.6
+    "win_rate": 0,
+    "avg_pct": -7.8
    },
    "without": {
     "n": 6,
     "win_rate": 16.7,
-    "avg_pct": -0.3
+    "avg_pct": -1.5
    },
-   "win_rate_lift_pts": 8.3
+   "win_rate_lift_pts": -16.7
   },
   "insider_clusters": {
    "with": {
@@ -43,8 +43,8 @@
    },
    "without": {
     "n": 10,
-    "win_rate": 20,
-    "avg_pct": -2.4
+    "win_rate": 10,
+    "avg_pct": -4
    },
    "win_rate_lift_pts": null
   },
@@ -52,79 +52,79 @@
    "with": {
     "n": 4,
     "win_rate": 25,
-    "avg_pct": -0.6
+    "avg_pct": -3
    },
    "without": {
     "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -3.6
+    "win_rate": 0,
+    "avg_pct": -4.7
    },
-   "win_rate_lift_pts": 8.3
+   "win_rate_lift_pts": 25
   },
   "trend_template_pass": {
    "with": {
     "n": 4,
     "win_rate": 0,
-    "avg_pct": -4.3
+    "avg_pct": -4.4
    },
    "without": {
     "n": 6,
-    "win_rate": 33.3,
-    "avg_pct": -1.1
+    "win_rate": 16.7,
+    "avg_pct": -3.7
    },
-   "win_rate_lift_pts": -33.3
+   "win_rate_lift_pts": -16.7
   },
   "sentiment_positive": {
    "with": {
     "n": 2,
     "win_rate": 0,
-    "avg_pct": -5.8
+    "avg_pct": -6.9
    },
    "without": {
     "n": 8,
-    "win_rate": 25,
-    "avg_pct": -1.5
+    "win_rate": 12.5,
+    "avg_pct": -3.3
    },
-   "win_rate_lift_pts": -25
+   "win_rate_lift_pts": -12.5
   },
   "stage_2": {
    "with": {
     "n": 4,
     "win_rate": 0,
-    "avg_pct": -4.3
+    "avg_pct": -4.4
    },
    "without": {
     "n": 6,
-    "win_rate": 33.3,
-    "avg_pct": -1.1
+    "win_rate": 16.7,
+    "avg_pct": -3.7
    },
-   "win_rate_lift_pts": -33.3
+   "win_rate_lift_pts": -16.7
   },
   "clean_quality": {
    "with": {
     "n": 1,
     "win_rate": 100,
-    "avg_pct": 17
+    "avg_pct": 11
    },
    "without": {
     "n": 9,
-    "win_rate": 11.1,
-    "avg_pct": -4.6
+    "win_rate": 0,
+    "avg_pct": -5.7
    },
-   "win_rate_lift_pts": 88.9
+   "win_rate_lift_pts": 100
   },
   "high_score": {
    "with": {
     "n": 2,
     "win_rate": 0,
-    "avg_pct": -5.8
+    "avg_pct": -6.9
    },
    "without": {
     "n": 8,
-    "win_rate": 25,
-    "avg_pct": -1.5
+    "win_rate": 12.5,
+    "avg_pct": -3.3
    },
-   "win_rate_lift_pts": -25
+   "win_rate_lift_pts": -12.5
   }
  },
  "p_up_calibration": [
@@ -132,18 +132,19 @@
    "predicted_range": "50-60%",
    "n": 5,
    "actual_win_rate": 20,
-   "avg_pct": -0.5,
+   "avg_pct": -1.2,
    "miscalibration_pts": -35
   },
   {
    "predicted_range": "60-70%",
    "n": 1,
    "actual_win_rate": 0,
-   "avg_pct": -4.6,
+   "avg_pct": -7.2,
    "miscalibration_pts": -65
   }
  ],
  "tuning_suggestions": [
+  "DOWNWEIGHT candidate: \"congress_buys_any\" — win rate 0% with vs 20% without (-20 pts, n=5/5). Consider lowering its weight or requiring confirmation.",
   "p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt."
  ]
 }
