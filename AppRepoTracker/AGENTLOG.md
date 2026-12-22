@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-22 — v1.0.19 — Categories with a filter; P&L Dashboard added; v9 archived
+- Request: Ankit (app-development, Dec 22): add the P&L Dashboard if it isn't on the tracker, archive v9, and give each app a category so the tracker is easy to filter.
+- Change: every entry has a Category (shown in its details) and a row of category buttons under the search filters the list: CSO & business 6, Client work 28, Trading & investing 15, Personal & home 15, Career 2, AI & dev tools 11. New Live entry "P&L Dashboard" (apatel85/pl-dashboard v8.15.0, Cloudflare apatel-pl-dashboard.pages.dev/pl-dashboard/, admin page). PLDashboard/ (v9.0.0) archived: branch archive/2026-12-22 made at 7961bdb, folder removed from main, entry moved to Archived with the branch link. Counts 76 → 77 entries, 40 live (one in, one out), 12 → 13 archived. App Repo Tracker's own entry shows v1.0.19.
+- Checks: nothing outside PLDashboard/ links to /Dashboards/PLDashboard/ (only a gate.js comment and docs mention it). 77 articles; each category button shows the right count in a headless browser test with no script errors.
+
 ## 2026-12-22 — v1.0.18 — TradeGenie and Daily Market Brief moved to Cloudflare
 - Request: Ankit — "Yes, do both" (app-development, Dec 22): move every app that was only on github.io to Cloudflare, add the new links to the tracker and publish, then make the Dashboards repo private.
 - Change: TradeGenie and Daily Market Brief were the only tracker entries whose links pointed at github.io. Both were copied into Dashboards (TradeGenie/, DailyMarketBrief/) and their entries moved from "Other repos & side branches" to the top of Live Apps with host-free links (/Dashboards/TradeGenie/, /Dashboards/DailyMarketBrief/). Counts 38 → 40 live, 7 → 5 other; 76 entries unchanged. App Repo Tracker's own entry shows v1.0.18.

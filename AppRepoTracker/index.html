@@ -127,6 +127,15 @@
   .toggle-btn[aria-pressed="true"]{
     background:var(--flag-bg);border-color:var(--flag-line);color:var(--flag-ink);
   }
+  .cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .cat-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    border-radius:999px;padding:0 13px;min-height:36px;font:inherit;font-size:13.5px;font-weight:600;
+    cursor:pointer;white-space:nowrap;
+  }
+  .cat-btn .c{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-left:4px}
+  .cat-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+  .cat-btn[aria-pressed="true"] .c{color:var(--accent-ink)}
   .nav-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .nav-row a{
     color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:600;
@@ -241,12 +250,12 @@
     <p class="rule"><strong>Standing rule:</strong> every new app or dashboard gets an entry here by default, with a brief description of what it includes, its last-updated date, and its source. Each future update also records the Muse thread it came from.</p>
     <p class="thread-note"><strong>About “Updated from”:</strong> Muse threads are private to the owner's Muse account — there is no public link into a thread. This field names the thread (chat name + date) so it can be found in the Muse chat list; it is not a clickable public URL and never exposes thread content.</p>
     <div class="counts">
-      <span class="count-chip"><b>76</b> entries</span>
+      <span class="count-chip"><b>77</b> entries</span>
       <span class="count-chip"><b>40</b> live apps</span>
       <span class="count-chip"><b>8</b> mocks / demos</span>
       <span class="count-chip"><b>9</b> documents / plans</span>
       <span class="count-chip"><b>2</b> automations</span>
-      <span class="count-chip"><b>12</b> archived</span>
+      <span class="count-chip"><b>13</b> archived</span>
       <span class="count-chip"><b>5</b> other repos / side branches</span>
       <span class="count-chip warn"><b id="flagCount">–</b> with open flags</span>
     </div>
@@ -260,6 +269,15 @@
       </label>
       <button class="toggle-btn" id="flagToggle" aria-pressed="false" type="button">Flagged only</button>
     </div>
+    <div class="cat-row" role="group" aria-label="Filter by category">
+      <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">All <span class="c">77</span></button>
+      <button class="cat-btn" type="button" data-cat="biz" aria-pressed="false">CSO &amp; business <span class="c">6</span></button>
+      <button class="cat-btn" type="button" data-cat="client" aria-pressed="false">Client work <span class="c">28</span></button>
+      <button class="cat-btn" type="button" data-cat="trading" aria-pressed="false">Trading &amp; investing <span class="c">15</span></button>
+      <button class="cat-btn" type="button" data-cat="personal" aria-pressed="false">Personal &amp; home <span class="c">15</span></button>
+      <button class="cat-btn" type="button" data-cat="career" aria-pressed="false">Career <span class="c">2</span></button>
+      <button class="cat-btn" type="button" data-cat="tools" aria-pressed="false">AI &amp; dev tools <span class="c">11</span></button>
+    </div>
     <nav class="nav-row" aria-label="Sections">
       <a href="#live">Live Apps</a>
       <a href="#archived">Archived</a>
@@ -271,222 +289,253 @@
     </nav>
   </div>
 
-  <p class="no-results" id="noResults">No entries match that search.</p>
+  <p class="no-results" id="noResults">No entries match these filters.</p>
 
   <!-- ================= LIVE APPS ================= -->
   <section id="live">
     <div class="sec-head"><h2>Live Apps</h2><span class="n">40</span></div>
-    <article class="entry">
+    <article class="entry" data-cat="biz">
+      <div class="entry-top">
+        <h3><a href="https://apatel-pl-dashboard.pages.dev/pl-dashboard/" target="_blank" rel="noopener">P&amp;L Dashboard</a></h3>
+        <a class="ext" href="https://apatel-pl-dashboard.pages.dev/pl-dashboard/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Profit &amp; loss tracker for small businesses, the version in use. v8.15.0 (Dec 20, 2026): anyone can sign in with an emailed link and start on the Free plan with a 14-day Pro trial; Pro is $9.99 a month or $99.99 a year. Has an admin page.</p>
+      <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
+        <span><span class="k">Updated</span> 2026-12-20 (v8.15.0)</span>
+        <span><span class="k">Where</span> Its own repo apatel85/pl-dashboard, Cloudflare project apatel-pl-dashboard (publishes from branch live); <a href="https://apatel-pl-dashboard.pages.dev/pl-dashboard/admin.html" target="_blank" rel="noopener">admin page</a></span>
+        <span><span class="k">Source</span> <a href="https://github.com/apatel85/pl-dashboard" target="_blank" rel="noopener">GitHub repo</a></span>
+      </div>
+    </article>
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/TradeGenie/" target="_blank" rel="noopener">TradeGenie</a></h3>
         <a class="ext" href="/Dashboards/TradeGenie/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Trading journal: P&amp;L stats, equity curve, analytics, playbook, AI insights, backtesting, prop-firm rules, daily goal.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Where</span> Cloudflare copy in Dashboards/TradeGenie/ (copied 2026-12-22 from apatel85/tradegenie at 2f134d1); the original repo and its github.io site still exist</span>
         <span><span class="k">Updated</span> 2026-08-16</span>
         <span><span class="k">Source</span> <a href="https://github.com/apatel85/tradegenie" target="_blank" rel="noopener">GitHub repo</a></span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/DailyMarketBrief/" target="_blank" rel="noopener">Daily Market Brief</a></h3>
         <a class="ext" href="/Dashboards/DailyMarketBrief/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Mobile daily stock market brief, installable as an app.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Where</span> Cloudflare copy in Dashboards/DailyMarketBrief/ (copied 2026-12-22 from apatel85/ai-market-analyst at ed5bbb2); the original repo and its github.io site still exist</span>
         <span><span class="k">Updated</span> 2026-05-20</span>
         <span><span class="k">Source</span> <a href="https://github.com/apatel85/ai-market-analyst" target="_blank" rel="noopener">GitHub repo</a></span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="/Dashboards/ClearanceFinder/" target="_blank" rel="noopener">ClearanceFinder</a></h3>
         <a class="ext" href="/Dashboards/ClearanceFinder/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Store clearance finder: Home Depot, Lowe&rsquo;s and Walmart clearance deals near ZIP 08520 (20 mi) and 22150 (10 mi), 40%+ off highlighted, with store search by name, number, retailer or ZIP. Weekly refresh rechecks old deals and drops ones no longer in stock. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-12-18 (v1.5.2)</span>
         <span><span class="k">Updated from</span> Repo history (AGENTLOG)</span>
         <span><span class="k">Source</span> GitHub repo (ClearanceFinder/index.html + data.js, pipeline/hd_pull.py, PIN gate)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="/Dashboards/IPTVGuide/guide.xml.gz" target="_blank" rel="noopener">IPTV Guide (EPG feed)</a></h3>
         <a class="ext" href="/Dashboards/IPTVGuide/guide.xml.gz" target="_blank" rel="noopener">Guide file <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">TV guide (XMLTV) file for TiviMate, built daily from public guide sources with honest placeholders for loop channels; about 1,250 channels with real listings. A data file, not a web page; no gate.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-12-19 (v0.4.0)</span>
         <span><span class="k">Updated from</span> Repo history (AGENTLOG)</span>
         <span><span class="k">Source</span> GitHub repo (IPTVGuide/build_epg.py, channels.csv, sources.json; daily epg-daily workflow publishes guide.xml.gz in place)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">InvestIQ V2</a></h3>
         <a class="ext" href="/Dashboards/InvestIQV2/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Live property listings app (InvestIQ V2 &mdash; Real Estate Intelligence, live data). Still on main and opens; earlier listed under Archived by mistake. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> Date/version unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
         <span><span class="k">Source</span> GitHub repo (InvestIQV2/index.html, PIN gate)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="career">
       <div class="entry-top">
         <h3><a href="/Dashboards/CareerLaunch/" target="_blank" rel="noopener">CareerLaunch</a></h3>
         <a class="ext" href="/Dashboards/CareerLaunch/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Job search and freelance planner toward $10k a month: researched Director, Senior Manager and VP roles, each with requirements, fit, gap and whether the gap can be closed, plus a job pipeline. Research only, nothing applied. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Career</span>
         <span><span class="k">Updated</span> 2026-12-10 (v1.3.0)</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (CareerLaunch/index.html + AGENTLOG.md, PIN gate)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="career">
       <div class="entry-top">
         <h3><a href="https://apatel-public.pages.dev/Dashboards/SelectedWork/" target="_blank" rel="noopener">Selected Work (public)</a></h3>
         <a class="ext" href="https://apatel-public.pages.dev/Dashboards/SelectedWork/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Public one-page portfolio: four business builds and engagements (P&amp;L Dashboard, CricMax inventory, CricMax Connect, TradeDesk), career proof points and the Edible Arrangements operating record. Open to anyone; the only copy meant for sharing.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Career</span>
         <span><span class="k">Updated</span> 2026-11-26 (v1.0.3)</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (SelectedWork/index.html), published on the public Cloudflare project</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="/Dashboards/SavedReels/" target="_blank" rel="noopener">SavedReels</a></h3>
         <a class="ext" href="/Dashboards/SavedReels/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Dashboard of Ankit's saved Facebook reels, watched, sorted by category and rewritten in plain English; a growing share analyzed from the video itself, not just the caption. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-12-11 (v1.2.6)</span>
         <span><span class="k">Updated from</span> vidreel-analyzer &mdash; Dec 11, 2026</span>
         <span><span class="k">Source</span> GitHub repo (SavedReels/index.html + data/reels.json)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="https://apatel-public.pages.dev/Dashboards/krca/" target="_blank" rel="noopener">KRCA 2-Week Marketing Plan (public)</a></h3>
         <a class="ext" href="https://apatel-public.pages.dev/Dashboards/krca/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">KRCA marketing plan, "Train Like a Knight: The Winter Lab": two-week interactive marketing dashboard. Published on the public Cloudflare project, still behind the shared PIN.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-24</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (krca/index.html, PIN gate), published on the public Cloudflare project</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/EarningAnalysis/dist/" target="_blank" rel="noopener">Earnings Tracker</a></h3>
         <a class="ext" href="/Dashboards/EarningAnalysis/dist/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Weekly earnings dashboard: every company reporting this week and next, filters by sector, market cap and timing, and a deep-dive per company (financials, insider and institutional activity, adjustable predictive model, news sentiment). Built app served from dist/. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-10-15</span>
         <span><span class="k">Updated from</span> EarningAnalysis Dashboard deployment &mdash; Jun 29, 2026 (Claude Code)</span>
         <span><span class="k">Source</span> GitHub repo (EarningAnalysis/ React build, served from dist/)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/docs/" target="_blank" rel="noopener">Congress &amp; White House Trade Tracker</a></h3>
         <a class="ext" href="/Dashboards/docs/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Congress and White House stock-trade disclosure tracker built on four verified disclosure sources. Has its own password screen. Educational use only, not investment advice.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-07-01</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (docs/index.html + data/, own password gate)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/InvestIQ/" target="_blank" rel="noopener">InvestIQ (v1)</a></h3>
         <a class="ext" href="/Dashboards/InvestIQ/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Real-estate investing dashboard: rent estimates, cap rates, short-term vs long-term rental comparison and market insights by ZIP (HUD and Census scoring). Superseded by InvestIQ V2. The page title now reads &ldquo;InvestIQ Live&rdquo;; the folder is close to the docs/InvestIQ copy. PIN-gated.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-08-16</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (InvestIQ/index.html, Supabase + RentCast)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/docs/InvestIQ/" target="_blank" rel="noopener">InvestIQ Live</a></h3>
         <a class="ext" href="/Dashboards/docs/InvestIQ/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Second InvestIQ build: RentCast listings through Supabase across 25 rental markets, with API status cards, live/model tagging and a quota alert. Shows no data until a market sync is run.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-08-16</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (docs/InvestIQ/index.html, Supabase + RentCast)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="/Dashboards/TrainAPuppy/" target="_blank" rel="noopener">TrainAPuppy</a></h3>
         <a class="ext" href="/Dashboards/TrainAPuppy/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Simba's training dashboard: 8-week puppy curriculum with today's recommended session, steps and reward timing per exercise, progress and streak tracking, and an installable offline app. Superseded by TrainAPuppyV2 (archived).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-09-09</span>
         <span><span class="k">Updated from</span> Repo history (no chat recorded)</span>
         <span><span class="k">Source</span> GitHub repo (TrainAPuppy/ PWA: index.html, app.js, curriculum.json)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/CloudScanner/" target="_blank" rel="noopener">CloudScanner</a></h3>
         <a class="ext" href="/Dashboards/CloudScanner/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Replica of the Ripster Cloud Scanner stream (Dec 2, 2026) built from Ripster's published EMA Cloud system. Focus Cards layout. Login-gated like TradeDesk, fed by the TradeDesk Schwab connection with a Yahoo fallback. Education only — not financial advice.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-12-02</span>
         <span><span class="k">Updated from</span> Replicate X scanner and validate — Dec 2, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (CloudScanner/index.html, login-gated like TradeDesk)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="/Dashboards/RipCloudScanner/" target="_blank" rel="noopener">RipCloudScanner</a></h3>
         <a class="ext" href="/Dashboards/RipCloudScanner/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Live page for RipCloudScanner, a replica of Ripster's cloud scanner desk built from his published EMA Cloud lessons. The scanner rules run as Python in the browser (Pyodide); sign-in gated like TradeDesk, fed by the TradeDesk Schwab connection. Education only — not financial advice.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-12-03</span>
         <span><span class="k">Updated from</span> Replicate X scanner and validate — Dec 3, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (RipCloudScanner/index.html + worker.js, Pyodide engine)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="/Dashboards/PinAdmin/" target="_blank" rel="noopener">PinAdmin</a></h3>
         <a class="ext" href="/Dashboards/PinAdmin/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">PIN admin portal for the PIN-gated Dashboards apps: Google sign-in (admin account only), one global PIN or a separate PIN per app, Main and Archive lists. PINs are hashed in the browser; only SHA-256 hashes reach Supabase (pin_config).</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-12-05</span>
         <span><span class="k">Updated from</span> Main chat — Dec 5, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (PinAdmin/index.html + app.js, Google login gate)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="/Dashboards/PointsPlanner/" target="_blank" rel="noopener">Points Planner</a></h3>
         <a class="ext" href="/Dashboards/PointsPlanner/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Personal point.me-style planner: type in points balances (kept only in the browser), transfer partners for Chase Ultimate Rewards, Capital One and Marriott, price a seat (points to move, shortfall, cents-per-point, booking steps), partner matrix, trips watch list.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-12-02 (v1.0.0)</span>
         <span><span class="k">Updated from</span> Main chat — Dec 2, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (PointsPlanner/index.html + data.js + calc.js)</span>
@@ -494,26 +543,28 @@
     </article>
     
     
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="/Dashboards/DealFinder/" target="_blank" rel="noopener">DealFinder</a></h3>
         <a class="ext" href="/Dashboards/DealFinder/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Grocery best-price finder: search an item by name or scan its barcode and see the cheapest flyer price near you, per store, with the flyer end date. Live Supabase prices for ZIP 08520 (53 stores, 237 items, 90 flyers, 254 prices, checked weekly when each new circular drops); ZIP-driven for any US ZIP. My list priced by store with cheapest-basket and split-the-list totals; track an item for a price-drop alert vs its 30-day average (history still building &mdash; one check so far); 30-day price history per item. No account, no sign-up; list and tracked items live in the browser only. ShopRite has no flyer data yet. v1.1.0: scored search, best deal by unit price where comparable, flyer clipping on expanded cards.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-11-13 (v1.1.0)</span>
         <span><span class="k">Updated from</span> App Sprints &mdash; Nov 13, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (DealFinder/index.html + app.js + config.js, Supabase backend)</span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="/Dashboards/AppSprints/" target="_blank" rel="noopener">App Sprints</a></h3>
         <a class="ext" href="/Dashboards/AppSprints/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Research-sprint pipeline for every new app or website. One adaptive intake form (sprint name, who uses it, one core task, never-do rules, where it is used, with branching follow-ups for internal vs public and one user vs several roles) that builds a structured brief to paste into the App Sprints chat. A daily watcher files each intake under sprints/&lt;name&gt;/ and runs the Phase 0 research (job in the user&rsquo;s own words, user language, current solutions, 3-competitor audit, screen-size map, Pattern Router) into a one-page Research Receipt for approval before any design starts. Actual apps are built under the main Dashboards folder, never here. First sprint: TradeDesk revamp.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-11-12</span>
         <span><span class="k">Updated from</span> App Sprints &mdash; Nov 12, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
@@ -521,100 +572,108 @@
     </article>
 
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/SkillLibraryDemo/" target="_blank" rel="noopener">Skill Library Demo</a></h3>
         <a class="ext" href="/Dashboards/SkillLibraryDemo/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Fresh, radically simpler rebuild of the Skill Library redesign, built after the full builder was judged too confusing for a non-technical user. One guided journey in 5 plain-word steps (Start / Build / Sub-skill / Publish / Program), one screen = one job = one primary button, max width 640px, 48px tap targets, helper line on every screen. Opens with one small labeled example library (Cricket: Batting &rsaquo; Defense &rsaquo; Forward defense, one drill, one assessment, one &ldquo;I can&rdquo; line) with one-tap Start empty; all data browser-local with Export/Import JSON and Reset to blank. Stage map and per-level assessment definitions kept, program curriculum filtered by stage with outside-stage marking, coach view with drills first and Suggest a change, one pathway settings screen. Cut entirely: Access/Versions tabs, separate suggestions queue and drill-bank views, 4-board import flow, copy-to-new-sport, guidance-notes toggle, keyboard shortcuts, change-marker chrome, multi-library management. Links to the full builder and the guided tour; neither was modified.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-11-11</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Nov 11, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/SkillLibraryBuilder/" target="_blank" rel="noopener">Skill Library Builder</a></h3>
         <a class="ext" href="/Dashboards/SkillLibraryBuilder/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Working rebuild of the Skill Library redesign — a real click-through builder, not a canned tour (the guided tour lives at SkillLibrary/). Starts completely blank: no libraries, programs, or sub-skills until the user creates them; all data is browser-local with Export/Import workspace JSON and a confirmed Reset to blank. Create a library in a 3-step shell (Start / Skills / Review and publish) from a small Quixera template, a 4-board spreadsheet import, a copy to a new sport, or from scratch. Full-page sub-skill editor with Stage map and per-assessed-stage assessment definitions, a shared drill bank with one drill form, and homework and restrictions. Library page with Tree / Progression / Drills views, versioning, and a publish review dialog. Pathways in Academy settings (one per sport). Program builder with stage-filtered curriculum (classes coming next, out of v1). Coach mobile view and a suggestions queue with two-column admin review. Built from the 62-row Excel review and the 88-board current-design export.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-11-11</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Nov 11, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/MarketResearchRunner/" target="_blank" rel="noopener">Market Research Runner</a></h3>
         <a class="ext" href="/Dashboards/MarketResearchRunner/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">New site that runs market research, distinct from the Market Research Dashboard (the viewer). Same shared-password gate as the viewer. Five screens: (1) Start a research run — framing wizard (product, website, who pays, where it sells, decision, timeframe, questions) that refuses to proceed until product, buyer, and decision are filled; (2) Research workspace — the skill&rsquo;s eight phases as a checklist with a competitor table builder (5&ndash;8 rows) plus side-by-side comparison, SWOT four-box builder with evidence per item, Quixera leverage capability map, phased cost estimates, and build / extend / new-tool decision; (3) Commission — assembles the framed brief in the skill&rsquo;s output shape with a Copy button for the Market Research chat; (4) My requests — browser-local queue with hand-advanced Draft / Commissioned / Running / Published statuses; (5) Results library — reads the viewer&rsquo;s published research, honestly empty today. All state is browser-local; no invented competitors, prices, or market sizes.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-11-11</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Nov 11, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
 
-        <article class="entry">
+        <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/SkillLibrary/" target="_blank" rel="noopener">Skill Library — Redesign Demo</a></h3>
         <a class="ext" href="/Dashboards/SkillLibrary/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Interactive click-through mockup of the redesigned Quixera Skill Library: one Library per sport, built like Programs — a grouped landing that expands, a library page as the read view, and a full-page sub-skill editor with a Stage map and pass standards per assessed stage. Nine screens: start/tour map, Libraries landing (LB01), Library page (LB20) with tree, progression matrix and drill bank, Sub-skill page (LB21), a 3-step Create shell with a 4-board spreadsheet import flow, Edit mode with change markers and a publish review dialog, Pathways in Academy settings, a 390px coach mobile view, and a cross-library Suggestions queue. Sample data reconciled against the 88-board design export (real Defense sub-skills, drill and homework examples) and the 62-row Excel review, which wins wherever the two differ. Demo mockup only — never touches the live app.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-11-11</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Nov 11, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/PricingWorkflow/" target="_blank" rel="noopener">Simplified Pricing Workflow Demo</a></h3>
         <a class="ext" href="/Dashboards/PricingWorkflow/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Interactive demo of ONE simplified pricing workflow covering all 32 membership and enrolment use cases: four steps (Set up products, Buy, Attend, Life happens), a simulator with all 32 use-case presets plus Custom mode, live price maths (prorated level-up difference, clawback refund preview, instalment schedule, late-join price), an outcome panel with current-spec coverage badges and Fixed-by feature links, the full F0–F17 feature log with a filter, and 13 red flags paired with their fixing features. All money figures are labeled examples; the academy sets its own prices.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-28</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 28, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/MembershipDecisions/" target="_blank" rel="noopener">Membership &amp; Enrolment — Use Cases and Decisions</a></h3>
         <a class="ext" href="/Dashboards/MembershipDecisions/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Draft decision aid for the Academy membership and enrolment proposal: 32 use cases as cards with model and coverage filters (9 Covered, 8 Partial, 13 Gap, 2 Conflict), each showing its scenario and a Pays → Seat → Outcome flow, plus all 16 open decisions as pickable cards with suggested defaults, a four-tier decision tree with dependency connectors, a live decided counter, and a copyable Your choices summary for demonstrating decisions to the team. Selections are kept in the browser session only.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-28</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 28, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/MarketResearch/" target="_blank" rel="noopener">Market Research Dashboard</a></h3>
         <a class="ext" href="/Dashboards/MarketResearch/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Password-gated single dashboard for market research: one tab per company or product researched, each following the fixed research shape (verdict, product snapshot, market landscape, competitor comparison, SWOT, red flags, opportunities, Quixera path, new-tool decision, sources, open questions). Any tab can be shared on its own, either as a PDF export of that tab or as a scoped link showing only the chosen tabs. Research is commissioned in the Market Research chat and published here as a new tab.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-28</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 28, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (single-file index.html, no external dependencies)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3>Quixera Program Pricing Research</h3>
         <span class="ext">Muse artifact</span>
       </div>
       <p class="desc">In-depth research on how youth sports academies price their programs: cricket (US/UK/Australia/India), soccer, tennis, badminton, baseball, plus gymnastics, martial arts and swimming comparators — every price quoted exactly as its source states it, with source links. Ends with a recommended Quixera pricing structure: monthly subscription by sessions per week, season totals beside monthly instalments, one auto-applied sibling discount, capped make-ups, and a single first-month total.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-28</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 28, 2026</span>
         <span><span class="k">Slug</span> quixera-program-pricing-research</span>
@@ -623,13 +682,14 @@
 
     <p class="sec-note">Shipped and reachable. Click through to open.</p>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3>Quixera Startup Programs Action Dashboard</h3>
         <span class="badge local">Muse artifact</span>
       </div>
       <p class="desc">Dashboard of the 16 Priority-sheet startup programs as cards with numbered action steps, owners, deadlines, and status pills, plus a flagged section for live deadlines missing from the workbook (a16z speedrun, SBIR, UEFA, FIFA, Nebius, OVHcloud, Akamai, DigitalOcean Hatch, Plug and Play).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-27</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 27, 2026</span>
         <span><span class="k">Source</span> Workbook Quixera_Startup_Resource_Sweep_v3_0_Oct2026__1___1.xlsx (Oct 27, 2026) Priority sheet + verified NJIF verdict</span>
@@ -637,52 +697,56 @@
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/QuixeraPrograms/" target="_blank" rel="noopener">Quixera Startup Programs — GitHub Pages</a></h3>
         <a class="ext" href="/Dashboards/QuixeraPrograms/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Hosted copy of the startup programs action dashboard: the 16 Priority-sheet programs as cards with numbered action steps, owners, deadlines, and status pills, plus a flagged section for live deadlines missing from the workbook (a16z speedrun, SBIR, UEFA, FIFA, Nebius, OVHcloud, Akamai, DigitalOcean Hatch, Plug and Play).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-27</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 27, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish of the programs dashboard (Muse artifact: quixera-startup-programs-action-dashboard)</span>
       </div>
     </article>
 
-<article class="entry">
+<article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="/Dashboards/AppRepoTracker/" target="_blank" rel="noopener">App Repo Tracker</a></h3>
         <a class="ext" href="/Dashboards/AppRepoTracker/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Master registry of every app, dashboard, mock, document, and automation built for Ankit, with links, descriptions, last-updated dates, sources, and status flags. This page itself. PIN-gated.</p>
       <div class="meta">
-        <span><span class="k">Updated</span> 2026-12-22 (v1.0.18)</span>
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
+        <span><span class="k">Updated</span> 2026-12-22 (v1.0.19)</span>
         <span><span class="k">Updated from</span> vidreel-analyzer &mdash; Dec 20, 2026 (apps master list)</span>
         <span><span class="k">Source</span> GitHub repo (AppRepoTracker/index.html + AGENTLOG.md); first built as a Muse artifact (app-repo-tracker)</span>
       </div>
     </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="client" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/QuixeraDev/" target="_blank" rel="noopener">Quixera QA Dashboard (QuixeraDev)</a></h3>
         <a class="ext" href="/Dashboards/QuixeraDev/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">QA bug dashboard: QA-team/Manual/Arlo segments, plain-English click trails, issue badges, video support, status filter — view-only, holds no credential.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-27 (37 bugs after Oct 27 QA run)</span>
         <span><span class="k">Updated from</span> Quixera QA Testing — Oct 27, 2026</span>
       </div>
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> dashboard watcher cron paused 2026-10-24; updates ad-hoc only.</span></div>
     </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="client" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/CricMaxConnect/" target="_blank" rel="noopener">CricMax Connect</a></h3>
         <a class="ext" href="/Dashboards/CricMaxConnect/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Task tracker synced to Google Sheet: Supabase auth, offline localStorage, Sheets Tracker v2.1 (sort, Timeline view, due chips, status/due editing via Apps Script bridge).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-25 (v2.1)</span>
         <span><span class="k">Updated from</span> —</span>
         <span><span class="k">Source</span> Shared sheet with Arpit Shah</span>
@@ -690,13 +754,14 @@
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> bridge needs one-time deploy by a sheet editor before edits reach the sheet; auto-watch cron paused.</span></div>
     </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="client" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/CricMaxConnect/task-tracker.html" target="_blank" rel="noopener">Ankit x Arpit Task Tracker</a></h3>
         <a class="ext" href="/Dashboards/CricMaxConnect/task-tracker.html" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Shared task &amp; project tracker between Ankit Patel and Arpit Shah — owner pills (Ankit Patel / Arpit Shah / Group), workstream tabs (Master Tracker, Social Media, Quixera, CricMax Connect, Decisions &amp; Notes), Master Tracker Google Sheet as the canonical task source, status/due editing via the Apps Script bridge. Distinct from the CricMaxConnect Task Monitor dashboard — this is the second page in the same repo folder.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-25 (v2.1)</span>
         <span><span class="k">Updated from</span> —</span>
         <span><span class="k">Source</span> Built for the Ankit–Arpit shared tracker; workspace copy at cricmax-connect/task-tracker-v2.html</span>
@@ -706,13 +771,14 @@
 
     
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="client" data-flag="1">
       <div class="entry-top">
         <h3>QA Capture extension</h3>
         <span class="badge local">Chrome Web Store</span>
       </div>
       <p class="desc">Quixera QA browser extension: annotated screenshots, tab-clip recording, multi-screenshot bugs, issue-type dropdown, filed-issue log.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-20 (v3.9.0)</span>
         <span><span class="k">Updated from</span> Quixera QA Testing — Oct 27, 2026</span>
         <span><span class="k">Where</span> Chrome Web Store (Unlisted, approved)</span>
@@ -723,13 +789,14 @@
     
 
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="personal" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/WagWise/" target="_blank" rel="noopener">WagWise</a></h3>
         <a class="ext" href="/Dashboards/WagWise/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Simba's PWA care app: logging dock + voice parsing, bladder model + risk gauge, learned-schedule alerts, countdown cards, 7/30/90-day trends, clinical-audit generator, export, meds + vaccination tracking, GPS walks, multi-pet, streaks, import, white-label config, offline + Google/email auth.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-10-17 (v3.27.14)</span>
         <span><span class="k">Updated from</span> WagWise App Development — Oct 17, 2026</span>
         <span><span class="k">Source</span> Built from Ankit's spec + Supabase backend</span>
@@ -737,13 +804,14 @@
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> quick-log persistence bug unconfirmed; Google Sign-In disabled server-side.</span></div>
     </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="trading" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/TradeDesk/" target="_blank" rel="noopener">TradeDesk</a></h3>
         <a class="ext" href="/Dashboards/TradeDesk/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Stock research hub: Daily Brief, Options, Signals, Earnings, Congress &amp; Gov, Research tabs; Yahoo ~15-min quotes; ES/NQ gamma (GEX engine), Congress/WH flow signals, earnings calendar.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Updated</span> 2026-10-15 (v1 live); Options tab v2026-10-23c unconfirmed on-phone</span>
         <span><span class="k">Updated from</span> Build stock trading research app — Oct 15, 2026</span>
         <span><span class="k">Source</span> Ankit's trading playbook + free data sources</span>
@@ -751,40 +819,29 @@
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> Research tab empty (Oct 21/25 runs cancelled mid-flight).</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3>Simba Foundation Training App</h3>
         <span class="badge local">Muse artifact</span>
       </div>
       <p class="desc">Foundation training session logs + progress, saves across devices. Opens in Muse by artifact slug.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-10-13</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">foundation-training-app</span> <button class="copy-btn" type="button" data-copy="foundation-training-app">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry" data-flag="1">
-      <div class="entry-top">
-        <h3><a href="/Dashboards/PLDashboard/" target="_blank" rel="noopener">P&amp;L Dashboard v9</a></h3>
-        <a class="ext" href="/Dashboards/PLDashboard/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-      </div>
-      <p class="desc">Client P&amp;L dashboard: customer's own Google Sheet as data store, magic-link auth + license-key redemption, Free (1 business) / Pro $79 one-time, Lemon Squeezy payments.</p>
-      <div class="meta">
-        <span><span class="k">Updated</span> 2026-10-07 (v9.0.0 released)</span>
-        <span><span class="k">Updated from</span> —</span>
-        <span><span class="k">Source</span> Copy of public repo apatel85/pl-dashboard v8.12.1 (original never touched)</span>
-      </div>
-      <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status — needs Ankit:</b> SQL migration, Auth redirect URLs, Google OAuth test, Lemon Squeezy store, live test checklist.</span></div>
-    </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="personal" data-flag="1">
       <div class="entry-top">
         <h3><a href="/Dashboards/WeeklyStatDashboard/" target="_blank" rel="noopener">Weekly Stat Dashboard</a></h3>
         <a class="ext" href="/Dashboards/WeeklyStatDashboard/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Fantasy football weekly projections + Results tab (auto-grades vs actuals); Week 7 projections live here.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> Week 7 boards (Oct 2026)</span>
         <span><span class="k">Updated from</span> —</span>
       </div>
@@ -793,34 +850,36 @@
   </section>
   <!-- ================= ARCHIVED ================= -->
   <section id="archived">
-    <div class="sec-head"><h2>Archived</h2><span class="n">12</span></div>
-<article class="entry">
+    <div class="sec-head"><h2>Archived</h2><span class="n">13</span></div>
+<article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/BFCMTracker" target="_blank" rel="noopener">BFCMTracker</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/BFCMTracker" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Black Friday / Cyber Monday 2026 deal tracker: 18 verified deals for Simba (dog food, toys, crate, car carrier) and electronics (headphones, laptops, TVs, phones), checked live Nov 27, 2026 on Chewy and Best Buy. Filters by category, search, sort by discount / $ saved / price, true-deal toggle (&ge;10%), and a deal-stack calculator (cashback % + card % &rarr; net price). Each card shows sale vs list price, $ and % saved, and 30- and 90-day price history where available; list-price % alone is not treated as a true deal (LG 65-inch C5 flagged). Coupons, rebates and card promos reference included (Slickdeals, eDealsInfo, RetailMeNot, Rakuten, TopCashback, Capital One Shopping, Chase/Discover rotating 5%). Best verified: Sony WH-1000XM5 $169.99, lowest ever. Simba food caution: no kibble switch until the vet weighs in.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-11-27 (v1.0.0)</span>
         <span><span class="k">Updated from</span> Black Friday deal tracker &mdash; Nov 27, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (BFCMTracker/index.html + deals.json, single static site, no backend)</span>
       </div>
     </article>
-<article class="entry">
+<article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/DownturnWatchlist" target="_blank" rel="noopener">DownturnWatchlist</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/DownturnWatchlist" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Downturn monitor list: 25 quality stocks to watch for the bounce — screened from 1,147 tickers for low debt (D/E 0.01–0.50), ROE ≥15%, margin ≥15%, revenue YoY ≥+5% and 3-year CAGR ≥+5%. Four tiers: semis/memory/AI epicenter (MU, NVDA, SKHY, LRCX, AMAT, TSM, ASML), mega-cap quality (GOOGL, MSFT, META, AMZN), fallen quality (UI, FSLR, AGX, TWLO, FFIV, INTU, PDD, DECK), diversifiers (WPM, NEM, ASND, MEDP, VRTX, TCOM). Each row shows price vs 52-week high, debt, ROE, revenue YoY + QoQ, P/E, with per-name flags and bounce triggers. Data as of Nov 19, 2026 close; quality metrics refresh live from TradeDesk data when available. Monitor list, not buy recommendations.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-11-20 (v1.0.0)</span>
         <span><span class="k">Updated from</span> Downturn monitor list — Nov 20, 2026</span>
         <span><span class="k">Source</span> GitHub Pages publish (DownturnWatchlist/index.html, single static file, no backend)</span>
       </div>
     </article>
-<article class="entry" data-flag="1">
+<article class="entry" data-cat="tools" data-flag="1">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/VoiceInsight" target="_blank" rel="noopener">VoiceInsight</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/VoiceInsight" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -828,6 +887,7 @@
       </div>
       <p class="desc">Voice-to-insight meeting summarizer PWA: record/upload/paste → summary → toned email; Gemini→Groq→OpenRouter chain.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-10-21 (v1.0.0)</span>
         <span><span class="k">Updated from</span> —</span>
@@ -835,114 +895,136 @@
       </div>
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> published Oct 27, 2026; archived Dec 5, 2026.</span></div>
     </article>
-<article class="entry">
+<article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/KineticMusic" target="_blank" rel="noopener">KINETIC // Studio</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/KineticMusic" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Shape-driven music instrument + lyric-to-song studio: Note Music + Lyrics-to-Song tabs, Song Builder with chord symbols, karaoke mic sing-along, kids mode, audio download, MIDI export.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-10-18 (v3.2)</span>
         <span><span class="k">Updated from</span> —</span>
         <span><span class="k">Source</span> Draft pasted by Ankit from another AI</span>
       </div>
     </article>
-<article class="entry" data-flag="1">
+<article class="entry" data-cat="personal" data-flag="1">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TrainAPuppyV2" target="_blank" rel="noopener">TrainAPuppyV2</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TrainAPuppyV2" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Puppy training app (session logs + progress).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-09-28</span>
         <span><span class="k">Updated from</span> —</span>
       </div>
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> merge with foundation-training-app later optional.</span></div>
     </article>
-<article class="entry">
+<article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/QuixeraUAT" target="_blank" rel="noopener">Quixera UAT dashboard</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/QuixeraUAT" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">UAT testing dashboard for Quixera.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> —</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CapitolPulse" target="_blank" rel="noopener">CapitolPulse</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CapitolPulse" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Live Congress trading tracker (single page with assets).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CongressTradeTracker" target="_blank" rel="noopener">Congress Trade Tracker (older build)</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/CongressTradeTracker" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Older Congress &amp; White House trade tracker with a Python ETL and app (app.py, etl.py); the live tracker is at docs/.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PawPulse" target="_blank" rel="noopener">PawPulse</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PawPulse" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Cavapoo care tracker PWA (installable, offline).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="biz">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PL_CSO" target="_blank" rel="noopener">PL_CSO dashboard</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/PL_CSO" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">CSO P&amp;L dashboard as one HTML file (PL_CSO_Dashboard.html).</p>
       <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="biz">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/Sales%26COGS" target="_blank" rel="noopener">Sales &amp; COGS dashboard</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/Sales%26COGS" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Sales and COGS dashboard as one HTML file (Sales_COGS_Dashboard.html).</p>
       <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> Unconfirmed</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TradeDeskV2" target="_blank" rel="noopener">TradeDeskV2</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-05/TradeDeskV2" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">TradeDesk with the cleaner UI, reading TradeDesk&rsquo;s data (V2 created 2026-11-12).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Status</span> Archived 2026-12-05 &mdash; removed from main, preserved on branch archive/2026-12-05</span>
         <span><span class="k">Updated</span> 2026-11-12 (created)</span>
         <span><span class="k">Updated from</span> &mdash;</span>
+      </div>
+    </article>
+<article class="entry" data-cat="biz">
+      <div class="entry-top">
+        <h3><a href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-22/PLDashboard" target="_blank" rel="noopener">P&amp;L Dashboard v9</a></h3>
+        <a class="ext" href="https://github.com/apatel85/Dashboards/tree/archive/2026-12-22/PLDashboard" target="_blank" rel="noopener">Archived copy <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <p class="desc">Monetization copy of the P&amp;L Dashboard: customer's own Google Sheet as data store, magic-link auth + license-key redemption, Free (1 business) / Pro $79 one-time, Lemon Squeezy payments. Frozen at v9.0.0; the P&amp;L Dashboard in the pl-dashboard repo is the version in use.</p>
+      <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
+        <span><span class="k">Status</span> Archived 2026-12-22 &mdash; removed from main, preserved on branch archive/2026-12-22</span>
+        <span><span class="k">Updated</span> 2026-10-07 (v9.0.0 released)</span>
+        <span><span class="k">Source</span> Copy of public repo apatel85/pl-dashboard v8.12.1 (original never touched)</span>
       </div>
     </article>
   </section>
@@ -951,56 +1033,61 @@
   <section id="other">
     <div class="sec-head"><h2>Other repos &amp; side branches</h2><span class="n">5</span></div>
     <p class="sec-note">Apps that live outside Dashboards main: separate repos, side branches, and one entry whose folder is missing.</p>
-    <article class="entry">
+    <article class="entry" data-cat="biz">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/CSO_Inventory/blob/main/CSO_Inventory_v1.html" target="_blank" rel="noopener">CSO Inventory v1</a></h3>
         <a class="ext" href="https://github.com/apatel85/CSO_Inventory/blob/main/CSO_Inventory_v1.html" target="_blank" rel="noopener">Repo file <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Single-file inventory tool for Cricket Store Online. No GitHub Pages site; opens by downloading the file.</p>
       <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
         <span><span class="k">Where</span> Separate public repo apatel85/CSO_Inventory (main)</span>
         <span><span class="k">Updated</span> 2026-05-20</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="trading">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/StockMarketResearch/tree/daily-briefing-app-17263322209186605240/daily-sector-briefing" target="_blank" rel="noopener">Daily Sector Briefing</a></h3>
         <a class="ext" href="https://github.com/apatel85/StockMarketResearch/tree/daily-briefing-app-17263322209186605240/daily-sector-briefing" target="_blank" rel="noopener">Repo folder <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Daily sector analysis reports built by a scheduled workflow. No GitHub Pages site.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Trading &amp; investing</span>
         <span><span class="k">Where</span> Separate public repo apatel85/StockMarketResearch, branch daily-briefing-app-17263322209186605240</span>
         <span><span class="k">Updated</span> 2026-05-31</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/releases/tag/voiceflow-v0.9.6" target="_blank" rel="noopener">VoiceFlow AI</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/releases/tag/voiceflow-v0.9.6" target="_blank" rel="noopener">Latest release <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Windows and Android dictation app: speech to clean text, offline speech model, optional cloud polish. Installers are on GitHub Releases.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Where</span> Dashboards side branch ccr-892c15ed-srsze5, folder VoiceFlowAI/ (not on main, not on Cloudflare)</span>
         <span><span class="k">Updated</span> 2026-12-07 (v0.9.6)</span>
       </div>
     </article>
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/claude/blissful-brahmagupta-j40wbd/QuixeraLibrarySimple" target="_blank" rel="noopener">Quixera Library Simple</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/claude/blissful-brahmagupta-j40wbd/QuixeraLibrarySimple" target="_blank" rel="noopener">Repo folder <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Quixera Library mockup (simpler version).</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Where</span> Dashboards side branch claude/blissful-brahmagupta-j40wbd, folder QuixeraLibrarySimple/ (not on main)</span>
         <span><span class="k">Updated</span> 2026-11-13</span>
       </div>
     </article>
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="personal" data-flag="1">
       <div class="entry-top">
         <h3>Simba Telemetry</h3>
       </div>
       <p class="desc">Simba health/activity telemetry dashboard.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-10-18 (version unconfirmed)</span>
         <span><span class="k">Updated from</span> &mdash;</span>
       </div>
@@ -1019,22 +1106,24 @@
     <div class="sec-head"><h2>Mocks / Demos</h2><span class="n">8</span></div>
     <p class="sec-note">Concepts only, not live products. Platform artifacts open in Muse by slug.</p>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3>KRCA Tracker — Unified Sidebar Layout</h3>
         <span class="badge locked">Locked direction</span>
       </div>
       <p class="desc">Live tracker mock: header academy context switcher, academy-scoped KPI strip, Progress Status section (3 columns, numbered tasks, completed sink to bottom crossed out, red overdue treatment, Columns/Timeline toggle with proportional 7-stage timeline, SLA ticks, red overruns, milestone dots), pipeline kanban, Money/Activity pages, 8 seeded academies.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-22</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 22, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-unified-sidebar-layout</span> <button class="copy-btn" type="button" data-copy="krca-tracker-unified-sidebar-layout">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Tracker Mock V1 — Pipeline Command Center</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-mock-v1-pipeline-command-center</span> <button class="copy-btn" type="button" data-copy="krca-tracker-mock-v1-pipeline-command-center">Copy</button></span>
@@ -1042,9 +1131,10 @@
       <div class="status-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Status:</b> superseded by sidebar layout.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Tracker Mock V2 — Academy 360</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-mock-v2-academy-360</span> <button class="copy-btn" type="button" data-copy="krca-tracker-mock-v2-academy-360">Copy</button></span>
@@ -1052,9 +1142,10 @@
       <div class="status-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Status:</b> superseded.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Tracker Mock V3 — Executive Pulse</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-mock-v3-executive-pulse</span> <button class="copy-btn" type="button" data-copy="krca-tracker-mock-v3-executive-pulse">Copy</button></span>
@@ -1062,9 +1153,10 @@
       <div class="status-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Status:</b> superseded.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Tracker — Unified Dashboard (tabbed)</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-unified-dashboard</span> <button class="copy-btn" type="button" data-copy="krca-tracker-unified-dashboard">Copy</button></span>
@@ -1072,9 +1164,10 @@
       <div class="status-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Status:</b> alternative layout, not the locked direction.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Tracker — Unified Command Feed (single-scroll)</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21, 2026</span>
         <span class="loc"><span class="k">Slug</span> <span class="mono">krca-tracker-unified-command-feed-layout</span> <button class="copy-btn" type="button" data-copy="krca-tracker-unified-command-feed-layout">Copy</button></span>
@@ -1082,22 +1175,24 @@
       <div class="status-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Status:</b> alternative layout.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top">
         <h3><a href="/Dashboards/QuixeraDemo/" target="_blank" rel="noopener">QuixeraDemo (demo replica)</a></h3>
         <a class="ext" href="/Dashboards/QuixeraDemo/" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Faithful replica of the live Quixera Academy Admin Dashboard + redesign toggle — enhancements ONLY here, never the live app.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-08</span>
         <span><span class="k">Updated from</span> —</span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>Owner-view redesign demos D1–D9</h3></div>
       <p class="desc">Academy owner-view concepts: D1 The Cockpit (Ankit's favorite), D2 Morning Briefing, D3 In Conversation, D4 Business Health Check, D5 Week in Motion, D6 Flow Board, D7 Mission Control, D8 Inbox Zero, D9 Messages Rethought.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Slugs</span> <span class="mono">academy-owner-view-redesign-concept</span> (D1) · <span class="mono">owner-demo-2-the-morning-briefing</span> … <span class="mono">owner-demo-8-inbox-zero</span> · D9 Messages</span>
@@ -1111,23 +1206,25 @@
     <div class="sec-head"><h2>Documents / Plans</h2><span class="n">9</span></div>
     <p class="sec-note">Files in the workspace — paths shown so each one can be found again.</p>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/Dashboards/tree/main/ux-design-skill" target="_blank" rel="noopener">UX Design Skill (v1.1.0)</a></h3>
         <a class="ext" href="https://github.com/apatel85/Dashboards/tree/main/ux-design-skill" target="_blank" rel="noopener">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">The global design standard for all products — UX reviews, redesigns, and clickable mockups. Nielsen Norman Group heuristics, WCAG 2.2 AA, design tokens, named usability laws, anti-slop direction, a pre-flight check, and a definition-of-done gate. Includes the Mock B baseline (three-role type system, pill system, breakpoint-gated layout), a Navigation section (the N1–N12 decision from the Nov 12 navigation debate), and a style-suggestion rule (popular styles per app type, the user picks). Version-controlled on GitHub; this copy is the main file and the local workspace copy is the working copy. A skill, not an app — no live URL.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-11-12</span>
         <span><span class="k">Updated from</span> App Sprints — Nov 12, 2026</span>
         <span><span class="k">Source</span> GitHub (ux-design-skill/ — SKILL.md + skill.yaml, v1.1.0)</span>
       </div>
     </article>
 
-    <article class="entry" data-flag="1">
+    <article class="entry" data-cat="client" data-flag="1">
       <div class="entry-top"><h3>KRCA Tracker Execution Plan (20-page PDF)</h3></div>
       <p class="desc">Supabase + GitHub Pages architecture, 12 tables + audit, xlsx migration, DocuSign-vs-PandaDoc, phases P0–P4, stage gates, 8 onboarding gates, money mechanics, cadence views, payment-received module, ERP as post-P4 phase.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-22</span>
         <span><span class="k">Updated from</span> Quixera Enhancement — Oct 21–22, 2026</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/krca-tracker-execution-plan/krca-tracker-execution-plan.pdf</span> <button class="copy-btn" type="button" data-copy="your_files/krca-tracker-execution-plan/krca-tracker-execution-plan.pdf">Copy</button></span>
@@ -1135,65 +1232,72 @@
       <div class="flag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Status:</b> Progress Status structure changes not yet carried into this plan.</span></div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>KRCA Two-Month Posting Plan</h3></div>
       <p class="desc">24 feed posts, Mon/Wed/Fri Nov 9 2026 – Jan 3 2027, "From First Session to First Cap" arc.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-24</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">quixerea/two-month-posting-plan.md</span> <button class="copy-btn" type="button" data-copy="quixerea/two-month-posting-plan.md">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top"><h3>Simba Foundation Training Guide (PDF v1.0)</h3></div>
       <p class="desc">Marker language, attention/recall/leave-it/drop-it/loose-leash/place/settle, 4-week progression, troubleshooting, scorecard.</p>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-10-13</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/simba-foundation-training-guide/simba-foundation-training-guide.pdf</span> <button class="copy-btn" type="button" data-copy="your_files/simba-foundation-training-guide/simba-foundation-training-guide.pdf">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="personal">
       <div class="entry-top"><h3>EWRSD 2026–2027 School Calendar (ICS, 24 events)</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Personal &amp; home</span>
         <span><span class="k">Updated</span> 2026-10-10</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/EWRSD-2026-2027-school-calendar.ics</span> <button class="copy-btn" type="button" data-copy="your_files/EWRSD-2026-2027-school-calendar.ics">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top"><h3>Project Cards deck</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/project-cards.md</span> <button class="copy-btn" type="button" data-copy="your_files/project-cards.md">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top"><h3>Prompt Playbook</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-10-21</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/prompt-playbook.md</span> <button class="copy-btn" type="button" data-copy="your_files/prompt-playbook.md">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top"><h3>Global Directives</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Updated</span> 2026-10-24</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/global-directives.md</span> <button class="copy-btn" type="button" data-copy="your_files/global-directives.md">Copy</button></span>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="client">
       <div class="entry-top"><h3>Quixera–KRCA Website Evaluation Brief</h3></div>
       <div class="meta">
+        <span><span class="k">Category</span> Client work</span>
         <span><span class="k">Updated</span> 2026-10-25</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">your_files/quixera-krca-website-evaluation-brief.md</span> <button class="copy-btn" type="button" data-copy="your_files/quixera-krca-website-evaluation-brief.md">Copy</button></span>
@@ -1206,13 +1310,14 @@
     <div class="sec-head"><h2>Automations</h2><span class="n">2</span></div>
     <p class="sec-note">Not apps — tracked here for completeness.</p>
 
-    <article class="entry">
+    <article class="entry" data-cat="tools">
       <div class="entry-top">
         <h3><a href="https://github.com/apatel85/skills-library/tree/main/reels-review" target="_blank" rel="noopener">Weekly SavedReels review</a></h3>
         <a class="ext" href="https://github.com/apatel85/skills-library/tree/main/reels-review" target="_blank" rel="noopener">Log &amp; runbook <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
       <p class="desc">Scheduled Claude job every Wednesday at 2:13pm ET: writes checked agent briefs for reels added or changed since the last run, then tests and applies small validated improvements to the skills and agent instructions. Every change is logged with what changed and how to revert it. Never publishes to Cloudflare live.</p>
       <div class="meta">
+        <span><span class="k">Category</span> AI &amp; dev tools</span>
         <span><span class="k">Started</span> 2026-12-20</span>
         <span><span class="k">Updated from</span> vidreel-analyzer &mdash; Dec 20, 2026</span>
         <span><span class="k">Log</span> private repo apatel85/skills-library, folder reels-review/ (RUNBOOK.md, CHANGELOG.md, runs/)</span>
@@ -1220,10 +1325,11 @@
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cat="biz">
       <div class="entry-top"><h3>NJ business deal watch</h3></div>
       <p class="desc">scan.py + daily cron nj-business-deal-scan (~8:24am ET), alerts in main chat on new central-NJ matches.</p>
       <div class="meta">
+        <span><span class="k">Category</span> CSO &amp; business</span>
         <span><span class="k">Updated from</span> —</span>
         <span class="loc"><span class="k">Workspace</span> <span class="mono">deal-hunter/scan.py</span> <button class="copy-btn" type="button" data-copy="deal-hunter/scan.py">Copy</button></span>
       </div>
@@ -1250,6 +1356,8 @@
   var toggle = document.getElementById('flagToggle');
   var noResults = document.getElementById('noResults');
   var flagOnly = false;
+  var cat = 'all';
+  var catBtns = document.querySelectorAll('.cat-btn');
 
   function applyFilter(){
     var q = (search.value || '').trim().toLowerCase();
@@ -1257,7 +1365,8 @@
     entries.forEach(function(e){
       var matchText = !q || e.textContent.toLowerCase().indexOf(q) !== -1;
       var matchFlag = !flagOnly || e.getAttribute('data-flag') === '1';
-      var show = matchText && matchFlag;
+      var matchCat = cat === 'all' || e.getAttribute('data-cat') === cat;
+      var show = matchText && matchFlag && matchCat;
       e.classList.toggle('hidden', !show);
       if (show) visible++;
     });
@@ -1268,6 +1377,13 @@
     noResults.style.display = visible === 0 ? 'block' : 'none';
   }
   search.addEventListener('input', applyFilter);
+  catBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      cat = b.getAttribute('data-cat');
+      catBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
   toggle.addEventListener('click', function(){
     flagOnly = !flagOnly;
     toggle.setAttribute('aria-pressed', flagOnly ? 'true' : 'false');
