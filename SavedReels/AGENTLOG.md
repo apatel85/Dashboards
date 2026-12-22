@@ -1,12 +1,26 @@
 # AGENTLOG — SavedReels
 
-## 2026-12-20 — agent briefs v3 (no page change) — hand-written headers moved out of reels.json
+## 2026-12-22 — v1.2.18 — Backfill batch 13: 14 more concepts analyzed from the video
 
-- **User request:** (Dec 20, 2026, 13:07 ET) review the info extracted for AI models, improve skills and instructions, run it weekly on Wednesdays, test and validate first, keep a change log that can be reverted, central location in GitHub.
-- **What changed:** the v1.3.0 hand-written brief headers (verdict, applies_to, open_video, ...) lived inside `data/reels.json` and were wiped by the Dec 18–20 refreshes. They now live in `data/brief-headers.json` (185 restored from commit 43960ef), which the analyzer never touches. `scripts/build_briefs.py` (schema reel-brief/3) only reads `reels.json` and writes `data/agent-briefs.jsonl`; new `--queue` lists missing or stale headers and `--stamp` marks a header re-checked. New Action `.github/workflows/savedreels-briefs.yml` rebuilds the JSONL after every push that changes the inputs. Spec rewritten (`AGENT_BRIEF_SPEC.md`). `reels.json` and `index.html` not touched.
-- **Review (second commit, same day):** re-checked the 86 stale headers against the analyzer's Dec 18–20 video-level records and wrote headers for the 56 concepts that had none, so all 241 have a hand header (54 use, 45 try-with-care, 108 reference-only, 31 skip, 3 potential-fake; open the video: 3 required, 28 recommended). New optional header field `corrections` carries fixes where the analyzer's record is wrong: PyneCore repo credit (theonetrade/pynecore-strategies exists, checked Dec 20), Google Workspace 30-day/no-training not on Google's pages, the dog-grooming metadata tips, VWAP as a benchmark not a ceiling.
-- **Verification status:** `build_briefs.py --check` passed: 241 concepts, 241 hand headers, 0 stale, 0 guessed.
-- **Still open:** the analyzer's local copy still carries the PyneCore and Google errors; its next run will re-mark those headers stale until the analyzer is fixed. Weekly review (Wednesdays) handles new and stale headers. Change log and runbook: private repo `apatel85/skills-library`, folder `reels-review/`.
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 13 run at Ankit's word Dec 22, 2026; What's New cutoff stays Dec 18, 2026.
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 22, 2026, 10:20–10:42 ET; transcripts 0/14 so the watch is primary; durations estimated, glassy/dashboard/sound-healing unknown; `post read` + `post comments read` per reel; web-verified references):
+    - `dog-health-hashtags` (healthydogtips7, Oct 20, ~65s): five-item product pitch (apple/parsley tonic/coconut oil/sardines/collagen), promotional, no doses — AKC cautions recorded, nothing actionable for Simba.
+    - `artcraft-adobe` (The Faction Group LLC, Oct 16, ~100s): 7 Rust Adobe clones by Brandon Thomas + Claude Opus 5.5, early alpha ~50% parity, not replacements yet; stale audit counts updated.
+    - `glassy-buttons` + `dashboard-v14` (Code XR, Sep 20 / Oct 18, static): watch shows the SAME static dashboard frame for both; glassy caption/frame mismatch flagged, claimed components unverified.
+    - `docs-bundle-8` (Theautomationguy, Oct 12, ~55s): 8 docs watch-named (PRD/TRD/App Flow/Design/Backend/Implementation/API/Security), templates DM-gated.
+    - `vibe-prompts-15` (HelloWorldavani, Oct 17, ~50s): 15 prompts DM-gated; auth/security/database/MCP prompt text unverified.
+    - `dog-deworming` (Thedogfather., Oct 9, ~145s): sponsored anti-pill pitch (neurotoxin claim, pumpkin daily, papaya 3x/wk, diatomaceous earth 30d, Iron Paws). NO garlic in the video — garlic was comment-implied only; toxicity warning kept, labeled comment-context. Iron Paws is a supplement, not a dewormer; CAPC monthly baseline recorded.
+    - `sound-healing-quadrants` (Larico 3D, Sep 25, watch FAILED): page unavailable, would not play — converted caption-based with explicit watch-failed caveat in summary + method; quadrant/432 Hz/cortisol claims unsupported on evidence.
+    - `baljeet-singh` (Baljeet Singh, Oct 9, ~18s): $19 for 7.4B tokens/month, 832 models claimed, tool unnamed and unverified; recategorized Other → AI.
+    - `golden-ratio-frequency` (Banah Winn, Jul 15, ~30s): 417 Hz nervous-system-reset claim unsupported; 30,000-users marketing flagged.
+    - `youtube-skill` (Classified.ai, Oct 12, ~42s): corrected to 11 skills (/yt-script, /yt-edit, /yt-plan); MIT candidate repo identified, stale audit note removed.
+    - `dont-forecast` (Market Moves, Oct 6, ~50s, newest of 2 saves): caption philosophy vs watch tool pitch (stock scanning, option sell entry/exit, free-training CTA) — discrepancy flagged, nothing backtestable.
+    - `fractions-secret` (Smart Maths, Aug 27, ~55s): butterfly method correct but thin/procedural; 'never showed you' marketing flagged.
+    - `bar-model-algebra` (Tang Math Games, May 30, ~160s): Greg Tang's own channel; 3/4 of x = 27, x = 36; bridge to algebra, not replacement.
+  - Totals: 264 reels, 241 concepts (unchanged); video-level 205→219, caption-level remaining 36→22; tabs All 238, AI 110, Finance 83, What's New 5 (cutoff Dec 18, 2026, unchanged), Consolidated 13, Potential fake 5. Categories: AI 125/113, Finance 94/83, Pets & Simba 12/12, Design & Web 18/18, Education & Math 8/8, Other 3/3, Wellness 2/2, Lifestyle 2/2 (reels/concepts) — baljeet-singh Other → AI.
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** backfill continues (22 caption-level concepts left) in batches of 14, newest first, stopping at 80% weekly usage.
 
 ## 2026-12-20 — v1.2.17 — Backfill batch 12: 14 more concepts analyzed from the video
 
