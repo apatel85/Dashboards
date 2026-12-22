@@ -163,6 +163,42 @@ function readFreshSidecar(name, maxAgeDays) {
   }
 }
 
+// ── Nasdaq calendar fetch ─────────────────────────────────────────────────
+// Since 2026-12-17 Nasdaq often stalls requests from GitHub's runners: each
+// call hung for the full 30s default timeout, twice, before answering, which
+// made this step take 80+ minutes. Short timeout + fewer retries, and after
+// NASDAQ_MAX_FAIL_STREAK dates in a row fail outright we stop calling Nasdaq
+// for the rest of the run (cached past days are used instead).
+const NASDAQ_TIMEOUT_MS = 8000;
+const NASDAQ_RETRIES = 2;
+const NASDAQ_MAX_FAIL_STREAK = 3;
+let nasdaqFailStreak = 0;
+function nasdaqDown() { return nasdaqFailStreak >= NASDAQ_MAX_FAIL_STREAK; }
+async function nasdaqCalendar(d, label) {
+  if (nasdaqDown()) throw new Error('Nasdaq skipped for this run after repeated failures');
+  try {
+    const j = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, {
+      label, timeoutMs: NASDAQ_TIMEOUT_MS, retries: NASDAQ_RETRIES,
+    });
+    nasdaqFailStreak = 0;
+    return j;
+  } catch (e) {
+    nasdaqFailStreak++;
+    if (nasdaqDown()) console.error(`[earnings] Nasdaq failed ${nasdaqFailStreak} dates in a row — skipping further Nasdaq calls this run`);
+    throw e;
+  }
+}
+
+// Past calendar days don't change once results are in, so they are kept in
+// a cache and only the last PAST_REFRESH_DAYS days (and any missing day) are
+// fetched again. Rows keep only the fields this script reads.
+const PAST_CAL_CACHE = 'earnings-past-calendar.json';
+const PAST_REFRESH_DAYS = 3;
+function slimCalRow(r) {
+  return { symbol: r.symbol, name: r.name, marketCap: r.marketCap, eps: r.eps,
+    epsForecast: r.epsForecast, surprise: r.surprise, time: r.time };
+}
+
 async function main() {
   const today = isoDate();
   console.log(`[earnings] rolling ${WINDOW_DAYS}-day window from ${today}`);
@@ -172,9 +208,7 @@ async function main() {
   for (let i = 0; i < WINDOW_DAYS; i++) {
     const d = addDays(today, i);
     try {
-      const j = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, {
-        label: `nasdaq earnings calendar ${d}`,
-      });
+      const j = await nasdaqCalendar(d, `nasdaq earnings calendar ${d}`);
       const rws = j?.data?.rows || [];
       console.log(`[earnings] ${d}: ${rws.length} rows`);
       for (const r of rws) rows.push({ ...r, _date: d });
@@ -396,19 +430,45 @@ async function main() {
   // Performance is measured from the close on the report date (or the last
   // close before it when the report fell on a non-trading day).
   const pastRows = [];
+  let pastCal = { as_of: null, days: {} };
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(OUT_DIR, PAST_CAL_CACHE), 'utf8'));
+    if (c?.days && typeof c.days === 'object') pastCal = c;
+  } catch {
+    // No cache yet — this run fills it.
+  }
+  const pastCutoff = addDays(today, -PAST_DAYS);
+  let pastFetched = 0, pastCached = 0;
   for (let i = 1; i <= PAST_DAYS; i++) {
     const d = addDays(today, -i);
-    try {
-      const j = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, {
-        label: `nasdaq earnings calendar (past) ${d}`,
-      });
-      const rws = j?.data?.rows || [];
-      console.log(`[earnings] past ${d}: ${rws.length} rows`);
-      for (const r of rws) pastRows.push({ ...r, _date: d });
-    } catch (e) {
-      console.error(`[earnings] past calendar fetch FAILED for ${d}: ${e.message} — continuing`);
+    const cached = pastCal.days[d];
+    let rws = null;
+    if (cached && i > PAST_REFRESH_DAYS) {
+      rws = cached;
+      pastCached++;
+    } else {
+      try {
+        const j = await nasdaqCalendar(d, `nasdaq earnings calendar (past) ${d}`);
+        rws = (j?.data?.rows || []).map(slimCalRow);
+        pastCal.days[d] = rws;
+        pastFetched++;
+        console.log(`[earnings] past ${d}: ${rws.length} rows`);
+      } catch (e) {
+        if (cached) {
+          rws = cached;
+          pastCached++;
+          console.warn(`[earnings] past ${d}: fetch failed (${e.message}) — using cached rows`);
+        } else {
+          console.error(`[earnings] past calendar fetch FAILED for ${d}: ${e.message} — continuing`);
+        }
+      }
     }
+    for (const r of rws || []) pastRows.push({ ...r, _date: d });
   }
+  for (const d of Object.keys(pastCal.days)) if (d < pastCutoff) delete pastCal.days[d];
+  pastCal.as_of = new Date().toISOString();
+  writeJsonAtomic(path.join(OUT_DIR, PAST_CAL_CACHE), pastCal);
+  console.log(`[earnings] past calendar: ${pastFetched} days fetched, ${pastCached} from cache`);
   const pastSeen = new Map();
   for (const r of pastRows) {
     const symbol = String(r.symbol || '').trim().toUpperCase();
@@ -546,12 +606,10 @@ async function main() {
     upcomingEntries.some((e) => (reportDateCache.tickers[e.ticker] || []).length < 4);
   if (needsBackfill()) {
     console.log('[earnings] report-date cache incomplete — backfilling from Nasdaq calendar…');
-    for (let i = BACKFILL_START_DAYS; i <= MAX_BACKFILL_DAYS && needsBackfill(); i++) {
+    for (let i = BACKFILL_START_DAYS; i <= MAX_BACKFILL_DAYS && needsBackfill() && !nasdaqDown(); i++) {
       const d = addDays(today, -i);
       try {
-        const j = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, {
-          label: `nasdaq earnings calendar (backfill) ${d}`,
-        });
+        const j = await nasdaqCalendar(d, `nasdaq earnings calendar (backfill) ${d}`);
         for (const r of j?.data?.rows || []) {
           cacheAdd(String(r.symbol || '').trim().toUpperCase(), d);
         }

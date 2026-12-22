@@ -1,15 +1,16 @@
 name: TradeDesk Data Pipeline
 
-# Weekday refreshes (cron runs in UTC):
+# Weekday refresh (cron runs in UTC):
 #   05:00 UTC = 1:00 AM ET (EDT) / 12:00 AM ET (EST) — pre-market run.
-#   17:00 UTC = 1:00 PM ET (EDT) / 12:00 PM ET (EST) — midday run.
-# NOTE: GitHub's scheduler fires several hours late on this repo, so both
-# runs typically land later than scheduled; the two triggers are 12h apart
-# so the runs never overlap or race on the commit step.
+# The midday run (17:00 UTC) was dropped on 2026-12-22 so the repo's
+# scheduled jobs fit GitHub's free Actions minutes for a private repo
+# (Ankit's yes, app-development). Run it by hand from the Actions tab
+# (workflow_dispatch) when a midday refresh is wanted.
+# NOTE: GitHub's scheduler fires several hours late on this repo, so the
+# run typically lands later than scheduled.
 on:
   schedule:
     - cron: '0 5 * * 1-5'
-    - cron: '0 17 * * 1-5'
   workflow_dispatch:
     inputs:
       quick:

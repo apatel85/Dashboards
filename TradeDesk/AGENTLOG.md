@@ -6,6 +6,14 @@
 - Backtest-before-adopt: no strategy ships without historical validation.
 - Free data sources only. He trades ES/NQ futures options 0DTE/1DTE, SPX 0DTE/1DTE.
 
+## 2026-12-22 — Earnings step un-stalled; one refresh a weekday
+
+- **Request:** Ankit (app-development, 2026-12-22): "Yes, do both" — fix the Nasdaq stall and refresh once a weekday so the Dashboards jobs fit GitHub's free 2,000 Actions minutes once the repo is private.
+- **Cause:** since 2026-12-17 evening each Nasdaq earnings-calendar call (`api.nasdaq.com/api/calendar/earnings`) timed out twice at the 30s default before answering, across 74 dates per run (14 ahead + 60 past), so `fetch-earnings.mjs` took ~80 min (Dec 22) and runs 106–233 min. On Dec 18 every calendar call failed. Runs up to Dec 17 midday had zero retries (earnings step 6–18 min).
+- **Change:** `pipeline/fetch-earnings.mjs` — Nasdaq calls go through `nasdaqCalendar()` with an 8s timeout and 2 retries; after 3 dates fail outright, Nasdaq is skipped for the rest of the run (backfill loop stops too). Past calendar days are cached in `public/data/earnings-past-calendar.json` (slim rows, last 60 days); only the last 3 days and missing days are fetched again, and a failed fetch falls back to the cached day. First run after this fills the cache (all 60 days). `.github/workflows/tradedesk-pipeline.yml` — midday 17:00 UTC schedule removed; pre-market 05:00 UTC weekday run kept; manual runs still work.
+- **Expected:** run ~30–35 min, ~770 Actions min/month for this workflow.
+- **Verification:** stubbed-network test only (this container can't reach Nasdaq): run 1 fetched 60 past days, run 2 fetched 3 and used 57 cached; with Nasdaq failing, 3 dates fail, then the cache is used. Not yet proven on a real GitHub run.
+
 ## 2026-11-22 — WO-03 rework: 3% is max loss per trade as % of capital via sizing (spec Rev 5)
 
 - **Request:** Ankit (2026-11-22, via options tap): "Risk ≤3% of capital via sizing — rework the rule."
