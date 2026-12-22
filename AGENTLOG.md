@@ -1,3 +1,9 @@
+## 2026-12-22 — Repo: test copy (staging) before publish
+- Request: Ankit approved a test copy for every change, so helpers test before anything goes to live.
+- Changed: AGENTS.md "Test before publish" (main -> staging test copy -> live; data test area = Supabase schema `staging` in Master_Apps_DB, created today; list of apps that need a hostname switch; build budget).
+- Not yet live: Cloudflare preview builds for branch `staging` and Access on *.apatel-dashboards.pages.dev are Ankit's dashboard steps; the `staging` branch is created only after Access covers it, so the test copy is never public.
+- Verification: docs only; no app code changed.
+
 ## 2026-12-19 — IPTVGuide v0.4.0: callsign fix + US2 source + aliases
 - Request: Ankit reported CBS/AMC/Cinemax EPG missing; approved combined fix.
 - Root cause: callsign extractor required 4-5 letters, missing 3-letter stations incl. CBS KYW Philadelphia.
