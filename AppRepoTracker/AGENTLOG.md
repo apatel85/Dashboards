@@ -1,5 +1,9 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-22 — v1.0.20 — P&L Dashboard entry shows v8.16.0
+- Request: Ankit (app-development, Dec 22): "Add .xlsx support" to the P&L Dashboard import, then "Merge and publish".
+- Change: P&L Dashboard entry now shows v8.16.0 (Dec 22): Import Data takes .xlsx/.xls as well as CSV and asks which sheet. pl-dashboard PR #48 merged (de4b7fb) and published to live; Cloudflare Pages build passed. App Repo Tracker's own entry shows v1.0.20. Counts unchanged.
+
 ## 2026-12-22 — v1.0.19 — Categories with a filter; P&L Dashboard added; v9 archived
 - Request: Ankit (app-development, Dec 22): add the P&L Dashboard if it isn't on the tracker, archive v9, and give each app a category so the tracker is easy to filter.
 - Change: every entry has a Category (shown in its details) and a row of category buttons under the search filters the list: CSO & business 6, Client work 28, Trading & investing 15, Personal & home 15, Career 2, AI & dev tools 11. New Live entry "P&L Dashboard" (apatel85/pl-dashboard v8.15.0, Cloudflare apatel-pl-dashboard.pages.dev/pl-dashboard/, admin page). PLDashboard/ (v9.0.0) archived: branch archive/2026-12-22 made at 7961bdb, folder removed from main, entry moved to Archived with the branch link. Counts 76 → 77 entries, 40 live (one in, one out), 12 → 13 archived. App Repo Tracker's own entry shows v1.0.19.
