@@ -515,3 +515,21 @@ p_up calibration:
   - predicted 60-70%: actual 0% (n=1, miscal -65 pts)
 Tuning suggestions (proposals — not applied):
   - p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt.
+
+## 2026-12-22
+Judged: 10 ideas (≥30d hold) · Pending: 23
+Overall: 20% win rate, avg -2.4% (n=10)
+- congress_buys_any: with 20% (n=5) vs without 20% (n=5) → lift 0 pts
+- congress_buys_2plus: with 25% (n=4) vs without 16.7% (n=6) → lift 8.3 pts
+- insider_clusters: with null% (n=0) vs without 20% (n=10) → lift n/a pts
+- unusual_options: with 25% (n=4) vs without 16.7% (n=6) → lift 8.3 pts
+- trend_template_pass: with 0% (n=4) vs without 33.3% (n=6) → lift -33.3 pts
+- sentiment_positive: with 0% (n=2) vs without 25% (n=8) → lift -25 pts
+- stage_2: with 0% (n=4) vs without 33.3% (n=6) → lift -33.3 pts
+- clean_quality: with 100% (n=1) vs without 11.1% (n=9) → lift 88.9 pts
+- high_score: with 0% (n=2) vs without 25% (n=8) → lift -25 pts
+p_up calibration:
+  - predicted 50-60%: actual 20% (n=5, miscal -35 pts)
+  - predicted 60-70%: actual 0% (n=1, miscal -65 pts)
+Tuning suggestions (proposals — not applied):
+  - p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt.
