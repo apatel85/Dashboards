@@ -552,3 +552,22 @@ p_up calibration:
 Tuning suggestions (proposals — not applied):
   - DOWNWEIGHT candidate: "congress_buys_any" — win rate 0% with vs 20% without (-20 pts, n=5/5). Consider lowering its weight or requiring confirmation.
   - p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt.
+
+## 2026-12-23
+Judged: 11 ideas (≥30d hold) · Pending: 23
+Overall: 27.3% win rate, avg -1.9% (n=11)
+- congress_buys_any: with 33.3% (n=6) vs without 20% (n=5) → lift 13.3 pts
+- congress_buys_2plus: with 25% (n=4) vs without 28.6% (n=7) → lift -3.6 pts
+- insider_clusters: with null% (n=0) vs without 27.3% (n=11) → lift n/a pts
+- unusual_options: with 40% (n=5) vs without 16.7% (n=6) → lift 23.3 pts
+- trend_template_pass: with 0% (n=4) vs without 42.9% (n=7) → lift -42.9 pts
+- sentiment_positive: with 0% (n=2) vs without 33.3% (n=9) → lift -33.3 pts
+- stage_2: with 0% (n=4) vs without 42.9% (n=7) → lift -42.9 pts
+- clean_quality: with 100% (n=2) vs without 11.1% (n=9) → lift 88.9 pts
+- high_score: with 33.3% (n=3) vs without 25% (n=8) → lift 8.3 pts
+p_up calibration:
+  - predicted 50-60%: actual 33.3% (n=6, miscal -21.7 pts)
+  - predicted 60-70%: actual 0% (n=1, miscal -65 pts)
+Tuning suggestions (proposals — not applied):
+  - UPWEIGHT candidate: "unusual_options" — win rate 40% with vs 16.7% without (+23.3 pts, n=5/6). Consider raising its weight in selection/scoring.
+  - p_up looks OVERCONFIDENT by ~21.7 pts — consider tempering high scores or recalibrating the PM prompt.

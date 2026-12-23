@@ -1,39 +1,39 @@
 {
- "as_of": "2026-12-22T17:19:09.919Z",
+ "as_of": "2026-12-23T12:35:24.516Z",
  "min_hold_days": 30,
- "judged_count": 10,
+ "judged_count": 11,
  "pending_count": 23,
  "overall": {
-  "n": 10,
-  "win_rate": 10,
-  "avg_pct": -4
+  "n": 11,
+  "win_rate": 27.3,
+  "avg_pct": -1.9
  },
  "features": {
   "congress_buys_any": {
    "with": {
-    "n": 5,
-    "win_rate": 0,
-    "avg_pct": -6.7
+    "n": 6,
+    "win_rate": 33.3,
+    "avg_pct": -3.4
    },
    "without": {
     "n": 5,
     "win_rate": 20,
-    "avg_pct": -1.4
+    "avg_pct": -0.1
    },
-   "win_rate_lift_pts": -20
+   "win_rate_lift_pts": 13.3
   },
   "congress_buys_2plus": {
    "with": {
     "n": 4,
-    "win_rate": 0,
-    "avg_pct": -7.8
+    "win_rate": 25,
+    "avg_pct": -6.3
    },
    "without": {
-    "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -1.5
+    "n": 7,
+    "win_rate": 28.6,
+    "avg_pct": 0.6
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": -3.6
   },
   "insider_clusters": {
    "with": {
@@ -42,109 +42,109 @@
     "avg_pct": null
    },
    "without": {
-    "n": 10,
-    "win_rate": 10,
-    "avg_pct": -4
+    "n": 11,
+    "win_rate": 27.3,
+    "avg_pct": -1.9
    },
    "win_rate_lift_pts": null
   },
   "unusual_options": {
    "with": {
-    "n": 4,
-    "win_rate": 25,
-    "avg_pct": -3
+    "n": 5,
+    "win_rate": 40,
+    "avg_pct": 0
    },
    "without": {
     "n": 6,
-    "win_rate": 0,
-    "avg_pct": -4.7
+    "win_rate": 16.7,
+    "avg_pct": -3.4
    },
-   "win_rate_lift_pts": 25
+   "win_rate_lift_pts": 23.3
   },
   "trend_template_pass": {
    "with": {
     "n": 4,
     "win_rate": 0,
-    "avg_pct": -4.4
+    "avg_pct": -4.3
    },
    "without": {
-    "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -3.7
+    "n": 7,
+    "win_rate": 42.9,
+    "avg_pct": -0.5
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": -42.9
   },
   "sentiment_positive": {
    "with": {
     "n": 2,
     "win_rate": 0,
-    "avg_pct": -6.9
+    "avg_pct": -5.8
    },
    "without": {
-    "n": 8,
-    "win_rate": 12.5,
-    "avg_pct": -3.3
+    "n": 9,
+    "win_rate": 33.3,
+    "avg_pct": -1
    },
-   "win_rate_lift_pts": -12.5
+   "win_rate_lift_pts": -33.3
   },
   "stage_2": {
    "with": {
     "n": 4,
     "win_rate": 0,
-    "avg_pct": -4.4
+    "avg_pct": -4.3
    },
    "without": {
-    "n": 6,
-    "win_rate": 16.7,
-    "avg_pct": -3.7
+    "n": 7,
+    "win_rate": 42.9,
+    "avg_pct": -0.5
    },
-   "win_rate_lift_pts": -16.7
+   "win_rate_lift_pts": -42.9
   },
   "clean_quality": {
    "with": {
-    "n": 1,
+    "n": 2,
     "win_rate": 100,
-    "avg_pct": 11
+    "avg_pct": 11.7
    },
    "without": {
     "n": 9,
-    "win_rate": 0,
-    "avg_pct": -5.7
+    "win_rate": 11.1,
+    "avg_pct": -4.9
    },
-   "win_rate_lift_pts": 100
+   "win_rate_lift_pts": 88.9
   },
   "high_score": {
    "with": {
-    "n": 2,
-    "win_rate": 0,
-    "avg_pct": -6.9
+    "n": 3,
+    "win_rate": 33.3,
+    "avg_pct": -1.8
    },
    "without": {
     "n": 8,
-    "win_rate": 12.5,
-    "avg_pct": -3.3
+    "win_rate": 25,
+    "avg_pct": -1.9
    },
-   "win_rate_lift_pts": -12.5
+   "win_rate_lift_pts": 8.3
   }
  },
  "p_up_calibration": [
   {
    "predicted_range": "50-60%",
-   "n": 5,
-   "actual_win_rate": 20,
-   "avg_pct": -1.2,
-   "miscalibration_pts": -35
+   "n": 6,
+   "actual_win_rate": 33.3,
+   "avg_pct": 0.8,
+   "miscalibration_pts": -21.7
   },
   {
    "predicted_range": "60-70%",
    "n": 1,
    "actual_win_rate": 0,
-   "avg_pct": -7.2,
+   "avg_pct": -4.6,
    "miscalibration_pts": -65
   }
  ],
  "tuning_suggestions": [
-  "DOWNWEIGHT candidate: \"congress_buys_any\" — win rate 0% with vs 20% without (-20 pts, n=5/5). Consider lowering its weight or requiring confirmation.",
-  "p_up looks OVERCONFIDENT by ~35 pts — consider tempering high scores or recalibrating the PM prompt."
+  "UPWEIGHT candidate: \"unusual_options\" — win rate 40% with vs 16.7% without (+23.3 pts, n=5/6). Consider raising its weight in selection/scoring.",
+  "p_up looks OVERCONFIDENT by ~21.7 pts — consider tempering high scores or recalibrating the PM prompt."
  ]
 }
