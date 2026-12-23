@@ -1,5 +1,23 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-23 — v1.2.20 — Backfill batch 15 (FINAL, 8 concepts): backfill complete, jev-ai reclassified
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Final batch 15 (8 concepts) run at Ankit's word Dec 23, 2026; What's New cutoff stays Dec 18, 2026.
+- **What changed:**
+  - Last 8 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 23, 2026, 08:46–08:59 ET; transcripts 0/8 and audio not heard, so the watch is primary; durations estimated, backtest-the-guru >120s end not reached and toxic-foods unknown; `post read` + `post comments read` per reel; web-verified references). Sponsored 5 of 8:
+    - `ai-projects-weekend` (Taki Wong, Oct 3, ~70s): 5 Claude builds (Life Dashboard/Second Brain/Exec Assistant/Marketing/AI Workforce), sponsored Community funnel; weekend/95% claims marketing, privacy/least-privilege unaddressed.
+    - `daytrading-gamechanger` (Sentioedge, Sep 22, ~20s): SPECTRA Kalman-filtered Supertrend + Smart Trail/RSI/volume — conventional signal processing, AI branding unproven; built-in backtest invites in-sample tuning, vendor profit factors not independent evidence; sponsored, $49.99/30-day snapshot.
+    - `dave-wang-letter` (Dave Wang, Aug 28, ~45s): Harvard/Wall Street Prompt identity corroborated (HDSR bio); no audited track record, top-funds claim vendor marketing; free letter funnels to paid training; sponsored. Watch: 'Join 39,206+' (site later 45,000+).
+    - `raspberry-pi-ai-hat` (NetworkChuck, Jan 15, ~130s): AI HAT+ 2, Hailo-10H 40 TOPS INT4, 8GB, Pi 5 only, small models only. Price flag: reel '$70 instead of $130' frame vs $130 launch vs $200 Dec 2026 list snapshot — verify current price.
+    - `backtest-the-guru` (Algo.sid, Sep 27, >120s): XAUUSD screenshot PnL +94,848.46 (+9.48%) unaudited, no methodology/costs/out-of-sample; Rs 35,500 cohort is the monetization; sponsored. LLM-strategy audit context (mean Sharpe -0.09, 92% fail buy-and-hold) recorded.
+    - `sell-options-weekly` (Market Moves, Sep 28, ~50s): black-box scanner pitch (Money Flow Heatmap visuals, tool name illegible); no strikes/DTE/delta/sizing/performance disclosed; vendor Flywheel parameters labeled unconfirmed-in-reel; short-tail/assignment risk flagged; sponsored.
+    - `toxic-foods-dogs` (creator unknown, date unknown): watch FAILED (login wall) and post read 404 — converted with explicit UNVERIFIED caveat in summary + method; ASPCA avoid list/thresholds recorded as reference guidance, explicitly NOT reel content; creator unknown stays, published_known false.
+    - `jev-ai` (utkarshhh.ai, Sep 24, ~105s): RECLASSIFIED out of Potential fake — decisive evidence Jev is a real TypeSafe AI product (launched Sep 15, 2026; official docs/pricing/API; independent testers). Audit field cleared on the concept and its entry removed from the page FAKE array (5 → 4). Claims corrected on the card: founder Diogo Almeida = RLHF/InstructGPT contributor, not ChatGPT co-creator; primitives Choice/Score/Noul (watch: Noul 0.91); 200x/400x vendor best-case (accuracy-matched ~25x faster / ~76x cheaper, not most accurate); pricing $0.042/M input, output free, intro $0.021 through Dec 31, 2026 UTC. rebuild.py AI category summary updated (Five → Four flagged repos + reclassification note).
+  - **Backfill complete: 241/241 concepts video-level, 0 caption-level remaining.**
+  - Totals: 264 reels, 241 concepts (unchanged); video-level 233→241, caption-level remaining 8→0; tabs All 238→239, AI 110→111, Finance 83, What's New 5 (cutoff Dec 18, 2026, unchanged), Consolidated 13, Potential fake 5→4 (jev-ai reclassification). Categories unchanged: AI 125/113, Finance 94/83, Pets & Simba 12/12, Design & Web 18/18, Education & Math 8/8, Lifestyle 3/3, Other 2/2, Wellness 2/2 (reels/concepts).
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** nothing caption-level; weekly refresh continues (new saves arrive video-level per spec). toxic-foods-dogs stays unverified until the reel is playable/readable.
+
 ## 2026-12-23 — v1.2.19 — Backfill batch 14: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 14 run at Ankit's word Dec 23, 2026; What's New cutoff stays Dec 18, 2026.
