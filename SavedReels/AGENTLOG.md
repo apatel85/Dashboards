@@ -1,5 +1,28 @@
 # AGENTLOG — SavedReels
 
+## 2026-12-23 — v1.2.19 — Backfill batch 14: 14 more concepts analyzed from the video
+
+- **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 14 run at Ankit's word Dec 23, 2026; What's New cutoff stays Dec 18, 2026.
+- **What changed:**
+  - 14 concepts upgraded from caption-level to video-level (logged-out browser watch Dec 23, 2026, 07:44–07:56 ET; transcripts 0/14 and audio not heard, so the watch is primary; durations estimated; `post read` + `post comments read` per reel; web-verified references):
+    - `ai-video-studio` (Haris Ai, Oct 4, ~40s): OMNITUBE sponsored self-promo; free tier local/GPU-conditional (RTX 4060 Ti 8GB shown), paid Pro/Lifetime on own API keys; comment-gated installer unverified, official page linked.
+    - `equivalent-fractions` (Tang Math Games, May 25, ~50s): 1/3 + 1/2 via sixths = 5/6 correct; Gr4–5 band.
+    - `division-number-bonds` (Tang Math Games, Jun 2, ~75s): 930/2 = 465 and 91/7 via 70 + 21 partial quotients, correct; no app named (stale claim removed).
+    - `subtraction-break-apart` (Tang Math Games, Sep 26, ~75s): make-ten ten-frame, Gr1; skool.com/gregtang banner — paid Skool funnel.
+    - `oanh-vy` (Oanh Vy, Sep 8, ~18s): ponytail bow hairstyle demo watch-confirmed; recategorized Other → Lifestyle; promotional-metadata mismatch flagged.
+    - `division-number-sense` (Tang Math Games, Sep 20, ~42s): 91/7 tighter cut; overlaps/cross-linked to division-number-bonds.
+    - `hair-braid-hack` (Vivir con Amparo, Aug 30, ~35s): Spanish braid volumize; wet-hair/traction caution.
+    - `hair-viral` (Academia Campe, Oct 8, ~25s): pink mannequin braid demo; no named technique/products.
+    - `instagram-agent-skill` (Harshit Davee, Oct 10, ~75s): 13 roles/26 hooks; repo still 2 commits since 2026-09-13 despite ~13,985 stars; hook AUC 0.56 caveat kept.
+    - `gamma-presentations` (DigitalSamaritan, Oct 8, ~50s): Gamma 5 core verified; exact 3-directions, exact-brand and free/unlimited claims overstated.
+    - `video-edit-ai-60s` (Practicaly AI, Oct 9, ~60s): sponsored funnel; watch connectors Descript/Artlist/ElevenLabs on, Higgsfield off; metadata model names unverified, excluded.
+    - `dog-bath` (Pearl Sharpe, Sep 15, ~75s): product illegible in watch; comment dilution not copied; AKC frequency/product/ear caveats for Simba.
+    - `dog-ear-cleaning` (Pearl Sharpe, Sep 2, ~60s): weekly checks yes, blanket weekly cleaning no (AKC/VCA); powder/plucking unsafe as implied by metadata/comments (watch sampled: ear check, product illegible, no plucking seen — source labeled); loose hair only, never force-pluck.
+    - `design-inspiration-sites` (DigitalSamaritan, Oct 6, ~40s): motionin.design + prompt-motion.com named on watch; third site partial/illegible, deliberately not named.
+  - Totals: 264 reels, 241 concepts (unchanged); video-level 219→233, caption-level remaining 22→8; tabs All 238, AI 110, Finance 83, What's New 5 (cutoff Dec 18, 2026, unchanged), Consolidated 13, Potential fake 5. Categories: AI 125/113, Finance 94/83, Pets & Simba 12/12, Design & Web 18/18, Education & Math 8/8, Lifestyle 3/3, Other 2/2, Wellness 2/2 (reels/concepts) — oanh-vy Other → Lifestyle; rebuild.py Lifestyle/Other category summaries updated to match.
+- **Verification status:** builder checks + independent verifier (see below) before push; phone check by Ankit is the final gate.
+- **Still open:** backfill continues (8 caption-level concepts left) newest first, stopping at 80% weekly usage.
+
 ## 2026-12-22 — v1.2.18 — Backfill batch 13: 14 more concepts analyzed from the video
 
 - **User request:** backfill, newest first, batches of 14 (widened Dec 18, 2026), stop at 80% of the weekly Muse plan limit. Batch 13 run at Ankit's word Dec 22, 2026; What's New cutoff stays Dec 18, 2026.
