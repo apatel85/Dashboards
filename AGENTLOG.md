@@ -1,3 +1,8 @@
+## 2026-12-23 — AppRepoTracker v1.0.21: P&L Dashboard 8.17.0
+- Request: Ankit said "Publish to live" for P&L Dashboard 8.17.0 (QuickBooks Journal import fix, PR #50).
+- Changed: P&L Dashboard entry updated to v8.17.0; tracker v1.0.21.
+- Verification: pl-dashboard live at 24e1f43, Cloudflare Pages check succeeded.
+
 ## 2026-12-22 — Repo: test copy (staging) before publish
 - Request: Ankit approved a test copy for every change, so helpers test before anything goes to live.
 - Changed: AGENTS.md "Test before publish" (main -> staging test copy -> live; data test area = Supabase schema `staging` in Master_Apps_DB, created today; list of apps that need a hostname switch; build budget).
