@@ -1,3 +1,8 @@
+## 2026-12-23 — AppRepoTracker v1.0.21: P&L Dashboard 8.17.0
+- Request: Ankit said "Publish to live" for P&L Dashboard 8.17.0 (QuickBooks Journal import fix, PR #50).
+- Changed: P&L Dashboard entry updated to v8.17.0; tracker v1.0.21.
+- Verification: pl-dashboard live at 24e1f43, Cloudflare Pages check succeeded.
+
 ## 2026-12-19 — IPTVGuide v0.4.0: callsign fix + US2 source + aliases
 - Request: Ankit reported CBS/AMC/Cinemax EPG missing; approved combined fix.
 - Root cause: callsign extractor required 4-5 letters, missing 3-letter stations incl. CBS KYW Philadelphia.
