@@ -352,7 +352,7 @@ const TAB_LABELS: { key: TabKey; label: string }[] = [
 
 function EarningsHistoryTab({ company }: { company: Company }) {
   const le: LastEarningsResult = company.last_earnings
-  const epsBeatPct  = ((le.eps_actual - le.eps_est) / Math.abs(le.eps_est)) * 100
+  const epsBeatPct  = le.eps_est ? ((le.eps_actual - le.eps_est) / Math.abs(le.eps_est)) * 100 : 0
   const revBeatPct  = le.rev_est_b ? ((le.rev_actual_b - le.rev_est_b) / Math.abs(le.rev_est_b)) * 100 : null
   const epsColor    = epsBeatPct >= 0 ? "var(--green)" : "var(--red)"
   const revColor    = (revBeatPct ?? 0) >= 0 ? "var(--green)" : "var(--red)"
