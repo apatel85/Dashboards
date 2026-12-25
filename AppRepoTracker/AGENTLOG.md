@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-25 — v1.0.22 — CSO Inventory v1 archived
+- Request: Ankit (Dec 25): "Put CSO INventory on archive as not using that any more."
+- Change: entry moved from "Other repos" to Archived and its broken link fixed (the repo has no main branch). Counts: 13 → 14 archived, 5 → 4 other, 77 entries unchanged. The public key can no longer reach the app's 9 tables in Master_Apps_DB (migration archive_cso_inventory_lock_public_access); no data deleted.
+- Verification: 77 articles, tags balanced. On main only, not published to live. Archiving the GitHub repo itself is Ankit's step.
+
 ## 2026-12-22 — v1.0.20 — P&L Dashboard entry shows v8.16.0
 - Request: Ankit (app-development, Dec 22): "Add .xlsx support" to the P&L Dashboard import, then "Merge and publish".
 - Change: P&L Dashboard entry now shows v8.16.0 (Dec 22): Import Data takes .xlsx/.xls as well as CSV and asks which sheet. pl-dashboard PR #48 merged (de4b7fb) and published to live; Cloudflare Pages build passed. App Repo Tracker's own entry shows v1.0.20. Counts unchanged.
