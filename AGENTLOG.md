@@ -8,7 +8,7 @@
   - Removed `etl_refresh.yml` (failed on all 139 December pushes) and `render.yaml` (both for CongressTradeTracker, archived Dec 5), `auto-deploy-zip.yml` (never installed as a workflow) and the 1-byte `CricMaxConnect_Tracker`.
   - AGENTS.md app list and README corrected.
 - Undo: `git revert` this commit.
-- Verified: build step and WagWise formatting tested locally; earnings run on GitHub: see next entry. Not published to live.
+- Verified: build step and WagWise formatting tested locally; earnings run on GitHub passed (run 51859750791, 20 companies, Dec 29 to Jan 7, gate and redirect intact). WagWise not yet checked on his phone. Not published to live.
 
 ## 2026-12-25 — ClearanceFinder v1.5.3: weekly refresh (browser sweep, HD API blocked)
 - Request: scheduled Friday weekly refresh (usage 24%, no deferral). HD GraphQL API returned HTTP 206 on first call, so full browser fallback: HD NJ 9 stores + VA 7 stores (3 passes), Lowe's W.Windsor/Hamilton/Alexandria/Fairfax Back Aisle, Walmart East Windsor/Hamilton pickup clearance.
