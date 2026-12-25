@@ -1,3 +1,8 @@
+## 2026-12-25 — ClearanceFinder v1.5.3: weekly refresh (browser sweep, HD API blocked)
+- Request: scheduled Friday weekly refresh (usage 24%, no deferral). HD GraphQL API returned HTTP 206 on first call, so full browser fallback: HD NJ 9 stores + VA 7 stores (3 passes), Lowe's W.Windsor/Hamilton/Alexandria/Fairfax Back Aisle, Walmart East Windsor/Hamilton pickup clearance.
+- Changed: data.js 247 -> 141 deals (HD 08520 54, HD 22150 36, Lowe's 08520 15, Lowe's 22150 11, Walmart 08520 25; 131 >=40%, 67 >=60%, 86 NEW). Old-deal revalidation applied strictly: prior deals not re-confirmed in today's screened sweep removed (192 removed; screening was partial per store, so removal means not re-confirmed, not proven sold out). Browser-returned HD/Lowe's IDs and image URLs were identity-checked against product pages; wrong/404 IDs repaired by model search or dropped (2 Ergodyne lime clips dropped unverified). Cache-busters ?v=13.
+- Verification: independent verifier PASS 8/8 (counts/math/first_seen carry/removals re-derived from source files, 0 untraced rows); all 75 unique images download-test 200; headless render 390/768/1280, 131 cards under Best>=40% default, no overflow/JS errors.
+
 ## 2026-12-23 — AppRepoTracker v1.0.21: P&L Dashboard 8.17.0
 - Request: Ankit said "Publish to live" for P&L Dashboard 8.17.0 (QuickBooks Journal import fix, PR #50).
 - Changed: P&L Dashboard entry updated to v8.17.0; tracker v1.0.21.
