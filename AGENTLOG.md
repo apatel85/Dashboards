@@ -1,3 +1,15 @@
+## 2026-12-25 — Repo: full review fixes (earnings refresh, WagWise time label, dead files)
+- Request: Ankit asked for a review of every project: fix what is certain, list the rest.
+- Changed:
+  - Merged `live` into `main` (its one extra commit was already on main), so `git push origin main:live` is a fast-forward again.
+  - EarningAnalysis: the Friday refresh failed 10 weeks in a row (the build source became a redirect page on Oct 15, and the paid data key was never set). The workflow now uses the keyless script, builds from `index.dev.html`, then `scripts/postbuild.mjs` puts back the PIN gate and the redirect page. An empty result now fails the run instead of replacing good data.
+  - WagWise v3.33.3: "1h 60m" now reads "2h 0m". Test harness runs again (missing browser stubs): 51 pass, 5 fail on old expectations, not touched.
+  - WeeklyStatDashboard: PIN gate tag restored (lost in the Week 16 rebuild). Any rebuild of this page must keep it as the first line in <head>.
+  - Removed `etl_refresh.yml` (failed on all 139 December pushes) and `render.yaml` (both for CongressTradeTracker, archived Dec 5), `auto-deploy-zip.yml` (never installed as a workflow) and the 1-byte `CricMaxConnect_Tracker`.
+  - AGENTS.md app list and README corrected.
+- Undo: `git revert` this commit.
+- Verified: build step and WagWise formatting tested locally; earnings run on GitHub: see next entry. Not published to live.
+
 ## 2026-12-25 — ClearanceFinder v1.5.3: weekly refresh (browser sweep, HD API blocked)
 - Request: scheduled Friday weekly refresh (usage 24%, no deferral). HD GraphQL API returned HTTP 206 on first call, so full browser fallback: HD NJ 9 stores + VA 7 stores (3 passes), Lowe's W.Windsor/Hamilton/Alexandria/Fairfax Back Aisle, Walmart East Windsor/Hamilton pickup clearance.
 - Changed: data.js 247 -> 141 deals (HD 08520 54, HD 22150 36, Lowe's 08520 15, Lowe's 22150 11, Walmart 08520 25; 131 >=40%, 67 >=60%, 86 NEW). Old-deal revalidation applied strictly: prior deals not re-confirmed in today's screened sweep removed (192 removed; screening was partial per store, so removal means not re-confirmed, not proven sold out). Browser-returned HD/Lowe's IDs and image URLs were identity-checked against product pages; wrong/404 IDs repaired by model search or dropped (2 Ergodyne lime clips dropped unverified). Cache-busters ?v=13.

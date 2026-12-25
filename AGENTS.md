@@ -54,13 +54,16 @@ Add no new GitHub Actions workflows for testing: the repo's Actions minutes are 
 | Dir | App |
 |---|---|
 | TradeDesk/ | stock research hub |
-| TradeDeskV2/ | TradeDesk with the cleaner UI — reads TradeDesk's data, never edits it |
 | WagWise/ | dog-care PWA |
+| EarningAnalysis/ | weekly earnings calendar (React; refreshed Fridays by `update-earnings.yml`) |
+| DealFinder/ | grocery flyer prices near a ZIP |
+| ClearanceFinder/ | store clearance near home |
+| WeeklyStatDashboard/ | NFL weekly projections |
+| IPTVGuide/ | TV guide file for TiviMate, built daily |
+| InvestIQV2/ | real-estate finder (replaces InvestIQ/) |
+| AppRepoTracker/ | master list of every app, with links and versions |
 | QuixeraDev/ | QA Capture dashboard + extension |
 | QuixeraDemo/ | Quixera UX demo replica (live app is read-only, never touch) |
-| PLDashboard/ | P&L Dashboard v9 |
-| KineticMusic/ | KINETIC // Studio music app |
-| VoiceInsight/ | meeting summarizer |
 | PointsPlanner/ | award-points planner (balances in browser only) |
 | RipCloudScanner/ | live Ripster cloud scanner replica (Schwab via TradeDesk sign-in; rules from private repo apatel85/RipCloudScanner) |
 | SavedReels/ | saved Facebook reels digest; agents read `SavedReels/data/agent-briefs.jsonl` (spec `SavedReels/AGENT_BRIEF_SPEC.md`) |

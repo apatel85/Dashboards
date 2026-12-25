@@ -9,12 +9,13 @@ const path = require('path');
 
 // ---- minimal browser stubs (app.js touches DOM only inside UI functions) ----
 const _store = {};
+global.location = { search: '', hostname: 'localhost', href: 'http://localhost/', pathname: '/' };
 global.localStorage = {
   getItem: k => (_store[k] ?? null),
   setItem: (k, v) => { _store[k] = String(v); },
   removeItem: k => { delete _store[k]; },
 };
-global.window = { devicePixelRatio: 1 };
+global.window = { devicePixelRatio: 1, addEventListener() {}, location: global.location };
 global.document = {
   getElementById: () => null,
   querySelector: () => null,

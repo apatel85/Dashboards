@@ -7,7 +7,7 @@
 'use strict';
 
 /* ---------------- Configuration ---------------- */
-const APP_VERSION = '3.33.2'; // shown in More → About so you can confirm you're on the latest
+const APP_VERSION = '3.33.3'; // shown in More → About so you can confirm you're on the latest
 const CFG = {
   SCHEMA: 'simba_telemetry',          // one schema per app (team convention)
   GEMINI_PROXY_MODELS: ['gemini-3.8-flash'], // v3.30.2 — 2.5-flash is closed to new users; Google's error points to 3.8-flash (GA Sep 2026)
@@ -271,7 +271,8 @@ const localDay = iso => { const d = new Date(iso);
 const isToday = iso => localDay(iso) === todayStr();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtTime = d => { d = new Date(d); let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
-const fmtDur = mins => mins < 60 ? `${Math.round(mins)}m` : `${Math.floor(mins/60)}h ${Math.round(mins%60)}m`;
+// Round first: 119.7 min must read "2h 0m", not "1h 60m".
+const fmtDur = mins => { const m = Math.round(mins); return m < 60 ? `${m}m` : `${Math.floor(m/60)}h ${m%60}m`; };
 /** Pure: 24h hour → "7 AM". Tested. */
 function fmtHour(h) { h = ((Math.round(h) % 24) + 24) % 24; const ap = h >= 12 ? 'PM' : 'AM'; return `${h % 12 || 12} ${ap}`; }
 /** Pure: 24h hour + minutes → "7:05 AM". Tested. */

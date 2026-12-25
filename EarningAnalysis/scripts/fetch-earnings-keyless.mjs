@@ -160,6 +160,8 @@ async function main() {
     try {
       const j = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, {
         label: `nasdaq earnings calendar ${d}`,
+        // Nasdaq often stalls GitHub's runners (see TradeDesk fetch-earnings.mjs)
+        timeoutMs: 8000, retries: 2,
       });
       const rws = j?.data?.rows || [];
       console.log(`[repair] ${d}: ${rws.length} rows`);
@@ -344,6 +346,11 @@ async function main() {
 
   companies.sort((a, b) => (a.reporting_date < b.reporting_date ? -1 : 1));
   console.log(`[repair] ${companies.length} companies (dropped ${droppedNoOptions} without options)`);
+
+  // Never replace good data with an empty list, and never report success for it.
+  if (!companies.length) {
+    throw new Error(`no companies to publish (${rows.length} calendar rows, ${universe.length} candidates), keeping the existing data`);
+  }
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   writeJsonAtomic(path.join(OUT_DIR, 'earnings.json'), companies);

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "cp index.dev.html index.html",
     "build": "vite build",
+    "postbuild": "node scripts/postbuild.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
