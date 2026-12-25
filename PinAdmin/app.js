@@ -15,7 +15,7 @@
 
   /* The app slugs gate.js v2 can serve, split into Main (live on the
    * repo) and Archived (removed from main Dec 5, 2026, preserved on
-   * branch archive/2026-12-05). Main: 24 slugs / 26 gated pages.
+   * branch archive/2026-12-05). Main: 23 slugs / 24 gated pages.
    * Archived: 9 slugs — their pages no longer load, so their PIN rows
    * (if any) do nothing; the portal lists them only so stale rows can
    * be deleted. tagMissing: the live page lost its
@@ -29,7 +29,6 @@
     { slug: 'CareerLaunch', label: 'CareerLaunch' },
     { slug: 'DealFinder', label: 'DealFinder' },
     { slug: 'EarningAnalysis', label: 'EarningAnalysis', pages: ['index.html', 'dist/index.html'] },
-    { slug: 'InvestIQ', label: 'InvestIQ' },
     { slug: 'InvestIQV2', label: 'InvestIQV2' },
     { slug: 'MarketResearch', label: 'MarketResearch' },
     { slug: 'MarketResearchRunner', label: 'MarketResearchRunner' },
@@ -45,7 +44,7 @@
     { slug: 'SkillLibraryDemo', label: 'SkillLibraryDemo' },
     { slug: 'TrainAPuppy', label: 'TrainAPuppy' },
     { slug: 'WeeklyStatDashboard', label: 'WeeklyStatDashboard' },
-    { slug: 'docs', label: 'Docs', pages: ['index.html', 'InvestIQ/index.html'] },
+    { slug: 'docs', label: 'Docs' },
     { slug: 'krca', label: 'KRCA' }
   ];
 

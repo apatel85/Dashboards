@@ -1,5 +1,10 @@
 # AGENTLOG — AppRepoTracker
 
+## 2026-12-25 — v1.0.23 — InvestIQ v1 and InvestIQ Live archived
+- Request: Ankit (Dec 25): "Do we have multiple copies of Invest IQ? If yes, then keep only one and archive the other one."
+- Change: InvestIQ V2 stays. InvestIQ/ and docs/InvestIQ/ removed from main, full copies on branch archive/2026-12-25 (made at 6bfd7f3); both entries moved to Archived. Counts: 40 → 38 live, 14 → 16 archived, 77 entries unchanged. PinAdmin no longer lists the two pages.
+- Verification: V2 uses its own files, Census Reporter (answers) and an optional RapidAPI key, nothing from the two copies. On main only, not published to live.
+
 ## 2026-12-25 — v1.0.22 — CSO Inventory v1 archived
 - Request: Ankit (Dec 25): "Put CSO INventory on archive as not using that any more."
 - Change: entry moved from "Other repos" to Archived and its broken link fixed (the repo has no main branch). Counts: 13 → 14 archived, 5 → 4 other, 77 entries unchanged. The public key can no longer reach the app's 9 tables in Master_Apps_DB (migration archive_cso_inventory_lock_public_access); no data deleted.

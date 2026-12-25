@@ -60,7 +60,7 @@ Add no new GitHub Actions workflows for testing: the repo's Actions minutes are 
 | ClearanceFinder/ | store clearance near home |
 | WeeklyStatDashboard/ | NFL weekly projections |
 | IPTVGuide/ | TV guide file for TiviMate, built daily |
-| InvestIQV2/ | real-estate finder (replaces InvestIQ/) |
+| InvestIQV2/ | real-estate finder (the only InvestIQ version; older copies are on branch archive/2026-12-25) |
 | AppRepoTracker/ | master list of every app, with links and versions |
 | QuixeraDev/ | QA Capture dashboard + extension |
 | QuixeraDemo/ | Quixera UX demo replica (live app is read-only, never touch) |

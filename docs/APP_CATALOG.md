@@ -14,7 +14,7 @@ mindmap
       CapitolPulse (static Congress trades)
       PLDashboard v9 (P&L, Google Sheet, Pro $79)
       PL_CSO / Sales&COGS (single-file reports)
-      InvestIQ / InvestIQV2 (real estate)
+      InvestIQV2 (real estate)
     Quixera (sports academy)
       QuixeraDev (QA bug dashboard)
       QA-Capture (browser extension)
@@ -40,7 +40,7 @@ mindmap
     Infra
       .github/workflows (4 pipelines)
       render.yaml
-      docs/ (legacy Congress+InvestIQ mirror)
+      docs/ (legacy Congress mirror)
       auto-deploy-zip.yml (zip-and-forget)
 ```
 
@@ -54,7 +54,7 @@ mindmap
 | **CapitolPulse** | Static Congress trading tracker | Client-side fetch of CongressInvests, 24h localStorage cache, force-refresh | Static, no build | no |
 | **PLDashboard** | P&L Dashboard v9 (monetization copy; never touch `apatel85/pl-dashboard`) | Customer's own Google Sheet as data store, magic-link auth + license keys, Free = 1 business / Pro $79 (Lemon Squeezy), admin page, 129 tests | Single-file PWA, Supabase, Playwright | yes — **partial verify**, awaiting Ankit setup steps |
 | **PL_CSO**, **Sales&COGS** | Single-file HTML reports (`PL_CSO_Dashboard.html`, `Sales_COGS_Dashboard.html`) | Finance dashboards; undocumented | Static | no |
-| **InvestIQ / InvestIQV2** | Real-estate intelligence. V1 was truncated/non-functional; V2 is the working rebuild | Live property listings, STR-vs-LTR view, real data (`data/markets.json`) | Static HTML/JS | no |
+| **InvestIQV2** | Real-estate intelligence. V1 copies archived Dec 25, 2026 | Live property listings, STR-vs-LTR view, real data (`data/markets.json`) | Static HTML/JS | no |
 | **QuixeraDev** | QA bug dashboard (view-only, no credential) | QA-team/Manual/Arlo segments, plain-English click trails, issue badges, video, status filter; extension v3.9.0 packaged | Static, `build_dashboard.py` builds from `bugs/` + `data/` | yes — partial |
 | **QA-Capture** | Chrome/Edge/Brave/Android QA extension | Click trail + screenshot, files bug to chosen dashboard via GitHub token, generic builder | MV3 extension (`build_generic.py`) | no (README/PRIVACY) |
 | **QuixeraDemo** | Replica of live Quixera Admin Dashboard + redesign toggle. **Live app is read-only, never touch** | Enhancements only here | Static | yes |
@@ -76,7 +76,7 @@ mindmap
 | **VoiceInsight** | Meeting summarizer PWA v1.0.4 | Record/upload/paste → summary → toned email; Gemini→Groq→OpenRouter; Wispr-style polish + auto-corrections | PWA | yes — **not verified** |
 | **WeeklyStatDashboard** | NFL Week 10 fantasy projections | Projections + Results auto-grading | Static | no |
 | **AppRepoTracker** | Master registry (v1.0.10, 43 entries / 26 live) | Every app/doc/mock with links, dates, thread, flags. Standing rule: every new app gets an entry | Static | yes |
-| **docs/** | Legacy GitHub Pages copy of Congress tracker + InvestIQ | `master_trades.json`, `meta.json` | Static | no |
+| **docs/** | Legacy GitHub Pages copy of Congress tracker | `master_trades.json`, `meta.json` | Static | no |
 
 ## Root-level files
 `index.html` (landing cards) · `DASHBOARD_BLUEPRINT.md`, `plan.md`, `planv2.md` (design/planning docs) · `CLAUD.md` (generic AI workflow prefs) · `auto-deploy-zip.yml` (zip-and-forget deploy) · `render.yaml` · `CricMaxConnect_Tracker` (stray 1-byte file).
