@@ -135,7 +135,10 @@ function fmt(d: string) {
   return `${months[+parts[1]]} ${+parts[2]}`
 }
 
-function fmtBil(b: number): string {
+const NO_DATA = "No data"
+function missing(c: Company, feed: string): boolean { return !!c.unavailable?.includes(feed) }
+function fmtBil(b: number | null): string {
+  if (b == null) return NO_DATA
   if (b >= 1000) return `$${(b / 1000).toFixed(2)}T`
   if (b >= 100)  return `$${b.toFixed(1)}B`
   return `$${b.toFixed(2)}B`
@@ -275,7 +278,7 @@ function CompanyCard({ company, livePrice, rank, onClick }: {
       {company.last_earnings && (() => {
         const le = company.last_earnings
         const epsBeat = le.eps_actual >= le.eps_est * 0.999
-        const revBeat = le.rev_actual_b >= le.rev_est_b * 0.999
+        const revBeat = le.rev_est_b != null && le.rev_actual_b >= le.rev_est_b * 0.999
         const epsPct  = le.eps_est ? (le.eps_actual - le.eps_est) / Math.abs(le.eps_est) * 100 : 0
         const revPct  = le.rev_est_b ? (le.rev_actual_b - le.rev_est_b) / Math.abs(le.rev_est_b) * 100 : 0
         const yoy     = le.note ? extractYoY(le.note) : null
@@ -288,8 +291,8 @@ function CompanyCard({ company, livePrice, rank, onClick }: {
             <div className="prior-q-grid">
               <span className="pq-item">EPS <b>${le.eps_actual.toFixed(2)}</b> <span className="pq-vs">vs ${le.eps_est.toFixed(2)}</span></span>
               <span className={`pq-beat ${epsBeat ? "pq-beat-pos" : "pq-beat-neg"}`}>{epsPct >= 0 ? "+" : ""}{epsPct.toFixed(1)}%</span>
-              <span className="pq-item">Rev <b>{fmtBil(le.rev_actual_b)}</b> <span className="pq-vs">vs {fmtBil(le.rev_est_b)}</span></span>
-              <span className={`pq-beat ${revBeat ? "pq-beat-pos" : "pq-beat-neg"}`}>{revPct >= 0 ? "+" : ""}{revPct.toFixed(1)}%</span>
+              <span className="pq-item">Rev <b>{fmtBil(le.rev_actual_b)}</b>{le.rev_est_b != null && <span className="pq-vs"> vs {fmtBil(le.rev_est_b)}</span>}</span>
+              {le.rev_est_b != null && <span className={`pq-beat ${revBeat ? "pq-beat-pos" : "pq-beat-neg"}`}>{revPct >= 0 ? "+" : ""}{revPct.toFixed(1)}%</span>}
             </div>
           </div>
         )
@@ -350,9 +353,9 @@ const TAB_LABELS: { key: TabKey; label: string }[] = [
 function EarningsHistoryTab({ company }: { company: Company }) {
   const le: LastEarningsResult = company.last_earnings
   const epsBeatPct  = ((le.eps_actual - le.eps_est) / Math.abs(le.eps_est)) * 100
-  const revBeatPct  = ((le.rev_actual_b - le.rev_est_b) / Math.abs(le.rev_est_b)) * 100
+  const revBeatPct  = le.rev_est_b ? ((le.rev_actual_b - le.rev_est_b) / Math.abs(le.rev_est_b)) * 100 : null
   const epsColor    = epsBeatPct >= 0 ? "var(--green)" : "var(--red)"
-  const revColor    = revBeatPct >= 0 ? "var(--green)" : "var(--red)"
+  const revColor    = (revBeatPct ?? 0) >= 0 ? "var(--green)" : "var(--red)"
   return (
     <div>
       {/* Most-recent actual results card */}
@@ -388,9 +391,9 @@ function EarningsHistoryTab({ company }: { company: Company }) {
               <span className="le-key">Consensus</span>
               <span className="le-est">{fmtBil(le.rev_est_b)}</span>
             </div>
-            <div className="le-beat-pill" style={{ background: revBeatPct >= 0 ? "rgba(34,197,94,.15)" : "rgba(239,68,68,.15)", color: revColor, border: `1px solid ${revBeatPct >= 0 ? "rgba(34,197,94,.3)" : "rgba(239,68,68,.3)"}` }}>
+            {revBeatPct != null && <div className="le-beat-pill" style={{ background: revBeatPct >= 0 ? "rgba(34,197,94,.15)" : "rgba(239,68,68,.15)", color: revColor, border: `1px solid ${revBeatPct >= 0 ? "rgba(34,197,94,.3)" : "rgba(239,68,68,.3)"}` }}>
               {revBeatPct >= 0 ? "▲" : "▼"} {revBeatPct >= 0 ? "+" : ""}{revBeatPct.toFixed(1)}% vs est
-            </div>
+            </div>}
           </div>
         </div>
         {le.note && (
@@ -406,7 +409,7 @@ function EarningsHistoryTab({ company }: { company: Company }) {
         </div>
         <div className="stat-box">
           <div className="stat-box-label">Guidance Accuracy</div>
-          <div className="stat-box-val" style={{ color: company.guidance_accuracy >= 80 ? "var(--green)" : "var(--amber)" }}>{company.guidance_accuracy}%</div>
+          <div className="stat-box-val" style={{ color: company.guidance_accuracy == null ? "var(--muted)" : company.guidance_accuracy >= 80 ? "var(--green)" : "var(--amber)" }}>{company.guidance_accuracy == null ? NO_DATA : `${company.guidance_accuracy}%`}</div>
           <div style={{ color: "var(--muted)", fontSize: 11, marginTop: 4 }}>% of quarters mgmt met / beat own guidance</div>
         </div>
       </div>
@@ -422,7 +425,7 @@ function EarningsHistoryTab({ company }: { company: Company }) {
                 {s.eps === "beat" ? "✓ Beat" : s.eps === "miss" ? "✗ Miss" : "≈ In-line"}
               </td>
               <td className={s.revenue === "beat" ? "beat" : s.revenue === "miss" ? "miss" : "inline"}>
-                {s.revenue === "beat" ? "✓ Beat" : s.revenue === "miss" ? "✗ Miss" : "≈ In-line"}
+                {s.revenue === "beat" ? "✓ Beat" : s.revenue === "miss" ? "✗ Miss" : s.revenue === "n/a" ? NO_DATA : "≈ In-line"}
               </td>
               <td style={{ color: s.surprise_pct >= 0 ? "var(--green)" : "var(--red)", fontWeight: 700 }}>
                 {s.surprise_pct >= 0 ? "+" : ""}{s.surprise_pct.toFixed(1)}%
@@ -478,7 +481,7 @@ function SmartMoneyTab({ company }: { company: Company }) {
       <div style={{ marginBottom: 20 }}>
         <div style={{ fontWeight: 700, marginBottom: 10 }}>Insider Transactions (Form 4)</div>
         {company.insider_trades.length === 0
-          ? <div className="empty">No insider transactions in last 180 days</div>
+          ? <div className="empty">{missing(company, "insider") ? "Insider trades are not collected here. See TradeDesk." : "No insider transactions in last 180 days"}</div>
           : <table className="data-table">
               <thead><tr><th>Date</th><th>Name</th><th>Role</th><th>Type</th><th>Value</th><th>10b5</th></tr></thead>
               <tbody>
@@ -501,7 +504,7 @@ function SmartMoneyTab({ company }: { company: Company }) {
       <div style={{ marginBottom: 20 }}>
         <div style={{ fontWeight: 700, marginBottom: 10 }}>Congressional Trading (STOCK Act Disclosures)</div>
         {company.political_trades.length === 0
-          ? <div className="empty">No congressional trades disclosed in last 90 days</div>
+          ? <div className="empty">{missing(company, "political") ? "Congress trades are not collected here. See TradeDesk." : "No congressional trades disclosed in last 90 days"}</div>
           : <>
               <table className="data-table">
                 <thead><tr><th>Date</th><th>Chamber</th><th>Party</th><th>Committee</th><th>Type</th><th>Amount Range</th></tr></thead>
@@ -527,7 +530,7 @@ function SmartMoneyTab({ company }: { company: Company }) {
       <div style={{ marginBottom: 20 }}>
         <div style={{ fontWeight: 700, marginBottom: 10 }}>Institutional Holdings (13F)</div>
         {company.institutional.length === 0
-          ? <div className="empty">No recent 13F changes</div>
+          ? <div className="empty">{missing(company, "institutional") ? NO_DATA : "No recent 13F changes"}</div>
           : <table className="data-table">
               <thead><tr><th>Institution</th><th>Change</th><th>Value</th></tr></thead>
               <tbody>
@@ -546,9 +549,9 @@ function SmartMoneyTab({ company }: { company: Company }) {
       </div>
       <div className="stat-box">
         <div className="stat-box-label">Short Interest % of Float</div>
-        <div className="stat-box-val" style={{ color: company.short_interest > 15 ? "var(--red)" : company.short_interest > 8 ? "var(--amber)" : "var(--green)" }}>{company.short_interest}%</div>
+        <div className="stat-box-val" style={{ color: company.short_interest == null ? "var(--muted)" : company.short_interest > 15 ? "var(--red)" : company.short_interest > 8 ? "var(--amber)" : "var(--green)" }}>{company.short_interest == null ? NO_DATA : `${company.short_interest}%`}</div>
         <div style={{ color: "var(--muted)", fontSize: 11, marginTop: 4 }}>
-          {company.short_interest > 15 ? "High — elevated short squeeze risk" : company.short_interest > 8 ? "Elevated" : "Normal range"}
+          {company.short_interest == null ? "Not collected here" : company.short_interest > 15 ? "High — elevated short squeeze risk" : company.short_interest > 8 ? "Elevated" : "Normal range"}
         </div>
       </div>
     </div>
@@ -562,9 +565,9 @@ function PredictiveModelTab({ company, weights, setWeights }: { company: Company
     (avgFinScore * (weights.fundamentalHealth / 100)) +
     (Math.min(company.piotroski / 9 * 10, 10) * (weights.earningsQuality / 100)) +
     ((company.insider === "buy" ? 8 : company.insider === "sell" ? 3 : 5) * (weights.insiderActivity / 100)) +
-    ((company.guidance_accuracy / 10) * (weights.estimateMomentum / 100)) +
+    ((company.guidance_accuracy == null ? 5 : company.guidance_accuracy / 10) * (weights.estimateMomentum / 100)) +
     (avgFinScore * (weights.valuation / 100)) +
-    ((company.short_interest < 8 ? 8 : company.short_interest > 15 ? 3 : 5) * (weights.institutionalFlow / 100)) +
+    ((company.short_interest == null ? 5 : company.short_interest < 8 ? 8 : company.short_interest > 15 ? 3 : 5) * (weights.institutionalFlow / 100)) +
     (5 * (weights.technicalMomentum / 100)) + (5 * (weights.sentiment / 100)) +
     ((company.political_signal === "buy" ? 8 : company.political_signal === "sell" ? 3 : 5) * (weights.politicalActivity / 100))
   ) * (100 / totalWeight) * 10
@@ -1279,7 +1282,7 @@ export default function App() {
         <div className="sidebar-footer">
           <div className="data-status">
             <div className="ds-title">Data Layer</div>
-            <div className="ds-row"><span>Mode</span><span className={liveMode ? "ds-live" : "ds-mock"}>{liveMode ? "🟢 Live" : "Mock / Dev"}</span></div>
+            <div className="ds-row"><span>Mode</span><span className={liveMode ? "ds-live" : "ds-mock"}>{liveMode ? "🟢 Live" : "Saved data"}</span></div>
             <div className="ds-row"><span>Companies</span><span>{data.length}</span></div>
             {liveMode && <div className="ds-row"><span>Quotes</span><span style={{ color: "var(--green)" }}>{liveCount} live</span></div>}
             {quoteFetchedAt && <div className="ds-row" style={{ fontSize: 10 }}><span>Updated</span><span>{quoteFetchedAt.toLocaleTimeString()}</span></div>}

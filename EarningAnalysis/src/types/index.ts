@@ -9,7 +9,7 @@ export type Chamber = 'House' | 'Senate';
 export interface EarningsStreak {
   quarter: string;
   eps: 'beat' | 'miss' | 'in-line';
-  revenue: 'beat' | 'miss' | 'in-line';
+  revenue: 'beat' | 'miss' | 'in-line' | 'n/a';
   surprise_pct: number;
 }
 
@@ -19,7 +19,7 @@ export interface LastEarningsResult {
   eps_actual: number;
   eps_est: number;
   rev_actual_b: number;
-  rev_est_b: number;
+  rev_est_b: number | null;
   note?: string;
 }
 
@@ -129,10 +129,12 @@ export interface Company {
   financials: FinancialMetric[];
   insider_trades: InsiderTrade[];
   institutional: InstitutionalChange[];
-  short_interest: number;
+  short_interest: number | null;
   news: NewsItem[];
   earnings_quality_ratio: number;
-  guidance_accuracy: number;
+  guidance_accuracy: number | null;
+  /** Feeds this refresh could not collect; the page shows "No data" for them. */
+  unavailable?: string[];
   piotroski: number;
   altman_z: number;
 }

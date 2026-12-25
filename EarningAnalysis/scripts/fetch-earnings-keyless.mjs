@@ -252,7 +252,7 @@ async function main() {
       return {
         quarter, eps, surprise_pct,
         // DOCUMENTED (EARNS_REPAIR_NOTES.md): no keyless revenue-estimate history.
-        revenue: 'in-line',
+        revenue: 'n/a',
       };
     });
     const prob_up = probUpFromStreak(streak.map((s) => ({ eps_result: s.eps }))) ?? 50;
@@ -318,8 +318,8 @@ async function main() {
         eps_actual: last?.epsActual?.raw ?? 0,
         eps_est: last?.epsEstimate?.raw ?? 0,
         rev_actual_b: revQ ? r2(revQ.value / 1e9) : 0,
-        // DOCUMENTED: no keyless source for last quarter's revenue estimate.
-        rev_est_b: 0,
+        // No keyless source for last quarter's revenue estimate (see `unavailable`).
+        rev_est_b: null,
       },
       // DOCUMENTED (EARNS_REPAIR_NOTES.md): insider/political feeds are not
       // wired into this standalone script — see TradeDesk insiders.json.
@@ -333,12 +333,14 @@ async function main() {
       financials,
       insider_trades: [],
       institutional: [],
-      // DOCUMENTED: no keyless short-interest source.
-      short_interest: 0,
+      // No keyless short-interest source.
+      short_interest: null,
       news,
       earnings_quality_ratio: eqr,
-      // DOCUMENTED: guidance history is not available keyless.
-      guidance_accuracy: 75,
+      // Guidance history is not available keyless.
+      guidance_accuracy: null,
+      // The page shows "No data" for these instead of a made-up or neutral value.
+      unavailable: ['insider', 'political', 'institutional', 'short_interest', 'guidance', 'revenue_estimate'],
       piotroski,
       altman_z,
     });

@@ -3,6 +3,7 @@
 - Changed:
   - Merged `live` into `main` (its one extra commit was already on main), so `git push origin main:live` is a fast-forward again.
   - EarningAnalysis: the Friday refresh failed 10 weeks in a row (the build source became a redirect page on Oct 15, and the paid data key was never set). The workflow now uses the keyless script, builds from `index.dev.html`, then `scripts/postbuild.mjs` puts back the PIN gate and the redirect page. An empty result now fails the run instead of replacing good data.
+  - EarningAnalysis page: fields the free sources cannot supply (short interest, guidance accuracy, last quarter's revenue estimate, insider, Congress and 13F trades) now read "No data" instead of a default number, and the model treats them as neutral.
   - WagWise v3.33.3: "1h 60m" now reads "2h 0m". Test harness runs again (missing browser stubs): 51 pass, 5 fail on old expectations, not touched.
   - WeeklyStatDashboard: PIN gate tag restored (lost in the Week 16 rebuild). Any rebuild of this page must keep it as the first line in <head>.
   - Removed `etl_refresh.yml` (failed on all 139 December pushes) and `render.yaml` (both for CongressTradeTracker, archived Dec 5), `auto-deploy-zip.yml` (never installed as a workflow) and the 1-byte `CricMaxConnect_Tracker`.
