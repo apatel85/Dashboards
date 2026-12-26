@@ -602,11 +602,28 @@ async function main() {
   // Merge Step 4's past rows (already fetched — no extra requests).
   for (const r of pastRows) cacheAdd(String(r.symbol || '').trim().toUpperCase(), r._date);
   const upcomingEntries = entries.filter((e) => e.status === 'upcoming');
-  const needsBackfill = () =>
-    upcomingEntries.some((e) => (reportDateCache.tickers[e.ticker] || []).length < 4);
+  // Since Dec 17 each Nasdaq call can take ~20s, and a ticker with fewer than
+  // 4 reports on record (a recent listing) kept the full 340-day walk running
+  // on every run (Dec 24-25: ~2 hours). The walk now does at most
+  // BACKFILL_DAYS_PER_RUN days per run, resumes where it stopped next run, and
+  // once a full walk ends, tickers still short are not walked for again for
+  // BACKFILL_RECHECK_DAYS.
+  const BACKFILL_DAYS_PER_RUN = 20;
+  const BACKFILL_RECHECK_DAYS = 30;
+  const bf = reportDateCache.backfill && typeof reportDateCache.backfill === 'object'
+    ? reportDateCache.backfill : { next: BACKFILL_START_DAYS, checked: {} };
+  bf.checked = bf.checked || {};
+  reportDateCache.backfill = bf;
+  const daysSince = (iso) => (Date.parse(today) - Date.parse(iso)) / 86400000;
+  for (const [t, d] of Object.entries(bf.checked)) if (daysSince(d) >= BACKFILL_RECHECK_DAYS) delete bf.checked[t];
+  const short = (e) => (reportDateCache.tickers[e.ticker] || []).length < 4;
+  const needsBackfill = () => upcomingEntries.some((e) => short(e) && !bf.checked[e.ticker]);
   if (needsBackfill()) {
-    console.log('[earnings] report-date cache incomplete — backfilling from Nasdaq calendar…');
-    for (let i = BACKFILL_START_DAYS; i <= MAX_BACKFILL_DAYS && needsBackfill() && !nasdaqDown(); i++) {
+    const start = Number.isInteger(bf.next) && bf.next >= BACKFILL_START_DAYS ? bf.next : BACKFILL_START_DAYS;
+    const end = Math.min(start + BACKFILL_DAYS_PER_RUN - 1, MAX_BACKFILL_DAYS);
+    console.log(`[earnings] report-date cache incomplete — backfilling days -${start}..-${end} from Nasdaq calendar…`);
+    let i = start;
+    for (; i <= end && needsBackfill() && !nasdaqDown(); i++) {
       const d = addDays(today, -i);
       try {
         const j = await nasdaqCalendar(d, `nasdaq earnings calendar (backfill) ${d}`);
@@ -616,10 +633,14 @@ async function main() {
       } catch (e) {
         console.error(`[earnings] backfill fetch FAILED for ${d}: ${e.message} — continuing`);
       }
-      if (i % 50 === 0) {
-        console.log(`[earnings] backfill day -${i} (cache: ${Object.keys(reportDateCache.tickers).length} tickers)`);
-      }
     }
+    bf.next = i;
+    if (!needsBackfill() || i > MAX_BACKFILL_DAYS) {
+      // Walk finished: tickers still short have fewer reports than we look for.
+      for (const e of upcomingEntries) if (short(e)) bf.checked[e.ticker] = today;
+      bf.next = BACKFILL_START_DAYS;
+    }
+    console.log(`[earnings] backfill stopped at day -${i - 1}; next run starts at -${bf.next} (cache: ${Object.keys(reportDateCache.tickers).length} tickers)`);
   }
   // Prune dates older than the backfill window so the cache stays small.
   const pruneCutoff = addDays(today, -MAX_BACKFILL_DAYS - 30);

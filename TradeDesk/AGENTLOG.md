@@ -6,6 +6,13 @@
 - Backtest-before-adopt: no strategy ships without historical validation.
 - Free data sources only. He trades ES/NQ futures options 0DTE/1DTE, SPX 0DTE/1DTE.
 
+## 2026-12-26 — Earnings backfill capped (runs were back to ~150 min)
+
+- **Request:** Ankit (app-development, 2026-12-26): make the repos private; job minutes must fit GitHub's free 2,000 a month.
+- **Cause:** the Dec 22 fix held for the forward and past-60 loops (Dec 23 run 35 min), but on Dec 24 and 25 the report-date backfill ran: a ticker with fewer than 4 reports on record keeps `needsBackfill()` true, so the loop walked days -61..-400 at ~20s per stalled Nasdaq call (~2 hours, 679 retries on Dec 25), and it would do so every run.
+- **Change:** `pipeline/fetch-earnings.mjs` — backfill walks at most 20 days per run and resumes next run (`backfill.next` in `earnings-report-dates.json`); after a full walk, tickers still short are marked in `backfill.checked` and skipped for 30 days. Worst case per run with Nasdaq stalling: ~7 min.
+- **Verification:** stubbed-network test: runs walked -61..-80, then -81..-100; a walk ending at -400 marked the ticker and the next run skipped the backfill. Real run on branch staging pending.
+
 ## 2026-12-22 — Earnings step un-stalled; one refresh a weekday
 
 - **Request:** Ankit (app-development, 2026-12-22): "Yes, do both" — fix the Nasdaq stall and refresh once a weekday so the Dashboards jobs fit GitHub's free 2,000 Actions minutes once the repo is private.
